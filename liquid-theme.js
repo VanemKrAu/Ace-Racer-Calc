@@ -24,22 +24,17 @@
   var rawShadowCssCache = null;
   var rawShadowCssPromise = null;
 
-  var SHADOW_HOST_OVERRIDE_CSS = '\n'
-    + ':host { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; contain: layout paint style; isolation: isolate; }\n'
-    + '.lt-snap-backdrop { position: absolute; inset: 0; z-index: 0; pointer-events: none; }\n'
-    + '.lt-snap-viewport { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }\n'
-    + '.lt-snap-viewport > .lt-snap-html { display: block; position: relative !important; width: 100% !important; min-height: 100% !important; height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; background: transparent !important; background-color: transparent !important; }\n'
-    + '.lt-snap-viewport > .lt-snap-html > .lt-snap-body { display: block; position: relative; width: 100%; min-height: 100%; margin: 0; background: transparent !important; background-color: transparent !important; }\n'
-    + '.lt-snap-viewport, .lt-snap-viewport *, .lt-snap-viewport *::before, .lt-snap-viewport *::after {\n'
-    + '  transition: none !important; transition-duration: 0s !important;\n'
-    + '  animation: none !important; animation-duration: 0s !important;\n'
-    + '  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;\n'
-    + '  will-change: auto !important;\n'
-    + '  mix-blend-mode: normal !important;\n'
-    + '}\n'
-    + '.lt-snap-body .ds-ambient::after { content: none !important; display: none !important; }\n'
-    + '.lt-snap-body.ds-c .ds-dock { background: rgba(26, 27, 34, .94) !important; }\n'
-    + '.lt-snap-body.ds-c.light-mode .ds-dock { background: rgba(250, 250, 252, .94) !important; }\n';
+  function adoptRuntimeSheet(rootNode, cssText) {
+    if (!('adoptedStyleSheets' in rootNode) || typeof CSSStyleSheet === 'undefined') return null;
+    try {
+      var sheet = new CSSStyleSheet();
+      sheet.replaceSync(cssText);
+      rootNode.adoptedStyleSheets = rootNode.adoptedStyleSheets.concat(sheet);
+      return sheet;
+    } catch (_) {
+      return null;
+    }
+  }
 
   function clamp(v, lo, hi) {
     return v < lo ? lo : v > hi ? hi : v;
@@ -54,12 +49,14 @@
     return t * t * (3 - 2 * t);
   }
 
+  function supportsStandardPolygonClip() {
+    return typeof CSS === 'undefined' || typeof CSS.supports !== 'function'
+      || CSS.supports('clip-path', 'polygon(0px 0px,10px 0px,10px 10px)');
+  }
+
   function supportsPolygonClip() {
-    if (typeof CSS !== 'undefined' && typeof CSS.supports === 'function') {
-      return CSS.supports('clip-path', 'polygon(0px 0px, 10px 0px, 10px 10px)')
-        || CSS.supports('-webkit-clip-path', 'polygon(0px 0px, 10px 0px, 10px 10px)');
-    }
-    return true;
+    return supportsStandardPolygonClip()
+      || CSS.supports('-webkit-clip-path', 'polygon(0px 0px,10px 0px,10px 10px)');
   }
 
   function supportsViewTransitionReveal() {
@@ -313,11 +310,11 @@
       if (combined) {
         var inlineStyles = document.querySelectorAll('head style, body style');
         for (var s = 0; s < inlineStyles.length; s++) {
-          if (inlineStyles[s].textContent) {
+          if (inlineStyles[s].sheet && inlineStyles[s].textContent) {
             combined += rewriteRawCss(inlineStyles[s].textContent) + '\n';
           }
         }
-        rawShadowCssCache = combined + SHADOW_HOST_OVERRIDE_CSS;
+        rawShadowCssCache = combined;
       }
       return rawShadowCssCache;
     }).catch(function () {
@@ -369,10 +366,9 @@
 
     var scrollRecords = [];
     var fixedRecords = [];
-    function captureNodeScrollAndFixed(origNode, cloneNode) {
-      if (origNode.scrollTop > 0 || origNode.scrollLeft > 0) {
-        scrollRecords.push({ el: cloneNode, top: origNode.scrollTop, left: origNode.scrollLeft });
-      }
+    var fixedSelector = '.ds-ambient, .ds-zoneglow, .ds-dock, .copy-toast, .cp-modal-overlay, .profile-overlay, .cp-editing-bar, .pv-sheet, [style*="fixed"]';
+    var skipScrollTags = /^(SPAN|B|I|STRONG|SMALL|BR|IMG|SVG|PATH|CIRCLE|RECT|LINE|POLYLINE|OPTION|INPUT|LABEL|A|P|H1|H2|H3|H4)$/i;
+    function captureFixed(origNode, cloneNode) {
       try {
         var cs = getComputedStyle(origNode);
         if (cs && cs.position === 'fixed') {
@@ -389,13 +385,23 @@
       } catch (_) {}
     }
 
-    captureNodeScrollAndFixed(origRoot, cloneRoot);
-    var origAll = origRoot.getElementsByTagName('*');
-    var cloneAll = cloneRoot.getElementsByTagName('*');
-    var allLen = Math.min(origAll.length, cloneAll.length);
-    for (var m = 0; m < allLen; m++) {
-      captureNodeScrollAndFixed(origAll[m], cloneAll[m]);
+    function captureTree(origNode, cloneNode) {
+      if (origNode.matches('.dropdown-menu:not(.show)')) return;
+      if (!skipScrollTags.test(origNode.tagName)) {
+        var top = origNode.scrollTop;
+        var left = origNode.scrollLeft;
+        if (top || left) scrollRecords.push({ el: cloneNode, top: top, left: left });
+      }
+      if (origNode === origRoot || origNode.matches(fixedSelector)) captureFixed(origNode, cloneNode);
+      var origChild = origNode.firstElementChild;
+      var cloneChild = cloneNode.firstElementChild;
+      while (origChild && cloneChild) {
+        captureTree(origChild, cloneChild);
+        origChild = origChild.nextElementSibling;
+        cloneChild = cloneChild.nextElementSibling;
+      }
     }
+    captureTree(origRoot, cloneRoot);
     return { scrollRecords: scrollRecords, fixedRecords: fixedRecords };
   }
 
@@ -409,25 +415,21 @@
     var scrollY = window.pageYOffset || docEl.scrollTop || 0;
     var vpW = docEl.clientWidth || window.innerWidth || 1;
     var vpH = docEl.clientHeight || window.innerHeight || 1;
-    var targetBg = toLight ? '#f2f2f6' : '#000000';
+    var targetBg = toLight ? '#e4e7ef' : '#000000';
 
     var host = document.createElement('div');
     host.id = '__ltOverlay';
     host.setAttribute('aria-hidden', 'true');
     host.setAttribute('inert', '');
     host.tabIndex = -1;
-    host.style.cssText = 'position:fixed;inset:0;z-index:2147483640;pointer-events:none;overflow:hidden;user-select:none;'
+    host.style.cssText = 'position:fixed;display:block;inset:0;width:100%;height:100%;z-index:2147483640;pointer-events:none;overflow:hidden;user-select:none;'
       + 'contain:layout paint style;isolation:isolate;visibility:hidden;';
 
     var shadow = host.attachShadow({ mode: 'open' });
-    var useRawCache = rawShadowCssCache !== null;
+    var useRawCache = rawShadowCssCache !== null && !!adoptRuntimeSheet(shadow, rawShadowCssCache);
     var waitLinks = [];
 
-    if (useRawCache) {
-      var cachedStyleEl = document.createElement('style');
-      cachedStyleEl.textContent = rawShadowCssCache;
-      shadow.appendChild(cachedStyleEl);
-    } else {
+    if (!useRawCache) {
       var allLinks = document.querySelectorAll('link[rel="stylesheet"][href]');
       for (var i = 0; i < allLinks.length; i++) {
         var origLink = allLinks[i];
@@ -444,15 +446,12 @@
       }
       var inlineEls = document.querySelectorAll('head style, body style');
       for (var s = 0; s < inlineEls.length; s++) {
-        if (inlineEls[s].textContent) {
+        if (inlineEls[s].sheet && inlineEls[s].textContent) {
           var stEl = document.createElement('style');
           stEl.textContent = inlineEls[s].textContent;
           shadow.appendChild(stEl);
         }
       }
-      var overrideEl = document.createElement('style');
-      overrideEl.textContent = SHADOW_HOST_OVERRIDE_CSS;
-      shadow.appendChild(overrideEl);
     }
 
     var backdrop = document.createElement('div');
@@ -497,8 +496,6 @@
     var scrollRecords = [];
     var fixedRecords = [];
     var children = body.childNodes;
-    var origList = [];
-    var cloneList = [];
     for (var c = 0; c < children.length; c++) {
       var child = children[c];
       if (child.nodeType !== 1) continue;
@@ -506,19 +503,17 @@
       if (tag === 'SCRIPT' || tag === 'NOSCRIPT' || tag === 'IFRAME') continue;
       if (child.id === 'pvDiag' || child.id === '__ltOverlay' || child.id === '__ltParticles' || child.id === '__ltSvg') continue;
       var cloned = child.cloneNode(true);
+      // 先按原树同步状态，剪枝后同级节点的索引可能错位。
+      var synced = syncClonedControlsAndScroll(child, cloned);
+      for (var r = 0; r < synced.scrollRecords.length; r++) scrollRecords.push(synced.scrollRecords[r]);
+      for (var fr = 0; fr < synced.fixedRecords.length; fr++) fixedRecords.push(synced.fixedRecords[fr]);
+      var hiddenMenus = cloned.querySelectorAll('.dropdown-menu:not(.show)');
+      for (var m = 0; m < hiddenMenus.length; m++) hiddenMenus[m].textContent = '';
       var bad = cloned.querySelectorAll ? cloned.querySelectorAll('script, iframe') : [];
       for (var b = bad.length - 1; b >= 0; b--) {
         if (bad[b].parentNode) bad[b].parentNode.removeChild(bad[b]);
       }
-      origList.push(child);
-      cloneList.push(cloned);
       snapBody.appendChild(cloned);
-    }
-
-    for (var j = 0; j < origList.length; j++) {
-      var synced = syncClonedControlsAndScroll(origList[j], cloneList[j]);
-      for (var r = 0; r < synced.scrollRecords.length; r++) scrollRecords.push(synced.scrollRecords[r]);
-      for (var fr = 0; fr < synced.fixedRecords.length; fr++) fixedRecords.push(synced.fixedRecords[fr]);
     }
 
     var clonedThemeIcon = snapBody.querySelector('#themeIcon');
@@ -968,8 +963,15 @@
       st.vt = null;
     }
 
-    removeNodeSafe(st.vtClipStyle);
-    removeNodeSafe(st.vtBaseStyle);
+    if (st.vtBaseStyle && st.vtClipStyle) {
+      removeNodeSafe(st.vtBaseStyle.node);
+      removeNodeSafe(st.vtClipStyle.node);
+      if (!st.vtBaseStyle.node || !st.vtClipStyle.node) {
+        document.adoptedStyleSheets = document.adoptedStyleSheets.filter(function (sheet) {
+          return sheet !== st.vtBaseStyle.sheet && sheet !== st.vtClipStyle.sheet;
+        });
+      }
+    }
     removeNodeSafe(st.anchorEl);
     removeNodeSafe(st.overlay);
     removeNodeSafe(st.particleSvg);
@@ -1036,7 +1038,7 @@
       + (withViewTransitionName ? 'view-transition-name:lt-particles;' : 'visibility:hidden;');
 
     var dropPathEl = document.createElementNS(SVG_NS, 'path');
-    dropPathEl.setAttribute('fill', toLight ? '#f2f2f6' : '#000000');
+    dropPathEl.setAttribute('fill', toLight ? '#e4e7ef' : '#000000');
     particleSvg.appendChild(dropPathEl);
 
     var sheenPathEl = document.createElementNS(SVG_NS, 'path');
@@ -1048,10 +1050,21 @@
     particleSvg.appendChild(sheenPathEl);
     document.documentElement.appendChild(particleSvg);
 
+    var lastDropD = '';
+    var lastSheenD = '';
     return {
       svg: particleSvg,
       dropPathEl: dropPathEl,
-      sheenPathEl: sheenPathEl
+      setPaths: function (dropD, sheenD) {
+        if (dropD !== lastDropD) {
+          dropPathEl.setAttribute('d', dropD);
+          lastDropD = dropD;
+        }
+        if (sheenD !== lastSheenD) {
+          sheenPathEl.setAttribute('d', sheenD);
+          lastSheenD = sheenD;
+        }
+      }
     };
   }
 
@@ -1096,7 +1109,6 @@
     var particles = createParticleLayer(W, H, toLight, true);
     var particleSvg = particles.svg;
     var dropPathEl = particles.dropPathEl;
-    var sheenPathEl = particles.sheenPathEl;
 
     var vtBaseCssPrefix = ''
       + '::view-transition { pointer-events: none !important; }\n'
@@ -1109,16 +1121,34 @@
       + '::view-transition-group(lt-particles) { z-index: 2 !important; }\n'
       + '::view-transition-old(lt-particles) { display: none !important; }\n';
 
-    var vtBaseStyle = document.createElement('style');
-    vtBaseStyle.id = '__ltVtBaseStyle';
-    vtBaseStyle.textContent = vtBaseCssPrefix;
-    (document.head || document.documentElement).appendChild(vtBaseStyle);
+    function createVtStyle(id, cssText) {
+      var sheet = adoptRuntimeSheet(document, cssText);
+      if (sheet) return { sheet: sheet, node: null };
+      var node = document.createElement('style');
+      node.id = id;
+      node.textContent = cssText;
+      (document.head || document.documentElement).appendChild(node);
+      return { sheet: node.sheet, node: node };
+    }
+
+    var vtBaseStyle = createVtStyle('__ltVtBaseStyle', vtBaseCssPrefix);
+    var needsWebkitClip = !supportsStandardPolygonClip();
+    function vtClipCss(clipVal) {
+      return '::view-transition-new(root){clip-path:' + clipVal + ' !important;'
+        + (needsWebkitClip ? '-webkit-clip-path:' + clipVal + ' !important;' : '') + '}';
+    }
 
     // 启动 ViewTransition 前预设闭合裁剪，确保第 0 帧绝不闪出未裁剪的新主题全屏快照
-    var vtClipStyle = document.createElement('style');
-    vtClipStyle.id = '__ltVtClipStyle';
-    vtClipStyle.textContent = '::view-transition-new(root){clip-path:polygon(0px 0px,0px 0px,0px 0px) !important;-webkit-clip-path:polygon(0px 0px,0px 0px,0px 0px) !important;}';
-    (document.head || document.documentElement).appendChild(vtClipStyle);
+    var vtClipStyle = createVtStyle('__ltVtClipStyle', vtClipCss('polygon(0px 0px,0px 0px,0px 0px)'));
+    var vtClipRule = vtClipStyle.sheet && vtClipStyle.sheet.cssRules && vtClipStyle.sheet.cssRules[0];
+    function setVtClip(clipVal) {
+      if (vtClipRule && vtClipRule.style) {
+        vtClipRule.style.setProperty('clip-path', clipVal, 'important');
+        if (needsWebkitClip) vtClipRule.style.setProperty('-webkit-clip-path', clipVal, 'important');
+      } else if (vtClipStyle.node) {
+        vtClipStyle.node.textContent = vtClipCss(clipVal);
+      }
+    }
 
     var state = {
       engine: 'view-transition',
@@ -1172,7 +1202,6 @@
             dropPathEl.setAttribute('fill', bg);
           }
         } catch (_) {}
-        void document.body.offsetHeight;
       });
     } catch (_) {
       if (!state.themeApplied) {
@@ -1225,7 +1254,7 @@
         particleSvg.setAttribute('width', String(W));
         particleSvg.setAttribute('height', String(H));
         particleSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-        vtBaseStyle.textContent = vtBaseCssPrefix
+        var vtBaseCss = vtBaseCssPrefix
           + '::view-transition-group(lt-particles) {\n'
           + '  top: 0px !important; left: 0px !important; right: auto !important; bottom: auto !important;\n'
           + '  width: ' + W.toFixed(2) + 'px !important; height: ' + H.toFixed(2) + 'px !important;\n'
@@ -1233,6 +1262,8 @@
           + '  z-index: 2 !important;\n'
           + '}\n'
           + '::view-transition-new(lt-particles) { width: 100% !important; height: 100% !important; object-fit: fill !important; }\n';
+        if (vtBaseStyle.node) vtBaseStyle.node.textContent = vtBaseCss;
+        else vtBaseStyle.sheet.replaceSync(vtBaseCss);
       }
 
       // 在 old(root) 挂一个零视觉改变的 WAAPI 动画，防止 Chromium 因无活跃 CSS 动画而在首帧提前结束转场
@@ -1246,9 +1277,8 @@
       var splashList = createSplashParticles(originX, W);
       var streamDrops = createStreamDroplets();
       var initFrame = buildFrameGeometry(W, H, originX, originY, 0.001, 0, splashList, streamDrops);
-      vtClipStyle.textContent = '::view-transition-new(root){clip-path:' + initFrame.clipCss + ' !important;-webkit-clip-path:' + initFrame.clipCss + ' !important;}';
-      dropPathEl.setAttribute('d', initFrame.dropD);
-      sheenPathEl.setAttribute('d', initFrame.sheenD);
+      setVtClip(initFrame.clipCss);
+      particles.setPaths(initFrame.dropD, initFrame.sheenD);
 
       var startTs = 0;
       function tick(now) {
@@ -1258,15 +1288,13 @@
         var p = clamp(elapsed / duration, 0, 1);
 
         var frame = buildFrameGeometry(W, H, originX, originY, p, elapsed / 1000, splashList, streamDrops);
-        vtClipStyle.textContent = '::view-transition-new(root){clip-path:' + frame.clipCss + ' !important;-webkit-clip-path:' + frame.clipCss + ' !important;}';
-        dropPathEl.setAttribute('d', frame.dropD);
-        sheenPathEl.setAttribute('d', frame.sheenD);
+        setVtClip(frame.clipCss);
+        particles.setPaths(frame.dropD, frame.sheenD);
 
         if (p >= 1) {
           state.committing = true;
-          vtClipStyle.textContent = '::view-transition-new(root){clip-path:none !important;-webkit-clip-path:none !important;}';
-          dropPathEl.setAttribute('d', '');
-          sheenPathEl.setAttribute('d', '');
+          setVtClip('none');
+          particles.setPaths('', '');
           state.commitRaf1 = requestAnimationFrame(function () {
             if (activeState !== state || state.cleaned) return;
             cleanupState(state, 'onFinish');
@@ -1300,7 +1328,7 @@
     var particles = createParticleLayer(W, H, toLight, false);
     var particleSvg = particles.svg;
     var dropPathEl = particles.dropPathEl;
-    var sheenPathEl = particles.sheenPathEl;
+    var clipProperty = supportsStandardPolygonClip() ? 'clipPath' : 'webkitClipPath';
 
     var state = {
       engine: 'shadow',
@@ -1356,10 +1384,8 @@
     function commitAndFinish(host) {
       if (state.cleaned || state.committing || activeState !== state) return;
       state.committing = true;
-      host.style.clipPath = 'none';
-      host.style.webkitClipPath = 'none';
-      dropPathEl.setAttribute('d', '');
-      sheenPathEl.setAttribute('d', '');
+      host.style[clipProperty] = 'none';
+      particles.setPaths('', '');
 
       document.documentElement.classList.add('lt-no-trans');
       applyTheme();
@@ -1383,7 +1409,7 @@
       particleSvg.setAttribute('width', String(W));
       particleSvg.setAttribute('height', String(H));
       particleSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      dropPathEl.setAttribute('fill', resolvedBg || (toLight ? '#f2f2f6' : '#000000'));
+      dropPathEl.setAttribute('fill', resolvedBg || (toLight ? '#e4e7ef' : '#000000'));
 
       var o = resolveTriggerOrigin(triggerEl, W, H);
       originX = o.x;
@@ -1392,10 +1418,8 @@
       var splashList = createSplashParticles(originX, W);
       var streamDrops = createStreamDroplets();
       var initFrame = buildFrameGeometry(W, H, originX, originY, 0.001, 0, splashList, streamDrops);
-      host.style.clipPath = initFrame.clipCss;
-      host.style.webkitClipPath = initFrame.clipCss;
-      dropPathEl.setAttribute('d', initFrame.dropD);
-      sheenPathEl.setAttribute('d', initFrame.sheenD);
+      host.style[clipProperty] = initFrame.clipCss;
+      particles.setPaths(initFrame.dropD, initFrame.sheenD);
 
       host.style.visibility = '';
       particleSvg.style.visibility = '';
@@ -1408,10 +1432,8 @@
         var p = clamp(elapsed / duration, 0, 1);
 
         var frame = buildFrameGeometry(W, H, originX, originY, p, elapsed / 1000, splashList, streamDrops);
-        host.style.clipPath = frame.clipCss;
-        host.style.webkitClipPath = frame.clipCss;
-        dropPathEl.setAttribute('d', frame.dropD);
-        sheenPathEl.setAttribute('d', frame.sheenD);
+        host.style[clipProperty] = frame.clipCss;
+        particles.setPaths(frame.dropD, frame.sheenD);
 
         if (p >= 1) {
           commitAndFinish(host);

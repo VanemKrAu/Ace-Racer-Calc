@@ -42,8 +42,14 @@
     document.body.appendChild(overlay);
     document.body.classList.add('cp-modal-locked'); lockCount++;
     var closing = false;
+    var backId = window.__pvModalBack ? window.__pvModalBack.register(function () { close(); }) : 0;
     function close() {
       if (closing || !overlay.parentNode) return;
+      if (backId && window.__pvModalBack) {
+        var bid = backId;
+        backId = 0;
+        window.__pvModalBack.unregister(bid);
+      }
       closing = true;
       if (opts.onStartClose) opts.onStartClose();
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -8,6 +8,104 @@
    - 手机选车：底部整屏面板（顶部固定搜索 + 筛选 + 品质切换，列表带车图）
    - 手机页面压缩：计算过程默认收起、页脚合并为一张卡 */
 (function () {
+  window.__pvModalBack = (function () {
+    var stack = [];
+    var nextId = 0, pendingBack = 0, pendingUnwindTimer = null, reusableSlot = false;
+    var slots = {}, queuedIds = [];
+
+    function find(id) {
+      for (var i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].id === id) return i;
+      }
+      return -1;
+    }
+
+    function currentSlot() {
+      try {
+        var state = history.state;
+        if (state && state.__pvModalBack === true && slots[state.id] === true) return state.id;
+      } catch (_) {}
+      return 0;
+    }
+
+    function writeSlot(id, reuse) {
+      var state = { __pvModalBack: true, id: id };
+      try {
+        if (reuse) history.replaceState(state, '', location.href);
+        else if (history.pushState) history.pushState(state, '', location.href);
+        else return;
+        slots[id] = true;
+      } catch (_) {}
+    }
+
+    function cancelUnwind() {
+      clearTimeout(pendingUnwindTimer);
+      pendingUnwindTimer = null;
+      reusableSlot = false;
+    }
+
+    function unwind() {
+      var id = currentSlot();
+      if (pendingBack || !id || find(id) !== -1) return false;
+      pendingBack++;
+      try {
+        history.back();
+        return true;
+      } catch (_) {
+        pendingBack--;
+        return false;
+      }
+    }
+
+    window.addEventListener('popstate', function () {
+      var wasUnwinding = reusableSlot || pendingBack > 0;
+      cancelUnwind();
+      if (wasUnwinding) {
+        if (pendingBack > 0) pendingBack--;
+        if (unwind()) return;
+        queuedIds.forEach(function (id) {
+          if (find(id) !== -1) writeSlot(id, false);
+        });
+        queuedIds = [];
+        return;
+      }
+      if (stack.length > 0) {
+        var top = stack.pop();
+        try { top.close(); } catch (_) {}
+      }
+      // 栈底弹窗先关闭时，等它的历史槽位重新到达栈顶再清理。
+      unwind();
+    });
+
+    return {
+      register: function (closeFn) {
+        var id = ++nextId;
+        if (reusableSlot) {
+          cancelUnwind();
+          writeSlot(id, true);
+        } else if (pendingBack) {
+          // 等正在进行的回退完成，再为新弹窗写入历史。
+          queuedIds.push(id);
+        } else {
+          writeSlot(id, false);
+        }
+        stack.push({ id: id, close: closeFn });
+        return id;
+      },
+      unregister: function (id) {
+        var index = find(id);
+        if (index === -1) return;
+        stack.splice(index, 1);
+        if (currentSlot() !== id || pendingBack) return;
+        reusableSlot = true;
+        pendingUnwindTimer = setTimeout(function () {
+          cancelUnwind();
+          unwind();
+        }, 0);
+      }
+    };
+  })();
+
   var MQ = window.matchMedia('(max-width: 849px)');
   function isMobile() { return MQ.matches; }
   function zh() { return typeof currentLang === 'undefined' || currentLang !== 'en'; }
@@ -497,6 +595,7 @@
              marginBottom: parseFloat(cs.marginBottom) || 0 };
   }
   var sheetKind = 'car', mateHome = null;
+  var sheetBackId = 0;
   function openMateSheet() {
     if (!sheet || document.body.classList.contains('pv-sheet-open')) return;
     var md = $('mateDropdown'); if (!md) return;
@@ -511,8 +610,14 @@
     var sel = md.querySelector('.dropdown-option.selected');
     listHost.scrollTop = 0;
     requestAnimationFrame(function () { if (sel) sel.scrollIntoView({ block: 'center' }); });
+    sheetBackId = window.__pvModalBack ? window.__pvModalBack.register(closeSheet) : 0;
   }
   function closeMateSheet() {
+    if (sheetBackId && window.__pvModalBack) {
+      var bid = sheetBackId;
+      sheetBackId = 0;
+      window.__pvModalBack.unregister(bid);
+    }
     document.body.classList.remove('pv-sheet-open');
     var md = $('mateDropdown');
     md.classList.remove('show');
@@ -545,10 +650,16 @@
     } else {
       move();
     }
+    sheetBackId = window.__pvModalBack ? window.__pvModalBack.register(closeSheet) : 0;
   }
   function closeSheet() {
     if (!document.body.classList.contains('pv-sheet-open')) return;
     if (sheetKind === 'mate') { closeMateSheet(); return; }
+    if (sheetBackId && window.__pvModalBack) {
+      var bid = sheetBackId;
+      sheetBackId = 0;
+      window.__pvModalBack.unregister(bid);
+    }
     document.body.classList.remove('pv-sheet-open');
     var dd = $('carDropdown'), filters = document.querySelector('.car-filters');
     ['filterPosMenu', 'filterSpecMenu'].forEach(function (m) { $(m).classList.remove('show'); });

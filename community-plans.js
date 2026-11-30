@@ -3532,6 +3532,11 @@
 
     // 关闭保存方案弹窗并彻底销毁凭证内存、Turnstile 实例与解锁背景滚动（杜绝图床滥用与滚动穿透）
     closeSaveModal: function () {
+      if (CommunityPlans._saveModalBackId && window.__pvModalBack) {
+        var bid = CommunityPlans._saveModalBackId;
+        CommunityPlans._saveModalBackId = 0;
+        window.__pvModalBack.unregister(bid);
+      }
       // 只有用户主动关掉弹窗（而非 openSaveModal 内部清理）才把编辑条还回去
       if (state.editingPlan && !state._suppressBarRestore) {
         setTimeout(function () {
@@ -3724,6 +3729,7 @@
       ].join('');
 
       document.body.appendChild(modal);
+      CommunityPlans._saveModalBackId = window.__pvModalBack ? window.__pvModalBack.register(function () { CommunityPlans.closeSaveModal(); }) : 0;
 
       var dlg = modal.querySelector('.cp-modal-dialog');
       if (dlg) dlg.addEventListener('click', function (e) { e.stopPropagation(); });
@@ -4317,8 +4323,9 @@
     },
 
     openNotificationCenter: function (onlyUnread) {
-      var old = document.getElementById('cpNotifModal');
-      if (old) old.remove();
+      if (CommunityPlans._notifModalBackId || document.getElementById('cpNotifModal')) {
+        CommunityPlans.closeNotificationCenter();
+      }
 
       var list = onlyUnread === true
         ? state.notifications.filter(function (n) { return !n.read; })
@@ -4357,6 +4364,7 @@
       ].join('');
 
       document.body.appendChild(modal);
+      CommunityPlans._notifModalBackId = window.__pvModalBack ? window.__pvModalBack.register(function () { CommunityPlans.closeNotificationCenter(); }) : 0;
       var nDlg = modal.querySelector('.cp-modal-dialog');
       if (nDlg) nDlg.addEventListener('click', function (e) { e.stopPropagation(); });
       var nClose = modal.querySelector('.cp-modal-close');
@@ -4365,6 +4373,12 @@
       if (nMarkAll) nMarkAll.addEventListener('click', function () { CommunityPlans.markAllNotifRead(); });
       var nOk = modal.querySelector('.cp-btn-save');
       if (nOk) nOk.addEventListener('click', function () { CommunityPlans.closeNotificationCenter(); });
+      CommunityPlans._notifEscKeyHandler = function (e) {
+        if (e.key === 'Escape' || e.keyCode === 27) {
+          CommunityPlans.closeNotificationCenter();
+        }
+      };
+      document.addEventListener('keydown', CommunityPlans._notifEscKeyHandler);
       document.body.classList.add('cp-modal-locked');
       CommunityPlans.markAllNotifRead();
     },
@@ -4376,9 +4390,18 @@
     },
 
     closeNotificationCenter: function () {
+      if (CommunityPlans._notifModalBackId && window.__pvModalBack) {
+        var bid = CommunityPlans._notifModalBackId;
+        CommunityPlans._notifModalBackId = 0;
+        window.__pvModalBack.unregister(bid);
+      }
       var modal = document.getElementById('cpNotifModal');
       if (modal) modal.remove();
       document.body.classList.remove('cp-modal-locked');
+      if (CommunityPlans._notifEscKeyHandler) {
+        document.removeEventListener('keydown', CommunityPlans._notifEscKeyHandler);
+        CommunityPlans._notifEscKeyHandler = null;
+      }
       CommunityPlans.updateNotifBadge();
     },
 
@@ -4817,6 +4840,7 @@
         if (ev.target === modal) CommunityPlans.closeRejectModal();
       };
       document.body.appendChild(modal);
+      CommunityPlans._rejectModalBackId = window.__pvModalBack ? window.__pvModalBack.register(function () { CommunityPlans.closeRejectModal(); }) : 0;
       var rDlg = modal.querySelector('.cp-modal-dialog');
       if (rDlg) rDlg.addEventListener('click', function (e) { e.stopPropagation(); });
       var rClose = modal.querySelector('.cp-modal-close');
@@ -4826,6 +4850,11 @@
     },
 
     closeRejectModal: function () {
+      if (CommunityPlans._rejectModalBackId && window.__pvModalBack) {
+        var bid = CommunityPlans._rejectModalBackId;
+        CommunityPlans._rejectModalBackId = 0;
+        window.__pvModalBack.unregister(bid);
+      }
       var modal = document.getElementById('cpRejectModal');
       if (modal) modal.remove();
       document.body.classList.remove('cp-modal-locked');
@@ -5064,6 +5093,7 @@
       ].join('');
 
       document.body.appendChild(modal);
+      CommunityPlans._annModalBackId = window.__pvModalBack ? window.__pvModalBack.register(function () { CommunityPlans.closeAnnouncementModal(); }) : 0;
       var aDlg = modal.querySelector('.cp-modal-dialog');
       if (aDlg) aDlg.addEventListener('click', function (e) { e.stopPropagation(); });
       var aClose = modal.querySelector('.cp-modal-close');
@@ -5073,6 +5103,11 @@
     },
 
     closeAnnouncementModal: function (skipPersist) {
+      if (CommunityPlans._annModalBackId && window.__pvModalBack) {
+        var bid = CommunityPlans._annModalBackId;
+        CommunityPlans._annModalBackId = 0;
+        window.__pvModalBack.unregister(bid);
+      }
       var modal = document.getElementById('cpAnnouncementModal');
       if (modal) {
         if (!skipPersist) {
