@@ -1073,6 +1073,17 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            }, 2800);
        }
 
+       function _empowerNameOf(item) {
+           return item.querySelector('.empower-name-text ' + (currentLang === 'en' ? '.lang-en' : '.zh'))?.textContent.trim()
+               || item.querySelector('.empower-name-text').textContent.trim();
+       }
+
+       function _empowerSeriesNames() {
+           return currentLang === 'en'
+               ? { 1: 'Battle', 2: 'Defense', 3: 'Energy', 4: 'Creation' }
+               : { 1: '战斗', 2: '防御', 3: '能量', 4: '创造' };
+       }
+
        function updateEmpowerStateUI() {
            var coreCb = document.querySelector('.empower-checkbox[data-role="core"]:checked');
            var subCb = document.querySelector('.empower-checkbox[data-role="sub"]:checked');
@@ -1080,7 +1091,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            var coreSeries = coreCb ? parseInt(coreCb.getAttribute('data-series'), 10) : null;
            var subSeries = subCb ? parseInt(subCb.getAttribute('data-series'), 10) : null;
 
-           var seriesNames = { 1: '战斗', 2: '防御', 3: '能量', 4: '创造' };
+           var seriesNames = _empowerSeriesNames();
 
            // 1. 核心赋能更新：
            // 核心拥有绝对优先权，候选池永远不受次要赋能锁定限制！
@@ -1126,7 +1137,8 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                        }
                    }
                    if (conflictTip) {
-                       conflictTip.textContent = '同系互斥 (核心已装配' + seriesNames[s] + '系)';
+                       conflictTip.textContent = _('同系互斥 (核心已装配' + seriesNames[s] + '系)',
+                           'Same-type conflict (Core: ' + seriesNames[s] + ')');
                        conflictTip.style.display = 'block';
                    }
                } else {
@@ -1150,34 +1162,37 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
 
            // 3. 刷新装配概览条与 Tab 状态
            var coreItem = coreCb ? coreCb.closest('.empower-item') : null;
-           var coreNameText = coreItem ? coreItem.querySelector('.empower-name-text').textContent.trim() : '';
+           var coreNameText = coreItem ? _empowerNameOf(coreItem) : '';
            var coreName = coreCb ? (coreNameText + ' (' + seriesNames[coreSeries] + ')') : null;
 
            var subItem = subCb ? subCb.closest('.empower-item') : null;
-           var subNameText = subItem ? subItem.querySelector('.empower-name-text').textContent.trim() : '';
+           var subNameText = subItem ? _empowerNameOf(subItem) : '';
            var subName = subCb ? (subNameText + ' (' + seriesNames[subSeries] + ')') : null;
 
            var slotCoreVal = document.getElementById('slotCoreVal');
            if (slotCoreVal) {
-               slotCoreVal.textContent = coreName || '未选择';
+               slotCoreVal.textContent = coreName || _('未选择', 'None');
                slotCoreVal.classList.toggle('empty', !coreName);
            }
            var slotSubVal = document.getElementById('slotSubVal');
            if (slotSubVal) {
-               slotSubVal.textContent = subName || '未选择';
+               slotSubVal.textContent = subName || _('未选择', 'None');
                slotSubVal.classList.toggle('empty', !subName);
            }
            var clearBtn = document.getElementById('empowerClearBtn');
-           if (clearBtn) clearBtn.style.display = (coreCb || subCb) ? 'inline-block' : 'none';
+           if (clearBtn) {
+               clearBtn.title = _('清空赋能装配', 'Clear empowerments');
+               clearBtn.style.display = (coreCb || subCb) ? 'inline-block' : 'none';
+           }
 
            var coreChosenStatus = document.getElementById('coreChosenStatus');
            if (coreChosenStatus) {
-               coreChosenStatus.textContent = coreName ? coreName.split(' ')[0] : '未装备';
+               coreChosenStatus.textContent = coreNameText || _('未装备', 'Empty');
                coreChosenStatus.classList.toggle('has-pick', !!coreName);
            }
            var subChosenStatus = document.getElementById('subChosenStatus');
            if (subChosenStatus) {
-               subChosenStatus.textContent = subName ? subName.split(' ')[0] : '未装备';
+               subChosenStatus.textContent = subNameText || _('未装备', 'Empty');
                subChosenStatus.classList.toggle('has-pick', !!subName);
            }
        }
@@ -1186,7 +1201,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            if (element && element.checked) {
                var role = element.getAttribute('data-role');
                var series = parseInt(element.getAttribute('data-series'), 10);
-               var seriesNames = { 1: '战斗', 2: '防御', 3: '能量', 4: '创造' };
+               var seriesNames = _empowerSeriesNames();
 
                // 冲突逻辑：如果选择的是核心赋能，且之前选的次要赋能与当前核心同系
                if (role === 'core') {
@@ -1196,10 +1211,11 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                        if (subSeries === series) {
                            // 核心优先！自动取消前面冲突的次要赋能，并提示用户
                            var conflictSubItem = curSubCb.closest('.empower-item');
-                           var conflictSubName = conflictSubItem ? conflictSubItem.querySelector('.empower-name-text').textContent.trim() : '次要赋能';
+                           var conflictSubName = conflictSubItem ? _empowerNameOf(conflictSubItem) : _('次要赋能', 'Sub');
                            curSubCb.checked = false;
                            if (conflictSubItem) conflictSubItem.classList.remove('active');
-                           showEmpowerToast('核心赋能已装配【' + seriesNames[series] + '系】，已自动取消冲突的次要赋能【' + conflictSubName + '】，请重新选择次要赋能');
+                           showEmpowerToast(_('核心赋能已装配【' + seriesNames[series] + '系】，已自动取消冲突的次要赋能【' + conflictSubName + '】，请重新选择次要赋能',
+                               'Core equipped [' + seriesNames[series] + '], conflicting Sub [' + conflictSubName + '] cleared — please pick another Sub.'));
                        }
                    }
                }
@@ -3323,7 +3339,6 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                 if (t) t.focus({ preventScroll: true });
             });
         }
-        document.addEventListener('pv-lang', function () { renderChips(true); });
 
         /* ---------- 摘要 / 分享链接编码（后端接入时用） ---------- */
         window.__chipSummary = function () {      // 手机端卡片收起时标题旁的摘要（v4.js 的 CARDS 读它）
@@ -4360,6 +4375,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
 
            renderChips(true);
             var isLoadedFromLink = loadConfigFromUrl();
+           updateEmpowerStateUI();
            syncSupportFilter('solo', getCalcMode());
            renderSupportSource();
            document.body.classList.remove('calc-boot');
@@ -4475,6 +4491,14 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             if (typeof populateCarGrid === 'function') populateCarGrid();
             if (typeof filterCarList === 'function') filterCarList();
             if (_selectedCar && typeof updateCarPreview === 'function') updateCarPreview(_selectedCar);
+            if (typeof updateEmpowerStateUI === 'function') updateEmpowerStateUI();
+            if (typeof renderChips === 'function') renderChips(true);
+            if (window.CommunityPlans && typeof window.CommunityPlans.onLanguageChanged === 'function') {
+                window.CommunityPlans.onLanguageChanged();
+            }
+            if (typeof window.__pvRefreshCollapse === 'function') {
+                window.__pvRefreshCollapse(false);
+            }
            
            updateAutoCalcUI();
            updateNitroCountUI();

@@ -1,11 +1,11 @@
-// 王牌竞速芯片计算器 · Service Worker (calc-shell-v90)
+// 王牌竞速芯片计算器 · Service Worker (calc-shell-v95)
 //
 // 核心策略：
 // 1) install 时预缓存首页核心骨架、图标与静态数据脚本，确保 PWA 离线首屏可用；
 // 2) 运行时采用「网络优先 + 成功回写 + 离线缓存回退」策略，并忽略静态资源查询串（如 manifest.json?v=5）；
 // 3) 社区动态 /api/* 与统计 /_vercel/* 绝不落入 SW 缓存桶；升级 CACHE_NAME 时在 activate 整体淘汰旧桶。
 
-const CACHE_NAME = 'calc-shell-v90';
+const CACHE_NAME = 'calc-shell-v95';
 
 // 离线真正要用到的核心骨架与静态资源。html2canvas 只在导出长图时用，走运行时缓存即可。
 const PRECACHE = [
@@ -147,9 +147,10 @@ self.addEventListener('fetch', (event) => {
         fetch(request).then((response) => {
             if (response && response.status === 200 && response.type === 'basic') {
                 const copy = response.clone();
+                const cacheKey = (url.pathname === '/' || url.pathname === '/index.html') && url.search ? new Request(url.origin + url.pathname) : request;
                 event.waitUntil(
                     caches.open(CACHE_NAME)
-                        .then((cache) => cache.put(request, copy))
+                        .then((cache) => cache.put(cacheKey, copy))
                         .catch(() => { /* 配额满或响应不可缓存，忽略 */ })
                 );
             }

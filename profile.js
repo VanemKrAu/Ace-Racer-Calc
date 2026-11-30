@@ -8,7 +8,10 @@
 
   var ICON_CLOSE = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   var ICON_WARN = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>';
-  function bi(zh, en) { return '<span class="zh">' + zh + '</span><span class="lang-en">' + en + '</span>'; }
+  function bi(zh, en, plainText) {
+    if (plainText) return document.body.classList.contains('en-mode') ? en : zh;
+    return '<span class="zh">' + zh + '</span><span class="lang-en">' + en + '</span>';
+  }
 
   function getNickname() {
     try { return (localStorage.getItem(nicknameKey) || '').trim(); } catch (_) { return ''; }
@@ -16,7 +19,7 @@
   function getIdentity() {
     var token = localStorage.getItem(identityKey);
     if (/^[a-f0-9]{64}$/.test(token || '')) return token;
-    if (!window.crypto || !crypto.getRandomValues) throw new Error('当前环境无法安全生成身份凭据');
+    if (!window.crypto || !crypto.getRandomValues) throw new Error(bi('当前环境无法安全生成身份凭据', 'This environment cannot securely generate an identity credential', true));
     var bytes = new Uint8Array(32);
     crypto.getRandomValues(bytes);
     token = Array.from(bytes, function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
@@ -55,7 +58,10 @@
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       function finish() {
         overlay.remove();
-        if (--lockCount <= 0) { lockCount = 0; document.body.classList.remove('cp-modal-locked'); }
+        if (--lockCount <= 0) {
+          lockCount = 0;
+          if (!document.querySelector('.cp-modal-overlay.is-open:not(.is-closing)')) document.body.classList.remove('cp-modal-locked');
+        }
         var openOverlays = document.querySelectorAll('.profile-overlay:not(.is-closing)');
         var topOverlay = openOverlays[openOverlays.length - 1];
         if (opener && opener.focus && document.contains(opener) && (!topOverlay || topOverlay.contains(opener))) opener.focus();
@@ -85,7 +91,7 @@
 
   function head(id, zh, en, withClose) {
     return '<div class="cp-modal-head"><h4 class="cp-modal-title" id="' + id + '">' + bi(zh, en) + '</h4>' +
-      (withClose ? '<button type="button" class="nav-btn select-btn cp-modal-close" data-profile="close" aria-label="关闭 / Close">' + ICON_CLOSE + '</button>' : '') + '</div>';
+      (withClose ? '<button type="button" class="nav-btn select-btn cp-modal-close" data-profile="close" aria-label="' + bi('关闭', 'Close', true) + '">' + ICON_CLOSE + '</button>' : '') + '</div>';
   }
 
   /* ---------- 个人信息主弹窗 ---------- */
@@ -94,7 +100,7 @@
       '<div class="cp-modal-body">' +
       '<div class="profile-nick-card"><div class="profile-nick-head"><span class="profile-nick-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>' +
       '<label class="profile-nick-label" for="profileNickname">' + bi('你的昵称', 'Your nickname') + '</label><span class="profile-nick-count" data-nick-count aria-hidden="true">0/20</span></div>' +
-      '<input id="profileNickname" class="form-control cp-modal-input profile-nick-input" maxlength="20" autocomplete="nickname" aria-describedby="profileNickHint" placeholder="例如：Vanem / e.g. Vanem" data-autofocus>' +
+      '<input id="profileNickname" class="form-control cp-modal-input profile-nick-input" maxlength="20" autocomplete="nickname" aria-describedby="profileNickHint" placeholder="' + bi('例如：Vanem 或 您的游戏昵称', 'e.g. Vanem or your in-game name', true) + '" data-autofocus>' +
       '<div class="profile-nick-hint" id="profileNickHint">' + bi('投稿必须先有昵称，随时可修改；也可以先跳过。', 'A nickname is required to submit a setup. Editable anytime; you may skip for now.') + '</div></div>' +
       '<div class="cp-setting-switch-row profile-stack"><div class="cp-setting-switch-info"><span class="cp-setting-switch-title">' + bi('身份凭据（跨设备使用）', 'Identity credential (other devices)') + '</span>' +
       '<span class="cp-setting-switch-desc">' + bi('凭据相当于身份钥匙，他人获得后可冒用你的身份，请妥善保管。', 'Anyone holding it can act as you. Keep it private.') + '</span></div>' +
@@ -119,10 +125,10 @@
         if (!name || Array.from(name).length > 20) {
           var card = m.dialog.querySelector('.profile-nick-card');
           card.classList.remove('is-invalid'); void card.offsetWidth; card.classList.add('is-invalid');
-          tell('请填写 1–20 个字符的昵称'); m.dialog.querySelector('#profileNickname').focus(); return;
+          tell(bi('请填写 1–20 个字符的昵称', 'Enter a nickname with 1–20 characters', true)); m.dialog.querySelector('#profileNickname').focus(); return;
         }
-        try { localStorage.setItem(nicknameKey, name); localStorage.setItem(visitedKey, '1'); m.close(); if (window.CommunityPlans && CommunityPlans.toast) CommunityPlans.toast('昵称已保存'); }
-        catch (_) { tell('无法保存昵称，请启用浏览器本地存储'); }
+        try { localStorage.setItem(nicknameKey, name); localStorage.setItem(visitedKey, '1'); m.close(); if (window.CommunityPlans && CommunityPlans.toast) CommunityPlans.toast(bi('昵称已保存', 'Nickname saved', true)); }
+        catch (_) { tell(bi('无法保存昵称，请启用浏览器本地存储', 'Could not save the nickname. Enable browser local storage.', true)); }
       }
       else if (action === 'notifications') { m.close(); if (window.CommunityPlans) CommunityPlans.openNotificationCenter(); }
       else if (action === 'export') exportIdentity();
@@ -160,7 +166,7 @@
   /* ---------- 导出：确认 → 长按确认（复用后台 .btn-hold 视觉与交互）---------- */
   async function exportIdentity() {
     var token;
-    try { token = getIdentity(); } catch (_) { tell('无法使用本地存储或安全生成身份凭据'); return; }
+    try { token = getIdentity(); } catch (_) { tell(bi('无法使用本地存储或安全生成身份凭据', 'Could not access local storage or securely generate an identity credential', true)); return; }
     var go = await confirmMessage('导出身份凭据', 'Export credential',
       '身份凭据相当于账号钥匙。任何人拿到它，都可以冒用你的身份投稿、点赞和管理你的方案。请只保存到自己的安全位置，切勿发给他人。',
       'Anyone who gets this credential can act as you: submit, like and manage your setups. Store it somewhere safe and never share it.', true);
@@ -186,7 +192,7 @@
       var url = URL.createObjectURL(blob);
       var link = document.createElement('a'); link.href = url; link.download = 'ace-racer-identity.json'; document.body.appendChild(link); link.click(); link.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      setTimeout(function () { m.close(); tell('凭据文件已下载，请妥善保管'); }, 240);
+      setTimeout(function () { m.close(); tell(bi('凭据文件已下载，请妥善保管', 'Credential file downloaded. Keep it somewhere safe.', true)); }, 240);
     }
     function start(event) {
       if (finished || timer) return;
@@ -209,7 +215,7 @@
     var input = event.target, file = input.files && input.files[0];
     input.value = '';
     if (!file) return;
-    if (file.size > 4096) { tell('凭据文件过大'); return; }
+    if (file.size > 4096) { tell(bi('凭据文件过大', 'The credential file is too large', true)); return; }
     try {
       var data = JSON.parse(await file.text());
       if (!data || data.version !== 1 || !/^[a-f0-9]{64}$/.test(data.identity || '') || typeof data.nickname !== 'string' || Array.from(data.nickname).length > 20) throw new Error();
@@ -226,11 +232,11 @@
             if (previous[index] === null) localStorage.removeItem(key);
             else localStorage.setItem(key, previous[index]);
           });
-        } catch (_) { tell('导入中断且无法恢复原身份，请勿关闭页面，检查浏览器存储权限'); return; }
+        } catch (_) { tell(bi('导入中断且无法恢复原身份，请勿关闭页面，检查浏览器存储权限', 'Import failed and the previous identity could not be restored. Keep this page open and check your browser storage permissions.', true)); return; }
         throw writeError;
       }
       window.location.reload();
-    } catch (_) { tell('凭据文件无效或无法保存，请检查文件与浏览器存储权限'); }
+    } catch (_) { tell(bi('凭据文件无效或无法保存，请检查文件与浏览器存储权限', 'The credential file is invalid or could not be saved. Check the file and your browser storage permissions.', true)); }
   }
 
   var promptTimer = null;

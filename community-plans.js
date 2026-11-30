@@ -18,6 +18,57 @@
 (function (window, document) {
   'use strict';
 
+
+  function isEn() {
+    return typeof document !== 'undefined' && document.body && document.body.classList.contains('en-mode');
+  }
+
+  function bi(zh, en) {
+    return isEn() ? en : zh;
+  }
+
+  function getCarDisplayName(car, fallback) {
+    if (isEn()) {
+      if (car && car.name_en) return car.name_en;
+      var db = typeof CAR_DATABASE !== 'undefined' ? CAR_DATABASE : window.CAR_DATABASE;
+      if (Array.isArray(db)) {
+        var found = car && car.id && db.find(function (entry) { return String(entry.id) === String(car.id); });
+        if (!found && fallback) found = db.find(function (entry) { return entry.name === fallback; });
+        if (found && found.name_en) return found.name_en;
+      }
+    }
+    return (car && car.name) || fallback || '';
+  }
+
+  function getPlanCarDisplayName(plan) {
+    return getCarDisplayName({ id: plan.car_id }, plan.car_name) || bi('该车', 'this car');
+  }
+
+  function getModeLabel(mode) {
+    if (mode === 'team') return bi('团魂获能', 'Team Soul');
+    if (mode === 'solo') return bi('先机汇能', 'Solo & Buff');
+    return bi('全部', 'All');
+  }
+
+  function languageSpans(zh, en) {
+    return '<span class="zh">' + Utils.escapeHtml(zh) + '</span><span class="lang-en">' + Utils.escapeHtml(en) + '</span>';
+  }
+
+  function languageAttr(name, zh, en) {
+    return ' ' + name + '="' + Utils.escapeHtml(bi(zh, en)) + '"' +
+      ' data-cp-' + name + '-zh="' + Utils.escapeHtml(zh) + '"' +
+      ' data-cp-' + name + '-en="' + Utils.escapeHtml(en) + '"';
+  }
+
+  function refreshLanguageAttrs(root) {
+    if (!root) return;
+    ['title', 'aria-label', 'placeholder', 'alt'].forEach(function (name) {
+      root.querySelectorAll('[data-cp-' + name + '-zh]').forEach(function (element) {
+        element.setAttribute(name, element.getAttribute('data-cp-' + name + bi('-zh', '-en')));
+      });
+    });
+  }
+
   // 存储键名常量
   var STORAGE_KEYS = {
     PLANS: 'arc_saved_plans_v1',
@@ -35,17 +86,17 @@
   var TURNSTILE_SITE_KEY = '0x4AAAAAAF_MFEXcXJElnxKc';
   var TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
-  // 赋能键名 -> 人类可读中文兜底映射表（优先从 window.TALENTS_DATA 实时读取）
+  // 赋能键名 -> 双语兜底映射表（优先从 window.TALENTS_DATA 实时读取）
   var EMP_FALLBACK_MAP = {
-    yichu: '拒绝溢出',
-    fusu: '复苏之泉',
-    jiezou: '节奏赋能',
-    queyi: '缺一不可',
-    weilai: '未来视界',
-    huaxin: '花信风',
-    huishou: '能源回收',
-    duanwei: '断位赋能',
-    chaohe: '超核赋能'
+    yichu: { zh: '拒绝溢出', en: 'Reject Overflow' },
+    fusu: { zh: '复苏之泉', en: 'Recovery Spring' },
+    jiezou: { zh: '节奏赋能', en: 'Rhythm' },
+    queyi: { zh: '缺一不可', en: 'Indispensable' },
+    weilai: { zh: '未来视界', en: 'Future Vision' },
+    huaxin: { zh: '花信风', en: 'Floral Wind' },
+    huishou: { zh: '能源回收', en: 'Energy Recovery' },
+    duanwei: { zh: '断位赋能', en: 'Section Talent' },
+    chaohe: { zh: '超核赋能', en: 'Core Talent' }
   };
 
   function resolveEmpowerLabel(empKey) {
@@ -56,11 +107,12 @@
       for (var i = 0; i < list.length; i++) {
         var t = list[i];
         if (t && (t.key === k || String(t.id) === k)) {
-          return t.name || t.nameEn || k;
+          return isEn() ? (t.nameEn || t.name || k) : (t.name || t.nameEn || k);
         }
       }
     }
-    return EMP_FALLBACK_MAP[k] || k;
+    var fallback = EMP_FALLBACK_MAP[k];
+    return fallback ? bi(fallback.zh, fallback.en) : k;
   }
 
   function formatEmpsText(empArr) {
@@ -69,144 +121,155 @@
   }
 
   var DEVICE_LABEL_MAP = {
-    loop: '循环装置',
-    chg: '充能装置',
-    schg: '超级充能装置',
-    acc: '加速装置'
+    loop: { zh: '循环装置', en: 'Loop Device' },
+    chg: { zh: '充能装置', en: 'Charge Device' },
+    schg: { zh: '超级充能装置', en: 'Super Charge Device' },
+    acc: { zh: '加速装置', en: 'Accel Device' }
   };
+
+  function getDeviceLabel(key) {
+    var label = DEVICE_LABEL_MAP[key];
+    return label ? bi(label.zh, label.en) : '';
+  }
 
   var CHIP_NAME_MAP = {
-    acecore: '王牌核心',
-    hunter: '隐匿猎手之芯',
-    catnap: '猫眠梦之芯',
-    hardman: '超频：硬汉模式',
-    triple: '超频：三重推进',
-    qinglong: '至尊：翔宇青龙',
-    aomei: '墨染：傲梅',
-    xiuzhu: '墨染：修竹',
-    yiju: '墨染：逸菊',
-    xiuhua: '至美：羞花'
+    acecore: { zh: '王牌核心', en: 'Ace Core' },
+    hunter: { zh: '隐匿猎手之芯', en: 'Hidden Hunter Chip' },
+    catnap: { zh: '猫眠梦之芯', en: 'Catnap Dream Chip' },
+    hardman: { zh: '超频：硬汉模式', en: 'Overclock: Hardman Mode' },
+    triple: { zh: '超频：三重推进', en: 'Overclock: Triple Boost' },
+    qinglong: { zh: '至尊：翔宇青龙', en: 'Supreme: Azure Dragon' },
+    aomei: { zh: '墨染：傲梅', en: 'Ink: Proud Plum' },
+    xiuzhu: { zh: '墨染：修竹', en: 'Ink: Graceful Bamboo' },
+    yiju: { zh: '墨染：逸菊', en: 'Ink: Serene Chrysanthemum' },
+    xiuhua: { zh: '至美：羞花', en: 'Peerless: Shy Blossom' }
   };
 
+  function getChipLabel(id) {
+    var label = CHIP_NAME_MAP[id];
+    return label ? bi(label.zh, label.en) : '';
+  }
+
   var OFFICIAL_CHIP_META = {
-    '1': {"name":"动力I","kind":"normal","shape":"○","desc":"极速 0.4","iconFile":"chip_icon_dl_1_1.png"},
-    '2': {"name":"守护I","kind":"normal","shape":"○","desc":"耐久 5","iconFile":"chip_icon_sh_1_1.png"},
-    '3': {"name":"急先锋I","kind":"normal","shape":"△","desc":"起步推进 0.83秒","iconFile":"chip_icon_xf_2_1.png"},
-    '4': {"name":"跃动I","kind":"normal","shape":"△","desc":"涡轮连发 15%","iconFile":"chip_icon_yd_2_1.png"},
-    '5': {"name":"节气I","kind":"normal","shape":"△","desc":"氮气时间 5.3%","iconFile":"chip_icon_jq_2_1.png"},
-    '6': {"name":"滑流I","kind":"normal","shape":"◇","desc":"尾流集氮 9.3%","iconFile":"chip_icon_hl_3_1.png"},
-    '7': {"name":"蓄氮I","kind":"normal","shape":"◇","desc":"漂移集氮 2%","iconFile":"chip_icon_xd_3_1.png"},
-    '8': {"name":"汇能I","kind":"normal","shape":"◇","desc":"汇能 3%","iconFile":"chip_icon_hn_3_1.png"},
-    '9': {"name":"团魂I","kind":"normal","shape":"◇","desc":"团魂 12%","iconFile":"chip_icon_th_3_1.png"},
-    '10': {"name":"背水I","kind":"normal","shape":"⬡","desc":"背水 1.6","iconFile":"chip_icon_bs_4_1.png"},
-    '11': {"name":"逆流I","kind":"normal","shape":"⬡","desc":"尾流提速 2.4","iconFile":"chip_icon_nl_4_1.png"},
-    '12': {"name":"进境I","kind":"normal","shape":"⬡","desc":"进境 0.45","iconFile":"chip_icon_jj_4_1.png"},
-    '13': {"name":"反击I","kind":"normal","shape":"⬡","desc":"反击 1","iconFile":"chip_icon_fj_4_1.png"},
-    '14': {"name":"先制I","kind":"normal","shape":"⬡","desc":"先制 0.5","iconFile":"chip_icon_xz_4_1.png"},
-    '15': {"name":"反制I","kind":"normal","shape":"⬡","desc":"反制 1.67%","iconFile":"chip_icon_fz_4_1.png"},
-    '16': {"name":"先机I","kind":"normal","shape":"◇","desc":"先机 5%","iconFile":"chip_icon_xj_3_1.png"},
-    '101': {"name":"专业领航","kind":"track","shape":"V","desc":"领航员得分 50%"},
-    '201': {"name":"记忆：龙井问茶","kind":"track","shape":"V","desc":"龙井问茶赛道，极速 3"},
-    '202': {"name":"记忆：山城飞行","kind":"track","shape":"V","desc":"山城飞行赛道，极速 3"},
-    '203': {"name":"记忆：跃动苏堤","kind":"track","shape":"V","desc":"跃动苏堤赛道，极速 3"},
-    '204': {"name":"记忆：通天大道","kind":"track","shape":"V","desc":"通天大道赛道，极速 3"},
-    '205': {"name":"记忆：榛名山","kind":"track","shape":"V","desc":"榛名山赛道，极速 3"},
-    '206': {"name":"记忆：天堑之桥","kind":"track","shape":"V","desc":"天堑之桥赛道，极速 3"},
-    '207': {"name":"记忆：日月同辉","kind":"track","shape":"V","desc":"日月同辉赛道，极速 3"},
-    '208': {"name":"记忆：雅丹拉力","kind":"track","shape":"V","desc":"雅丹拉力赛道，极速 3"},
-    '209': {"name":"记忆：虹桥练习场","kind":"track","shape":"V","desc":"虹桥练习场中，极速 3"},
-    '210': {"name":"记忆：英雄之路","kind":"track","shape":"V","desc":"英雄之路赛道，极速 3"},
-    '211': {"name":"记忆：立交夜驰","kind":"track","shape":"V","desc":"立交夜驰赛道，极速 3"},
-    '212': {"name":"记忆：凌云栈道","kind":"track","shape":"V","desc":"凌云栈道赛道，极速 3"},
-    '213': {"name":"记忆：乡村小镇","kind":"track","shape":"V","desc":"乡村小镇赛道，极速 3"},
-    '214': {"name":"记忆：极地拉力","kind":"track","shape":"V","desc":"极地拉力赛道，极速 3"},
-    '215': {"name":"记忆：峡谷纵横","kind":"track","shape":"V","desc":"峡谷纵横赛道，极速 3"},
-    '216': {"name":"记忆：午夜霓虹","kind":"track","shape":"V","desc":"午夜霓虹赛道，极速 3"},
-    '217': {"name":"记忆：海岸风暴","kind":"track","shape":"V","desc":"海岸风暴赛道，极速 3"},
-    '218': {"name":"记忆：千本鸟居","kind":"track","shape":"V","desc":"千本鸟居赛道，极速 3"},
-    '219': {"name":"记忆：65号公路","kind":"track","shape":"V","desc":"65号公路赛道，极速 3"},
-    '220': {"name":"记忆：水坝疾行","kind":"track","shape":"V","desc":"水坝疾行赛道，极速 3"},
-    '221': {"name":"记忆：速度节赛车场","kind":"track","shape":"V","desc":"速度节赛车场，极速 3"},
-    '222': {"name":"记忆：沙洲腹地","kind":"track","shape":"V","desc":"沙洲腹地赛道，极速 3"},
-    '223': {"name":"记忆：金手指训练场","kind":"track","shape":"V","desc":"金手指训练场，极速 3"},
-    '224': {"name":"记忆：通云九钧","kind":"track","shape":"V","desc":"通云九钧赛道，极速 3"},
-    '225': {"name":"记忆：枫落过隙","kind":"track","shape":"V","desc":"枫落过隙赛道，极速 3"},
-    '226': {"name":"记忆：海岛果岭","kind":"track","shape":"V","desc":"海岛果岭赛道，极速 3"},
-    '227': {"name":"记忆：旷野惊风","kind":"track","shape":"V","desc":"旷野惊风赛道，极速 3"},
-    '228': {"name":"记忆：失落的神庙","kind":"track","shape":"V","desc":"迷宫赛道，极速 3"},
-    '229': {"name":"记忆：王牌学院","kind":"track","shape":"V","desc":"王牌学院赛道，极速 3"},
-    '230': {"name":"记忆：层楼千落","kind":"track","shape":"V","desc":"层楼千落赛道，极速 3"},
-    '231': {"name":"记忆：停车楼","kind":"track","shape":"V","desc":"停车楼赛道，极速 3"},
-    '232': {"name":"记忆：318国道","kind":"track","shape":"V","desc":"318国道赛道，极速 3"},
-    '233': {"name":"记忆：红牛极限工厂","kind":"track","shape":"V","desc":"红牛极限工厂赛道，极速 3"},
-    '234': {"name":"记忆：烟雨江南","kind":"track","shape":"V","desc":"烟雨江南赛道，极速 3"},
-    '235': {"name":"记忆：樱之峠","kind":"track","shape":"V","desc":"樱之峠赛道，极速 3"},
-    '301': {"name":"真实阵营","kind":"track","shape":"V","desc":"比赛中不少于3台真实车辆时，极速 3"},
-    '302': {"name":"幻想阵营","kind":"track","shape":"V","desc":"比赛中不少于3台幻想车辆时，极速 3"},
-    '1001': {"name":"增幅装置·○","kind":"core","shape":"V","desc":"圆形扩展芯片性能 50%","iconFile":"chip_icon_zfxp_1_4.png"},
-    '1002': {"name":"增幅装置·△","kind":"core","shape":"V","desc":"三角形扩展芯片性能 50%","iconFile":"chip_icon_zfxp_2_4.png"},
-    '1003': {"name":"增幅装置·◇","kind":"core","shape":"V","desc":"菱形扩展芯片性能 50%","iconFile":"chip_icon_zfxp_3_4.png"},
-    '1004': {"name":"增幅装置·⑥","kind":"core","shape":"V","desc":"六边形扩展芯片性能 50%","iconFile":"chip_icon_zfxp_4_4.png"},
-    '1005': {"name":"外部充能核心","kind":"core","shape":"V","desc":"大招提供团队充能 30%","iconFile":"chip_icon_cnhx_cnhx_4.png"},
-    '1006': {"name":"自律核心","kind":"core","shape":"V","desc":"大招命中时获得充能 20%","iconFile":"chip_icon_zlhx_zlhx_4.png"},
-    '1007': {"name":"加速核心","kind":"core","shape":"V","desc":"每次点击大招后，下一次氮气期间极速20km/h（次数可存储）","iconFile":"chip_icon_jshx_jshx_4.png"},
-    '1008': {"name":"氮气出弯","kind":"core","shape":"V","desc":"氮气速度3km/h，触发氮气出弯时立即退出漂移","iconFile":"chip_icon_dqcw_dqcw_4.png"},
-    '1009': {"name":"无界核心","kind":"core","shape":"V","desc":"获得集气无阈值效果，漂移集气效率10%"},
-    '1010': {"name":"涡轮核心","kind":"core","shape":"V","desc":"每2次使用涡轮时获得一个涡轮，每次使用涡轮后2秒内极速+1km/h，加速期间重复使用涡轮时，加速时间将会刷新且加速翻倍（上限8km/h）"},
-    '1011': {"name":"穿透核心","kind":"core","shape":"V","desc":"开局5秒时获得15%大招能量并使下次干扰效果必定命中"},
-    '1012': {"name":"王牌核心","kind":"core","shape":"核心","desc":"每次点击大招时立即结束漂移状态并获得5%大招能量","calcId":"acecore"},
-    '2001': {"name":"超频：刀片跑法","kind":"exclusive","shape":"V","desc":"特技期间每次超车获得3000氮气能量","iconFile":"chip_icon_dppf_dppf_4.png"},
-    '2002': {"name":"超频：双闪","kind":"exclusive","shape":"V","desc":"每次闪现后获得3秒氮气加速效果","iconFile":"chip_icon_ssqh_ssqh_4.png"},
-    '2003': {"name":"超频：硬汉模式","kind":"exclusive","shape":"V","desc":"若冲锋期间未撞击到其他车辆，大招结束时恢复45%大招能量","calcId":"hardman","iconFile":"chip_icon_yhms_yhms_4.png"},
-    '2004': {"name":"超频：人车合一","kind":"exclusive","shape":"V","desc":"释放人车合一时获得5.25秒隐身效果","iconFile":"chip_icon_rchy_rchy_4.png"},
-    '2005': {"name":"超频：龙卷冲锋","kind":"exclusive","shape":"V","desc":"龙卷冲锋的旋转速度提升60%","iconFile":"chip_icon_ljcf_ljcf_4.png"},
-    '2006': {"name":"超频：纳米科技","kind":"exclusive","shape":"V","desc":"大招充能范围从50米提升至300米，距离超过50米的队友受到的充能效果会有一定衰减","iconFile":"chip_icon_nmkj_nmkj_4.png"},
-    '2007': {"name":"超频：三重推进","kind":"exclusive","shape":"V","desc":"每次点击大招自充能10%","calcId":"triple","iconFile":"chip_icon_sctj_sctj_4.png"},
-    '2008': {"name":"超频：空中巡航","kind":"exclusive","shape":"V","desc":"空中巡航期间，每秒刷出一个涡轮及获得750氮气充能","iconFile":"chip_icon_kzxh_kzxh_4.png"},
-    '2009': {"name":"超频：漆黑魅影","kind":"exclusive","shape":"V","desc":"干扰前方敌人转换为干扰400米范围内敌人","iconFile":"chip_icon_qhmy_qhmy_4.png"},
-    '2010': {"name":"超频：时空穿梭","kind":"exclusive","shape":"V","desc":"穿梭结束后进行3秒可取消的自动导航","iconFile":"chip_icon_csscp_csscp_4.png"},
-    '2011': {"name":"至尊：翔宇青龙","kind":"exclusive","shape":"V","desc":"比赛完成时间不会增加，开局时获得13%大招能量，每15秒使本局比赛完成时间-0.3秒，比赛结束倒计时变为13秒","calcId":"qinglong"},
-    '2012': {"name":"至尊：浴火朱雀","kind":"exclusive","shape":"V","desc":"每秒自动获得400集气量，向前闪现距离33%"},
-    '2013': {"name":"至尊：啸风白虎","kind":"exclusive","shape":"V","desc":"开局时获得8000集气量，辅助范围提升至700米"},
-    '2014': {"name":"至尊：镇渊玄武","kind":"exclusive","shape":"V","desc":"曼巴蛇在前方60米处召唤且移动速度提升至250km/h，获得集气无阈值效果"},
-    '2015': {"name":"墨染：傲梅","kind":"exclusive","shape":"V","desc":"干扰范围变为120米，充能效率提升5%，每次使用大招时获得3500集气量并将涡轮和氮气染色6秒","calcId":"aomei"},
-    '2016': {"name":"墨染：幽兰","kind":"exclusive","shape":"V","desc":"开局8秒时补齐未解锁的圣印，开局25秒后，每2次大招结束时触发已解锁的圣印效果"},
-    '2017': {"name":"墨染：修竹","kind":"exclusive","shape":"V","desc":"舍我其谁达到80%能量即可使用，每次被干扰和辅助时立即获得1200集气量（CD2秒）","calcId":"xiuzhu"},
-    '2018': {"name":"墨染：逸菊","kind":"exclusive","shape":"V","desc":"自动集气翻倍，极速+13km/h，耐久损失降低12%，能量损失和消耗降低40%","calcId":"yiju"},
-    '2019': {"name":"至美：羞花","kind":"exclusive","shape":"V","desc":"大招能量达到88%即可使用，开局时获得25%大招能量，所有陷阱触发次数要求降低2次，陷阱获得的增益效果加成50%","calcId":"xiuhua"},
-    '2020': {"name":"反弹极速","kind":"exclusive","shape":"V","desc":"充能效率10%，每次使用大招时和成功反弹干扰效果时本局内极速+3km/h（上限叠加5次）并获得2500集气量"},
-    '2021': {"name":"开局万集","kind":"exclusive","shape":"V","desc":"开局时获得10000集气量，辅助范围变为700米"},
-    '2022': {"name":"大招返能","kind":"exclusive","shape":"V","desc":"每次使用大招时损失20%当前大招能量，每次大招结束时获得24%大招能量"},
-    '3001': {"name":"修炼：神速","kind":"boost","shape":"V","desc":"每3次使用氮气，本局内极速2.3km/h，上限叠加3次","iconFile":"chip_icon_ssxp_ssxp_4.png"},
-    '3002': {"name":"修炼：冲刺","kind":"boost","shape":"V","desc":"向前闪现距离20%","iconFile":"chip_icon_ccxp_ccxp_4.png"},
-    '3003': {"name":"修炼：累积","kind":"boost","shape":"V","desc":"每5次点击大招时获得5000集气量且本局内极速5km/h，上限叠加4次","iconFile":"chip_icon_ljxp_ljxp_4.png"},
-    '3004': {"name":"修炼：追击","kind":"boost","shape":"V","desc":"处于第4名及以后名次时，极速8km/h","iconFile":"chip_icon_zjxp_zjxp_4.png"},
-    '3005': {"name":"修炼：飞驰","kind":"boost","shape":"V","desc":"开局前45秒内，极速8km/h","iconFile":"chip_icon_fcxp_fcxp_4.png"},
-    '3006': {"name":"修炼：突进","kind":"boost","shape":"V","desc":"开局首次使用氮气时附加50米闪现效果","iconFile":"chip_icon_tjxp_tjxp_4.png"},
-    '3007': {"name":"修炼：坚韧","kind":"boost","shape":"V","desc":"开局时和每11秒极速1.7km/h，上限叠加5次","iconFile":"chip_icon_jrxp_jrxp_4.png"},
-    '3008': {"name":"修炼：效率","kind":"boost","shape":"V","desc":"开局前25秒内极速+5km/h并获得集气无阈值效果"},
-    '4001': {"name":"圣骑士之芯","kind":"exclusive","shape":"V","desc":"使用大招后5秒内将蓝色涡轮和氮气变为紫色涡轮和氮气，每4次使用涡轮、氮气或大招极速3km/h，上限叠加3次"},
-    '4002': {"name":"神剑号之芯","kind":"exclusive","shape":"V","desc":"每次点击大招时立即结束漂移状态，开局前33秒内获得集气无阈值效果且每次点击大招时获得900集气量"},
-    '4003': {"name":"猫眠梦之芯","kind":"exclusive","shape":"V","desc":"每6秒获得1200集气量并恢复6点耐久值，大招达到90%能量即可使用（猫眠梦装备时改为66%）","calcId":"catnap"},
-    '4004': {"name":"隐匿猎手之芯","kind":"exclusive","shape":"V","desc":"极速18km/h但每次使用涡轮-0.5km/h（上限减少30次，加速不会被驱散，减速无法净化），每2次使用大招时充能16%（隐匿猎手装备时同时清空芯片减速）","calcId":"hunter"},
-    '4005': {"name":"缩减赛时","kind":"exclusive","shape":"V","desc":"完成比赛时间-1秒，收到的辅助能量加成20%（烛龙装备时变为30%）。"}
+    '1': {"name":"动力I","nameEn":"Power I","kind":"normal","shape":"○","desc":"极速 0.4","descEn":"Top speed +0.4","iconFile":"chip_icon_dl_1_1.png"},
+    '2': {"name":"守护I","nameEn":"Guard I","kind":"normal","shape":"○","desc":"耐久 5","descEn":"Durability +5","iconFile":"chip_icon_sh_1_1.png"},
+    '3': {"name":"急先锋I","nameEn":"Vanguard I","kind":"normal","shape":"△","desc":"起步推进 0.83秒","descEn":"Start boost +0.83s","iconFile":"chip_icon_xf_2_1.png"},
+    '4': {"name":"跃动I","nameEn":"Pulse I","kind":"normal","shape":"△","desc":"涡轮连发 15%","descEn":"Turbo chain 15%","iconFile":"chip_icon_yd_2_1.png"},
+    '5': {"name":"节气I","nameEn":"Eco I","kind":"normal","shape":"△","desc":"氮气时间 5.3%","descEn":"Nitro dur +5.3%","iconFile":"chip_icon_jq_2_1.png"},
+    '6': {"name":"滑流I","nameEn":"Slipstream I","kind":"normal","shape":"◇","desc":"尾流集氮 9.3%","descEn":"Slipstream +9.3%","iconFile":"chip_icon_hl_3_1.png"},
+    '7': {"name":"蓄氮I","nameEn":"Drift Charge I","kind":"normal","shape":"◇","desc":"漂移集氮 2%","descEn":"Drift charge +2%","iconFile":"chip_icon_xd_3_1.png"},
+    '8': {"name":"汇能I","nameEn":"Huineng I","kind":"normal","shape":"◇","desc":"汇能 3%","descEn":"Huineng +3%","iconFile":"chip_icon_hn_3_1.png"},
+    '9': {"name":"团魂I","nameEn":"Team Soul I","kind":"normal","shape":"◇","desc":"团魂 12%","descEn":"Team Soul +12%","iconFile":"chip_icon_th_3_1.png"},
+    '10': {"name":"背水I","nameEn":"Last Stand I","kind":"normal","shape":"⬡","desc":"背水 1.6","descEn":"Last Stand +1.6","iconFile":"chip_icon_bs_4_1.png"},
+    '11': {"name":"逆流I","nameEn":"Counterflow I","kind":"normal","shape":"⬡","desc":"尾流提速 2.4","descEn":"Slipstream spd +2.4","iconFile":"chip_icon_nl_4_1.png"},
+    '12': {"name":"进境I","nameEn":"Momentum I","kind":"normal","shape":"⬡","desc":"进境 0.45","descEn":"Progress +0.45","iconFile":"chip_icon_jj_4_1.png"},
+    '13': {"name":"反击I","nameEn":"Counterattack I","kind":"normal","shape":"⬡","desc":"反击 1","descEn":"Counterattack +1","iconFile":"chip_icon_fj_4_1.png"},
+    '14': {"name":"先制I","nameEn":"Preempt I","kind":"normal","shape":"⬡","desc":"先制 0.5","descEn":"Preempt +0.5","iconFile":"chip_icon_xz_4_1.png"},
+    '15': {"name":"反制I","nameEn":"Counter I","kind":"normal","shape":"⬡","desc":"反制 1.67%","descEn":"Counter +1.67%","iconFile":"chip_icon_fz_4_1.png"},
+    '16': {"name":"先机I","nameEn":"Xianji I","kind":"normal","shape":"◇","desc":"先机 5%","descEn":"Xianji +5%","iconFile":"chip_icon_xj_3_1.png"},
+    '101': {"name":"专业领航","nameEn":"Pro Navigator","kind":"track","shape":"V","desc":"领航员得分 50%","descEn":"Navigator score +50%"},
+    '201': {"name":"记忆：龙井问茶","nameEn":"Memory: Dragon Well","kind":"track","shape":"V","desc":"龙井问茶赛道，极速 3","descEn":"Dragon Well, Top speed +3"},
+    '202': {"name":"记忆：山城飞行","nameEn":"Memory: Chongqing Flight","kind":"track","shape":"V","desc":"山城飞行赛道，极速 3","descEn":"Chongqing Flight, Top speed +3"},
+    '203': {"name":"记忆：跃动苏堤","nameEn":"Memory: Su Causeway","kind":"track","shape":"V","desc":"跃动苏堤赛道，极速 3","descEn":"Su Causeway, Top speed +3"},
+    '204': {"name":"记忆：通天大道","nameEn":"Memory: Tianmen Road","kind":"track","shape":"V","desc":"通天大道赛道，极速 3","descEn":"Tianmen Road, Top speed +3"},
+    '205': {"name":"记忆：榛名山","nameEn":"Memory: Haruna","kind":"track","shape":"V","desc":"榛名山赛道，极速 3","descEn":"Haruna, Top speed +3"},
+    '206': {"name":"记忆：天堑之桥","nameEn":"Memory: Natural Bridge","kind":"track","shape":"V","desc":"天堑之桥赛道，极速 3","descEn":"Natural Bridge, Top speed +3"},
+    '207': {"name":"记忆：日月同辉","nameEn":"Memory: Sun & Moon","kind":"track","shape":"V","desc":"日月同辉赛道，极速 3","descEn":"Sun & Moon, Top speed +3"},
+    '208': {"name":"记忆：雅丹拉力","nameEn":"Memory: Yardang Rally","kind":"track","shape":"V","desc":"雅丹拉力赛道，极速 3","descEn":"Yardang Rally, Top speed +3"},
+    '209': {"name":"记忆：虹桥练习场","nameEn":"Memory: Hongqiao Practice","kind":"track","shape":"V","desc":"虹桥练习场中，极速 3","descEn":"Hongqiao Practice, Top speed +3"},
+    '210': {"name":"记忆：英雄之路","nameEn":"Memory: Hero Road","kind":"track","shape":"V","desc":"英雄之路赛道，极速 3","descEn":"Hero Road, Top speed +3"},
+    '211': {"name":"记忆：立交夜驰","nameEn":"Memory: Night Overpass","kind":"track","shape":"V","desc":"立交夜驰赛道，极速 3","descEn":"Night Overpass, Top speed +3"},
+    '212': {"name":"记忆：凌云栈道","nameEn":"Memory: Cliff Plank","kind":"track","shape":"V","desc":"凌云栈道赛道，极速 3","descEn":"Cliff Plank, Top speed +3"},
+    '213': {"name":"记忆：乡村小镇","nameEn":"Memory: Country Town","kind":"track","shape":"V","desc":"乡村小镇赛道，极速 3","descEn":"Country Town, Top speed +3"},
+    '214': {"name":"记忆：极地拉力","nameEn":"Memory: Polar Rally","kind":"track","shape":"V","desc":"极地拉力赛道，极速 3","descEn":"Polar Rally, Top speed +3"},
+    '215': {"name":"记忆：峡谷纵横","nameEn":"Memory: Canyon Cross","kind":"track","shape":"V","desc":"峡谷纵横赛道，极速 3","descEn":"Canyon Cross, Top speed +3"},
+    '216': {"name":"记忆：午夜霓虹","nameEn":"Memory: Midnight Neon","kind":"track","shape":"V","desc":"午夜霓虹赛道，极速 3","descEn":"Midnight Neon, Top speed +3"},
+    '217': {"name":"记忆：海岸风暴","nameEn":"Memory: Coastal Storm","kind":"track","shape":"V","desc":"海岸风暴赛道，极速 3","descEn":"Coastal Storm, Top speed +3"},
+    '218': {"name":"记忆：千本鸟居","nameEn":"Memory: Thousand Torii","kind":"track","shape":"V","desc":"千本鸟居赛道，极速 3","descEn":"Thousand Torii, Top speed +3"},
+    '219': {"name":"记忆：65号公路","nameEn":"Memory: Route 65","kind":"track","shape":"V","desc":"65号公路赛道，极速 3","descEn":"Route 65, Top speed +3"},
+    '220': {"name":"记忆：水坝疾行","nameEn":"Memory: Dam Dash","kind":"track","shape":"V","desc":"水坝疾行赛道，极速 3","descEn":"Dam Dash, Top speed +3"},
+    '221': {"name":"记忆：速度节赛车场","nameEn":"Memory: Festival Circuit","kind":"track","shape":"V","desc":"速度节赛车场，极速 3","descEn":"Festival Circuit, Top speed +3"},
+    '222': {"name":"记忆：沙洲腹地","nameEn":"Memory: Desert Basin","kind":"track","shape":"V","desc":"沙洲腹地赛道，极速 3","descEn":"Desert Basin, Top speed +3"},
+    '223': {"name":"记忆：金手指训练场","nameEn":"Memory: Finger Circuit","kind":"track","shape":"V","desc":"金手指训练场，极速 3","descEn":"Finger Circuit, Top speed +3"},
+    '224': {"name":"记忆：通云九钧","nameEn":"Memory: Cloud Nine","kind":"track","shape":"V","desc":"通云九钧赛道，极速 3","descEn":"Cloud Nine, Top speed +3"},
+    '225': {"name":"记忆：枫落过隙","nameEn":"Memory: Maple Pass","kind":"track","shape":"V","desc":"枫落过隙赛道，极速 3","descEn":"Maple Pass, Top speed +3"},
+    '226': {"name":"记忆：海岛果岭","nameEn":"Memory: Island Links","kind":"track","shape":"V","desc":"海岛果岭赛道，极速 3","descEn":"Island Links, Top speed +3"},
+    '227': {"name":"记忆：旷野惊风","nameEn":"Memory: Wild Gale","kind":"track","shape":"V","desc":"旷野惊风赛道，极速 3","descEn":"Wild Gale, Top speed +3"},
+    '228': {"name":"记忆：失落的神庙","nameEn":"Memory: Lost Temple","kind":"track","shape":"V","desc":"迷宫赛道，极速 3","descEn":"Lost Temple, Top speed +3"},
+    '229': {"name":"记忆：王牌学院","nameEn":"Memory: Ace Academy","kind":"track","shape":"V","desc":"王牌学院赛道，极速 3","descEn":"Ace Academy, Top speed +3"},
+    '230': {"name":"记忆：层楼千落","nameEn":"Memory: Tiered Towers","kind":"track","shape":"V","desc":"层楼千落赛道，极速 3","descEn":"Tiered Towers, Top speed +3"},
+    '231': {"name":"记忆：停车楼","nameEn":"Memory: Parking Garage","kind":"track","shape":"V","desc":"停车楼赛道，极速 3","descEn":"Parking Garage, Top speed +3"},
+    '232': {"name":"记忆：318国道","nameEn":"Memory: Highway 318","kind":"track","shape":"V","desc":"318国道赛道，极速 3","descEn":"Highway 318, Top speed +3"},
+    '233': {"name":"记忆：红牛极限工厂","nameEn":"Memory: Red Bull Park","kind":"track","shape":"V","desc":"红牛极限工厂赛道，极速 3","descEn":"Red Bull Park, Top speed +3"},
+    '234': {"name":"记忆：烟雨江南","nameEn":"Memory: Misty Jiangnan","kind":"track","shape":"V","desc":"烟雨江南赛道，极速 3","descEn":"Misty Jiangnan, Top speed +3"},
+    '235': {"name":"记忆：樱之峠","nameEn":"Memory: Sakura Touge","kind":"track","shape":"V","desc":"樱之峠赛道，极速 3","descEn":"Sakura Touge, Top speed +3"},
+    '301': {"name":"真实阵营","nameEn":"Real Faction","kind":"track","shape":"V","desc":"比赛中不少于3台真实车辆时，极速 3","descEn":"Top speed +3 with >=3 Real cars"},
+    '302': {"name":"幻想阵营","nameEn":"Fantasy Faction","kind":"track","shape":"V","desc":"比赛中不少于3台幻想车辆时，极速 3","descEn":"Top speed +3 with >=3 Fantasy cars"},
+    '1001': {"name":"增幅装置·○","nameEn":"Amplifier · ○","kind":"core","shape":"V","desc":"圆形扩展芯片性能 50%","descEn":"Circle chip perf +50%","iconFile":"chip_icon_zfxp_1_4.png"},
+    '1002': {"name":"增幅装置·△","nameEn":"Amplifier · △","kind":"core","shape":"V","desc":"三角形扩展芯片性能 50%","descEn":"Triangle chip perf +50%","iconFile":"chip_icon_zfxp_2_4.png"},
+    '1003': {"name":"增幅装置·◇","nameEn":"Amplifier · ◇","kind":"core","shape":"V","desc":"菱形扩展芯片性能 50%","descEn":"Diamond chip perf +50%","iconFile":"chip_icon_zfxp_3_4.png"},
+    '1004': {"name":"增幅装置·⑥","nameEn":"Amplifier · ⑥","kind":"core","shape":"V","desc":"六边形扩展芯片性能 50%","descEn":"Hex chip perf +50%","iconFile":"chip_icon_zfxp_4_4.png"},
+    '1005': {"name":"外部充能核心","nameEn":"External Charge Core","kind":"core","shape":"V","desc":"大招提供团队充能 30%","descEn":"Ult team charge +30%","iconFile":"chip_icon_cnhx_cnhx_4.png"},
+    '1006': {"name":"自律核心","nameEn":"Self-Discipline Core","kind":"core","shape":"V","desc":"大招命中时获得充能 20%","descEn":"Ult hit charge +20%","iconFile":"chip_icon_zlhx_zlhx_4.png"},
+    '1007': {"name":"加速核心","nameEn":"Boost Core","kind":"core","shape":"V","desc":"每次点击大招后，下一次氮气期间极速20km/h（次数可存储）","descEn":"Next nitro +20 km/h after Ult (stackable)","iconFile":"chip_icon_jshx_jshx_4.png"},
+    '1008': {"name":"氮气出弯","nameEn":"Nitro Exit Core","kind":"core","shape":"V","desc":"氮气速度3km/h，触发氮气出弯时立即退出漂移","descEn":"Nitro +3 km/h; instant drift exit","iconFile":"chip_icon_dqcw_dqcw_4.png"},
+    '1009': {"name":"无界核心","nameEn":"Boundless Core","kind":"core","shape":"V","desc":"获得集气无阈值效果，漂移集气效率10%","descEn":"No nitro cap; drift charge +10%"},
+    '1010': {"name":"涡轮核心","nameEn":"Turbo Core","kind":"core","shape":"V","desc":"每2次使用涡轮时获得一个涡轮，每次使用涡轮后2秒内极速+1km/h，加速期间重复使用涡轮时，加速时间将会刷新且加速翻倍（上限8km/h）","descEn":"+1 turbo every 2 turbos; stacking turbo speed up to +8 km/h"},
+    '1011': {"name":"穿透核心","nameEn":"Pierce Core","kind":"core","shape":"V","desc":"开局5秒时获得15%大招能量并使下次干扰效果必定命中","descEn":"+15% Ult at 5s; next disrupt guaranteed"},
+    '1012': {"name":"王牌核心","nameEn":"Ace Core","kind":"core","shape":"核心","desc":"每次点击大招时立即结束漂移状态并获得5%大招能量","descEn":"Ult ends drift & +5% Ult energy","calcId":"acecore"},
+    '2001': {"name":"超频：刀片跑法","nameEn":"Overclock: Blade Run","kind":"exclusive","shape":"V","desc":"特技期间每次超车获得3000氮气能量","descEn":"Gain 3,000 nitro charge for each overtake during the stunt","iconFile":"chip_icon_dppf_dppf_4.png"},
+    '2002': {"name":"超频：双闪","nameEn":"Overclock: Double Blink","kind":"exclusive","shape":"V","desc":"每次闪现后获得3秒氮气加速效果","descEn":"Gain a 3s nitro boost after each blink","iconFile":"chip_icon_ssqh_ssqh_4.png"},
+    '2003': {"name":"超频：硬汉模式","nameEn":"Overclock: Hardman Mode","kind":"exclusive","shape":"V","desc":"若冲锋期间未撞击到其他车辆，大招结束时恢复45%大招能量","descEn":"Refund 45% Ult energy if no cars were hit during the charge","calcId":"hardman","iconFile":"chip_icon_yhms_yhms_4.png"},
+    '2004': {"name":"超频：人车合一","nameEn":"Overclock: Unity","kind":"exclusive","shape":"V","desc":"释放人车合一时获得5.25秒隐身效果","descEn":"Gain 5.25s of invisibility when activating Unity","iconFile":"chip_icon_rchy_rchy_4.png"},
+    '2005': {"name":"超频：龙卷冲锋","nameEn":"Overclock: Tornado Charge","kind":"exclusive","shape":"V","desc":"龙卷冲锋的旋转速度提升60%","descEn":"Tornado Charge spins 60% faster","iconFile":"chip_icon_ljcf_ljcf_4.png"},
+    '2006': {"name":"超频：纳米科技","nameEn":"Overclock: Nano Tech","kind":"exclusive","shape":"V","desc":"大招充能范围从50米提升至300米，距离超过50米的队友受到的充能效果会有一定衰减","descEn":"Ult charge range extends from 50 m to 300 m; allies beyond 50 m receive less charge","iconFile":"chip_icon_nmkj_nmkj_4.png"},
+    '2007': {"name":"超频：三重推进","nameEn":"Overclock: Triple Boost","kind":"exclusive","shape":"V","desc":"每次点击大招自充能10%","descEn":"Each Ult tap grants 10% Ult energy","calcId":"triple","iconFile":"chip_icon_sctj_sctj_4.png"},
+    '2008': {"name":"超频：空中巡航","nameEn":"Overclock: Sky Cruise","kind":"exclusive","shape":"V","desc":"空中巡航期间，每秒刷出一个涡轮及获得750氮气充能","descEn":"Gain one turbo and 750 nitro charge per second during Sky Cruise","iconFile":"chip_icon_kzxh_kzxh_4.png"},
+    '2009': {"name":"超频：漆黑魅影","nameEn":"Overclock: Dark Phantom","kind":"exclusive","shape":"V","desc":"干扰前方敌人转换为干扰400米范围内敌人","descEn":"Disrupt all enemies within 400 m","iconFile":"chip_icon_qhmy_qhmy_4.png"},
+    '2010': {"name":"超频：时空穿梭","nameEn":"Overclock: Time Warp","kind":"exclusive","shape":"V","desc":"穿梭结束后进行3秒可取消的自动导航","descEn":"Gain 3s of cancelable auto-navigation after warping","iconFile":"chip_icon_csscp_csscp_4.png"},
+    '2011': {"name":"至尊：翔宇青龙","nameEn":"Supreme: Azure Dragon","kind":"exclusive","shape":"V","desc":"比赛完成时间不会增加，开局时获得13%大招能量，每15秒使本局比赛完成时间-0.3秒，比赛结束倒计时变为13秒","descEn":"Prevents race time penalties; start with 13% Ult energy, subtract 0.3s every 15s, and set the finish countdown to 13s","calcId":"qinglong"},
+    '2012': {"name":"至尊：浴火朱雀","nameEn":"Supreme: Blazing Vermilion","kind":"exclusive","shape":"V","desc":"每秒自动获得400集气量，向前闪现距离33%","descEn":"Gain 400 nitro charge per second and blink 33% farther"},
+    '2013': {"name":"至尊：啸风白虎","nameEn":"Supreme: Roaring White Tiger","kind":"exclusive","shape":"V","desc":"开局时获得8000集气量，辅助范围提升至700米","descEn":"Start with 8,000 nitro charge; extend support range to 700 m"},
+    '2014': {"name":"至尊：镇渊玄武","nameEn":"Supreme: Abyssal Tortoise","kind":"exclusive","shape":"V","desc":"曼巴蛇在前方60米处召唤且移动速度提升至250km/h，获得集气无阈值效果","descEn":"Summon the Mamba 60 m ahead at 250 km/h; remove the nitro charge cap"},
+    '2015': {"name":"墨染：傲梅","nameEn":"Ink: Proud Plum","kind":"exclusive","shape":"V","desc":"干扰范围变为120米，充能效率提升5%，每次使用大招时获得3500集气量并将涡轮和氮气染色6秒","descEn":"120 m disrupt range and +5% charge efficiency; each Ult grants 3,500 nitro charge and recolors turbo and nitro for 6s","calcId":"aomei"},
+    '2016': {"name":"墨染：幽兰","nameEn":"Ink: Secluded Orchid","kind":"exclusive","shape":"V","desc":"开局8秒时补齐未解锁的圣印，开局25秒后，每2次大招结束时触发已解锁的圣印效果","descEn":"Unlock missing seals at 8s; after 25s, trigger unlocked seals after every second Ult"},
+    '2017': {"name":"墨染：修竹","nameEn":"Ink: Graceful Bamboo","kind":"exclusive","shape":"V","desc":"舍我其谁达到80%能量即可使用，每次被干扰和辅助时立即获得1200集气量（CD2秒）","descEn":"Ult usable at 80%; gain 1,200 nitro charge when disrupted or assisted (2s cooldown)","calcId":"xiuzhu"},
+    '2018': {"name":"墨染：逸菊","nameEn":"Ink: Serene Chrysanthemum","kind":"exclusive","shape":"V","desc":"自动集气翻倍，极速+13km/h，耐久损失降低12%，能量损失和消耗降低40%","descEn":"Double passive nitro charge, +13 km/h top speed, 12% less durability loss, and 40% less energy loss and consumption","calcId":"yiju"},
+    '2019': {"name":"至美：羞花","nameEn":"Peerless: Shy Blossom","kind":"exclusive","shape":"V","desc":"大招能量达到88%即可使用，开局时获得25%大招能量，所有陷阱触发次数要求降低2次，陷阱获得的增益效果加成50%","descEn":"Ult usable at 88%; start with 25% Ult energy. Traps need two fewer triggers and grant 50% stronger buffs","calcId":"xiuhua"},
+    '2020': {"name":"反弹极速","nameEn":"Reflect Top Speed","kind":"exclusive","shape":"V","desc":"充能效率10%，每次使用大招时和成功反弹干扰效果时本局内极速+3km/h（上限叠加5次）并获得2500集气量","descEn":"+10% charge efficiency; each Ult or successful reflect grants +3 km/h (up to 5 stacks) and 2,500 nitro charge"},
+    '2021': {"name":"开局万集","nameEn":"10K Start Charge","kind":"exclusive","shape":"V","desc":"开局时获得10000集气量，辅助范围变为700米","descEn":"Start with 10,000 nitro charge; extend support range to 700 m"},
+    '2022': {"name":"大招返能","nameEn":"Ult Energy Refund","kind":"exclusive","shape":"V","desc":"每次使用大招时损失20%当前大招能量，每次大招结束时获得24%大招能量","descEn":"Lose 20% of current Ult energy on activation; gain 24% when the Ult ends"},
+    '3001': {"name":"修炼：神速","nameEn":"Training: Swift","kind":"boost","shape":"V","desc":"每3次使用氮气，本局内极速2.3km/h，上限叠加3次","descEn":"Gain +2.3 km/h top speed per 3 nitros used (up to 3 stacks)","iconFile":"chip_icon_ssxp_ssxp_4.png"},
+    '3002': {"name":"修炼：冲刺","nameEn":"Training: Dash","kind":"boost","shape":"V","desc":"向前闪现距离20%","descEn":"Blink 20% farther","iconFile":"chip_icon_ccxp_ccxp_4.png"},
+    '3003': {"name":"修炼：累积","nameEn":"Training: Stack","kind":"boost","shape":"V","desc":"每5次点击大招时获得5000集气量且本局内极速5km/h，上限叠加4次","descEn":"Every 5 Ult taps grant 5,000 nitro charge and +5 km/h top speed (up to 4 stacks)","iconFile":"chip_icon_ljxp_ljxp_4.png"},
+    '3004': {"name":"修炼：追击","nameEn":"Training: Pursuit","kind":"boost","shape":"V","desc":"处于第4名及以后名次时，极速8km/h","descEn":"+8 km/h top speed while in 4th place or lower","iconFile":"chip_icon_zjxp_zjxp_4.png"},
+    '3005': {"name":"修炼：飞驰","nameEn":"Training: Sprint","kind":"boost","shape":"V","desc":"开局前45秒内，极速8km/h","descEn":"+8 km/h top speed for the first 45s","iconFile":"chip_icon_fcxp_fcxp_4.png"},
+    '3006': {"name":"修炼：突进","nameEn":"Training: Surge","kind":"boost","shape":"V","desc":"开局首次使用氮气时附加50米闪现效果","descEn":"The first nitro also blinks 50 m","iconFile":"chip_icon_tjxp_tjxp_4.png"},
+    '3007': {"name":"修炼：坚韧","nameEn":"Training: Tenacity","kind":"boost","shape":"V","desc":"开局时和每11秒极速1.7km/h，上限叠加5次","descEn":"Gain +1.7 km/h at the start and every 11s (up to 5 stacks)","iconFile":"chip_icon_jrxp_jrxp_4.png"},
+    '3008': {"name":"修炼：效率","nameEn":"Training: Efficiency","kind":"boost","shape":"V","desc":"开局前25秒内极速+5km/h并获得集气无阈值效果","descEn":"+5 km/h top speed and no nitro charge cap for the first 25s"},
+    '4001': {"name":"圣骑士之芯","nameEn":"Paladin Core","kind":"exclusive","shape":"V","desc":"使用大招后5秒内将蓝色涡轮和氮气变为紫色涡轮和氮气，每4次使用涡轮、氮气或大招极速3km/h，上限叠加3次","descEn":"Blue turbos and nitros turn purple for 5s after an Ult; every 4 turbo, nitro, or Ult uses grant +3 km/h (up to 3 stacks)"},
+    '4002': {"name":"神剑号之芯","nameEn":"Excalibur Core","kind":"exclusive","shape":"V","desc":"每次点击大招时立即结束漂移状态，开局前33秒内获得集气无阈值效果且每次点击大招时获得900集气量","descEn":"Ult taps end drifts immediately; for the first 33s, remove the nitro charge cap and gain 900 nitro charge per Ult tap"},
+    '4003': {"name":"猫眠梦之芯","nameEn":"Catnap Dream Chip","kind":"exclusive","shape":"V","desc":"每6秒获得1200集气量并恢复6点耐久值，大招达到90%能量即可使用（猫眠梦装备时改为66%）","descEn":"Gain 1,200 nitro charge and 6 durability every 6s; Ult usable at 90% (66% on Catnap Dream)","calcId":"catnap"},
+    '4004': {"name":"隐匿猎手之芯","nameEn":"Hidden Hunter Chip","kind":"exclusive","shape":"V","desc":"极速18km/h但每次使用涡轮-0.5km/h（上限减少30次，加速不会被驱散，减速无法净化），每2次使用大招时充能16%（隐匿猎手装备时同时清空芯片减速）","descEn":"+18 km/h top speed, minus 0.5 per turbo (up to 30); neither effect can be removed. Every second Ult grants 16% charge and resets the penalty on Hidden Hunter","calcId":"hunter"},
+    '4005': {"name":"缩减赛时","nameEn":"Time Saver Core","kind":"exclusive","shape":"V","desc":"完成比赛时间-1秒，收到的辅助能量加成20%（烛龙装备时变为30%）。","descEn":"-1s finish time and +20% energy received from support (+30% on Zhulong)"}
   };
 
   var OFFICIAL_TIER_OPTIONS = [
-    { key: '16-99', label: '车神高分', shortLabel: '16-99段' },
-    { key: '10-15', label: '进阶排位', shortLabel: '10-15段' },
-    { key: '1-9', label: '入门参考', shortLabel: '1-9段' }
+    { key: '16-99', label: { zh: '车神高分', en: 'Master High' }, shortLabel: { zh: '16-99段', en: 'Tier 16-99' } },
+    { key: '10-15', label: { zh: '进阶排位', en: 'Ranked' }, shortLabel: { zh: '10-15段', en: 'Tier 10-15' } },
+    { key: '1-9', label: { zh: '入门参考', en: 'Starter' }, shortLabel: { zh: '1-9段', en: 'Tier 1-9' } }
   ];
 
   function getOfficialChipInfo(chipId) {
     var id = String(chipId);
-    if (OFFICIAL_CHIP_META[id]) return OFFICIAL_CHIP_META[id];
+    var meta = OFFICIAL_CHIP_META[id];
+    if (meta) return Object.assign({}, meta, { name: bi(meta.name, meta.nameEn), desc: bi(meta.desc, meta.descEn) });
     var num = parseInt(id, 10);
-    if (num >= 200 && num < 300) return { name: '赛道专属 #' + id, kind: 'normal', shape: '○', desc: '特定赛道极速芯片' };
-    if (num >= 2000 && num < 3000) return { name: '专属核心 #' + id, kind: 'exclusive', shape: 'V', desc: '车辆专属核心芯片' };
-    if (num >= 3000 && num < 4000) return { name: '增幅核心 #' + id, kind: 'boost', shape: 'V', desc: '增幅核心芯片' };
-    if (num >= 4000 && num < 5000) return { name: '至尊核心 #' + id, kind: 'exclusive', shape: 'V', desc: '至尊/至美核心芯片' };
-    return { name: '芯片 #' + id, kind: 'normal', shape: '', desc: '' };
+    if (num >= 200 && num < 300) return { name: bi('赛道专属 #', 'Track Chip #') + id, kind: 'normal', shape: '○', desc: bi('特定赛道极速芯片', 'Top speed chip for a specific track') };
+    if (num >= 2000 && num < 3000) return { name: bi('专属核心 #', 'Exclusive Core #') + id, kind: 'exclusive', shape: 'V', desc: bi('车辆专属核心芯片', 'Car-exclusive core chip') };
+    if (num >= 3000 && num < 4000) return { name: bi('增幅核心 #', 'Boost Core #') + id, kind: 'boost', shape: 'V', desc: bi('增幅核心芯片', 'Boost core chip') };
+    if (num >= 4000 && num < 5000) return { name: bi('至尊核心 #', 'Supreme Core #') + id, kind: 'exclusive', shape: 'V', desc: bi('至尊/至美核心芯片', 'Supreme or Peerless core chip') };
+    return { name: bi('芯片 #', 'Chip #') + id, kind: 'normal', shape: '', desc: '' };
   }
 
   function countCarSlotShapes(car) {
@@ -335,7 +398,7 @@
         var id = typeof c === 'object' ? String(c.id || '') : String(c);
         if (!id) return;
         var def = typeof window._chipDef === 'function' ? window._chipDef(id) : null;
-        var cname = (def && def.name && (def.name.zh || def.name.en)) || CHIP_NAME_MAP[id] || id;
+        var cname = (def && def.name && (bi(def.name.zh, def.name.en) || bi(def.name.en, def.name.zh))) || getChipLabel(id) || id;
         var optLabels = [];
         if (c && typeof c === 'object' && c.opts && typeof c.opts === 'object') {
           var optDefs = (def && typeof window._chipOptionDefs === 'function') ? window._chipOptionDefs(def) : [];
@@ -346,20 +409,21 @@
             for (var i = 0; i < optDefs.length; i++) {
               if (optDefs[i].id === k && Array.isArray(optDefs[i].choices)) {
                 for (var j = 0; j < optDefs[i].choices.length; j++) {
-                  if (String(optDefs[i].choices[j].v) === String(val)) {
-                    matchedText = optDefs[i].choices[j].zh || optDefs[i].choices[j].en || String(val);
+                  var choice = optDefs[i].choices[j];
+                  if (String(choice.v) === String(val)) {
+                    matchedText = bi(choice.zh, choice.en) || bi(choice.en, choice.zh) || String(val);
                     break;
                   }
                 }
               }
             }
             if (!matchedText && k === 'loopMode') {
-              matchedText = val === 'safe' ? '稳妥循环+0%' : (val === 'peak' ? '偶数/触发轮' : String(val));
+              matchedText = val === 'safe' ? bi('稳妥循环+0%', 'Safe loop+0%') : (val === 'peak' ? bi('偶数/触发轮', 'Proc loop') : String(val));
             } else if (!matchedText && k === 'hitState') {
-              matchedText = val === 'hit' ? '已受撞击+0%' : '未受撞击+45%';
+              matchedText = val === 'hit' ? bi('已受撞击+0%', 'Hit+0%') : bi('未受撞击+45%', 'Unhit+45%');
             } else if (!matchedText && k === 'clicks') {
               var nClk = parseInt(val, 10);
-              matchedText = (nClk >= 1 && nClk <= 3) ? (nClk + '次+' + (nClk * 10) + '%') : String(val);
+              matchedText = (nClk >= 1 && nClk <= 3) ? (nClk + bi('次+', 'x+') + (nClk * 10) + '%') : String(val);
             }
             optLabels.push(matchedText || (k + '=' + val));
           });
@@ -369,7 +433,7 @@
     } else if (Array.isArray(p.chips) && p.chips.length > 0) {
       p.chips.forEach(function (c) {
         if (!c) return;
-        var cname = c.name || CHIP_NAME_MAP[c.id] || c.id || c.type || '';
+        var cname = (isEn() && c.name_en) || getChipLabel(c.id) || c.name || c.id || c.type || '';
         if (cname) out.push(String(cname));
       });
     }
@@ -386,16 +450,16 @@
       if (k === 'jiezou') {
         var jf = Number(p.jiezou_first) || 0;
         var jl = Number(p.jiezou_loop) || 0;
-        if (jf > 0 || jl > 0) return base + '(首' + fmtPlanNum(jf) + '/循' + fmtPlanNum(jl) + ')';
+        if (jf > 0 || jl > 0) return base + bi('(首', '(1st ') + fmtPlanNum(jf) + bi('/循', '/Loop ') + fmtPlanNum(jl) + ')';
       } else if (k === 'queyi') {
         var qParts = [];
-        if (p.queyi_self) qParts.push('己方');
-        if (p.queyi_enemy) qParts.push('敌方');
+        if (p.queyi_self) qParts.push(bi('己方', 'Ally'));
+        if (p.queyi_enemy) qParts.push(bi('敌方', 'Enemy'));
         if (qParts.length) return base + '(' + qParts.join('+') + ')';
       } else if (k === 'huaxin') {
         var hf = Number(p.huaxin_first) || 0;
         var hl = Number(p.huaxin_loop) || 0;
-        if (hf > 0 || hl > 0) return base + '(首' + fmtPlanNum(hf) + '/循' + fmtPlanNum(hl) + ')';
+        if (hf > 0 || hl > 0) return base + bi('(首', '(1st ') + fmtPlanNum(hf) + bi('/循', '/Loop ') + fmtPlanNum(hl) + ')';
       }
       return base;
     }).filter(Boolean).join(' · ');
@@ -452,6 +516,7 @@
     var isTeamPlan = isTeamOnlyPlan(param);
 
     var nitroRule = param.nitro_rule ? String(param.nitro_rule) : '';
+    if (nitroRule === '自定义') nitroRule = bi('自定义', 'Custom');
     var nitroDur = param.nitro_dur !== undefined ? (Number(param.nitro_dur) || 0) : 0;
     var fnRaw = param.first_nitro_count !== undefined ? param.first_nitro_count : param.start_nitro_count;
     var firstNitroCount = fnRaw !== undefined ? Number(fnRaw) : 1;
@@ -461,115 +526,115 @@
 
     var nitroInfo = nitroRule ? (nitroRule + (nitroDur ? ' · ' + fmtPlanNum(nitroDur) + 's' : '')) : '';
     if (nitroInfo && (isManualNitro || (Number.isFinite(firstNitroCount) && firstNitroCount !== 1))) {
-      nitroInfo += ' (首' + (Number.isFinite(firstNitroCount) ? firstNitroCount : 1) +
-        (isManualNitro ? '/循' + (Number.isFinite(loopNitroCount) ? loopNitroCount : 0) : '') + ')';
+      nitroInfo += bi(' (首', ' (1st ') + (Number.isFinite(firstNitroCount) ? firstNitroCount : 1) +
+        (isManualNitro ? bi('/循', '/Loop ') + (Number.isFinite(loopNitroCount) ? loopNitroCount : 0) : '') + ')';
     }
 
     // 黄色高亮顶行（先机、汇能、第二模式下的团魂、反制：手机端强制同一行展示）
     var hlCells = [
-      { lbl: '先机', val: fmtPlanNum(xianji) + '%', cls: 'is-acc' },
-      { lbl: '汇能', val: fmtPlanNum(huineng) + '%', cls: 'is-acc' }
+      { lbl: bi('先机', 'Xianji'), val: fmtPlanNum(xianji) + '%', cls: 'is-acc' },
+      { lbl: bi('汇能', 'Huineng'), val: fmtPlanNum(huineng) + '%', cls: 'is-acc' }
     ];
     if (tuanhun > 0 || param.calc_mode === 'team') {
-      hlCells.push({ lbl: '团魂', val: fmtPlanNum(tuanhun) + '%', cls: 'is-acc' });
+      hlCells.push({ lbl: bi('团魂', 'Soul'), val: fmtPlanNum(tuanhun) + '%', cls: 'is-acc' });
     }
     if (!devKey && counterRange > 0) {
-      hlCells.push({ lbl: '反制', val: fmtPlanNum(counterRange) + '%', cls: 'is-acc' });
+      hlCells.push({ lbl: bi('反制', 'Counter'), val: fmtPlanNum(counterRange) + '%', cls: 'is-acc' });
     }
 
     var specCells = [];
     if (nitroInfo) {
-      specCells.push({ lbl: '氮气', val: nitroInfo, cls: '' });
+      specCells.push({ lbl: bi('氮气', 'Nitro'), val: nitroInfo, cls: '' });
     }
     if (devKey) {
-      var devText = DEVICE_LABEL_MAP[devKey];
+      var devText = getDeviceLabel(devKey);
       var dsf = Number(param.dev_sub_first) || 0;
       var dsl = Number(param.dev_sub_loop) || 0;
       if ((devKey === 'chg' || devKey === 'schg') && (dsf > 0 || dsl > 0)) {
-        devText += ' (首+' + fmtPlanNum(dsf) + '%/循+' + fmtPlanNum(dsl) + '%)';
+        devText += bi(' (首+', ' (1st +') + fmtPlanNum(dsf) + bi('%/循+', '%/Loop +') + fmtPlanNum(dsl) + '%)';
       }
-      specCells.push({ lbl: '装置', val: devText, cls: 'is-acc' });
+      specCells.push({ lbl: bi('装置', 'Device'), val: devText, cls: 'is-acc' });
     } else if (debuffRange > 0) {
-      specCells.push({ lbl: '干扰', val: fmtPlanNum(debuffRange) + '%', cls: '' });
+      specCells.push({ lbl: bi('干扰', 'Disrupt'), val: fmtPlanNum(debuffRange) + '%', cls: '' });
     }
 
     var extraRows = [];
     var chipsList = formatChipsList(param);
     if (chipsList.length > 0) {
-      extraRows.push({ k: '芯片', v: chipsList.join(' + '), acc: true });
+      extraRows.push({ k: bi('芯片', 'Chips'), v: chipsList.join(' + '), acc: true });
     }
 
     if (!devKey) {
       var empsDetailed = formatEmpsDetailed(param);
       if (empsDetailed) {
-        extraRows.push({ k: '赋能', v: empsDetailed, acc: false });
+        extraRows.push({ k: bi('赋能', 'Talents'), v: empsDetailed, acc: false });
       }
     }
 
     var traitParts = [];
     if (param.is_spec !== undefined && Number(param.is_spec) === 0) {
-      traitParts.push('专精: 已关闭');
+      traitParts.push(bi('专精: 已关闭', 'Pro: Off'));
     }
     var extraEff = Number(param.extra_eff) || 0;
     if (extraEff !== 0) {
-      traitParts.push('额外充能效率 ' + (extraEff > 0 ? '+' : '') + fmtPlanNum(extraEff) + '%');
+      traitParts.push(bi('额外充能效率 ', 'Extra Eff ') + (extraEff > 0 ? '+' : '') + fmtPlanNum(extraEff) + '%');
     }
     if (traitParts.length > 0) {
-      extraRows.push({ k: '特性', v: traitParts.join(' · '), acc: false });
+      extraRows.push({ k: bi('特性', 'Traits'), v: traitParts.join(' · '), acc: false });
     }
 
     var extParts = [];
     if (param.has_extra_nitro && Number(param.val_extra_nitro) > 0) {
       var enScope = [];
-      if (param.chk_extra_nitro_first === undefined || param.chk_extra_nitro_first) enScope.push('首');
-      if (param.chk_extra_nitro_loop === undefined || param.chk_extra_nitro_loop) enScope.push('循');
-      extParts.push('氮气自充 +' + fmtPlanNum(param.val_extra_nitro) + '%' + (enScope.length === 1 ? '(' + enScope[0] + ')' : ''));
+      if (param.chk_extra_nitro_first === undefined || param.chk_extra_nitro_first) enScope.push(bi('首', '1st'));
+      if (param.chk_extra_nitro_loop === undefined || param.chk_extra_nitro_loop) enScope.push(bi('循', 'Loop'));
+      extParts.push(bi('氮气自充 +', 'Nitro SC +') + fmtPlanNum(param.val_extra_nitro) + '%' + (enScope.length === 1 ? '(' + enScope[0] + ')' : ''));
     }
     if (param.has_extra_ult && ((Number(param.val_extra_ult_first) || 0) > 0 || (Number(param.val_extra_ult_loop) || 0) > 0)) {
-      extParts.push('大招自充 首+' + fmtPlanNum(param.val_extra_ult_first || 0) + '%/循+' + fmtPlanNum(param.val_extra_ult_loop || 0) + '%');
+      extParts.push(bi('大招自充 首+', 'Ult SC 1st +') + fmtPlanNum(param.val_extra_ult_first || 0) + bi('%/循+', '%/Loop +') + fmtPlanNum(param.val_extra_ult_loop || 0) + '%');
     }
     if (param.has_extra_per_sec && Number(param.val_extra_per_sec) > 0) {
       var epScope = [];
-      if (param.chk_extra_per_sec_first === undefined || param.chk_extra_per_sec_first) epScope.push('首');
-      if (param.chk_extra_per_sec_loop === undefined || param.chk_extra_per_sec_loop) epScope.push('循');
-      extParts.push('每秒自充 +' + fmtPlanNum(param.val_extra_per_sec) + '%' + (epScope.length === 1 ? '(' + epScope[0] + ')' : ''));
+      if (param.chk_extra_per_sec_first === undefined || param.chk_extra_per_sec_first) epScope.push(bi('首', '1st'));
+      if (param.chk_extra_per_sec_loop === undefined || param.chk_extra_per_sec_loop) epScope.push(bi('循', 'Loop'));
+      extParts.push(bi('每秒自充 +', 'Per-Sec SC +') + fmtPlanNum(param.val_extra_per_sec) + '%' + (epScope.length === 1 ? '(' + epScope[0] + ')' : ''));
     }
     var valCustomTrig = Number(param.val_custom_trig) || 0;
     if (valCustomTrig > 0) {
-      extParts.push('自定义触发 +' + fmtPlanNum(valCustomTrig) + '%(首' + (Number(param.custom_trig_first) || 0) + '/循' + (Number(param.custom_trig_loop) || 0) + '次)');
+      extParts.push(bi('自定义触发 +', 'Custom Trig +') + fmtPlanNum(valCustomTrig) + bi('%(首', '% (1st ') + (Number(param.custom_trig_first) || 0) + bi('/循', '/Loop ') + (Number(param.custom_trig_loop) || 0) + bi('次)', ')'));
     }
     if (extParts.length > 0) {
-      extraRows.push({ k: '扩展', v: extParts.join(' · '), acc: false });
+      extraRows.push({ k: bi('扩展', 'Extended'), v: extParts.join(' · '), acc: false });
     }
 
     var tweakParts = [];
     var baseline = resolveCarBaseline(car);
     if (baseline) {
       if (baseline.ultThreshold !== null && param.ult_threshold !== undefined && Math.abs(Number(param.ult_threshold) - baseline.ultThreshold) > 0.05) {
-        tweakParts.push('阈值 ' + fmtPlanNum(param.ult_threshold) + '%');
+        tweakParts.push(bi('阈值 ', 'Threshold ') + fmtPlanNum(param.ult_threshold) + '%');
       }
       if (baseline.startCharge !== null && param.start_charge !== undefined && Math.abs(Number(param.start_charge) - baseline.startCharge) > 0.05) {
-        tweakParts.push('起步 ' + fmtPlanNum(param.start_charge) + '%');
+        tweakParts.push(bi('起步 ', 'Start ') + fmtPlanNum(param.start_charge) + '%');
       }
       if (baseline.baseNitro !== null && param.base_nitro !== undefined && Math.abs(Number(param.base_nitro) - baseline.baseNitro) > 0.05) {
-        tweakParts.push('单氮气 ' + fmtPlanNum(param.base_nitro) + '%');
+        tweakParts.push(bi('单氮气 ', 'Nitro ') + fmtPlanNum(param.base_nitro) + '%');
       }
       if (baseline.baseUltDur !== null && param.base_ult_dur !== undefined && Math.abs(Number(param.base_ult_dur) - baseline.baseUltDur) > 0.05) {
-        tweakParts.push('大招时长 ' + fmtPlanNum(param.base_ult_dur) + 's');
+        tweakParts.push(bi('大招时长 ', 'Ult Dur ') + fmtPlanNum(param.base_ult_dur) + 's');
       }
     }
     if (tweakParts.length > 0) {
-      extraRows.push({ k: '微调', v: tweakParts.join(' · '), acc: false });
+      extraRows.push({ k: bi('微调', 'Tuning'), v: tweakParts.join(' · '), acc: false });
     }
 
     var summaryParts = [
-      '先机 ' + fmtPlanNum(xianji) + '%',
-      '汇能 ' + fmtPlanNum(huineng) + '%'
+      bi('先机 ', 'Xianji ') + fmtPlanNum(xianji) + '%',
+      bi('汇能 ', 'Huineng ') + fmtPlanNum(huineng) + '%'
     ];
-    if (tuanhun > 0) summaryParts.push('团魂 ' + fmtPlanNum(tuanhun) + '%');
-    if (nitroInfo) summaryParts.push('氮气 ' + nitroInfo);
+    if (tuanhun > 0) summaryParts.push(bi('团魂 ', 'Soul ') + fmtPlanNum(tuanhun) + '%');
+    if (nitroInfo) summaryParts.push(bi('氮气 ', 'Nitro ') + nitroInfo);
     if (devKey) {
-      var devSummary = DEVICE_LABEL_MAP[devKey];
+      var devSummary = getDeviceLabel(devKey);
       var sDsf = Number(param.dev_sub_first) || 0;
       var sDsl = Number(param.dev_sub_loop) || 0;
       if ((devKey === 'chg' || devKey === 'schg') && (sDsf > 0 || sDsl > 0)) {
@@ -577,16 +642,16 @@
       }
       summaryParts.push(devSummary);
     } else {
-      if (counterRange > 0) summaryParts.push('反制 ' + fmtPlanNum(counterRange) + '%');
-      if (debuffRange > 0) summaryParts.push('干扰 ' + fmtPlanNum(debuffRange) + '%');
+      if (counterRange > 0) summaryParts.push(bi('反制 ', 'Counter ') + fmtPlanNum(counterRange) + '%');
+      if (debuffRange > 0) summaryParts.push(bi('干扰 ', 'Disrupt ') + fmtPlanNum(debuffRange) + '%');
     }
-    if (chipsList.length > 0) summaryParts.push('芯片: ' + chipsList.join('+'));
-    if (!devKey && extraRows.some(function (r) { return r.k === '赋能'; })) {
-      summaryParts.push(extraRows.find(function (r) { return r.k === '赋能'; }).v);
+    if (chipsList.length > 0) summaryParts.push(bi('芯片: ', 'Chips: ') + chipsList.join('+'));
+    if (!devKey && extraRows.some(function (r) { return r.k === bi('赋能', 'Talents'); })) {
+      summaryParts.push(extraRows.find(function (r) { return r.k === bi('赋能', 'Talents'); }).v);
     }
     if (traitParts.length > 0) summaryParts.push(traitParts.join(' · '));
     if (extParts.length > 0) summaryParts.push(extParts.join(' · '));
-    if (tweakParts.length > 0) summaryParts.push('微调: ' + tweakParts.join('/'));
+    if (tweakParts.length > 0) summaryParts.push(bi('微调: ', 'Tuning: ') + tweakParts.join('/'));
 
     return {
       hlCells: hlCells,
@@ -723,12 +788,12 @@
       return arr.slice(0, maxLen).join('');
     },
     formatTime: function (ts) {
-      if (!ts) return '刚刚';
+      if (!ts) return bi('刚刚', 'Just now');
       var diff = Math.floor((Date.now() - ts) / 1000);
-      if (diff < 60) return '刚刚';
-      if (diff < 3600) return Math.floor(diff / 60) + ' 分钟前';
-      if (diff < 86400) return Math.floor(diff / 3600) + ' 小时前';
-      if (diff < 2592000) return Math.floor(diff / 86400) + ' 天前';
+      if (diff < 60) return bi('刚刚', 'Just now');
+      if (diff < 3600) return Math.floor(diff / 60) + bi(' 分钟前', 'm ago');
+      if (diff < 86400) return Math.floor(diff / 3600) + bi(' 小时前', 'h ago');
+      if (diff < 2592000) return Math.floor(diff / 86400) + bi(' 天前', 'd ago');
       return new Date(ts).toLocaleDateString();
     },
     escapeHtml: function (str) {
@@ -774,21 +839,21 @@
           m = path.match(/^\/(\d{1,20})(?:\/.*)?$/);
           if (m) {
             var u1 = 'https://space.bilibili.com/' + m[1];
-            return { ok: true, empty: false, platform: 'bili', label: 'B站主页', url: u1, changed: u1 !== cleaned };
+            return { ok: true, empty: false, platform: 'bili', label: bi('B站主页', 'Bilibili'), url: u1, changed: u1 !== cleaned };
           }
         }
         if (host === 'm.bilibili.com' || host === 'www.bilibili.com') {
           m = path.match(/^\/space\/(\d{1,20})(?:\/.*)?$/);
           if (m) {
             var u2 = 'https://space.bilibili.com/' + m[1];
-            return { ok: true, empty: false, platform: 'bili', label: 'B站主页', url: u2, changed: u2 !== cleaned };
+            return { ok: true, empty: false, platform: 'bili', label: bi('B站主页', 'Bilibili'), url: u2, changed: u2 !== cleaned };
           }
         }
         if (host === 'b23.tv' || host === 'bili2233.cn') {
           m = path.match(/^\/([A-Za-z0-9_-]{4,24})\/?$/);
           if (m) {
             var u3 = 'https://' + host + '/' + m[1];
-            return { ok: true, empty: false, platform: 'bili', label: 'B站主页', url: u3, changed: u3 !== cleaned };
+            return { ok: true, empty: false, platform: 'bili', label: bi('B站主页', 'Bilibili'), url: u3, changed: u3 !== cleaned };
           }
         }
 
@@ -797,14 +862,14 @@
           m = path.match(/^\/([A-Za-z0-9_-]{4,32})(?:\/.*)?$/);
           if (m) {
             var u4 = 'https://v.douyin.com/' + m[1] + '/';
-            return { ok: true, empty: false, platform: 'douyin', label: '抖音主页', url: u4, changed: u4 !== cleaned };
+            return { ok: true, empty: false, platform: 'douyin', label: bi('抖音主页', 'Douyin'), url: u4, changed: u4 !== cleaned };
           }
         }
         if (host === 'www.douyin.com' || host === 'm.douyin.com') {
           m = path.match(/^\/user\/([A-Za-z0-9_-]{4,128})(?:\/.*)?$/);
           if (m) {
             var u5 = 'https://www.douyin.com/user/' + m[1];
-            return { ok: true, empty: false, platform: 'douyin', label: '抖音主页', url: u5, changed: u5 !== cleaned };
+            return { ok: true, empty: false, platform: 'douyin', label: bi('抖音主页', 'Douyin'), url: u5, changed: u5 !== cleaned };
           }
         }
         if (host === 'iesdouyin.com' || host === 'www.iesdouyin.com' || host === 'm.iesdouyin.com') {
@@ -814,7 +879,7 @@
             var u6 = /^[A-Za-z0-9_-]{8,128}$/.test(secUid)
               ? 'https://www.douyin.com/user/' + secUid
               : 'https://www.iesdouyin.com/share/user/' + m[1];
-            return { ok: true, empty: false, platform: 'douyin', label: '抖音主页', url: u6, changed: u6 !== cleaned };
+            return { ok: true, empty: false, platform: 'douyin', label: bi('抖音主页', 'Douyin'), url: u6, changed: u6 !== cleaned };
           }
         }
 
@@ -823,26 +888,26 @@
           m = path.match(/^\/((?:f\/)?[A-Za-z0-9_-]{4,32})(?:\/.*)?$/);
           if (m) {
             var u7 = 'https://v.kuaishou.com/' + m[1];
-            return { ok: true, empty: false, platform: 'kuaishou', label: '快手主页', url: u7, changed: u7 !== cleaned };
+            return { ok: true, empty: false, platform: 'kuaishou', label: bi('快手主页', 'Kuaishou'), url: u7, changed: u7 !== cleaned };
           }
         }
         if (host === 'www.kuaishou.com' || host === 'live.kuaishou.com' || host === 'm.kuaishou.com') {
           var mp = path.match(/^\/profile\/([A-Za-z0-9_-]{4,64})(?:\/.*)?$/);
           if (mp) {
             var u8 = 'https://www.kuaishou.com/profile/' + mp[1];
-            return { ok: true, empty: false, platform: 'kuaishou', label: '快手主页', url: u8, changed: u8 !== cleaned };
+            return { ok: true, empty: false, platform: 'kuaishou', label: bi('快手主页', 'Kuaishou'), url: u8, changed: u8 !== cleaned };
           }
           var mu = path.match(/^\/u\/([A-Za-z0-9_-]{4,64})(?:\/.*)?$/);
           if (mu) {
             var u9 = 'https://www.kuaishou.com/u/' + mu[1];
-            return { ok: true, empty: false, platform: 'kuaishou', label: '快手主页', url: u9, changed: u9 !== cleaned };
+            return { ok: true, empty: false, platform: 'kuaishou', label: bi('快手主页', 'Kuaishou'), url: u9, changed: u9 !== cleaned };
           }
         }
         if (host === 'c.kuaishou.com') {
           var mf = path.match(/^\/fw\/user\/([A-Za-z0-9_-]{4,64})(?:\/.*)?$/);
           if (mf) {
             var u10 = 'https://c.kuaishou.com/fw/user/' + mf[1];
-            return { ok: true, empty: false, platform: 'kuaishou', label: '快手主页', url: u10, changed: u10 !== cleaned };
+            return { ok: true, empty: false, platform: 'kuaishou', label: bi('快手主页', 'Kuaishou'), url: u10, changed: u10 !== cleaned };
           }
         }
       }
@@ -988,11 +1053,11 @@
     detectPlatform: function (url) {
       var res = Utils.extractProfileLink(url);
       if (res && res.ok && !res.empty) {
-        if (res.platform === 'bili') return { label: 'B站主页', cls: 'is-bili', icon: Icons.bili };
-        if (res.platform === 'douyin') return { label: '抖音主页', cls: 'is-douyin', icon: Icons.douyin };
-        if (res.platform === 'kuaishou') return { label: '快手主页', cls: 'is-ks', icon: Icons.kuaishou };
+        if (res.platform === 'bili') return { label: bi('B站主页', 'Bilibili'), cls: 'is-bili', icon: Icons.bili };
+        if (res.platform === 'douyin') return { label: bi('抖音主页', 'Douyin'), cls: 'is-douyin', icon: Icons.douyin };
+        if (res.platform === 'kuaishou') return { label: bi('快手主页', 'Kuaishou'), cls: 'is-ks', icon: Icons.kuaishou };
       }
-      return { label: '作者主页', cls: '', icon: Icons.link };
+      return { label: bi('作者主页', 'Profile'), cls: '', icon: Icons.link };
     },
     parseJsonSafe: function (res) {
       return res.text().then(function (txt) {
@@ -1346,7 +1411,7 @@
       Draft.paintSwitch();
       var m = document.getElementById('authorMenu');
       if (m) setTimeout(function () { m.classList.remove('show'); }, 260);
-      var tip = next ? '已开启：刷新后自动恢复草稿' : '已关闭：刷新后不恢复草稿';
+      var tip = next ? bi('已开启：刷新后自动恢复草稿', 'Drafts will be restored after refresh') : bi('已关闭：刷新后不恢复草稿', 'Draft restore is off');
       if (typeof window.showToast === 'function') {
         window.showToast(tip);
       } else if (typeof CommunityPlans.toast === 'function') {
@@ -1427,7 +1492,7 @@
         if (typeof window.__pvRefreshCollapse === 'function') {
           window.__pvRefreshCollapse(false);
         }
-        CommunityPlans.toast('已自动恢复上次未保存的草稿');
+        CommunityPlans.toast(bi('已自动恢复上次未保存的草稿', 'Your previous draft was restored'));
       }
     }
   };
@@ -1436,20 +1501,20 @@
   var PlanValidator = {
     validate: function (params, title) {
       if (!title || !title.trim()) {
-        return { valid: false, message: '请输入方案名称' };
+        return { valid: false, message: bi('请输入方案名称', 'Enter a setup name') };
       }
       var t = title.trim();
       if (Utils.charCount(t) > 15) {
-        return { valid: false, message: '方案名称不能超过 15 个字' };
+        return { valid: false, message: bi('方案名称不能超过 15 个字', 'Setup names can contain up to 15 characters') };
       }
       if (/^(.)\1{3,}\d*$/.test(t)) {
-        return { valid: false, message: '【方案名称不合规】方案名称不能为纯连续重复字符 (如 aaaaa / aaaa1)，请输入有意义的方案名' };
+        return { valid: false, message: bi('【方案名称不合规】方案名称不能为纯连续重复字符 (如 aaaaa / aaaa1)，请输入有意义的方案名', 'Choose a descriptive setup name instead of repeating characters (e.g. aaaaa or aaaa1)') };
       }
       if (/代练|代打|接单|出号|收号|加[vV微]|加[qQ扣]|微信|v信|威信|微信号|wx|vx|扣扣|qq群|企鹅群|私聊|有偿|包上分|上分车队|包赢|包国标|接单群|咸鱼|闲鱼|转转|拼多多|taobao|tb\.cn/i.test(t)) {
-        return { valid: false, message: '【方案名称违规】方案名称检测到含有代练、出号、引流等违规词，已被代码层安全拦截' };
+        return { valid: false, message: bi('【方案名称违规】方案名称检测到含有代练、出号、引流等违规词，已被代码层安全拦截', 'The setup name contains prohibited terms for boosting, account sales, or promotion') };
       }
       if (/[<>{}`\\]/.test(t) || /(ignore\s+(all\s+)?previous|system\s*prompt|assistant\s*:|role\s*:\s*system|<\|im_start\|>|<\|system\|>)/i.test(t)) {
-        return { valid: false, message: '【方案名称不合规】方案名称包含非法特殊符号或敏感指令字符，请修改后重试' };
+        return { valid: false, message: bi('【方案名称不合规】方案名称包含非法特殊符号或敏感指令字符，请修改后重试', 'The setup name contains unsupported symbols. Edit it and try again') };
       }
 
       var p = params || {};
@@ -1457,39 +1522,39 @@
       var firstNitro = parseInt(p.first_nitro_count, 10) || 0;
       var loopNitro = parseInt(p.loop_nitro_count, 10) || 0;
       if (firstNitro < 0 || firstNitro > 5) {
-        return { valid: false, message: '【首发氮气数异常】当前设定为 ' + firstNitro + ' 个氮气，超出对局合理上限 (最多 5 个)，请修改后再试' };
+        return { valid: false, message: bi('【首发氮气数异常】当前设定为 ', 'First-run nitro count is ') + firstNitro + bi(' 个氮气，超出对局合理上限 (最多 5 个)，请修改后再试', '; set it to 5 or fewer and try again') };
       }
       if (loopNitro < 0 || loopNitro > 8) {
-        return { valid: false, message: '【循环氮气数异常】当前设定为 ' + loopNitro + ' 个氮气，超出对局合理上限 (最多 8 个)，请修改后再试' };
+        return { valid: false, message: bi('【循环氮气数异常】当前设定为 ', 'Loop nitro count is ') + loopNitro + bi(' 个氮气，超出对局合理上限 (最多 8 个)，请修改后再试', '; set it to 8 or fewer and try again') };
       }
 
       var xianji = parseFloat(p.xianji) || 0;
       var huineng = parseFloat(p.huineng) || 0;
       if (!isFinite(xianji) || xianji < 0 || xianji > 30) {
-        return { valid: false, message: '【先机数值异常】当前输入为 ' + xianji + '%，超出比赛物理允许范围 (0% ~ 30%)，请核对后修改' };
+        return { valid: false, message: bi('【先机数值异常】当前输入为 ', 'Xianji is ') + xianji + bi('%，超出比赛物理允许范围 (0% ~ 30%)，请核对后修改', '%. Enter a value between 0% and 30%') };
       }
       if (!isFinite(huineng) || huineng < 0 || huineng > 60) {
-        return { valid: false, message: '【汇能数值异常】当前输入为 ' + huineng + '%，超出赛车芯片槽位最大物理上限 (0% ~ 60%)，请核对后修改' };
+        return { valid: false, message: bi('【汇能数值异常】当前输入为 ', 'Huineng is ') + huineng + bi('%，超出赛车芯片槽位最大物理上限 (0% ~ 60%)，请核对后修改', '%. Enter a value between 0% and 60%') };
       }
 
       if (p.has_extra_ult) {
         var ultFirst = parseFloat(p.val_extra_ult_first) || 0;
         var ultLoop = parseFloat(p.val_extra_ult_loop) || 0;
         if (!isFinite(ultFirst) || !isFinite(ultLoop) || ultFirst < 0 || ultLoop < 0 || ultFirst > 100 || ultLoop > 100) {
-          return { valid: false, message: '额外大招充能数值异常 (合理范围 0% ~ 100%)' };
+          return { valid: false, message: bi('额外大招充能数值异常 (合理范围 0% ~ 100%)', 'Extra Ult charge must be between 0% and 100%') };
         }
       }
       if (p.has_extra_per_sec) {
         var perSec = parseFloat(p.val_extra_per_sec) || 0;
         if (!isFinite(perSec) || perSec < 0 || perSec > 100) {
-          return { valid: false, message: '每秒自充数值异常 (合理范围 0% ~ 100%/s)' };
+          return { valid: false, message: bi('每秒自充数值异常 (合理范围 0% ~ 100%/s)', 'Self-charge per second must be between 0% and 100%/s') };
         }
       }
       if (p.val_custom_trig) {
         var trigFirst = parseInt(p.custom_trig_first, 10) || 0;
         var trigLoop = parseInt(p.custom_trig_loop, 10) || 0;
         if (!isFinite(trigFirst) || !isFinite(trigLoop) || trigFirst < 0 || trigLoop < 0 || trigFirst > 50 || trigLoop > 50) {
-          return { valid: false, message: '自定义触发次数超出比赛合理范围 (0 ~ 50 次)' };
+          return { valid: false, message: bi('自定义触发次数超出比赛合理范围 (0 ~ 50 次)', 'Custom trigger count must be between 0 and 50') };
         }
       }
 
@@ -1499,6 +1564,17 @@
 
   // 不再硬编码假国服方案，所有国服顶尖方案一律来自后端真实审核池
   var DefaultProPlans = [];
+
+  function syncModalLock() {
+    if (!document.querySelector('.cp-modal-overlay.is-open:not(.is-closing)')) {
+      document.body.classList.remove('cp-modal-locked');
+    }
+  }
+
+  function isTopOverlay(id) {
+    var list = document.querySelectorAll('.cp-modal-overlay.is-open:not(.is-closing)');
+    return list.length > 0 && list[list.length - 1].id === id;
+  }
 
   // 核心对外模块
   var CommunityPlans = {
@@ -1521,15 +1597,19 @@
       };
       CommunityPlans.onModeChanged(getMode());
 
+      var previousLanguage = isEn();
       try {
-        var modeObserver = new MutationObserver(function (mutations) {
-          mutations.forEach(function (m) {
-            if (m.type === 'attributes' && m.attributeName === 'data-calc-mode') {
-              CommunityPlans.onModeChanged(getMode());
-            }
-          });
+        var bodyObserver = new MutationObserver(function (mutations) {
+          if (mutations.some(function (m) { return m.attributeName === 'data-calc-mode'; })) {
+            CommunityPlans.onModeChanged(getMode());
+          }
+          var currentLanguage = isEn();
+          if (currentLanguage !== previousLanguage) {
+            previousLanguage = currentLanguage;
+            CommunityPlans.onLanguageChanged();
+          }
         });
-        modeObserver.observe(document.body, { attributes: true, attributeFilter: ['data-calc-mode'] });
+        bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-calc-mode'] });
       } catch (e) {}
 
       // 监听赛车选择
@@ -1597,6 +1677,39 @@
       }
     },
 
+    onLanguageChanged: function () {
+      var container = document.getElementById('communityPlansContainer');
+      refreshLanguageAttrs(container);
+      var bannerSlot = document.getElementById('cpBannerSlot');
+      if (bannerSlot) bannerSlot.__lastHtml = null;
+
+      // 重绘卡片时带回尚未发送的批注回复。
+      var replyDrafts = new Map();
+      if (container) {
+        container.querySelectorAll('[data-anno-input]').forEach(function (input) {
+          if (input.value) replyDrafts.set(input.dataset.annoInput, input.value);
+        });
+      }
+      CommunityPlans.renderPlans({ preserveScroll: true });
+      if (container && replyDrafts.size) {
+        container.querySelectorAll('[data-anno-input]').forEach(function (input) {
+          if (replyDrafts.has(input.dataset.annoInput)) input.value = replyDrafts.get(input.dataset.annoInput);
+        });
+      }
+
+      CommunityPlans._syncControlsBar(undefined, false);
+      requestAnimationFrame(function () {
+        CommunityPlans._syncControlsBar(undefined, false);
+        CommunityPlans._layoutTreeLines();
+      });
+
+      // 双语 spans 随 body class 切换。动态摘要和文本属性在原弹窗内刷新。
+      document.querySelectorAll('.cp-modal-overlay.is-open:not(.is-closing)').forEach(function (modal) {
+        refreshLanguageAttrs(modal);
+        if (modal.__cpRefreshLanguage) modal.__cpRefreshLanguage();
+      });
+    },
+
     _triggerCopyBtnSuccess: function (btn) {
       if (!btn || !btn.classList) return;
       if (btn.__cpCopyTimer) clearTimeout(btn.__cpCopyTimer);
@@ -1615,7 +1728,7 @@
       var strId = String(id);
       var onSuccess = function () {
         CommunityPlans._triggerCopyBtnSuccess(btn);
-        CommunityPlans.toast('国服车手游戏ID 「' + strId + '」 已成功复制');
+        CommunityPlans.toast(bi('国服车手游戏ID 「', 'Copied driver ID “') + strId + bi('」 已成功复制', '”'));
       };
       var fallbackCopy = function () {
         try {
@@ -1629,7 +1742,7 @@
           ta.remove();
           if (ok) { onSuccess(); return; }
         } catch (_) {}
-        CommunityPlans.toast('车手游戏ID: ' + strId);
+        CommunityPlans.toast(bi('车手游戏ID: ', 'Driver ID: ') + strId);
       };
       if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(strId).then(onSuccess).catch(fallbackCopy);
@@ -1901,11 +2014,11 @@
       var statusEl = footer.querySelector('.cp-lazy-status');
       var btnEl = footer.querySelector('.cp-lazy-btn');
       if (statusEl && state.isLoadingMore) {
-        statusEl.textContent = '正在懒加载更多方案 (' + state.remotePlans.length + ' / ' + Math.max(state.remoteTotal, state.remotePlans.length) + ')...';
+        statusEl.textContent = bi('正在懒加载更多方案 (', 'Loading more setups (') + state.remotePlans.length + ' / ' + Math.max(state.remoteTotal, state.remotePlans.length) + ')...';
       }
       if (btnEl) {
         btnEl.disabled = state.isLoadingMore;
-        btnEl.textContent = state.isLoadingMore ? '加载中...' : '加载更多';
+        btnEl.textContent = state.isLoadingMore ? bi('加载中...', 'Loading...') : bi('加载更多', 'Load More');
       }
     },
 
@@ -2127,7 +2240,7 @@
       var ailab = data && data.ailab ? data.ailab : null;
       var tierWeights = (ailab && ailab[activeTier]) || (ailab && ailab['16-99']) || null;
       if (!tierWeights || Object.keys(tierWeights).length === 0) {
-        CommunityPlans.toast('当前车型暂无可套用的官方 AI 推荐数据');
+        CommunityPlans.toast(bi('当前车型暂无可套用的官方 AI 推荐数据', 'No official AI setup is available for this car'));
         return;
       }
 
@@ -2154,11 +2267,11 @@
       }
 
       var summaryParts = [];
-      if (derived.xianji > 0) summaryParts.push('先机 ' + derived.xianji + '%');
-      if (derived.huineng > 0) summaryParts.push('汇能 ' + derived.huineng + '%');
-      if (curCalcMode === 'team' && derived.tuanhun > 0) summaryParts.push('团魂 ' + derived.tuanhun + '%');
-      var sumTxt = summaryParts.length > 0 ? ('（' + summaryParts.join(' · ') + '）') : '';
-      CommunityPlans.toast('已按槽位套用官方 AI 推荐配比' + sumTxt);
+      if (derived.xianji > 0) summaryParts.push(bi('先机 ', 'Xianji ') + derived.xianji + '%');
+      if (derived.huineng > 0) summaryParts.push(bi('汇能 ', 'Huineng ') + derived.huineng + '%');
+      if (curCalcMode === 'team' && derived.tuanhun > 0) summaryParts.push(bi('团魂 ', 'Soul ') + derived.tuanhun + '%');
+      var sumTxt = summaryParts.length > 0 ? (bi('（', ' (') + summaryParts.join(' · ') + bi('）', ')')) : '';
+      CommunityPlans.toast(bi('已按槽位套用官方 AI 推荐配比', 'Official AI setup applied using this car’s chip slots') + sumTxt);
     },
 
     _hasOfficialData: function () {
@@ -2221,10 +2334,10 @@
       // 1. 复用原版高亮行 .cp-specs-hl-row（先机 / 汇能 / 团魂 / 适配核心）
       var hlCells = [];
       if (Object.keys(tierWeights).length > 0) {
-        hlCells.push({ lbl: '先机（按槽位换算）', val: derived.xianji + '%' });
-        hlCells.push({ lbl: '汇能（按槽位换算）', val: derived.huineng + '%' });
+        hlCells.push({ lbl: bi('先机（按槽位换算）', 'Xianji (by slot)'), val: derived.xianji + '%' });
+        hlCells.push({ lbl: bi('汇能（按槽位换算）', 'Huineng (by slot)'), val: derived.huineng + '%' });
         if (calcMode === 'team') {
-          hlCells.push({ lbl: '团魂（按槽位换算）', val: derived.tuanhun + '%' });
+          hlCells.push({ lbl: bi('团魂（按槽位换算）', 'Soul (by slot)'), val: derived.tuanhun + '%' });
         }
       }
       var hlRowHtml = hlCells.length > 0
@@ -2239,7 +2352,7 @@
       var chipCellsHtml = topEntries.map(function (item) {
         var pct = Math.min(100, Math.round((item.weight / maxW) * 100));
         var wText = item.weight >= 1 ? item.weight.toFixed(2) : item.weight.toFixed(3);
-        var titleAttr = item.info.desc ? (' title="' + Utils.escapeHtml(item.info.desc + '（推荐权重 ' + wText + '）') + '"') : '';
+        var titleAttr = item.info.desc ? (' title="' + Utils.escapeHtml(item.info.desc + bi('（推荐权重 ', ' (Recommendation weight ') + wText + bi('）', ')')) + '"') : '';
         return '<div class="cp-spec-cell cp-off-chip-cell"' + titleAttr + '>' +
           '<div class="cp-off-chip-progress" style="width:' + pct + '%"></div>' +
           '<div class="cp-off-chip-row">' +
@@ -2252,14 +2365,14 @@
 
       var chipGridHtml = chipCellsHtml
         ? '<div class="cp-specs-grid cp-off-specs-grid">' + chipCellsHtml + '</div>'
-        : '<div class="cp-card-note-box"><span class="cp-note-text">该车型暂无 AI 芯片权重数据</span></div>';
+        : '<div class="cp-card-note-box"><span class="cp-note-text">' + bi('该车型暂无 AI 芯片权重数据', 'No AI chip weights for this car') + '</span></div>';
 
       // 3. 复用原版扩展行 .cp-specs-extra 展示适配核心与实战胜率统计
       var extraRows = [];
       if (derived.chipsOn.length > 0) {
         extraRows.push({
-          k: '核心',
-          v: derived.chipsOn.map(function (c) { return CHIP_NAME_MAP[c.id] || c.id; }).join(' · '),
+          k: bi('核心', 'Core'),
+          v: derived.chipsOn.map(function (c) { return getChipLabel(c.id) || c.id; }).join(' · '),
           acc: true
         });
       }
@@ -2271,10 +2384,12 @@
         var statsText = topStats.map(function (st) {
           var wr = Number(st.win_rate) || 0;
           var cnt = Number(st.all_cnt) || 0;
-          var cntTxt = cnt >= 10000 ? ((cnt / 10000).toFixed(1) + '万场') : (cnt + '场');
-          return '组合#' + String(st.plan_key || '') + ' 胜率' + wr + '%(' + cntTxt + ')';
+          var cntTxt = cnt >= 10000 ? (cnt / 10000).toFixed(1) + '万场' : cnt + '场';
+          var countEn = cnt >= 1000 ? (cnt / 1000).toFixed(1) + 'k' : String(cnt);
+          var key = String(st.plan_key || '');
+          return bi('组合#' + key + ' 胜率' + wr + '%(' + cntTxt + ')', 'Combo #' + key + ' WR ' + wr + '% (' + countEn + ' matches)');
         }).join(' · ');
-        extraRows.push({ k: '实战', v: statsText, acc: false });
+        extraRows.push({ k: bi('实战', 'Stats'), v: statsText, acc: false });
       }
       var extraHtml = extraRows.length > 0
         ? '<div class="cp-specs-extra">' + extraRows.map(function (r) {
@@ -2300,8 +2415,8 @@
         '        <div class="cp-card-header-line">',
         '          <h4 class="cp-card-title"><span class="zh">官方 AI 大数据推荐配装</span><span class="lang-en">Official AI Setup</span></h4>',
         '          <div class="cp-card-badges">',
-        '            <span class="cp-card-badge cp-badge-official">' + Icons.aiSpark + ' 官方推荐</span>',
-        (isApplied ? '            <span class="cp-card-badge cp-badge-active">' + Icons.check + ' 生效中</span>' : ''),
+        '            <span class="cp-card-badge cp-badge-official">' + Icons.aiSpark + ' ' + bi('官方推荐', 'Official AI') + '</span>',
+        (isApplied ? '            <span class="cp-card-badge cp-badge-active">' + Icons.check + ' ' + bi('生效中', 'Active') + '</span>' : ''),
         '          </div>',
         '        </div>',
         '      </div>',
@@ -2311,7 +2426,7 @@
         extraHtml,
         '      </div>',
         '      <div class="cp-card-foot">',
-        '        <div class="cp-foot-left"><span class="cp-meta-time">按权重与槽位自动换算</span></div>',
+        '        <div class="cp-foot-left"><span class="cp-meta-time">' + bi('按权重与槽位自动换算', 'Scaled by weight & slot') + '</span></div>',
         (Object.keys(tierWeights).length > 0
           ? ('        <button type="button" class="nav-btn cp-apply-btn' + (isApplied ? ' is-applied' : '') + '">' +
              (isApplied ? Icons.check : Icons.apply) + '<span class="zh">' + (isApplied ? '已套用' : '一键套用') + '</span><span class="lang-en">' + (isApplied ? 'Applied' : 'Apply') + '</span></button>')
@@ -2339,21 +2454,21 @@
       // 100% 融入宿主 .card 体系，天然继承毛玻璃、半透明与边框高光，并支持 .pv-collapsible 折叠能力
       container.className = 'card cp-plans-card pv-collapsible';
       container.innerHTML = [
-        '<div class="card-title cp-card-title" title="点击折叠/展开方案库">',
+        '<div class="card-title cp-card-title"' + languageAttr('title', '点击折叠/展开方案库', 'Toggle the setup library') + '>',
         '  <div class="cp-title-left">',
         '    <span class="cp-badge-icon" aria-hidden="true">' + Icons.chip + '</span>',
         '    <span class="cp-title-text"><span class="zh">芯片方案库</span><span class="lang-en">Chip Setups</span></span>',
         '    <span id="cpCurrentCarBadge" class="cp-car-badge"><span class="zh">未选赛车</span><span class="lang-en">No Car Selected</span></span>',
         '  </div>',
         '  <div class="cp-actions-bar">',
-        '    <button type="button" id="cpBtnUndo" class="nav-btn cp-btn cp-btn-undo" style="display:none;" title="撤销套用 / Undo" aria-label="撤销套用 / Undo">',
+        '    <button type="button" id="cpBtnUndo" class="nav-btn cp-btn cp-btn-undo" style="display:none;"' + languageAttr('title', '撤销套用', 'Undo') + languageAttr('aria-label', '撤销套用', 'Undo') + '>',
         '      ' + Icons.undo + '<span class="cp-btn-label"><span class="zh">撤销套用</span><span class="lang-en">Undo</span></span>',
         '    </button>',
-        '    <button type="button" class="nav-btn cp-btn cp-btn-save" title="保存当前配装 / Save Setup" aria-label="保存当前配装 / Save Setup">',
+        '    <button type="button" class="nav-btn cp-btn cp-btn-save"' + languageAttr('title', '保存当前配装', 'Save Setup') + languageAttr('aria-label', '保存当前配装', 'Save Setup') + '>',
         '      ' + Icons.save + '<span class="cp-btn-label"><span class="zh">保存当前配装</span><span class="lang-en">Save Setup</span></span>',
         '    </button>',
         '  </div>',
-        '  <button type="button" class="nav-btn select-btn cp-icon-btn cp-fold-btn" title="折叠/展开方案库">',
+        '  <button type="button" class="nav-btn select-btn cp-icon-btn cp-fold-btn"' + languageAttr('title', '折叠/展开方案库', 'Toggle setup library') + languageAttr('aria-label', '折叠/展开方案库', 'Toggle setup library') + '>',
         '    <span class="cp-fold-indicator" aria-hidden="true">' + Icons.chevron + '</span>',
         '  </button>',
         '</div>',
@@ -2361,20 +2476,20 @@
         '  <div id="cpBannerSlot" style="display:none;"></div>',
         '  <div id="cpControlsBarSlot" class="cp-controls-bar" style="display:none;">',
         '    <div class="cp-ctrl-group">',
-        '      <span class="cp-controls-hint">模式筛选</span>',
-        '      <div id="cpFilterSeg" class="cp-seg-track" role="radiogroup" aria-label="方案模式筛选">',
+        '      <span class="cp-controls-hint">' + languageSpans('模式筛选', 'Mode') + '</span>',
+        '      <div id="cpFilterSeg" class="cp-seg-track" role="radiogroup"' + languageAttr('aria-label', '方案模式筛选', 'Filter by setup mode') + '>',
         '        <span class="cp-seg-thumb" aria-hidden="true"></span>',
-        '        <button type="button" class="cp-seg-btn is-on" data-val="all">全部</button>',
-        '        <button type="button" class="cp-seg-btn" data-val="solo">先机汇能</button>',
-        '        <button type="button" class="cp-seg-btn" data-val="team">团魂获能</button>',
+        '        <button type="button" class="cp-seg-btn is-on" data-val="all">' + languageSpans('全部', 'All') + '</button>',
+        '        <button type="button" class="cp-seg-btn" data-val="solo">' + languageSpans('先机汇能', 'Solo & Buff') + '</button>',
+        '        <button type="button" class="cp-seg-btn" data-val="team">' + languageSpans('团魂获能', 'Team Soul') + '</button>',
         '      </div>',
         '    </div>',
         '    <div class="cp-ctrl-group">',
-        '      <span class="cp-controls-hint">排序</span>',
-        '      <div id="cpSortSeg" class="cp-seg-track" role="radiogroup" aria-label="方案排序">',
+        '      <span class="cp-controls-hint">' + languageSpans('排序', 'Sort') + '</span>',
+        '      <div id="cpSortSeg" class="cp-seg-track" role="radiogroup"' + languageAttr('aria-label', '方案排序', 'Sort setups') + '>',
         '        <span class="cp-seg-thumb" aria-hidden="true"></span>',
-        '        <button type="button" class="cp-seg-btn is-on" data-val="hot">最热</button>',
-        '        <button type="button" class="cp-seg-btn" data-val="latest">最新</button>',
+        '        <button type="button" class="cp-seg-btn is-on" data-val="hot">' + languageSpans('最热', 'Hot') + '</button>',
+        '        <button type="button" class="cp-seg-btn" data-val="latest">' + languageSpans('最新', 'Latest') + '</button>',
         '      </div>',
         '    </div>',
         '  </div>',
@@ -2562,7 +2677,7 @@
         container.style.display = '';
       }
 
-      var carName = state.currentCar ? (state.currentCar.name || '未知') : '未选赛车';
+      var carName = getCarDisplayName(state.currentCar, bi('未知', 'Unknown'));
 
       // 2. 未选赛车状态 -> 隐藏控制栏；默认保持展开，仅当用户手动收起时才保持折叠
       if (!state.currentCarId || state.currentCarId === -1) {
@@ -2649,7 +2764,7 @@
         CommunityPlans._syncControlsBar(false, false);
         CommunityPlans._syncHeaderActions(false);
         if (badge) {
-          badge.innerHTML = '<span class="zh">' + Utils.escapeHtml(carName) + ' · 暂无方案</span><span class="lang-en">' + Utils.escapeHtml(carName) + ' · No Setups</span>';
+          badge.textContent = carName + bi(' · 暂无方案', ' · No Setups');
         }
         stream.innerHTML = [
           '<div class="cp-empty-box">',
@@ -2669,9 +2784,9 @@
       // 有方案、正在加载或正在筛选模式时更新标题徽标
       if (badge) {
         var knownTotal = Math.max(totalPlans, state.allCarTotal || 0);
-        badge.innerHTML = (state.isFetchingRemote || state.isFetchingOfficial) && totalPlans === 0
-          ? '<span class="zh">' + Utils.escapeHtml(carName) + ' · 加载中...</span><span class="lang-en">Loading...</span>'
-          : '<span class="zh">' + Utils.escapeHtml(carName) + ' (' + knownTotal + ' 方案)</span><span class="lang-en">' + Utils.escapeHtml(carName) + '</span>';
+        badge.textContent = (state.isFetchingRemote || state.isFetchingOfficial) && totalPlans === 0
+          ? bi(carName + ' · 加载中...', 'Loading...')
+          : carName + ' (' + knownTotal + bi(' 方案)', ')');
       }
 
       // 5. 模式筛选与智能置底排序（当前模式可用的方案排前，不可用灰态方案沉底；桶内按最热/最新降序）
@@ -2715,16 +2830,16 @@
       var annNorm = CommunityPlans.normalizeAnnouncementMeta(state.siteMeta && state.siteMeta.announcement);
       var annCls = annNorm.level === 'warning' ? 'is-warn' : (annNorm.level === 'success' ? 'is-success' : '');
       if (state.siteMeta && state.siteMeta.maintenance_mode) {
-        var maintText = state.siteMeta.maintenance_message || '社区服务正在维护中，您仍可正常使用本地保存方案';
+        var maintText = state.siteMeta.maintenance_message || bi('社区服务正在维护中，您仍可正常使用本地保存方案', 'Community service is under maintenance. Local saves are still available.');
         bannerHtml = '<div class="cp-site-banner is-warn">' + Icons.megaphone + '<span>' + Utils.escapeHtml(maintText) + '</span></div>';
       } else if (annNorm.enabled && annNorm.text && annNorm.display_mode !== 'popup_only') {
         var bannerTitle = annNorm.title ? ('【' + annNorm.title + '】') : '';
         var previewText = bannerTitle + annNorm.text.replace(/\s+/g, ' ');
         bannerHtml =
-          '<button type="button" class="cp-site-banner is-clickable ' + annCls + '" title="点击展开完整公告详情">' +
+          '<button type="button" class="cp-site-banner is-clickable ' + annCls + '"' + ' title="' + bi('点击展开完整公告详情', 'Read the full announcement') + '"' + '>' +
             Icons.megaphone +
             '<span class="cp-site-banner-text">' + Utils.escapeHtml(previewText) + '</span>' +
-            '<span class="cp-site-banner-more">查看详情</span>' +
+            '<span class="cp-site-banner-more">' + bi('查看详情', 'Details') + '</span>' +
           '</button>';
       }
 
@@ -2747,18 +2862,18 @@
       if ((state.isFetchingRemote || state.isFetchingOfficial) && filteredTotal === 0 && !hasOfficialData) {
         viewportHtml.push([
           '<div class="cp-empty-box">',
-          '  <div class="cp-empty-title">正在加载社区方案...</div>',
-          '  <div class="cp-empty-desc">仅按需拉取当前车型第 1 页方案，请稍候</div>',
+          '  <div class="cp-empty-title">' + bi('正在加载社区方案...', 'Loading community setups...') + '</div>',
+          '  <div class="cp-empty-desc">' + bi('仅按需拉取当前车型第 1 页方案，请稍候', 'Fetching the first page of setups for this car') + '</div>',
           '</div>'
         ].join(''));
       } else if (filteredTotal === 0 && !hasOfficialData) {
-        var filterLabel = state.filterMode === 'solo' ? '先机汇能' : (state.filterMode === 'team' ? '团魂获能' : '全部');
+        var filterLabel = getModeLabel(state.filterMode);
         viewportHtml.push([
           '<div class="cp-empty-box cp-filter-empty">',
           '  ' + Icons.emptyBox,
-          '  <div class="cp-empty-title">当前「' + filterLabel + '」模式下暂无方案</div>',
-          '  <div class="cp-empty-desc">您可通过上方筛选栏切换其他模式，或点击下方按钮查看全部方案</div>',
-          '  <button type="button" class="nav-btn cp-btn cp-btn-save">显示全部方案</button>',
+          '  <div class="cp-empty-title">' + bi('当前「', 'No Setups in “') + filterLabel + bi('」模式下暂无方案', '” Mode') + '</div>',
+          '  <div class="cp-empty-desc">' + bi('您可通过上方筛选栏切换其他模式，或点击下方按钮查看全部方案', 'Choose another mode above or show all setups below.') + '</div>',
+          '  <button type="button" class="nav-btn cp-btn cp-btn-save">' + bi('显示全部方案', 'Show All Setups') + '</button>',
           '</div>'
         ].join(''));
       }
@@ -2867,10 +2982,10 @@
       if (state.remotePlans.length > 0 || state.remoteHasMore) {
         var totalRemote = Math.max(state.remotePlans.length, state.remoteTotal || 0);
         var lazyText = state.remoteHasMore
-          ? ('已加载 ' + state.remotePlans.length + ' / ' + totalRemote + ' 条社区方案 · 向下滚动自动加载')
-          : ('已全部加载当前筛选下的 ' + totalRemote + ' 条社区方案');
+          ? (bi('已加载 ', 'Loaded ') + state.remotePlans.length + ' / ' + totalRemote + bi(' 条社区方案 · 向下滚动自动加载', ' community setups · Scroll to load more'))
+          : (bi('已全部加载当前筛选下的 ', 'All ') + totalRemote + bi(' 条社区方案', ' community setups loaded'));
         var lazyBtnHtml = state.remoteHasMore
-          ? '<button type="button" class="cp-lazy-btn"' + (state.isLoadingMore ? ' disabled' : '') + '>' + (state.isLoadingMore ? '加载中...' : '加载更多') + '</button>'
+          ? '<button type="button" class="cp-lazy-btn"' + (state.isLoadingMore ? ' disabled' : '') + '>' + (state.isLoadingMore ? bi('加载中...', 'Loading...') : bi('加载更多', 'Load More')) + '</button>'
           : '';
         viewportHtml.push(
           '<div id="cpLazySentinel" class="cp-lazy-footer">' +
@@ -3053,7 +3168,7 @@
           if (safeUrl) {
             var pf = Utils.detectPlatform(safeUrl);
             validLinks.push(
-              '<a href="' + Utils.escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer" class="cp-author-link-btn ' + pf.cls + '" title="打开 ' + Utils.escapeHtml(pf.label) + '：' + Utils.escapeHtml(safeUrl) + '">' +
+              '<a href="' + Utils.escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer" class="cp-author-link-btn ' + pf.cls + '" title="' + bi('打开 ', 'Open ') + Utils.escapeHtml(pf.label) + bi('：', ': ') + Utils.escapeHtml(safeUrl) + '">' +
               (pf.icon || Icons.link) + '<span>' + Utils.escapeHtml(pf.label) + '</span></a>'
             );
           }
@@ -3064,34 +3179,34 @@
       }
 
       var badgeText = isPartnerPlan
-        ? '<span class="cp-card-badge cp-badge-partner">' + Icons.partner + ' 友站分享</span>'
+        ? '<span class="cp-card-badge cp-badge-partner">' + Icons.partner + ' ' + bi('友站分享', 'Partner') + '</span>'
         : (isProPlan
-          ? '<span class="cp-card-badge cp-badge-pro">' + Icons.crown + ' 国服顶尖</span>'
-          : (isLocalPlan ? '<span class="cp-card-badge cp-badge-local">本地方案</span>' : '<span class="cp-card-badge cp-badge-community">玩家上传</span>'));
+          ? '<span class="cp-card-badge cp-badge-pro">' + Icons.crown + ' ' + bi('国服顶尖', 'Top Pro') + '</span>'
+          : (isLocalPlan ? '<span class="cp-card-badge cp-badge-local">' + bi('本地方案', 'Local') + '</span>' : '<span class="cp-card-badge cp-badge-community">' + bi('玩家上传', 'Community') + '</span>'));
 
       var modeBadge = details.isTeamPlan
-        ? '<span class="cp-card-badge cp-badge-mode-team' + (isModeDisabled ? ' is-disabled' : '') + '">团魂模式</span>'
+        ? '<span class="cp-card-badge cp-badge-mode-team' + (isModeDisabled ? ' is-disabled' : '') + '">' + bi('团魂模式', 'Team Mode') + '</span>'
         : '';
 
       var auditStatusBadge = '';
       var rejectBannerHtml = '';
       if (isLocalPlan) {
         if (item.remote_status === 'rejected') {
-          auditStatusBadge = '<span class="cp-card-badge cp-badge-rejected" title="点击查看审核驳回说明">审核未通过</span>';
-          var briefReason = String(item.reject_reason || item.review_notes || '未能通过审核，点击查看具体原因').trim();
+          auditStatusBadge = '<span class="cp-card-badge cp-badge-rejected"' + ' title="' + bi('点击查看审核驳回说明', 'View rejection feedback') + '"' + '>' + bi('审核未通过', 'Rejected') + '</span>';
+          var briefReason = String(item.reject_reason || item.review_notes || bi('未能通过审核，点击查看具体原因', 'The setup was rejected. View feedback for details.')).trim();
           rejectBannerHtml =
-            '<div class="cp-card-reject-banner" title="点击查看完整审核反馈说明">' +
-            '  <span class="cp-reject-banner-lbl">审核未通过</span>' +
+            '<div class="cp-card-reject-banner"' + ' title="' + bi('点击查看完整审核反馈说明', 'View full review feedback') + '"' + '>' +
+            '  <span class="cp-reject-banner-lbl">' + bi('审核未通过', 'Rejected') + '</span>' +
             '  <span class="cp-reject-banner-text">' + Utils.escapeHtml(briefReason) + '</span>' +
-            '  <span class="cp-reject-banner-more">详情</span>' +
+            '  <span class="cp-reject-banner-more">' + bi('详情', 'Details') + '</span>' +
             '</div>';
         } else if (item.remote_status === 'cleaned') {
-          auditStatusBadge = '<span class="cp-card-badge cp-badge-cleaned" title="该方案已从云端移除或下架，本地备份仍可正常使用">云端已移除</span>';
+          auditStatusBadge = '<span class="cp-card-badge cp-badge-cleaned"' + ' title="' + bi('该方案已从云端移除或下架，本地备份仍可正常使用', 'This setup was removed from the cloud. Your local copy is still available.') + '"' + '>' + bi('云端已移除', 'Removed') + '</span>';
         } else if (safeRemoteId) {
           if (item.remote_status === 'approved') {
-            auditStatusBadge = '<span class="cp-card-badge cp-badge-approved">已收录</span>';
+            auditStatusBadge = '<span class="cp-card-badge cp-badge-approved">' + bi('已收录', 'Approved') + '</span>';
           } else {
-            auditStatusBadge = '<span class="cp-card-badge cp-badge-pending" title="点击刷新审核状态">审核中</span>';
+            auditStatusBadge = '<span class="cp-card-badge cp-badge-pending"' + ' title="' + bi('点击刷新审核状态', 'Refresh review status') + '"' + '>' + bi('审核中', 'Pending') + '</span>';
           }
         }
       }
@@ -3123,40 +3238,40 @@
 
       var noteText = item.notes ? String(item.notes).trim() : '';
       var noteHtml = noteText
-        ? '<div class="cp-card-note-box"><span class="cp-note-label">备注</span><span class="cp-note-text">' + Utils.escapeHtml(noteText) + '</span></div>'
+        ? '<div class="cp-card-note-box"><span class="cp-note-label">' + bi('备注', 'Note') + '</span><span class="cp-note-text">' + Utils.escapeHtml(noteText) + '</span></div>'
         : '';
 
       var voteBtnCls = 'nav-btn cp-vote-btn' + (isVoted ? ' is-voted' : '') + (isAuthorSelf ? ' is-author' : '');
       var voteBtnTitle = isAuthorSelf
-        ? '不能给自己的方案点赞'
-        : (isVoted ? '已点赞，再次点击取消赞' : '点赞支持该方案');
+        ? bi('不能给自己的方案点赞', 'You cannot like your own setup')
+        : (isVoted ? bi('已点赞，再次点击取消赞', 'Unlike this setup') : bi('点赞支持该方案', 'Like this setup'));
 
       var applyBtnLabelZh = isModeDisabled ? '需切换团魂模式' : (isApplied ? '已套用' : '一键套用');
       var applyBtnLabelEn = isModeDisabled ? 'Team Mode Only' : (isApplied ? 'Applied' : 'Apply');
       var applyBtnAttrs = isModeDisabled
-        ? ' disabled aria-disabled="true" title="该方案含团魂或增益装置，请先切换至「团魂获能」模式"'
+        ? ' disabled aria-disabled="true" title="' + bi('该方案含团魂或增益装置，请先切换至「团魂获能」模式', 'This setup requires Team Soul mode. Switch modes first.') + '"'
         : '';
 
       var partnerAuthorBadge = isPartnerPlan
-        ? '<a class="cp-author-partner-badge" href="https://aceracer.top/" target="_blank" rel="noopener noreferrer" title="点击前往合作友站 https://aceracer.top/">' + Icons.partner + '<span>友站</span></a>'
+        ? '<a class="cp-author-partner-badge" href="https://aceracer.top/" target="_blank" rel="noopener noreferrer"' + ' title="' + bi('点击前往合作友站 https://aceracer.top/', 'Visit our partner at https://aceracer.top/') + '"' + '>' + Icons.partner + '<span>' + bi('友站', 'Partner') + '</span></a>'
         : '';
 
       return [
         '<article class="cp-card-item ' + (isPartnerPlan ? 'is-partner ' : '') + (isProPlan ? 'is-pro' : '') + ' ' + (isApplied ? 'is-applied' : '') + ' ' + (isModeDisabled ? 'is-mode-disabled' : '') + '">',
         '  <div class="cp-card-head">',
         '    <div class="cp-card-header-line">',
-        '      <h4 class="cp-card-title">' + Utils.escapeHtml(item.title) + '</h4>',
+        '      <h4 class="cp-card-title">' + Utils.escapeHtml(item.title || bi('未命名方案', 'Untitled Setup')) + '</h4>',
         '      <div class="cp-card-badges">',
         badgeText,
         modeBadge,
         auditStatusBadge,
-        (isApplied ? '<span class="cp-card-badge cp-badge-active">' + Icons.check + ' 生效中</span>' : ''),
+        (isApplied ? '<span class="cp-card-badge cp-badge-active">' + Icons.check + ' ' + bi('生效中', 'Active') + '</span>' : ''),
         '      </div>',
         '    </div>',
         '    <div class="cp-card-meta">',
-        '      <span class="cp-author-name">' + Utils.escapeHtml(item.author || '热心车友') + '</span>',
+        '      <span class="cp-author-name">' + Utils.escapeHtml(item.author || bi('热心车友', 'Contributor')) + '</span>',
         partnerAuthorBadge,
-        (safePlayerId ? '      <button type="button" class="cp-player-id" title="点击复制游戏ID"><span>ID ' + Utils.escapeHtml(safePlayerId) + '</span><span class="cp-copy-icon">' + Icons.copy + Icons.checkCopy + '</span></button>' : ''),
+        (safePlayerId ? '      <button type="button" class="cp-player-id"' + ' title="' + bi('点击复制游戏ID', 'Copy player ID') + '"' + '><span>ID ' + Utils.escapeHtml(safePlayerId) + '</span><span class="cp-copy-icon">' + Icons.copy + Icons.checkCopy + '</span></button>' : ''),
         linksHtml,
         '      <span class="cp-meta-time">' + Utils.formatTime(item.created_at) + '</span>',
         '    </div>',
@@ -3177,13 +3292,13 @@
              '<span class="cp-vote-count" data-count="' + (Number(item.votes) || 0) + '"><span class="cp-vote-num-cur">' + (Number(item.votes) || 0) + '</span></span></button>')
           : ''),
         (ownerLocalId && (isLocalPlan ? safeRemoteId : item.id)
-          ? '      <button type="button" class="nav-btn cp-edit-btn" title="编辑这条已上传的方案（保存后重新送审）">' + Icons.edit + '</button>'
+          ? '      <button type="button" class="nav-btn cp-edit-btn"' + ' title="' + bi('编辑这条已上传的方案（保存后重新送审）', 'Edit this uploaded setup and resubmit it for review') + '"' + '>' + Icons.edit + '</button>'
           : ''),
         (isLocalPlan && !safeRemoteId
-          ? '      <button type="button" class="nav-btn cp-upload-btn" title="上传到云端（需人机验证）">' + Icons.upload + '</button>'
+          ? '      <button type="button" class="nav-btn cp-upload-btn"' + ' title="' + bi('上传到云端（需人机验证）', 'Upload to the cloud (verification required)') + '"' + '>' + Icons.upload + '</button>'
           : ''),
         (ownerLocalId
-          ? '      <button type="button" class="nav-btn cp-del-btn" title="删除该方案">' + Icons.trash + '</button>'
+          ? '      <button type="button" class="nav-btn cp-del-btn"' + ' title="' + bi('删除该方案', 'Delete this setup') + '"' + '>' + Icons.trash + '</button>'
           : ''),
         '    </div>',
         '    <button type="button" class="nav-btn cp-apply-btn ' + (isApplied && !isModeDisabled ? 'is-applied' : '') + (isModeDisabled ? ' is-disabled' : '') + '"' + applyBtnAttrs + '>',
@@ -3208,9 +3323,10 @@
       var items = list.slice(-6).map(function (a) {
         var safeAnnoId = Utils.safeId(a.id);
         var safeLocalId = Utils.safeId(localId);
+        var isSending = String(state._replyingAnnoId || '') === String(a.id);
         var replies = (a.replies || []).map(function (r) {
           return '<div class="cp-anno-reply">'
-            + '<div class="cp-anno-meta"><b>' + esc(r.author || '投稿人') + '</b><span>' + fmt(r.created_at) + '</span></div>'
+            + '<div class="cp-anno-meta"><b>' + esc(r.author || bi('投稿人', 'Submitter')) + '</b><span>' + fmt(r.created_at) + '</span></div>'
             + '<div class="cp-anno-text">' + esc(r.content) + '</div>'
             + '</div>';
         }).join('');
@@ -3219,13 +3335,13 @@
           + '<div class="cp-anno-text">' + esc(a.content) + '</div>'
           + (replies ? '<div class="cp-anno-replies">' + replies + '</div>' : '')
           + '<div class="cp-anno-form">'
-          + '<input class="cp-anno-input" type="text" maxlength="200" placeholder="回复这条批注…" data-anno-input="' + safeAnnoId + '">'
-          + '<button type="button" class="cp-anno-send" data-anno-reply="' + safeAnnoId + '" data-local-id="' + safeLocalId + '">回复</button>'
+          + '<input class="cp-anno-input" type="text" maxlength="200"' + ' placeholder="' + bi('回复这条批注…', 'Reply to this note…') + '"' + (isSending ? ' disabled' : '') + ' data-anno-input="' + safeAnnoId + '">'
+          + '<button type="button" class="cp-anno-send" data-anno-reply="' + safeAnnoId + '" data-local-id="' + safeLocalId + '"' + (isSending ? ' disabled' : '') + '>' + (isSending ? bi('发送中', 'Sending...') : bi('回复', 'Reply')) + '</button>'
           + '</div>'
           + '</div>';
       }).join('');
       return '<div class="cp-anno-wrap">'
-        + '<div class="cp-anno-head">' + Icons.check + '<span>站长批注</span></div>'
+        + '<div class="cp-anno-head">' + Icons.check + '<span>' + bi('站长批注', 'Admin Note') + '</span></div>'
         + items
         + '</div>';
     },
@@ -3233,27 +3349,30 @@
     replyAnnotation: function (localId, annoId) {
       // 防重入：连点按钮不会再发一遍
       if (state._replyingAnnoId) {
-        CommunityPlans.toast('正在发送，请稍候…');
+        CommunityPlans.toast(bi('正在发送，请稍候…', 'Sending. Please wait…'));
         return;
       }
       var plan = state.savedPlans.find(function (p) { return p.id === localId; });
       if (!plan || !plan.remote_id) return;
-      var input = document.querySelector('[data-anno-input="' + Utils.safeId(annoId) + '"]');
+      var inputSelector = '[data-anno-input="' + Utils.safeId(annoId) + '"]';
+      var input = document.querySelector(inputSelector);
       var content = input ? String(input.value || '').trim() : '';
       if (!content) {
-        CommunityPlans.toast('回复内容不能为空');
+        CommunityPlans.toast(bi('回复内容不能为空', 'Enter a reply'));
         return;
       }
 
       state._replyingAnnoId = annoId;
       if (input) input.disabled = true;
       var sendBtn = input && input.parentNode ? input.parentNode.querySelector('.cp-anno-send') : null;
-      if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = '发送中'; }
+      if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = bi('发送中', 'Sending...'); }
 
       var reset = function () {
         state._replyingAnnoId = null;
+        input = document.querySelector(inputSelector);
+        sendBtn = input && input.parentNode ? input.parentNode.querySelector('.cp-anno-send') : null;
         if (input) input.disabled = false;
-        if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = '回复'; }
+        if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = bi('回复', 'Reply'); }
       };
 
       fetch('/api/plans', {
@@ -3266,7 +3385,7 @@
           var body = resObj.data || {};
           if (!resObj.ok || !body.success) {
             reset();
-            CommunityPlans.toast('回复失败：' + (body.message || ('HTTP ' + resObj.status)));
+            CommunityPlans.toast(bi('回复失败：', 'Could not send reply: ') + (body.message || ('HTTP ' + resObj.status)));
             return;
           }
           // 直接用服务端返回的最新批注更新本地，立即重绘（重绘即清空输入框、刷新回复列表）
@@ -3278,15 +3397,16 @@
             }
           }
           plan.annotations = list;
-          if (input) input.value = '';
+          var currentInput = document.querySelector(inputSelector);
+          if (currentInput) currentInput.value = '';
           Utils.setStorage(STORAGE_KEYS.PLANS, state.savedPlans);
           state._replyingAnnoId = null;
           CommunityPlans.renderPlans({ preserveScroll: true });
-          CommunityPlans.toast('回复已发送');
+          CommunityPlans.toast(bi('回复已发送', 'Reply sent'));
         })
         .catch(function (err) {
           reset();
-          CommunityPlans.toast('回复失败：' + err.message);
+          CommunityPlans.toast(bi('回复失败：', 'Could not send reply: ') + err.message);
         });
     },
 
@@ -3304,10 +3424,10 @@
       isSubmitting: false
     },
 
-    _setTurnstileStatus: function (text, mode) {
+    _setTurnstileStatus: function (zh, en, mode) {
       var el = document.getElementById('cpTurnstileStatus');
       if (!el) return;
-      el.textContent = text;
+      el.innerHTML = languageSpans(zh, en);
       el.className = 'cp-turnstile-status' + (mode ? ' is-' + mode : '');
     },
 
@@ -3325,7 +3445,7 @@
         script.defer = true;
         var timer = setTimeout(function () {
           CommunityPlans.turnstileState.scriptPromise = null;
-          reject(new Error('人机验证组件加载超时'));
+          reject(new Error(bi('人机验证组件加载超时', 'Verification widget timed out')));
         }, 8000);
         script.onload = function () {
           clearTimeout(timer);
@@ -3333,13 +3453,13 @@
             resolve(window.turnstile);
           } else {
             CommunityPlans.turnstileState.scriptPromise = null;
-            reject(new Error('人机验证组件初始化异常'));
+            reject(new Error(bi('人机验证组件初始化异常', 'Could not initialize verification')));
           }
         };
         script.onerror = function () {
           clearTimeout(timer);
           CommunityPlans.turnstileState.scriptPromise = null;
-          reject(new Error('人机验证组件加载失败'));
+          reject(new Error(bi('人机验证组件加载失败', 'Could not load verification')));
         };
         document.head.appendChild(script);
       });
@@ -3349,49 +3469,51 @@
     renderTurnstileWidget: function () {
       var wrap = document.getElementById('cpTurnstileWidget');
       if (!wrap) return;
+      var request = (wrap.__cpRenderRequest || 0) + 1;
+      wrap.__cpRenderRequest = request;
       CommunityPlans.turnstileState.token = '';
       var box = document.getElementById('cpTurnstileBox');
       if (box) box.classList.remove('is-error');
-      CommunityPlans._setTurnstileStatus('正在加载验证框...', '');
+      CommunityPlans._setTurnstileStatus('正在加载验证框...', 'Loading verification...', '');
       wrap.innerHTML = '';
 
       CommunityPlans.ensureTurnstileScript()
         .then(function (ts) {
           var currentWrap = document.getElementById('cpTurnstileWidget');
-          if (!currentWrap) return;
+          if (currentWrap !== wrap || wrap.__cpRenderRequest !== request) return;
           if (CommunityPlans.turnstileState.widgetId !== null) {
             try { ts.remove(CommunityPlans.turnstileState.widgetId); } catch (_) {}
             CommunityPlans.turnstileState.widgetId = null;
           }
           var isLight = document.body.classList.contains('light-mode');
           var compact = (window.innerWidth || 600) < 360;
-          CommunityPlans._setTurnstileStatus('请点击下方框完成校验', '');
+          CommunityPlans._setTurnstileStatus('请点击下方框完成校验', 'Complete verification below', '');
           CommunityPlans.turnstileState.widgetId = ts.render('#cpTurnstileWidget', {
             sitekey: TURNSTILE_SITE_KEY,
             theme: isLight ? 'light' : 'dark',
-            language: 'zh-CN',
+            language: bi('zh-CN', 'en'),
             size: compact ? 'compact' : 'normal',
             callback: function (token) {
               CommunityPlans.turnstileState.token = token || '';
               var b = document.getElementById('cpTurnstileBox');
               if (b) b.classList.remove('is-error');
-              CommunityPlans._setTurnstileStatus('✓ 验证已通过，可以提交', 'ok');
+              CommunityPlans._setTurnstileStatus('✓ 验证已通过，可以提交', '✓ Verified. You can submit now.', 'ok');
             },
             'expired-callback': function () {
               CommunityPlans.turnstileState.token = '';
-              CommunityPlans._setTurnstileStatus('验证已过期，请重新勾选', 'err');
+              CommunityPlans._setTurnstileStatus('验证已过期，请重新勾选', 'Verification expired. Verify again.', 'err');
             },
             'error-callback': function () {
               CommunityPlans.turnstileState.token = '';
-              CommunityPlans._setTurnstileStatus('验证加载出错，请重试', 'err');
+              CommunityPlans._setTurnstileStatus('验证加载出错，请重试', 'Verification failed to load. Try again.', 'err');
             }
           });
         })
         .catch(function () {
           var currentWrap = document.getElementById('cpTurnstileWidget');
-          if (!currentWrap) return;
-          CommunityPlans._setTurnstileStatus('组件加载失败', 'err');
-          currentWrap.innerHTML = '<span style="font-size:12px;color:var(--ink-3);">安全验证组件暂不可用<button type="button" class="cp-turnstile-retry">点击重试</button></span>';
+          if (currentWrap !== wrap || wrap.__cpRenderRequest !== request) return;
+          CommunityPlans._setTurnstileStatus('组件加载失败', 'Could not load verification', 'err');
+          currentWrap.innerHTML = '<span style="font-size:12px;color:var(--ink-3);">' + languageSpans('安全验证组件暂不可用', 'Verification is temporarily unavailable') + '<button type="button" class="cp-turnstile-retry">' + languageSpans('点击重试', 'Retry') + '</button></span>';
           var retryBtn = currentWrap.querySelector('.cp-turnstile-retry');
           if (retryBtn) retryBtn.addEventListener('click', function () { CommunityPlans.renderTurnstileWidget(); });
         });
@@ -3402,7 +3524,7 @@
       if (window.turnstile && CommunityPlans.turnstileState.widgetId !== null) {
         try {
           window.turnstile.reset(CommunityPlans.turnstileState.widgetId);
-          CommunityPlans._setTurnstileStatus('请重新点击下方框完成校验', '');
+          CommunityPlans._setTurnstileStatus('请重新点击下方框完成校验', 'Complete verification again below', '');
           return;
         } catch (_) {}
       }
@@ -3421,6 +3543,8 @@
           if (tsBox) tsBox.style.display = 'none';
         }
       } else {
+        var wrap = document.getElementById('cpTurnstileWidget');
+        if (wrap) wrap.__cpRenderRequest = (wrap.__cpRenderRequest || 0) + 1;
         CommunityPlans.turnstileState.token = '';
         if (window.turnstile && CommunityPlans.turnstileState.widgetId !== null) {
           try { window.turnstile.remove(CommunityPlans.turnstileState.widgetId); } catch (_) {}
@@ -3449,14 +3573,15 @@
 
     handleProofFile: function (type, input) {
       if (!input.files || !input.files[0]) return;
+      var activeModal = document.getElementById('cpSaveModal');
       var file = input.files[0];
       if (!file.type.match(/^image\//)) {
-        CommunityPlans.toast('请上传有效的图片文件 (JPG/PNG/WEBP)');
+        CommunityPlans.toast(bi('请上传有效的图片文件 (JPG/PNG/WEBP)', 'Choose a valid image (JPG, PNG, or WEBP)'));
         input.value = '';
         return;
       }
       if (file.size > 2 * 1024 * 1024) {
-        CommunityPlans.toast('单张截图大小不能超过 2 MB，请压缩或裁剪后重新上传');
+        CommunityPlans.toast(bi('单张截图大小不能超过 2 MB，请压缩或裁剪后重新上传', 'Each screenshot must be 2 MB or smaller. Compress or crop it and try again.'));
         input.value = '';
         return;
       }
@@ -3465,6 +3590,7 @@
         var dataUrl = e.target.result;
         var img = new Image();
         img.onload = function () {
+          if (!activeModal || document.getElementById('cpSaveModal') !== activeModal) return;
           var maxW = 1280, maxH = 1280;
           var w = img.width, h = img.height;
           if (w > maxW || h > maxH) {
@@ -3491,7 +3617,7 @@
             compressed = canvas.toDataURL('image/jpeg', 0.65);
           }
           if (getDecodedBytes(compressed) > 2 * 1024 * 1024) {
-            CommunityPlans.toast('图片压缩后仍超过 2 MB，请换一张分辨率更低的截图');
+            CommunityPlans.toast(bi('图片压缩后仍超过 2 MB，请换一张分辨率更低的截图', 'This image still exceeds 2 MB after compression. Choose a lower-resolution screenshot.'));
             input.value = '';
             return;
           }
@@ -3504,8 +3630,8 @@
             card.classList.add('has-file');
             card.innerHTML = [
               '<div class="cp-proof-thumb-box">',
-              '  <img src="' + compressed + '" class="cp-proof-thumb" alt="预览">',
-              '  <button type="button" class="cp-proof-btn-reupload">重新选择</button>',
+              '  <img src="' + compressed + '" class="cp-proof-thumb"' + languageAttr('alt', '预览', 'Preview') + '>',
+              '  <button type="button" class="cp-proof-btn-reupload">' + languageSpans('重新选择', 'Choose another image') + '</button>',
               '</div>'
             ].join('');
             var reuploadBtn = card.querySelector('.cp-proof-btn-reupload');
@@ -3518,13 +3644,15 @@
           }
         };
         img.onerror = function () {
-          CommunityPlans.toast('图片解码失败，请确认文件未损坏或更换格式 (JPG/PNG)');
+          if (!activeModal || document.getElementById('cpSaveModal') !== activeModal) return;
+          CommunityPlans.toast(bi('图片解码失败，请确认文件未损坏或更换格式 (JPG/PNG)', 'Could not read this image. Check the file or try JPG or PNG.'));
           input.value = '';
         };
         img.src = dataUrl;
       };
       reader.onerror = function () {
-        CommunityPlans.toast('读取截图文件失败，请重新选择');
+        if (!activeModal || document.getElementById('cpSaveModal') !== activeModal) return;
+        CommunityPlans.toast(bi('读取截图文件失败，请重新选择', 'Could not read the screenshot. Choose a file again.'));
         input.value = '';
       };
       reader.readAsDataURL(file);
@@ -3543,10 +3671,7 @@
           if (state.editingPlan) CommunityPlans.showEditingBar(state.editingPlan.title);
         }, 60);
       }
-      if (state._saveSuccessTimer) {
-        clearTimeout(state._saveSuccessTimer);
-        state._saveSuccessTimer = null;
-      }
+      if (!state._suppressBarRestore) state.uploadingLocalId = null;
       if (window.turnstile && CommunityPlans.turnstileState.widgetId !== null) {
         try { window.turnstile.remove(CommunityPlans.turnstileState.widgetId); } catch (_) {}
       }
@@ -3556,7 +3681,7 @@
 
       var modal = document.getElementById('cpSaveModal');
       if (modal) modal.remove();
-      document.body.classList.remove('cp-modal-locked');
+      syncModalLock();
       CommunityPlans.proofState.rankingImg = null;
       CommunityPlans.proofState.profileImg = null;
       if (CommunityPlans._escKeyHandler) {
@@ -3566,9 +3691,9 @@
     },
 
     // 打开保存方案弹窗 (Modal)
-    openSaveModal: function () {
+    openSaveModal: function (uploadLocalId) {
       if (!state.currentCarId) {
-        CommunityPlans.toast('请先在上方选择一辆赛车');
+        CommunityPlans.toast(bi('请先在上方选择一辆赛车', 'Select a car above first'));
         return;
       }
       // 弹窗盖上来时先把顶部编辑条收起，避免两层浮层叠着
@@ -3576,11 +3701,10 @@
       state._suppressBarRestore = true;
       CommunityPlans.closeSaveModal();
       state._suppressBarRestore = false;
+      state.uploadingLocalId = uploadLocalId || null;
 
-      var carName = state.currentCar ? state.currentCar.name : '当前赛车';
+      var car = state.currentCar;
       var params = ParamsIO.capture();
-      var modeLabel = params.calc_mode === 'team' ? '团魂获能模式' : '先机汇能模式';
-      var summary = '[' + modeLabel + '] ' + extractAllPlanDetails(params, state.currentCar).summaryText;
 
       var modal = document.createElement('div');
       modal.id = 'cpSaveModal';
@@ -3601,7 +3725,8 @@
 
       // 绑定 ESC 关闭快捷键
       CommunityPlans._escKeyHandler = function (e) {
-        if (e.key === 'Escape' || e.keyCode === 27) {
+        if ((e.key === 'Escape' || e.keyCode === 27) && isTopOverlay('cpSaveModal')) {
+          e.stopImmediatePropagation();
           CommunityPlans.closeSaveModal();
         }
       };
@@ -3613,58 +3738,58 @@
       modal.innerHTML = [
         '<div class="card cp-modal-dialog">',
         '  <div class="cp-modal-head">',
-        '    <h4 class="cp-modal-title">保存芯片配装 (' + Utils.escapeHtml(carName) + ')</h4>',
-        '    <button type="button" class="nav-btn select-btn cp-modal-close">',
+        '    <h4 class="cp-modal-title"></h4>',
+        '    <button type="button" class="nav-btn select-btn cp-modal-close"' + languageAttr('aria-label', '关闭弹窗', 'Close dialog') + '>',
         '      ' + Icons.close,
         '    </button>',
         '  </div>',
         '  <div class="cp-modal-body">',
         '    <div class="cp-summary-bar">',
-        '      <span class="zh">配装参数摘要: </span><span class="cp-summary-val">' + Utils.escapeHtml(summary) + '</span>',
+        '      <span>' + languageSpans('配装参数摘要: ', 'Setup summary: ') + '</span><span class="cp-summary-val"></span>',
         '    </div>',
         '    <div class="form-group cp-form-group">',
         '      <div class="cp-label-row">',
-        '        <label class="form-label" for="cpInputTitle">方案名称 <span style="color:var(--fail,#e53935);">*</span> (必填，15字以内)</label>',
+        '        <label class="form-label" for="cpInputTitle">' + languageSpans('方案名称', 'Setup name') + ' <span style="color:var(--fail,#e53935);">*</span> ' + languageSpans('(必填，15字以内)', '(required, up to 15 characters)') + '</label>',
         '        <span id="cpTitleCounter" class="cp-input-count">0/15</span>',
         '      </div>',
         '      <div class="input-wrapper">',
-        '        <input type="text" id="cpInputTitle" class="form-control cp-modal-input" placeholder="例如：大招连发稳健装" maxlength="15" autocomplete="off">',
+        '        <input type="text" id="cpInputTitle" class="form-control cp-modal-input"' + languageAttr('placeholder', '例如：大招连发稳健装', 'e.g. Reliable Ult chain') + ' maxlength="15" autocomplete="off">',
         '      </div>',
         '    </div>',
         '    <div class="form-group cp-form-group">',
         '      <div class="cp-label-row">',
-        '        <label class="form-label" for="cpInputNotes">方案备注 (选填，可写跑图思路、细节提醒)</label>',
+        '        <label class="form-label" for="cpInputNotes">' + languageSpans('方案备注 (选填，可写跑图思路、细节提醒)', 'Setup notes (optional; add racing tips or reminders)') + '</label>',
         '        <span id="cpNotesCounter" class="cp-input-count">0/300</span>',
         '      </div>',
         '      <div class="input-wrapper">',
-        '        <textarea id="cpInputNotes" class="form-control cp-modal-input cp-modal-textarea" rows="3" placeholder="例如：弯道提前踩减速带触发、双氮气起手注意节气（留空不显示）" maxlength="300"></textarea>',
+        '        <textarea id="cpInputNotes" class="form-control cp-modal-input cp-modal-textarea" rows="3"' + languageAttr('placeholder', '例如：弯道提前踩减速带触发、双氮气起手注意节气（留空不显示）', 'e.g. Trigger early on the speed bump. Watch nitro timing on a double-nitro start.') + ' maxlength="300"></textarea>',
         '      </div>',
         '    </div>',
         '    <!-- 开关 1: 是否上传方案至全网社区库 (规范 Switch，默认关闭) -->',
         '    <div class="cp-setting-switch-row' + (allowSubmissions ? '' : ' is-disabled') + '">',
         '      <div class="cp-setting-switch-info">',
-        '        <span class="cp-setting-switch-title">上传芯片方案至全网社区库</span>',
-        '        <span class="cp-setting-switch-desc">' + (allowSubmissions ? '默认关闭（仅保存在本机浏览器中）；开启后经安全初筛共享至全网方案库' : '全站社区投稿当前已暂停，您仍可将方案保存在本地浏览器中') + '</span>',
+        '        <span class="cp-setting-switch-title">' + languageSpans('上传芯片方案至全网社区库', 'Upload Setup to Community Library') + '</span>',
+        '        <span class="cp-setting-switch-desc">' + (allowSubmissions ? languageSpans('默认关闭（仅保存在本机浏览器中）；开启后经安全初筛共享至全网方案库', 'Off by default. Turn on to share your setup after review.') : languageSpans('全站社区投稿当前已暂停，您仍可将方案保存在本地浏览器中', 'Community submissions are paused. You can still save setups locally.')) + '</span>',
         '      </div>',
-        '      <input type="checkbox" id="cpChkSyncCommunity" class="ui-switch"' + (allowSubmissions ? '' : ' disabled') + '>',
+        '      <input type="checkbox" id="cpChkSyncCommunity" class="ui-switch"' + languageAttr('aria-label', '上传芯片方案至全网社区库', 'Upload Setup to Community Library') + (allowSubmissions ? '' : ' disabled') + '>',
         '    </div>',
         '    <!-- 社区上传扩展设置区 (开启上方开关后动态展开) -->',
         '    <div class="cp-community-section" id="cpCommunitySection" style="display: none;">',
         '      <div class="form-group cp-form-group">',
         '        <div class="cp-label-row">',
-        '          <span class="form-label">作者署名使用个人信息中的昵称</span>',
+        '          <span class="form-label">' + languageSpans('作者署名使用个人信息中的昵称', 'Your profile nickname is used as the author name') + '</span>',
         '          <div class="cp-switch-label-wrap">',
-        '            <input type="checkbox" id="cpChkAnon" class="ui-switch">',
-        '            <span class="cp-switch-label-text">匿名上传</span>',
+        '            <input type="checkbox" id="cpChkAnon" class="ui-switch"' + languageAttr('aria-label', '匿名上传', 'Anonymous Upload') + '>',
+        '            <span class="cp-switch-label-text">' + languageSpans('匿名上传', 'Anonymous Upload') + '</span>',
         '          </div>',
         '        </div>',
         '      </div>',
         '      <div class="form-group cp-form-group" id="cpLinksGroup">',
-        '        <label class="form-label">个人主页链接 (选填，最多 3 个，仅限 B站 / 抖音 / 快手，支持粘贴分享文案自动提取)</label>',
+        '        <label class="form-label">' + languageSpans('个人主页链接 (选填，最多 3 个，仅限 B站 / 抖音 / 快手，支持粘贴分享文案自动提取)', 'Profile links (optional, up to 3). Paste a Bilibili, Douyin, or Kuaishou link or share message.') + '</label>',
         '        <div class="cp-links-input-list">',
-        '          <div class="cp-link-input-wrap" id="cpLinkWrap1"><div class="cp-link-input-row"><span class="cp-link-idx">1</span><input type="text" id="cpInputLink1" class="form-control cp-modal-input" placeholder="粘贴 B站主页链接或分享口令 (space.bilibili.com / b23.tv)" autocomplete="off"></div><div class="cp-link-parse-msg" id="cpLinkMsg1"></div></div>',
-        '          <div class="cp-link-input-wrap" id="cpLinkWrap2"><div class="cp-link-input-row"><span class="cp-link-idx">2</span><input type="text" id="cpInputLink2" class="form-control cp-modal-input" placeholder="粘贴 抖音主页链接或分享文案 (自动去除中文与乱码)" autocomplete="off"></div><div class="cp-link-parse-msg" id="cpLinkMsg2"></div></div>',
-        '          <div class="cp-link-input-wrap" id="cpLinkWrap3"><div class="cp-link-input-row"><span class="cp-link-idx">3</span><input type="text" id="cpInputLink3" class="form-control cp-modal-input" placeholder="粘贴 快手主页链接或分享文案 (支持长/短链接)" autocomplete="off"></div><div class="cp-link-parse-msg" id="cpLinkMsg3"></div></div>',
+        '          <div class="cp-link-input-wrap" id="cpLinkWrap1"><div class="cp-link-input-row"><span class="cp-link-idx">1</span><input type="text" id="cpInputLink1" class="form-control cp-modal-input"' + languageAttr('placeholder', '粘贴 B站主页链接或分享口令 (space.bilibili.com / b23.tv)', 'Paste a Bilibili profile link or share code') + ' autocomplete="off"></div><div class="cp-link-parse-msg" id="cpLinkMsg1"></div></div>',
+        '          <div class="cp-link-input-wrap" id="cpLinkWrap2"><div class="cp-link-input-row"><span class="cp-link-idx">2</span><input type="text" id="cpInputLink2" class="form-control cp-modal-input"' + languageAttr('placeholder', '粘贴 抖音主页链接或分享文案 (自动去除中文与乱码)', 'Paste a Douyin profile link or share message') + ' autocomplete="off"></div><div class="cp-link-parse-msg" id="cpLinkMsg2"></div></div>',
+        '          <div class="cp-link-input-wrap" id="cpLinkWrap3"><div class="cp-link-input-row"><span class="cp-link-idx">3</span><input type="text" id="cpInputLink3" class="form-control cp-modal-input"' + languageAttr('placeholder', '粘贴 快手主页链接或分享文案 (支持长/短链接)', 'Paste a Kuaishou profile link or share message') + ' autocomplete="off"></div><div class="cp-link-parse-msg" id="cpLinkMsg3"></div></div>',
         '        </div>',
         '      </div>',
         '      <!-- 开关 2: 申请入选国服顶尖方案池 (规范 Switch，默认关闭) -->',
@@ -3672,61 +3797,82 @@
         '        <div class="cp-setting-switch-info">',
         '          <div class="cp-pro-apply-badge-line">',
         '            <img src="data/icon/pro_helmet_m.png" class="cp-sec-pro-icon" alt="" style="width:20px;height:20px;">',
-        '            <span class="cp-setting-switch-title">申请入选「国服顶尖方案池」</span>',
+        '            <span class="cp-setting-switch-title">' + languageSpans('申请入选「国服顶尖方案池」', 'Apply for the Top Pro Pool') + '</span>',
         '          </div>',
-        '          <span class="cp-setting-switch-desc">开放车友自证通道；需审核双截图凭证，审核通过后置入国服推荐列表</span>',
+        '          <span class="cp-setting-switch-desc">' + languageSpans('开放车友自证通道；需审核双截图凭证，审核通过后置入国服推荐列表', 'Submit two screenshots for review. Approved setups appear in Top Pro.') + '</span>',
         '        </div>',
-        '        <input type="checkbox" id="cpChkApplyPro" class="ui-switch">',
+        '        <input type="checkbox" id="cpChkApplyPro" class="ui-switch"' + languageAttr('aria-label', '申请入选国服顶尖方案池', 'Apply for the Top Pro Pool') + '>',
         '      </div>',
         '      <!-- 国服最强自证双截图凭证上传区 (开启国服顶尖申请后展开) -->',
         '      <div class="cp-pro-apply-box" id="cpProProofSection" style="display: none;">',
         '        <div class="cp-proof-alert-card">',
         '          <div class="cp-proof-alert-title">',
         '            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
-        '            <span>国服顶尖认证硬性审核准则</span>',
+        '            <span>' + languageSpans('国服顶尖认证硬性审核准则', 'Top Pro verification requirements') + '</span>',
         '          </div>',
         '          <ul class="cp-proof-alert-list">',
-        '            <li>必须提交与当前配置车辆 (<strong>' + Utils.escapeHtml(carName) + '</strong>) <strong>完全一致</strong>的国服最强荣誉称号/榜单截图。</li>',
-        '            <li>必须带有官方<strong>钻石色大国标</strong>（全国前十车神认证）。</li>',
-        '            <li>个人主页截图必须包含您的游戏昵称与数字 ID，以核验方案归属权。</li>',
-        '            <li>单张截图大小不能超过 <strong>2 MB</strong>（支持 JPG / PNG / WEBP）。</li>',
+        '            <li>' + languageSpans('必须提交与当前配置车辆 (', 'Submit a national top-driver title or leaderboard screenshot for this exact car (') + '<strong class="cp-proof-car-name"></strong>) <strong class="zh">完全一致</strong>' + languageSpans('的国服最强荣誉称号/榜单截图。', '.') + '</li>',
+        '            <li>' + languageSpans('必须带有官方', 'Include the official ') + '<strong>' + languageSpans('钻石色大国标', 'diamond badge') + '</strong>' + languageSpans('（全国前十车神认证）。', ' (national top 10).') + '</li>',
+        '            <li>' + languageSpans('个人主页截图必须包含您的游戏昵称与数字 ID，以核验方案归属权。', 'Include your in-game nickname and numeric ID in the profile screenshot to verify ownership.') + '</li>',
+        '            <li>' + languageSpans('单张截图大小不能超过', 'Each screenshot must be no larger than') + ' <strong>2 MB</strong>' + languageSpans('（支持 JPG / PNG / WEBP）。', ' (JPG, PNG, or WEBP).') + '</li>',
         '          </ul>',
         '        </div>',
         '        <div class="cp-proof-grid">',
         '          <!-- 截图入口 1: 本车国服最强荣誉截图 -->',
         '          <div class="cp-proof-card" id="cpProofCard_ranking">',
-        '            <span class="cp-proof-card-badge">必传凭证 1</span>',
+        '            <span class="cp-proof-card-badge">' + languageSpans('必传凭证 1', 'Required proof 1') + '</span>',
         '            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:24px;height:24px;color:var(--acc);margin-bottom:4px;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
-        '            <span style="font-weight:700;font-size:12.5px;color:var(--ink);">本车国服最强荣誉截图</span>',
-        '            <span class="cp-proof-card-desc">需含钻石大国标（全国前十）· 单张≤2MB</span>',
+        '            <span style="font-weight:700;font-size:12.5px;color:var(--ink);">' + languageSpans('本车国服最强荣誉截图', 'National ranking screenshot for this car') + '</span>',
+        '            <span class="cp-proof-card-desc">' + languageSpans('需含钻石大国标（全国前十）· 单张≤2MB', 'Diamond badge (national top 10) · Up to 2 MB') + '</span>',
         '          </div>',
         '          <!-- 截图入口 2: 个人主页截图 -->',
         '          <div class="cp-proof-card" id="cpProofCard_profile">',
-        '            <span class="cp-proof-card-badge">必传凭证 2</span>',
+        '            <span class="cp-proof-card-badge">' + languageSpans('必传凭证 2', 'Required proof 2') + '</span>',
         '            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:24px;height:24px;color:var(--acc);margin-bottom:4px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
-        '            <span style="font-weight:700;font-size:12.5px;color:var(--ink);">游戏个人主页截图</span>',
-        '            <span class="cp-proof-card-desc">需含游戏昵称与数字ID · 单张≤2MB</span>',
+        '            <span style="font-weight:700;font-size:12.5px;color:var(--ink);">' + languageSpans('游戏个人主页截图', 'In-game profile screenshot') + '</span>',
+        '            <span class="cp-proof-card-desc">' + languageSpans('需含游戏昵称与数字ID · 单张≤2MB', 'In-game nickname and numeric ID · Up to 2 MB') + '</span>',
         '          </div>',
         '        </div>',
-        '        <input type="file" id="cpFile_ranking" class="cp-proof-file-input" accept="image/*">',
-        '        <input type="file" id="cpFile_profile" class="cp-proof-file-input" accept="image/*">',
+        '        <input type="file" id="cpFile_ranking" class="cp-proof-file-input" accept="image/*"' + languageAttr('aria-label', '本车国服最强荣誉截图', 'National ranking screenshot for this car') + '>',
+        '        <input type="file" id="cpFile_profile" class="cp-proof-file-input" accept="image/*"' + languageAttr('aria-label', '游戏个人主页截图', 'In-game profile screenshot') + '>',
         '      </div>',
         '      <!-- 提交前安全验证 (Cloudflare Turnstile，点亮对勾后方可提交) -->',
         '      <div class="cp-turnstile-box" id="cpTurnstileBox" style="' + (tsRequired ? '' : 'display:none;') + '">',
         '        <div class="cp-turnstile-head">',
-        '          <span class="cp-turnstile-title">提交前安全验证</span>',
-        '          <span class="cp-turnstile-status" id="cpTurnstileStatus">等待加载验证框...</span>',
+        '          <span class="cp-turnstile-title">' + languageSpans('提交前安全验证', 'Security verification') + '</span>',
+        '          <span class="cp-turnstile-status" id="cpTurnstileStatus">' + languageSpans('等待加载验证框...', 'Waiting for verification...') + '</span>',
         '        </div>',
         '        <div class="cp-turnstile-widget-wrap" id="cpTurnstileWidget"></div>',
         '      </div>',
         '    </div>',
         '  </div>',
         '  <div class="cp-modal-footer">',
-        '    <button type="button" class="nav-btn cp-btn cp-btn-cancel">取消</button>',
-        '    <button type="button" id="cpBtnConfirmSave" class="nav-btn cp-btn cp-btn-save">' + Icons.save + ' 确认保存</button>',
+        '    <button type="button" class="nav-btn cp-btn cp-btn-cancel">' + languageSpans('取消', 'Cancel') + '</button>',
+        '    <button type="button" id="cpBtnConfirmSave" class="nav-btn cp-btn cp-btn-save">' + CommunityPlans._saveButtonContents() + '</button>',
         '  </div>',
         '</div>'
       ].join('');
+
+      function refreshSaveSummary() {
+        var carName = getCarDisplayName(car, bi('当前赛车', 'Current Car'));
+        modal.querySelector('.cp-modal-title').textContent = bi('保存芯片配装 (', 'Save Chip Setup (') + carName + ')';
+        modal.querySelector('.cp-proof-car-name').textContent = carName;
+        modal.querySelector('.cp-summary-val').textContent =
+          '[' + getModeLabel(params.calc_mode) + '] ' + extractAllPlanDetails(params, car).summaryText;
+      }
+
+      refreshSaveSummary();
+      modal.__cpRefreshLanguage = function () {
+        refreshSaveSummary();
+        modal.querySelectorAll('.cp-link-parse-msg').forEach(function (message) {
+          if (message.__cpRefreshLanguage) message.__cpRefreshLanguage();
+        });
+        var turnstileBox = modal.querySelector('#cpTurnstileBox');
+        if (modal.querySelector('#cpChkSyncCommunity').checked && turnstileBox.style.display !== 'none' &&
+            !CommunityPlans.turnstileState.isSubmitting) {
+          CommunityPlans.renderTurnstileWidget();
+        }
+      };
 
       document.body.appendChild(modal);
       CommunityPlans._saveModalBackId = window.__pvModalBack ? window.__pvModalBack.register(function () { CommunityPlans.closeSaveModal(); }) : 0;
@@ -3768,7 +3914,7 @@
         if (fileEl) fileEl.addEventListener('change', function () { CommunityPlans.handleProofFile(pType, this); });
       });
 
-      // 编辑已上传方案：预填标题/备注，并把保存按钮改成「保存修改并重新送审」
+      // 编辑已上传方案：预填标题与备注
       if (state.editingPlan) {
         var tEl = document.getElementById('cpInputTitle');
         var nEl = document.getElementById('cpInputNotes');
@@ -3780,8 +3926,6 @@
           nEl.value = state.editingPlan.notes;
           CommunityPlans.onNotesInput(nEl);
         }
-        var saveBtnEl = document.getElementById('cpBtnConfirmSave');
-        if (saveBtnEl) saveBtnEl.innerHTML = Icons.save + ' 保存修改并重新送审';
       }
 
       // 编辑 / 补传时必须是云端操作：勾上同步并锁死，否则会退化成「存本地新建一条」
@@ -3835,10 +3979,10 @@
         if (isAnon) {
           authorInput.value = '';
           authorInput.disabled = true;
-          authorInput.placeholder = '已开启匿名 (将展示为热心车友)';
+          authorInput.placeholder = bi('已开启匿名 (将展示为热心车友)', 'Anonymous (shown as Contributor)');
         } else {
           authorInput.disabled = false;
-          authorInput.placeholder = '您的昵称 (选填)';
+          authorInput.placeholder = bi('您的昵称 (选填)', 'Your nickname (optional)');
         }
       }
       if (linksGroup) {
@@ -3850,6 +3994,7 @@
       if (!el) return { ok: true, url: '' };
       var wrap = document.getElementById('cpLinkWrap' + idx);
       var msgEl = document.getElementById('cpLinkMsg' + idx);
+      if (msgEl) msgEl.__cpRefreshLanguage = null;
       var raw = String(el.value || '');
       if (!raw.trim()) {
         if (wrap) wrap.classList.remove('is-valid', 'is-error');
@@ -3867,12 +4012,16 @@
           wrap.classList.add('is-valid');
         }
         if (msgEl) {
-          msgEl.textContent = parsed.changed
-            ? '✓ 已自动提取纯净「' + parsed.label + '」（已去除多余文字与追踪尾巴）'
-            : '✓ 已识别「' + parsed.label + '」';
+          msgEl.__cpRefreshLanguage = function () {
+            var label = Utils.detectPlatform(parsed.url).label;
+            msgEl.textContent = parsed.changed
+              ? bi('✓ 已自动提取纯净「', '✓ Extracted a clean ') + label + bi('」（已去除多余文字与追踪尾巴）', ' link (extra text and tracking removed)')
+              : bi('✓ 已识别「', '✓ Recognized ') + label + bi('」', ' profile link');
+          };
+          msgEl.__cpRefreshLanguage();
         }
         if (notifyOnExtract && parsed.changed) {
-          CommunityPlans.toast('已自动提取纯净' + parsed.label);
+          CommunityPlans.toast(bi('已自动提取纯净', 'Extracted a clean link for ') + parsed.label);
         }
         return { ok: true, url: parsed.url };
       }
@@ -3885,7 +4034,7 @@
           wrap.classList.add('is-error');
         }
         if (msgEl) {
-          msgEl.textContent = '仅支持 B站 / 抖音 / 快手 个人主页或官方短链接，已屏蔽其他网址';
+          msgEl.innerHTML = languageSpans('仅支持 B站 / 抖音 / 快手 个人主页或官方短链接，已屏蔽其他网址', 'Only Bilibili, Douyin, and Kuaishou profile or official short links are allowed');
         }
         return { ok: false, url: '' };
       } else {
@@ -3895,12 +4044,19 @@
       }
     },
 
+
+    _saveButtonContents: function () {
+      if (state.editingPlan) return Icons.save + languageSpans(' 保存修改并重新送审', ' Save & Resubmit');
+      if (state.uploadingLocalId) return Icons.upload + languageSpans(' 完成验证并上传', ' Verify & Upload');
+      return Icons.save + languageSpans(' 确认保存', ' Save Setup');
+    },
     confirmSave: function () {
+      var activeModal = document.getElementById('cpSaveModal');
       var titleInput = document.getElementById('cpInputTitle');
       var notesInput = document.getElementById('cpInputNotes');
       var authorInput = document.getElementById('cpInputAuthor');
       var chkAnon = document.getElementById('cpChkAnon');
-      if (!titleInput) return;
+      if (!activeModal || !titleInput) return;
 
       var title = titleInput.value.trim();
       var notes = notesInput ? Utils.truncateChars(notesInput.value.trim(), 300) : '';
@@ -3921,7 +4077,7 @@
         state.appliedSource.isOther &&
         (state.appliedSource.appliedDomSig === currentSig || state.appliedSource.sourceBuildSig === currentSig)
       ) {
-        CommunityPlans.toast('当前配装直接来自「' + state.appliedSource.title + '」且未作任何参数改动，请先自行调整参数后再保存或提交');
+        CommunityPlans.toast(bi('当前配装直接来自「', 'This setup is an unchanged copy of “') + (state.appliedSource.title || bi('他人方案', 'Community setup')) + bi('」且未作任何参数改动，请先自行调整参数后再保存或提交', '”. Adjust its settings before saving or submitting it.'));
         return;
       }
 
@@ -3934,7 +4090,7 @@
         return Utils.computeLocalBuildSig(rp.car_id, rp.params) === currentSig;
       });
       if (dupRemote) {
-        CommunityPlans.toast('当前配装参数与社区已有方案「' + dupRemote.title + '」完全一致，请先自行调整参数后再保存或提交');
+        CommunityPlans.toast(bi('当前配装参数与社区已有方案「', 'These settings match the community setup “') + dupRemote.title + bi('」完全一致，请先自行调整参数后再保存或提交', '”. Adjust the settings before saving or submitting.'));
         return;
       }
 
@@ -3948,7 +4104,7 @@
           if (lEl && lEl.value && lEl.value.trim()) {
             var lRes = CommunityPlans.onLinkInput(lEl, li, true);
             if (!lRes.ok || !lRes.url) {
-              CommunityPlans.toast('第 ' + li + ' 个主页链接无效：仅支持 B站 / 抖音 / 快手 官方个人主页或短链接');
+              CommunityPlans.toast(bi('第 ', 'Link ') + li + bi(' 个主页链接无效：仅支持 B站 / 抖音 / 快手 官方个人主页或短链接', ' is invalid. Use a Bilibili, Douyin, or Kuaishou profile or official short link.'));
               lEl.focus();
               return;
             }
@@ -3963,13 +4119,13 @@
       var isSync = chkSync ? chkSync.checked : false;
       if (isSync) {
         if (!state.identityApiReady) {
-          CommunityPlans.toast('社区身份服务正在更新或尚未连接，请稍后再提交');
+          CommunityPlans.toast(bi('社区身份服务正在更新或尚未连接，请稍后再提交', 'Community identity service is unavailable. Try submitting again later.'));
           CommunityPlans.syncOwnedPlans(true);
           return;
         }
         var profileNickname = window.ArcProfile && window.ArcProfile.getNickname();
         if (!profileNickname) {
-          CommunityPlans.toast('请先在个人信息中填写昵称，再提交方案');
+          CommunityPlans.toast(bi('请先在个人信息中填写昵称，再提交方案', 'Enter a nickname in your profile before submitting'));
           if (window.ArcProfile) window.ArcProfile.open();
           return;
         }
@@ -3980,14 +4136,14 @@
       var isApplyPro = isSync && chkApplyPro ? chkApplyPro.checked : false;
 
       if (isSync && state.siteMeta && state.siteMeta.maintenance_mode) {
-        CommunityPlans.toast(state.siteMeta.maintenance_message || '当前维护中暂不接收社区投稿');
+        CommunityPlans.toast(state.siteMeta.maintenance_message || bi('当前维护中暂不接收社区投稿', 'Community submissions are paused for maintenance'));
         return;
       }
 
       // 申请国服顶尖方案池时的双截图强制阻断校验
       if (isApplyPro) {
         if (!CommunityPlans.proofState.rankingImg || !CommunityPlans.proofState.profileImg) {
-          CommunityPlans.toast('申请国服顶尖必须提交两张审核凭证截图（国服最强钻石大国标截图 + 个人主页截图）');
+          CommunityPlans.toast(bi('申请国服顶尖必须提交两张审核凭证截图（国服最强钻石大国标截图 + 个人主页截图）', 'Top Pro applications require two screenshots: your national top-10 diamond badge and your in-game profile'));
           var rankingCard = document.getElementById('cpProofCard_ranking');
           var profileCard = document.getElementById('cpProofCard_profile');
           if (!CommunityPlans.proofState.rankingImg && rankingCard) {
@@ -4005,13 +4161,13 @@
       if (isSync) {
         if (CommunityPlans.turnstileState.isSubmitting) return;
         if (tsRequired && !CommunityPlans.turnstileState.token) {
-          CommunityPlans.toast('请先点击完成人机验证框（勾选通过后再提交）');
+          CommunityPlans.toast(bi('请先点击完成人机验证框（勾选通过后再提交）', 'Complete the security check before submitting'));
           var tsBox = document.getElementById('cpTurnstileBox');
           if (tsBox) {
             tsBox.classList.add('is-error');
             try { tsBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
           }
-          CommunityPlans._setTurnstileStatus('提交前请先点击完成验证', 'err');
+          CommunityPlans._setTurnstileStatus('提交前请先点击完成验证', 'Complete verification before submitting', 'err');
           return;
         }
       }
@@ -4033,7 +4189,9 @@
       };
 
       // 不勾选上传社区时，零验证直接保存在本机浏览器
+      var editing = state.editingPlan;
       if (!isSync) {
+        var savedOk;
         if (editing) {
           // 编辑态兜底：只更新本地那条，绝不新增
           var fallback = state.savedPlans.find(function (x) { return x.id === editing.localId; });
@@ -4043,19 +4201,28 @@
             fallback.params = planItem.params;
             fallback.build_sig = planItem.build_sig;
           }
+          savedOk = Utils.setStorage(STORAGE_KEYS.PLANS, state.savedPlans);
+          if (!savedOk) {
+            CommunityPlans.toast(bi('浏览器本地存储失败，修改可能未持久保存', 'Browser storage failed. Your changes may not have been saved.'));
+            return;
+          }
           state.editingPlan = null;
           CommunityPlans.hideEditingBar();
-          Utils.setStorage(STORAGE_KEYS.PLANS, state.savedPlans);
           CommunityPlans.closeSaveModal();
           CommunityPlans.renderPlans();
-          CommunityPlans.toast('已更新本地方案「' + title + '」');
+          CommunityPlans.toast(bi('已更新本地方案「', 'Updated local setup “') + title + bi('」', '”'));
           return;
         }
         state.savedPlans.unshift(planItem);
-        Utils.setStorage(STORAGE_KEYS.PLANS, state.savedPlans);
+        savedOk = Utils.setStorage(STORAGE_KEYS.PLANS, state.savedPlans);
+        if (!savedOk) {
+          state.savedPlans.shift();
+          CommunityPlans.toast(bi('浏览器本地存储空间不足或已禁用，方案未能保存', 'Could not save this setup. Browser storage is full or disabled.'));
+          return;
+        }
         CommunityPlans.closeSaveModal();
         CommunityPlans.renderPlans();
-        CommunityPlans.toast('方案「' + title + '」已成功保存到本机');
+        CommunityPlans.toast(bi('方案「', 'Setup “') + title + bi('」已成功保存到本机', '” was saved locally'));
         return;
       }
 
@@ -4071,7 +4238,7 @@
         var rankBytes = Utils.getDataUrlDecodedBytes(CommunityPlans.proofState.rankingImg);
         var profBytes = Utils.getDataUrlDecodedBytes(CommunityPlans.proofState.profileImg);
         if (rankBytes > 2 * 1024 * 1024 || profBytes > 2 * 1024 * 1024 || (rankBytes + profBytes) > 3.1 * 1024 * 1024) {
-          CommunityPlans.toast('两张审核截图总体积过大（单张≤2MB，合计建议≤3MB），请换用压缩后的截图再试');
+          CommunityPlans.toast(bi('两张审核截图总体积过大（单张≤2MB，合计建议≤3MB），请换用压缩后的截图再试', 'The screenshots are too large. Compress them to 2 MB each or less, ideally 3 MB total.'));
           return;
         }
       }
@@ -4082,7 +4249,7 @@
         saveBtn.disabled = true;
         saveBtn.classList.remove('is-success');
         saveBtn.classList.add('is-loading');
-        saveBtn.innerHTML = Icons.spinner + '<span>提交验证中...</span>';
+        saveBtn.innerHTML = Icons.spinner + '<span>' + languageSpans('提交验证中...', 'Verifying and submitting...') + '</span>';
       }
 
       var fullParams = Object.assign({}, params, {
@@ -4093,7 +4260,6 @@
         empowers: params.emps
       });
 
-      var editing = state.editingPlan;
       var uploadingLocalId = state.uploadingLocalId;
       var payload = {
         action: editing ? 'edit' : 'submit',
@@ -4117,9 +4283,9 @@
         if (saveBtn) {
           saveBtn.disabled = false;
           saveBtn.classList.remove('is-loading', 'is-success');
-          saveBtn.innerHTML = Icons.save + ' 确认保存';
+          saveBtn.innerHTML = CommunityPlans._saveButtonContents();
         }
-        CommunityPlans.toast('提交内容与截图载荷过大，请压缩截图分辨率后重试');
+        CommunityPlans.toast(bi('提交内容与截图载荷过大，请压缩截图分辨率后重试', 'The submission is too large. Reduce the screenshot resolution and try again.'));
         return;
       }
 
@@ -4136,21 +4302,24 @@
       })
         .then(Utils.parseJsonSafe)
         .then(function (resObj) {
+          var isActiveModal = document.getElementById('cpSaveModal') === activeModal;
           if (!resObj.ok || !resObj.data || resObj.data.success === false) {
-            CommunityPlans.turnstileState.isSubmitting = false;
-            if (saveBtn) {
-              saveBtn.disabled = false;
-              saveBtn.classList.remove('is-loading', 'is-success');
-              saveBtn.innerHTML = Icons.save + ' 确认保存';
+            if (isActiveModal) {
+              CommunityPlans.turnstileState.isSubmitting = false;
+              if (saveBtn) {
+                saveBtn.disabled = false;
+                saveBtn.classList.remove('is-loading', 'is-success');
+                saveBtn.innerHTML = CommunityPlans._saveButtonContents();
+              }
             }
             var errMsg = (resObj.data && resObj.data.message) ? resObj.data.message : '';
             if (!errMsg) {
-              if (resObj.status === 413) errMsg = '提交数据过大 (HTTP 413)，请更换更小的截图后重试';
-              else if (resObj.status >= 500) errMsg = '社区服务暂时繁忙或维护中 (HTTP ' + resObj.status + ')，请稍后重试';
-              else errMsg = '提交未通过 (HTTP ' + resObj.status + ')';
+              if (resObj.status === 413) errMsg = bi('提交数据过大 (HTTP 413)，请更换更小的截图后重试', 'Submission too large (HTTP 413). Use smaller screenshots and try again.');
+              else if (resObj.status >= 500) errMsg = bi('社区服务暂时繁忙或维护中 (HTTP ', 'Community service is busy or under maintenance (HTTP ') + resObj.status + bi(')，请稍后重试', '). Try again later.');
+              else errMsg = bi('提交未通过 (HTTP ', 'Submission failed (HTTP ') + resObj.status + ')';
             }
             CommunityPlans.toast(errMsg);
-            if (tsRequired) {
+            if (isActiveModal && tsRequired) {
               CommunityPlans.resetTurnstileWidget();
             }
             return;
@@ -4179,7 +4348,6 @@
               upPlan.author = planItem.author;
               upPlan.is_anonymous = planItem.is_anonymous;
             }
-            state.uploadingLocalId = null;
           } else if (editing) {
             // 编辑模式：覆盖本地那条，不新增
             var existPlan = state.savedPlans.find(function (x) { return x.id === editing.localId; });
@@ -4199,8 +4367,10 @@
               existPlan.edit_count = (Number(existPlan.edit_count) || 0) + 1;
               existPlan.last_edited_at = Date.now();
             }
-            state.editingPlan = null;
-            CommunityPlans.hideEditingBar();
+            if (state.editingPlan === editing) {
+              state.editingPlan = null;
+              CommunityPlans.hideEditingBar();
+            }
           } else {
             state.savedPlans.unshift(planItem);
           }
@@ -4209,40 +4379,42 @@
           var editingWas = Boolean(editing);
           var uploadingWas = Boolean(uploadingLocalId);
           var finishSuccess = function () {
-            state._saveSuccessTimer = null;
-            CommunityPlans.turnstileState.isSubmitting = false;
             // 成功后再销毁弹窗与内存截图，绝不保留原图在本地
-            CommunityPlans.closeSaveModal();
+            if (document.getElementById('cpSaveModal') === activeModal) {
+              CommunityPlans.closeSaveModal();
+            }
             CommunityPlans.renderPlans();
             var msg = uploadingWas
-              ? ('方案「' + title + '」已上传到云端，等待审核')
+              ? (bi('方案「', 'Setup “') + title + bi('」已上传到云端，等待审核', '” was uploaded and is awaiting review'))
               : (editingWas
-              ? ('方案「' + title + '」已更新，重新进入审核队列')
+              ? (bi('方案「', 'Setup “') + title + bi('」已更新，重新进入审核队列', '” was updated and resubmitted for review'))
               : (isApplyPro
-                  ? '方案「' + title + '」已保存并提交国服自证审核！'
-                  : '方案「' + title + '」已保存并提交内容安全审核！'));
+                  ? bi('方案「', 'Setup “') + title + bi('」已保存并提交国服自证审核！', '” was saved and submitted for Top Pro review')
+                  : bi('方案「', 'Setup “') + title + bi('」已保存并提交内容安全审核！', '” was saved and submitted for review')));
             CommunityPlans.toast(msg);
             CommunityPlans.fetchRemotePlans(state.currentCarId);
           };
 
-          if (saveBtn && saveBtn.isConnected) {
+          if (isActiveModal && saveBtn && saveBtn.isConnected) {
             saveBtn.classList.remove('is-loading');
             saveBtn.classList.add('is-success');
-            saveBtn.innerHTML = '<span class="cp-save-ok-ico">' + Icons.check + '</span><span>提交成功</span>';
+            saveBtn.innerHTML = '<span class="cp-save-ok-ico">' + Icons.check + '</span><span>' + languageSpans('提交成功', 'Submitted') + '</span>';
             var stayMs = cpMotionOK() ? 700 : 120;
-            state._saveSuccessTimer = setTimeout(finishSuccess, stayMs);
+            setTimeout(finishSuccess, stayMs);
           } else {
             finishSuccess();
           }
         })
         .catch(function () {
-          CommunityPlans.turnstileState.isSubmitting = false;
-          if (saveBtn) {
-            saveBtn.disabled = false;
-            saveBtn.classList.remove('is-loading', 'is-success');
-            saveBtn.innerHTML = Icons.save + ' 确认保存';
+          if (document.getElementById('cpSaveModal') === activeModal) {
+            CommunityPlans.turnstileState.isSubmitting = false;
+            if (saveBtn) {
+              saveBtn.disabled = false;
+              saveBtn.classList.remove('is-loading', 'is-success');
+              saveBtn.innerHTML = CommunityPlans._saveButtonContents();
+            }
           }
-          CommunityPlans.toast('网络连接异常，暂未能提交至社区服务器；您可重试或关闭上传开关仅存本机');
+          CommunityPlans.toast(bi('网络连接异常，暂未能提交至社区服务器；您可重试或关闭上传开关仅存本机', 'Could not connect to the community server. Try again or turn off uploads to save locally.'));
         });
     },
 
@@ -4250,10 +4422,37 @@
        通知中心：审核结果 / 站长批注 / 云端下架，统一进收信箱
        ====================================================================== */
     NOTIF_META: {
-      approved: { cls: 'is-approved', tag: '审核通过', text: function (n) { return '《' + n.planTitle + '》已通过审核' + (n.extra || '') + '，已收录到社区方案库。'; } },
-      rejected: { cls: 'is-rejected', tag: '未通过', text: function (n) { return '《' + n.planTitle + '》未通过审核：' + (n.extra || '请查看详情'); } },
-      annotation: { cls: 'is-annotation', tag: '站长批注', text: function (n) { return '《' + n.planTitle + '》收到站长批注：' + (n.extra || ''); } },
-      removed: { cls: 'is-removed', tag: '云端移除', text: function (n) { return '《' + n.planTitle + '》已被管理员从云端移除。'; } }
+      approved: {
+        cls: 'is-approved', tag: { zh: '审核通过', en: 'Approved' },
+        text: function (n, title) {
+          var extra = n.extra || '';
+          if (extra === 'partner' || extra === '，并授予「友站分享」勋标') {
+            extra = bi('，并授予「友站分享」勋标', ' with a Partner badge');
+          } else if (extra === 'pro' || extra === '，并荣获「国服顶尖」勋标') {
+            extra = bi('，并荣获「国服顶尖」勋标', ' with a Top Pro badge');
+          }
+          return bi('《' + title + '》已通过审核' + extra + '，已收录到社区方案库。',
+            '“' + title + '” was approved' + extra + ' and added to the community library.');
+        }
+      },
+      rejected: {
+        cls: 'is-rejected', tag: { zh: '未通过', en: 'Rejected' },
+        text: function (n, title) {
+          return bi('《' + title + '》未通过审核：', '“' + title + '” was rejected: ') + (n.extra || bi('请查看详情', 'See details'));
+        }
+      },
+      annotation: {
+        cls: 'is-annotation', tag: { zh: '站长批注', en: 'Admin Note' },
+        text: function (n, title) {
+          return bi('《' + title + '》收到站长批注：', 'Admin note on “' + title + '”: ') + (n.extra || '');
+        }
+      },
+      removed: {
+        cls: 'is-removed', tag: { zh: '云端移除', en: 'Removed' },
+        text: function (n, title) {
+          return bi('《' + title + '》已被管理员从云端移除。', 'An admin removed “' + title + '” from the cloud.');
+        }
+      }
     },
 
     loadNotifications: function () {
@@ -4275,7 +4474,7 @@
       var n = {
         id: 'ntf_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7),
         type: type,
-        planTitle: planTitle || '未命名方案',
+        planTitle: planTitle || '',
         carName: carName || '',
         extra: extra || '',
         ts: Date.now(),
@@ -4300,16 +4499,18 @@
     },
 
     buildNotifListHtml: function (list) {
-      if (!list.length) return '<div class="cp-notif-empty">暂时没有通知</div>';
+      if (!list.length) return '<div class="cp-notif-empty">' + bi('暂时没有通知', 'No notifications yet') + '</div>';
       return '<div class="cp-notif-list">' + list.map(function (n) {
         var meta = CommunityPlans.NOTIF_META[n.type] || CommunityPlans.NOTIF_META.annotation;
-        var text = meta.text(n);
+        var title = n.planTitle || bi('未命名方案', 'Untitled Setup');
+        var text = meta.text(n, title);
+        var carName = getCarDisplayName(null, n.carName);
         return '<div class="cp-notif-item ' + meta.cls + '">'
           + '<div class="cp-notif-body">'
-          + '<div class="cp-notif-title"><span class="cp-notif-tag ' + meta.cls + '">' + meta.tag + '</span>'
-          + '<b>' + Utils.escapeHtml(n.planTitle) + '</b></div>'
+          + '<div class="cp-notif-title"><span class="cp-notif-tag ' + meta.cls + '">' + bi(meta.tag.zh, meta.tag.en) + '</span>'
+          + '<b>' + Utils.escapeHtml(title) + '</b></div>'
           + '<div class="cp-notif-text">' + Utils.escapeHtml(text) + '</div>'
-          + '<div class="cp-notif-time">' + (n.carName ? Utils.escapeHtml(n.carName) + ' · ' : '') + CommunityPlans.formatNotifTime(n.ts) + '</div>'
+          + '<div class="cp-notif-time">' + (carName ? Utils.escapeHtml(carName) + ' · ' : '') + CommunityPlans.formatNotifTime(n.ts) + '</div>'
           + '</div></div>';
       }).join('') + '</div>';
     },
@@ -4331,7 +4532,10 @@
         ? state.notifications.filter(function (n) { return !n.read; })
         : state.notifications;
       var unreadCount = state.notifications.filter(function (n) { return !n.read; }).length;
-      var title = onlyUnread === true ? ('您有 ' + list.length + ' 条新通知') : '通知收信箱';
+      function notificationTitle() {
+        if (onlyUnread !== true) return bi('通知收信箱', 'Inbox');
+        return bi('您有 ' + list.length + ' 条新通知', 'You have ' + list.length + (list.length === 1 ? ' new notification' : ' new notifications'));
+      }
       // 通知弹窗保持与公告默认级别一致的描边，不按内容染边（避免整窗泛金/泛绿）
       var levelCls = '';
 
@@ -4345,10 +4549,10 @@
         '<div class="card cp-modal-dialog cp-ann-dialog ' + levelCls + '">',
         '  <div class="cp-modal-head">',
         '    <div class="cp-ann-head-left">',
-        '      <span class="cp-ann-level-pill ' + levelCls + '">' + Icons.bell + '<span>通知</span></span>',
-        '      <h4 class="cp-modal-title">' + Utils.escapeHtml(title) + '</h4>',
+        '      <span class="cp-ann-level-pill ' + levelCls + '">' + Icons.bell + '<span>' + languageSpans('通知', 'Notification') + '</span></span>',
+        '      <h4 class="cp-modal-title">' + Utils.escapeHtml(notificationTitle()) + '</h4>',
         '    </div>',
-        '    <button type="button" class="nav-btn select-btn cp-modal-close" aria-label="关闭通知">' + Icons.close + '</button>',
+        '    <button type="button" class="nav-btn select-btn cp-modal-close"' + languageAttr('aria-label', '关闭通知', 'Close notifications') + '>' + Icons.close + '</button>',
         '  </div>',
         '  <div class="cp-modal-body">',
         CommunityPlans.buildNotifListHtml(list),
@@ -4356,13 +4560,18 @@
         '  <div class="cp-modal-footer cp-ann-footer">',
         '    <div class="cp-ann-footer-left"></div>',
         '    <div class="cp-ann-footer-actions">',
-        (unreadCount > 1 ? '<button type="button" class="nav-btn cp-btn cp-notif-mark-all">全部标为已读</button>' : ''),
-        '      <button type="button" class="nav-btn cp-btn cp-btn-save">' + Icons.check + ' 我知道了</button>',
+        (unreadCount > 1 ? '<button type="button" class="nav-btn cp-btn cp-notif-mark-all">' + languageSpans('全部标为已读', 'Mark All Read') + '</button>' : ''),
+        '      <button type="button" class="nav-btn cp-btn cp-btn-save">' + Icons.check + ' ' + languageSpans('我知道了', 'Got It') + '</button>',
         '    </div>',
         '  </div>',
         '</div>'
       ].join('');
 
+
+      modal.__cpRefreshLanguage = function () {
+        modal.querySelector('.cp-modal-title').textContent = notificationTitle();
+        modal.querySelector('.cp-modal-body').innerHTML = CommunityPlans.buildNotifListHtml(list);
+      };
       document.body.appendChild(modal);
       CommunityPlans._notifModalBackId = window.__pvModalBack ? window.__pvModalBack.register(function () { CommunityPlans.closeNotificationCenter(); }) : 0;
       var nDlg = modal.querySelector('.cp-modal-dialog');
@@ -4374,7 +4583,8 @@
       var nOk = modal.querySelector('.cp-btn-save');
       if (nOk) nOk.addEventListener('click', function () { CommunityPlans.closeNotificationCenter(); });
       CommunityPlans._notifEscKeyHandler = function (e) {
-        if (e.key === 'Escape' || e.keyCode === 27) {
+        if ((e.key === 'Escape' || e.keyCode === 27) && isTopOverlay('cpNotifModal')) {
+          e.stopImmediatePropagation();
           CommunityPlans.closeNotificationCenter();
         }
       };
@@ -4397,7 +4607,7 @@
       }
       var modal = document.getElementById('cpNotifModal');
       if (modal) modal.remove();
-      document.body.classList.remove('cp-modal-locked');
+      syncModalLock();
       if (CommunityPlans._notifEscKeyHandler) {
         document.removeEventListener('keydown', CommunityPlans._notifEscKeyHandler);
         CommunityPlans._notifEscKeyHandler = null;
@@ -4410,7 +4620,7 @@
       // 只有本地从没记录过远端状态时才视为基线（首次见到这条方案），不推通知。
       // 之前用的是全局 _notifBaselineDone，会把「页面首次同步前刚发生的驳回」一并吞掉。
       if (!before || !before.remote_status) return;
-      var title = (after && after.title) || (before && before.title) || '未命名方案';
+      var title = (after && after.title) || (before && before.title) || '';
       var carName = (after && after.car_name) || (before && before.car_name) || '';
 
       var oldStatus = before ? before.remote_status : null;
@@ -4418,10 +4628,10 @@
 
       if (newStatus && oldStatus !== newStatus) {
         if (newStatus === 'approved') {
-          var extra = info && info.is_partner ? '，并授予「友站分享」勋标' : (info && info.is_pro ? '，并荣获「国服顶尖」勋标' : '');
+          var extra = info && info.is_partner ? 'partner' : (info && info.is_pro ? 'pro' : '');
           CommunityPlans.pushNotification('approved', title, carName, extra);
         } else if (newStatus === 'rejected') {
-          CommunityPlans.pushNotification('rejected', title, carName, (info && (info.reject_reason || info.review_notes)) || '请查看详情');
+          CommunityPlans.pushNotification('rejected', title, carName, (info && (info.reject_reason || info.review_notes)) || '');
         } else if (newStatus === 'cleaned') {
           CommunityPlans.pushNotification('removed', title, carName, '');
         }
@@ -4667,9 +4877,9 @@
               lp.remote_status = info.status;
               anyChanged = true;
               if (info.status === 'rejected') {
-                lp.reject_reason = info.reject_reason || info.review_notes || '未能通过审核，请查看详情';
+                lp.reject_reason = info.reject_reason || info.review_notes || '';
                 lp.review_notes = info.review_notes || lp.reject_reason;
-                rejectedTitles.push(lp.title || '未命名方案');
+                rejectedTitles.push(lp.title || bi('未命名方案', 'Untitled Setup'));
               }
             } else if (info.status === 'rejected' && (info.reject_reason || info.review_notes)) {
               var nextReason = info.reject_reason || info.review_notes;
@@ -4693,7 +4903,7 @@
             Utils.setStorage(STORAGE_KEYS.PLANS, state.savedPlans);
             CommunityPlans.renderPlans({ preserveScroll: true });
             if (rejectedTitles.length > 0) {
-              CommunityPlans.toast('方案「' + rejectedTitles[0] + '」审核未通过，已显示驳回说明');
+              CommunityPlans.toast(bi('方案「', 'Setup “') + rejectedTitles[0] + bi('」审核未通过，已显示驳回说明', '” was rejected. Review feedback is available.'));
             } else if (anyNewlyApprovedForCurCar && state.currentCarId) {
               CommunityPlans.fetchRemotePlans(state.currentCarId, { page: 1, append: false, preserveScroll: true });
             }
@@ -4712,11 +4922,11 @@
     checkPlanStatus: function (localId, remoteId, e) {
       if (e) e.stopPropagation();
       if (!remoteId) {
-        CommunityPlans.toast('该方案尚未同步至云端');
+        CommunityPlans.toast(bi('该方案尚未同步至云端', 'This setup has not been uploaded yet'));
         return;
       }
 
-      CommunityPlans.toast('正在查询方案审核状态...');
+      CommunityPlans.toast(bi('正在查询方案审核状态...', 'Checking review status...'));
       var checkHeaders = Utils.getApiHeaders(false);
       var checkToken = checkHeaders['X-User-Identity'] || '';
       var checkIdentityEpoch = state._identityEpoch || 0;
@@ -4736,7 +4946,7 @@
               Utils.setStorage(STORAGE_KEYS.PLANS, state.savedPlans);
               CommunityPlans.renderPlans({ preserveScroll: true });
             }
-            CommunityPlans.toast('该方案在云端已不存在或已被清理，已更新本地状态');
+            CommunityPlans.toast(bi('该方案在云端已不存在或已被清理，已更新本地状态', 'This setup is no longer in the cloud. The local status was updated.'));
             return;
           }
           if (!resObj.ok || !resObj.data || !resObj.data.success || !resObj.data.data) {
@@ -4768,15 +4978,15 @@
           }
 
           if (d.status === 'approved') {
-            CommunityPlans.toast('恭喜！方案已通过审核' + (d.is_partner ? '，并授予「友站分享」专属勋标！' : (d.is_pro ? '，并荣获「国服顶尖」勋标！' : '，已全网上线！')));
+            CommunityPlans.toast(bi('恭喜！方案已通过审核', 'Your setup was approved') + (d.is_partner ? bi('，并授予「友站分享」专属勋标！', ' with a Partner badge!') : (d.is_pro ? bi('，并荣获「国服顶尖」勋标！', ' with a Top Pro badge!') : bi('，已全网上线！', ' and published!'))));
           } else if (d.status === 'rejected') {
             CommunityPlans.showRejectModal(localId);
           } else {
-            CommunityPlans.toast('方案正在排队审核中，请耐心等待官方审核员审阅。');
+            CommunityPlans.toast(bi('方案正在排队审核中，请耐心等待官方审核员审阅。', 'Your setup is awaiting review.'));
           }
         })
         .catch(function (err) {
-          CommunityPlans.toast('查询审核状态失败：' + err.message);
+          CommunityPlans.toast(bi('查询审核状态失败：', 'Could not check review status: ') + err.message);
         });
     },
 
@@ -4788,7 +4998,8 @@
 
       CommunityPlans.closeRejectModal();
 
-      var reason = plan.reject_reason || plan.review_notes || '未能通过审核，请检查截图或内容合规性后重新尝试。';
+      var reason = plan.reject_reason || plan.review_notes;
+      var titleHtml = plan.title ? Utils.escapeHtml(plan.title) : languageSpans('未命名方案', 'Untitled Setup');
 
       var modal = document.createElement('div');
       modal.id = 'cpRejectModal';
@@ -4802,7 +5013,8 @@
 
       document.body.classList.add('cp-modal-locked');
       CommunityPlans._rejectEscKeyHandler = function (ev) {
-        if (ev.key === 'Escape' || ev.keyCode === 27) {
+        if ((ev.key === 'Escape' || ev.keyCode === 27) && isTopOverlay('cpRejectModal')) {
+          ev.stopImmediatePropagation();
           CommunityPlans.closeRejectModal();
         }
       };
@@ -4811,8 +5023,8 @@
       modal.innerHTML = [
         '<div class="card cp-modal-dialog">',
         '  <div class="cp-modal-head">',
-        '    <h4 class="cp-modal-title">方案审核反馈说明</h4>',
-        '    <button type="button" class="nav-btn select-btn cp-modal-close" aria-label="关闭弹窗">',
+        '    <h4 class="cp-modal-title">' + languageSpans('方案审核反馈说明', 'Setup Review Feedback') + '</h4>',
+        '    <button type="button" class="nav-btn select-btn cp-modal-close"' + languageAttr('aria-label', '关闭弹窗', 'Close dialog') + '>',
         '      ' + Icons.close,
         '    </button>',
         '  </div>',
@@ -4821,17 +5033,17 @@
         '      <div class="cp-reject-status-card">',
         '        <div class="cp-reject-status-label">',
         '          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
-        '          <span>审核判定：未通过</span>',
+        '          <span>' + languageSpans('审核判定：未通过', 'Verdict: Rejected') + '</span>',
         '        </div>',
-        '        <span style="font-size:12px;color:var(--ink-2);">方案名称：' + Utils.escapeHtml(plan.title) + '</span>',
+        '        <span style="font-size:12px;color:var(--ink-2);">' + languageSpans('方案名称：', 'Setup: ') + titleHtml + '</span>',
         '      </div>',
-        '      <div style="font-weight:700;font-size:13px;color:var(--ink);margin-top:4px;">官方审核组反馈说明：</div>',
-        '      <div class="cp-reject-reason-body">' + Utils.escapeHtml(reason) + '</div>',
-        '      <div class="cp-reject-tip">提示：该方案已安全保存在您的本地浏览器中，不受任何影响。您可以根据上述说明修改配装或重新截取符合标准的大国标截图后再次上传。</div>',
+        '      <div style="font-weight:700;font-size:13px;color:var(--ink);margin-top:4px;">' + languageSpans('官方审核组反馈说明：', 'Review Feedback:') + '</div>',
+        '      <div class="cp-reject-reason-body">' + (reason ? Utils.escapeHtml(reason) : languageSpans('未能通过审核，请检查截图或内容合规性后重新尝试。', 'The setup was rejected. Review your screenshots and submission before trying again.')) + '</div>',
+        '      <div class="cp-reject-tip">' + languageSpans('提示：该方案已安全保存在您的本地浏览器中，不受任何影响。您可以根据上述说明修改配装或重新截取符合标准的大国标截图后再次上传。', 'Your setup is still saved in this browser. Use the feedback to update it or take new qualifying screenshots before uploading again.') + '</div>',
         '    </div>',
         '  </div>',
         '  <div class="cp-modal-footer">',
-        '    <button type="button" class="nav-btn cp-btn cp-btn-save">' + Icons.check + ' 我知道了</button>',
+        '    <button type="button" class="nav-btn cp-btn cp-btn-save">' + Icons.check + ' ' + languageSpans('我知道了', 'Got It') + '</button>',
         '  </div>',
         '</div>'
       ].join('');
@@ -4857,7 +5069,7 @@
       }
       var modal = document.getElementById('cpRejectModal');
       if (modal) modal.remove();
-      document.body.classList.remove('cp-modal-locked');
+      syncModalLock();
       if (CommunityPlans._rejectEscKeyHandler) {
         document.removeEventListener('keydown', CommunityPlans._rejectEscKeyHandler);
         CommunityPlans._rejectEscKeyHandler = null;
@@ -4871,7 +5083,8 @@
         return {
           enabled: Boolean(s),
           level: 'info',
-          title: '全站重要公告',
+          title: bi('全站重要公告', 'Site Announcement'),
+          titleIsDefault: true,
           text: s,
           display_mode: 'popup_and_bar',
           trigger_rule: 'every_n_visits',
@@ -4906,10 +5119,12 @@
         cleanUrl = '';
       }
       var text = String(raw.text || '').trim();
+      var title = String(raw.title || '').trim();
       return {
         enabled: raw.enabled !== false && Boolean(text),
         level: ['info', 'warning', 'success'].indexOf(raw.level) >= 0 ? raw.level : 'info',
-        title: String(raw.title || '全站重要公告').trim() || '全站重要公告',
+        title: title || bi('全站重要公告', 'Site Announcement'),
+        titleIsDefault: !title,
         text: text,
         display_mode: ['popup_and_bar', 'popup_only', 'bar_only'].indexOf(raw.display_mode) >= 0 ? raw.display_mode : 'popup_and_bar',
         trigger_rule: ['every_n_visits', 'once_per_version', 'cooldown_hours', 'every_visit'].indexOf(raw.trigger_rule) >= 0 ? raw.trigger_rule : 'every_n_visits',
@@ -5020,7 +5235,7 @@
       if (shouldShow) {
         stored.lastShownAt = Date.now();
         Utils.setStorage(STORAGE_KEYS.ANNOUNCEMENT_STATE, stored);
-        CommunityPlans.openAnnouncementModal(ann, { fromAuto: true, visits: visits });
+        CommunityPlans.openAnnouncementModal(state.siteMeta.announcement, { fromAuto: true, visits: visits });
       } else {
         Utils.setStorage(STORAGE_KEYS.ANNOUNCEMENT_STATE, stored);
       }
@@ -5034,7 +5249,7 @@
 
       var stored = Utils.getStorage(STORAGE_KEYS.ANNOUNCEMENT_STATE, {}) || {};
       var isDismissed = ann.allow_dismiss && Number(stored.dismissedVersion) === ann.version;
-      var badgeLabel = ann.level === 'warning' ? '重要提醒' : (ann.level === 'success' ? '更新公告' : '全站公告');
+      var badgeLabel = ann.level === 'warning' ? languageSpans('重要提醒', 'Important Notice') : (ann.level === 'success' ? languageSpans('更新公告', 'Update Notes') : languageSpans('全站公告', 'Announcement'));
       var levelCls = ann.level === 'warning' ? 'is-warn' : (ann.level === 'success' ? 'is-success' : 'is-info');
 
       var modal = document.createElement('div');
@@ -5052,7 +5267,8 @@
 
       document.body.classList.add('cp-modal-locked');
       CommunityPlans._annEscKeyHandler = function (e) {
-        if (e.key === 'Escape' || e.keyCode === 27) {
+        if ((e.key === 'Escape' || e.keyCode === 27) && isTopOverlay('cpAnnouncementModal')) {
+          e.stopImmediatePropagation();
           CommunityPlans.closeAnnouncementModal();
         }
       };
@@ -5065,17 +5281,17 @@
         : '';
 
       var dismissHtml = ann.allow_dismiss
-        ? '<label class="cp-ann-dismiss-label"><input type="checkbox" id="cpAnnDismissCheck"' + (isDismissed ? ' checked' : '') + '><span>本次公告不再自动弹出</span></label>'
-        : '<span class="cp-ann-force-hint">重要通知 · 关闭后到达周期仍将提醒</span>';
+        ? '<label class="cp-ann-dismiss-label"><input type="checkbox" id="cpAnnDismissCheck"' + (isDismissed ? ' checked' : '') + '><span>' + languageSpans('本次公告不再自动弹出', 'Do not show this announcement automatically again') + '</span></label>'
+        : '<span class="cp-ann-force-hint">' + languageSpans('重要通知 · 关闭后到达周期仍将提醒', 'Important notices may appear again at the next reminder') + '</span>';
 
       modal.innerHTML = [
         '<div class="card cp-modal-dialog cp-ann-dialog ' + levelCls + '" data-ann-version="' + Utils.escapeHtml(String(ann.version)) + '" data-allow-dismiss="' + (ann.allow_dismiss ? '1' : '0') + '">',
         '  <div class="cp-modal-head">',
         '    <div class="cp-ann-head-left">',
         '      <span class="cp-ann-level-pill ' + levelCls + '">' + Icons.megaphone + '<span>' + badgeLabel + '</span></span>',
-        '      <h4 class="cp-modal-title">' + Utils.escapeHtml(ann.title) + '</h4>',
+        '      <h4 class="cp-modal-title">' + (ann.titleIsDefault ? languageSpans('全站重要公告', 'Site Announcement') : Utils.escapeHtml(ann.title)) + '</h4>',
         '    </div>',
-        '    <button type="button" class="nav-btn select-btn cp-modal-close" aria-label="关闭公告">',
+        '    <button type="button" class="nav-btn select-btn cp-modal-close"' + languageAttr('aria-label', '关闭公告', 'Close announcement') + '>',
         '      ' + Icons.close,
         '    </button>',
         '  </div>',
@@ -5086,7 +5302,7 @@
         '    <div class="cp-ann-footer-left">' + dismissHtml + '</div>',
         '    <div class="cp-ann-footer-actions">',
         '      ' + ctaHtml,
-        '      <button type="button" class="nav-btn cp-btn cp-btn-save">' + Icons.check + ' 我知道了</button>',
+        '      <button type="button" class="nav-btn cp-btn cp-btn-save">' + Icons.check + ' ' + languageSpans('我知道了', 'Got It') + '</button>',
         '    </div>',
         '  </div>',
         '</div>'
@@ -5125,7 +5341,7 @@
         }
         modal.remove();
       }
-      document.body.classList.remove('cp-modal-locked');
+      syncModalLock();
       if (CommunityPlans._annEscKeyHandler) {
         document.removeEventListener('keydown', CommunityPlans._annEscKeyHandler);
         CommunityPlans._annEscKeyHandler = null;
@@ -5139,14 +5355,14 @@
                         state.remotePlans.find(function (p) { return p.id === planId; });
       var plan = localFound || remoteFound;
       if (!plan || !plan.params) {
-        CommunityPlans.toast('找不到该方案数据');
+        CommunityPlans.toast(bi('找不到该方案数据', 'Setup data could not be found'));
         return;
       }
       var curCalcMode = (typeof window.getCalcMode === 'function')
         ? window.getCalcMode()
         : (document.body.getAttribute('data-calc-mode') || 'solo');
       if (!isPlanCompatibleWithMode(plan.params, curCalcMode)) {
-        CommunityPlans.toast('该方案含团魂或增益装置，请先在顶部切换至「团魂获能」模式', 'warn');
+        CommunityPlans.toast(bi('该方案含团魂或增益装置，请先在顶部切换至「团魂获能」模式', 'This setup requires Team Soul mode. Switch modes above first.'), 'warn');
         return;
       }
 
@@ -5163,7 +5379,7 @@
       var appliedCapture = ParamsIO.capture();
       state.appliedSource = {
         id: plan.id,
-        title: plan.title || '他人方案',
+        title: plan.title,
         isOther: !isOwnLocal && !isOwnRemote,
         sourceBuildSig: Utils.computeLocalBuildSig(plan.car_id || state.currentCarId, plan.params),
         appliedDomSig: Utils.computeLocalBuildSig(state.currentCarId, appliedCapture)
@@ -5176,13 +5392,13 @@
         cardChips.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
-      CommunityPlans.toast('已成功套用方案「' + plan.title + '」');
+      CommunityPlans.toast(bi('已成功套用方案「', 'Applied setup “') + (plan.title || bi('未命名方案', 'Untitled Setup')) + bi('」', '”'));
     },
 
     // 撤销还原
     undoApply: function () {
       if (!state.lastSnapshot) {
-        CommunityPlans.toast('暂无可撤销的快照');
+        CommunityPlans.toast(bi('暂无可撤销的快照', 'No previous setup to restore'));
         return;
       }
 
@@ -5206,7 +5422,7 @@
 
       CommunityPlans.renderPlans({ preserveScroll: true });
       Draft.scheduleSave();
-      CommunityPlans.toast('已还原之前的配装状态');
+      CommunityPlans.toast(bi('已还原之前的配装状态', 'Previous setup restored'));
     },
 
     // 删除本地方案
@@ -5215,11 +5431,11 @@
       if (idx === -1) return;
 
       var target = state.savedPlans[idx];
-      var name = target.title;
+      var name = target.title || bi('未命名方案', 'Untitled Setup');
       var hasRemote = Boolean(target.remote_id && target.remote_status !== 'cleaned');
       var confirmText = hasRemote
-        ? ('方案「' + name + '」已上传到社区。\n\n删除会同时从云端移除，且无法恢复。确定继续吗？')
-        : ('确定要删除本地保存的方案「' + name + '」吗？');
+        ? (bi('方案「', 'Setup “') + name + bi('」已上传到社区。\n\n删除会同时从云端移除，且无法恢复。确定继续吗？', '” has been shared with the community. Deleting it also removes the cloud copy permanently. Continue?'))
+        : (bi('确定要删除本地保存的方案「', 'Delete the locally saved setup “') + name + bi('」吗？', '”?'));
       if (!confirm(confirmText)) return;
 
       var removeLocal = function () {
@@ -5234,11 +5450,11 @@
 
       if (!hasRemote) {
         removeLocal();
-        CommunityPlans.toast('已删除方案「' + name + '」');
+        CommunityPlans.toast(bi('已删除方案「', 'Deleted setup “') + name + bi('」', '”'));
         return;
       }
 
-      CommunityPlans.toast('正在从云端删除...');
+      CommunityPlans.toast(bi('正在从云端删除...', 'Deleting from the cloud...'));
       state._ownedMutationEpoch = (state._ownedMutationEpoch || 0) + 1;
       fetch('/api/plans', {
         method: 'POST',
@@ -5249,24 +5465,25 @@
         .then(function (resObj) {
           var body = resObj.data || {};
           if (!resObj.ok || !body.success) {
-            CommunityPlans.toast('云端删除失败：' + (body.message || ('HTTP ' + resObj.status)));
+            CommunityPlans.toast(bi('云端删除失败：', 'Could not delete from the cloud: ') + (body.message || ('HTTP ' + resObj.status)));
             return;
           }
           state._ownedMutationEpoch = (state._ownedMutationEpoch || 0) + 1;
           removeLocal();
-          CommunityPlans.toast('已从云端与本机删除「' + name + '」');
+          CommunityPlans.toast(bi('已从云端与本机删除「', 'Deleted from the cloud and this device: “') + name + bi('」', '”'));
         })
         .catch(function (err) {
-          CommunityPlans.toast('删除失败：' + err.message);
+          CommunityPlans.toast(bi('删除失败：', 'Could not delete setup: ') + err.message);
         });
     },
 
     // 把纯本地方案补传到云端：切车 → 载参数 → 打开保存弹窗并自动勾选同步
     uploadLocalPlan: function (localId) {
+      state.uploadingLocalId = null;
       var plan = state.savedPlans.find(function (p) { return p.id === localId; });
       if (!plan) return;
       if (plan.remote_id && plan.remote_status !== 'cleaned') {
-        CommunityPlans.toast('该方案已经在云端了');
+        CommunityPlans.toast(bi('该方案已经在云端了', 'This setup is already in the cloud'));
         return;
       }
 
@@ -5274,12 +5491,13 @@
         try {
           ParamsIO.apply(plan.params);
         } catch (e) {
-          CommunityPlans.toast('载入方案参数失败：' + e.message);
+          CommunityPlans.toast(bi('载入方案参数失败：', 'Could not load setup settings: ') + e.message);
           return;
         }
-        state.uploadingLocalId = plan.id;
-        CommunityPlans.openSaveModal();
+        CommunityPlans.openSaveModal(plan.id);
+        var activeModal = document.getElementById('cpSaveModal');
         setTimeout(function () {
+          if (!activeModal || document.getElementById('cpSaveModal') !== activeModal) return;
           var t = document.getElementById('cpInputTitle');
           if (t) { t.value = plan.title || ''; CommunityPlans.onTitleInput(t); }
           var n = document.getElementById('cpInputNotes');
@@ -5289,8 +5507,6 @@
             chk.checked = true;
             try { chk.dispatchEvent(new Event('change', { bubbles: true })); } catch (_) {}
           }
-          var btn = document.getElementById('cpBtnConfirmSave');
-          if (btn) btn.innerHTML = Icons.upload + ' 完成验证并上传';
         }, 80);
       };
 
@@ -5299,7 +5515,7 @@
           window.pickCar(plan.car_id);
           setTimeout(open, 420);
         } else {
-          CommunityPlans.toast('请先切换到「' + (plan.car_name || '该车') + '」再上传');
+          CommunityPlans.toast(bi('请先切换到「', 'Switch to “') + getPlanCarDisplayName(plan) + bi('」再上传', '” before uploading'));
         }
         return;
       }
@@ -5311,17 +5527,17 @@
       var plan = state.savedPlans.find(function (p) { return p.id === localId; });
       if (!plan) return;
       if (!plan.remote_id) {
-        CommunityPlans.toast('该方案只在本地，直接修改后重新保存即可');
+        CommunityPlans.toast(bi('该方案只在本地，直接修改后重新保存即可', 'This setup is saved locally. Make changes and save it again.'));
         return;
       }
       if (state.currentCarId && String(state.currentCarId) !== String(plan.car_id)) {
-        CommunityPlans.toast('请先切换到「' + (plan.car_name || '该车') + '」再编辑这条方案');
+        CommunityPlans.toast(bi('请先切换到「', 'Switch to “') + getPlanCarDisplayName(plan) + bi('」再编辑这条方案', '” before editing this setup'));
         return;
       }
       try {
         ParamsIO.apply(plan.params);
       } catch (e) {
-        CommunityPlans.toast('载入方案参数失败：' + e.message);
+        CommunityPlans.toast(bi('载入方案参数失败：', 'Could not load setup settings: ') + e.message);
         return;
       }
       state.editingPlan = {
@@ -5338,7 +5554,7 @@
         var anchor = document.getElementById('cardCoreParams') || document.querySelector('.ds-c .card');
         if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (_) {}
-      CommunityPlans.toast('已载入「' + plan.title + '」的参数，改完点顶部「保存修改」');
+      CommunityPlans.toast(bi('已载入「', 'Loaded “') + (plan.title || bi('未命名方案', 'Untitled Setup')) + bi('」的参数，改完点顶部「保存修改」', '”. Select Save Changes after editing.'));
     },
 
     showEditingBar: function (title) {
@@ -5356,10 +5572,10 @@
         + 'background:color-mix(in oklab, var(--acc, #f2a900) 22%, rgba(20,20,24,.9));color:#f5f5f7;';
       bar.innerHTML = [
         '<span class="cp-eb-ico">' + Icons.edit + '</span>',
-        '<span class="cp-eb-text"><b>正在编辑</b><span>' + Utils.escapeHtml(String(title || '该方案')) + '</span></span>',
+        '<span class="cp-eb-text"><b>' + languageSpans('正在编辑', 'Editing') + '</b><span>' + Utils.escapeHtml(String(title || bi('该方案', 'this setup'))) + '</span></span>',
         '<span class="cp-eb-actions">',
-        '  <button type="button" class="cp-eb-cancel" style="' + ghostStyle + '">取消</button>',
-        '  <button type="button" class="cp-eb-save" style="' + primaryStyle + '">保存修改</button>',
+        '  <button type="button" class="cp-eb-cancel" style="' + ghostStyle + '">' + languageSpans('取消', 'Cancel') + '</button>',
+        '  <button type="button" class="cp-eb-save" style="' + primaryStyle + '">' + languageSpans('保存修改', 'Save Changes') + '</button>',
         '</span>'
       ].join('');
       document.body.appendChild(bar);
@@ -5387,13 +5603,13 @@
       if (String(state.editingPlan.carId) === String(carId)) return;
       state.editingPlan = null;
       CommunityPlans.hideEditingBar();
-      CommunityPlans.toast('已切换车辆，退出编辑');
+      CommunityPlans.toast(bi('已切换车辆，退出编辑', 'Editing ended after switching cars'));
     },
 
     cancelEditPlan: function () {
       state.editingPlan = null;
       CommunityPlans.hideEditingBar();
-      CommunityPlans.toast('已退出编辑');
+      CommunityPlans.toast(bi('已退出编辑', 'Editing canceled'));
     },
 
     // 点赞 / 再次点击取消点赞 (绑定设备指纹持久化记忆 + 禁止作者自赞)
@@ -5406,17 +5622,17 @@
 
       var isOwnLocalWithRemote = Boolean(localPlan && localPlan.remote_id && state.ownedRemoteIds && state.ownedRemoteIds[localPlan.remote_id]);
       if (plan.viewer_is_author || isOwnLocalWithRemote) {
-        CommunityPlans.toast('不能给自己的方案点赞');
+        CommunityPlans.toast(bi('不能给自己的方案点赞', 'You cannot like your own setup'));
         return;
       }
 
       if (localPlan && !localPlan.remote_id) {
-        CommunityPlans.toast('本地方案仅您自己可见，上传社区后可接收点赞');
+        CommunityPlans.toast(bi('本地方案仅您自己可见，上传社区后可接收点赞', 'Local setups are private. Upload to the community to receive likes.'));
         return;
       }
 
       if (state.siteMeta && state.siteMeta.allow_voting === false) {
-        CommunityPlans.toast('当前站点暂未开放点赞功能');
+        CommunityPlans.toast(bi('当前站点暂未开放点赞功能', 'Likes are currently disabled'));
         return;
       }
 
@@ -5464,7 +5680,7 @@
               state.votedMap[targetRemoteId] = 1;
               Utils.setStorage(STORAGE_KEYS.VOTES, state.votedMap);
               CommunityPlans.renderPlans({ preserveScroll: true });
-              CommunityPlans.toast((resObj.data && resObj.data.message) || '您已赞过该方案');
+              CommunityPlans.toast((resObj.data && resObj.data.message) || bi('您已赞过该方案', 'You already liked this setup'));
               return;
             }
             // 后端拒绝（例如自赞 403、限流 429 或未找到对应指纹点赞记录）：精确回滚
@@ -5485,7 +5701,7 @@
               burst: false
             };
             CommunityPlans.renderPlans({ preserveScroll: true });
-            CommunityPlans.toast((resObj.data && resObj.data.message) || '操作失败，请稍后重试');
+            CommunityPlans.toast((resObj.data && resObj.data.message) || bi('操作失败，请稍后重试', 'The action failed. Try again later.'));
             return;
           }
           var d = resObj.data && resObj.data.data ? resObj.data.data : {};
@@ -5516,7 +5732,7 @@
             };
             CommunityPlans.renderPlans({ preserveScroll: true });
           }
-          CommunityPlans.toast(plan.isVoted ? '点赞成功 +1' : '已取消点赞');
+          CommunityPlans.toast(plan.isVoted ? bi('点赞成功 +1', 'Liked +1') : bi('已取消点赞', 'Like removed'));
         })
         .catch(function () {
           plan.isVoted = prevVoted;
@@ -5536,7 +5752,7 @@
             burst: false
           };
           CommunityPlans.renderPlans({ preserveScroll: true });
-          CommunityPlans.toast('网络波动，操作已回滚，请重试');
+          CommunityPlans.toast(bi('网络波动，操作已回滚，请重试', 'Connection lost. The change was undone. Try again.'));
         })
         .finally(function () {
           if (state.votingMap) delete state.votingMap[planId];

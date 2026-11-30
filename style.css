@@ -314,6 +314,7 @@ body[data-theme-mode="light"] .theme-ico .ico:nth-child(1) { display: inline-blo
   .ds-c .cp-split-chain { display: none; }
 }
 .ds-c .cp-group-chain .section-divider > span::before { content: "CHAIN · 连发"; color: var(--ink-3); }
+body.en-mode.ds-c .cp-group-chain .section-divider > span::before { content: "CHAIN · OPENING"; }
 .ds-c .chain-lead { margin: -2px 0 14px; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
 .ds-c .chain-steps { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr); align-items: stretch; margin-bottom: 14px; }
 .ds-c .chain-step { --cs: var(--ink-3); position: relative; min-width: 0; padding: 12px 14px 13px; border-radius: var(--r-md); background: var(--fill);
@@ -501,9 +502,10 @@ input, select, textarea, button { touch-action: manipulation; }
 }
 
 .ds-c.light-mode .empower-seg-thumb {
-  background: var(--raise);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1.5px var(--acc),
-              0 4px 12px -6px rgba(24, 32, 56, .22);
+  background-color: color-mix(in oklab, var(--acc) 5%, rgba(255, 255, 255, .14));
+  background-image: var(--raise-glint);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), inset 0 0 0 1.5px var(--acc),
+              0 4px 12px -6px rgba(24, 32, 56, .16);
 }
 
 .ds-c .empower-seg-thumb.no-anim {
@@ -655,6 +657,20 @@ input, select, textarea, button { touch-action: manipulation; }
   border-color: var(--fail);
 }
 
+.ds-c.light-mode .empower-slot .slot-badge,
+.ds-c.light-mode .empower-clear-btn {
+  background-color: var(--raise);
+  background-image: var(--raise-glint);
+  border-color: rgba(17, 24, 39, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .84);
+}
+.ds-c.light-mode .empower-clear-btn:hover {
+  background-color: var(--fail-soft);
+  background-image: none;
+  color: var(--fail);
+  border-color: var(--fail);
+}
+
 /* PC 宽屏限高滚动与抗瘸腿：赋能面板限制最大高度，内部独立丝滑滚动，彻底杜绝把卡片顶得太长导致左侧瘸腿留白！ */
 @media (min-width: 850px) {
   .ds-c .empower-tab-pane {
@@ -782,6 +798,7 @@ input, select, textarea, button { touch-action: manipulation; }
 }
 .ds-c.light-mode .empower-grid .empower-item.active {
   background-color: var(--raise);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .86), 0 4px 14px -6px rgba(24, 32, 56, .16);
 }
 
 /* 单选互斥变灰与同系冲突变灰：平滑半透明淡出，彻底变灰禁点 */
@@ -848,6 +865,7 @@ input, select, textarea, button { touch-action: manipulation; }
   background: color-mix(in oklab, #fbc02d 16%, transparent);
   border: 1px solid color-mix(in oklab, #fbc02d 38%, transparent);
 }
+.ds-c.light-mode .badge-yellow { color: #b45309; }
 .ds-c .badge-red {
   color: #ff5252;
   background: color-mix(in oklab, #ff5252 16%, transparent);
@@ -1045,6 +1063,12 @@ input, select, textarea, button { touch-action: manipulation; }
 .ds-c { --glass-tint: rgba(255,255,255,.55); --glass-rim: rgba(255,255,255,.95); --glass-edge: rgba(0,0,0,.08);
   --glass-shadow: 0 12px 32px rgba(20,20,40,.16), 0 2px 6px rgba(20,20,40,.08);
   --dock-ink: #111114; --dock-2: rgba(255,255,255,.72); --dock-2-rim: rgba(0,0,0,.06); --dock-hover: rgba(255,255,255,.4); --dock-sep: rgba(0,0,0,.1); }
+.ds-c.light-mode {
+  --glass-tint: rgba(255, 255, 255, .42);
+  --dock-2: rgba(255, 255, 255, .48);
+  --dock-2-rim: rgba(255, 255, 255, .72);
+  --dock-hover: rgba(255, 255, 255, .30);
+}
 .ds-c:not(.light-mode) { --glass-tint: rgba(40,40,46,.5); --glass-rim: rgba(255,255,255,.22); --glass-edge: rgba(255,255,255,.1);
   --glass-shadow: 0 14px 40px rgba(0,0,0,.6), 0 2px 8px rgba(0,0,0,.4);
   --dock-ink: #f5f5f7; --dock-2: rgba(255,255,255,.13); --dock-2-rim: rgba(255,255,255,.08); --dock-hover: rgba(255,255,255,.06); --dock-sep: rgba(255,255,255,.14); }
@@ -1067,7 +1091,10 @@ body.ds-c.ds-lg-refract .ds-dock::before { content: ""; position: absolute; inse
 body.ds-c.ds-results-visible .ds-dock { transform: translate(-50%, 150%); opacity: 0; pointer-events: none; }
 body.ds-c.performance-mode .ds-dock, body.ds-c.performance-mode .ds-dock::before { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 body.ds-c.performance-mode .ds-dock { background: var(--cell); }
-@media (prefers-reduced-transparency: reduce) { .ds-c .ds-dock { background: var(--cell); } body.ds-c .ds-dock::before { backdrop-filter: none; } }
+@media (prefers-reduced-transparency: reduce) {
+  .ds-c .ds-dock, body.ds-c .ds-dock { background: var(--cell); }
+  body.ds-c.ds-lg-refract .ds-dock::before { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
 .ds-c .ds-dock-item { position: relative; z-index: 2; gap: 8px; height: 42px; padding: 0 16px 0 12px; border-radius: 999px; background: transparent; color: var(--dock-ink); transition: background .15s; }
 /* 选中态只跟随「最后点的那一项」（view.js 切 .is-active）；悬停只在有鼠标的设备生效，避免触屏点完后 :hover 粘住 */
 .ds-c .ds-dock-item.is-active { background: var(--dock-2); box-shadow: inset 0 0 0 1px var(--dock-2-rim); }
@@ -1136,7 +1163,10 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
   --surface-shadow: inset 0 1px 0 var(--surface-rim), inset 1px 0 0 rgba(255, 255, 255, .56),
                     inset 0 -1px 0 rgba(255, 255, 255, .36), inset 0 0 0 1px var(--surface-edge),
                     0 0 0 1px rgba(17, 24, 39, .055), var(--surface-drop);
-  --raise: rgba(255, 255, 255, .72);
+  --raise: rgba(255, 255, 255, .12);
+  --raise-glint: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 65%);
+  --raise-shadow: inset 0 1px 0 rgba(255, 255, 255, .68), inset 0 0 0 1px rgba(17, 24, 39, .06), 0 2px 8px -3px rgba(24, 32, 56, .10);
+  --chip-glass: rgba(255, 255, 255, .14);
   --fill: rgba(17, 24, 39, .058);
   --fill-hover: rgba(17, 24, 39, .095);
   --fill-2: rgba(17, 24, 39, .145);
@@ -1160,7 +1190,7 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
   .ds-c.light-mode { --surface: color-mix(in oklab, var(--acc) 3%, rgba(255, 255, 255, .44)); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .ds-c.light-mode { --surface: rgba(255, 255, 255, .94); --raise: #ffffff; }
+  .ds-c.light-mode { --surface: rgba(255, 255, 255, .94); --raise: #ffffff; --chip-glass: #ffffff; }
 }
 
 /* ---------- 1. 玻璃卡片 ---------- */
@@ -1177,6 +1207,14 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
   background-image: var(--surface-glint);
   box-shadow: var(--surface-shadow);
 }
+.ds-c.light-mode :where(.nav-btn:not(.select-btn)) {
+  background-color: rgba(255, 255, 255, .24);
+  background-image: var(--raise-glint);
+  box-shadow: var(--raise-shadow), 0 0 0 1px rgba(17, 24, 39, .06);
+}
+.ds-c.light-mode :where(.nav-btn:not(.select-btn):hover) {
+  background-color: rgba(255, 255, 255, .38);
+}
 /* 顶栏三个按钮（菜单 / 主题 / 语言）：与卡片同一套半透明玻璃，不再是实心块 */
 .ds-c .top-bar .nav-btn {
   background-color: var(--surface);
@@ -1185,10 +1223,15 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
   transition: background-color .15s, transform .15s;
 }
 .ds-c.light-mode .top-bar .nav-btn {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .06));
+  background-color: var(--surface);
+  background-image: var(--surface-glint);
   box-shadow: var(--surface-shadow);
 }
 .ds-c .top-bar .nav-btn:hover { background-color: var(--surface); background-image: linear-gradient(var(--fill-hover), var(--fill-hover)); }
+.ds-c.light-mode .top-bar .nav-btn:hover {
+  background-color: color-mix(in oklab, var(--acc) 5%, rgba(255, 255, 255, .60));
+  background-image: var(--surface-glint);
+}
 .ds-c .top-bar .nav-btn:active { transform: scale(.96); }
 /* 「动画效果」开关：菜单项右侧一个迷你开关（与页面里其他开关同一套画法，只是缩小一号），
    不再用写着「开 / 关」的胶囊 —— 那颗胶囊太占宽度，会把「动画效果」挤成两行。 */
@@ -1210,11 +1253,18 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
 .ds-c:not(.light-mode) .share-btn .pv-share-ico,
 .ds-c:not(.light-mode) .cp-split > span { background-color: var(--raise); }
 .ds-c.light-mode .empower-sub-options,
-.ds-c.light-mode .extra-body,
-.ds-c.light-mode .cp-split > span,
-.ds-c.light-mode .form-control:focus,
+.ds-c.light-mode .extra-body {
+  background-color: var(--chip-glass);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75);
+}
+.ds-c.light-mode .cp-split > span { background-color: var(--raise); background-image: var(--raise-glint); }
+.ds-c.light-mode .form-control:focus { background-color: rgba(255, 255, 255, .48); }
 .ds-c.light-mode .share-btn > .ico,
-.ds-c.light-mode .share-btn .pv-share-ico { background-color: var(--raise); }
+.ds-c.light-mode .share-btn .pv-share-ico {
+  background-color: var(--raise);
+  background-image: var(--raise-glint);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 0 0 1px rgba(255, 255, 255, .48), 0 2px 6px rgba(24, 32, 56, .08);
+}
 .ds-c .nitro-item.selected { background-image: linear-gradient(180deg, color-mix(in oklab, var(--acc) 16%, transparent), transparent); }
 
 /* ---------- 2. 背景：分区光随滚动漂移 ---------- */
@@ -1260,6 +1310,10 @@ body.ds-c.light-mode .ds-ambient canvas.is-on { opacity: .42; }
 .ds-c .cp-group-first .section-divider > span::before { content: "IGNITION · 首发"; color: var(--zone-first); }
 .ds-c .cp-group-loop .section-divider > span::before { content: "LOOP · 循环"; color: var(--zone-loop); }
 .ds-c .share-block .section-divider > span::before { content: "EXPORT · 分享"; }
+body.en-mode.ds-c .cp-base .section-divider > span::before { content: "SETUP · BASE"; }
+body.en-mode.ds-c .cp-group-first .section-divider > span::before { content: "IGNITION · 1ST ULT"; }
+body.en-mode.ds-c .cp-group-loop .section-divider > span::before { content: "LOOP · CYCLE"; }
+body.en-mode.ds-c .share-block .section-divider > span::before { content: "EXPORT · SHARE"; }
 
 /* ---------- 4. 首屏车辆：手机上出血铺满 + 品质描边大字舞台 ---------- */
 .ds-c .car-stage { isolation: isolate; overflow: hidden; }
@@ -1354,14 +1408,23 @@ body.ds-c:has(input[type="number"]:focus, input[type="text"]:focus) .ds-dock { t
   body.ds-c:not(.light-mode) .ds-ambient canvas.is-on { opacity: .72; }
 }
 /* 浅色凸起层与标签共用半透明底色和顶部高光 */
-.ds-c.light-mode #carPreviewTags > span:not(:first-child),
-.ds-c.light-mode .nitro-item.selected,
-.ds-c.light-mode .car-list-btn {
+.ds-c.light-mode #carPreviewTags > span:not(:first-child) {
   background-color: var(--raise) !important;
-  box-shadow: inset 0 1px 0 var(--surface-rim);
+  background-image: var(--raise-glint);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .84), inset 0 0 0 1px rgba(255, 255, 255, .48), 0 1px 4px rgba(24, 32, 56, .06);
+}
+.ds-c.light-mode .nitro-item.selected {
+  background-color: color-mix(in oklab, var(--acc) 5%, rgba(255, 255, 255, .14)) !important;
+  box-shadow: var(--raise-shadow);
+}
+.ds-c.light-mode .car-list-btn {
+  background-color: color-mix(in oklab, var(--acc) 4%, rgba(255, 255, 255, .12)) !important;
+  background-image: var(--raise-glint);
+  box-shadow: var(--raise-shadow);
 }
 .ds-c.light-mode .car-list-btn:hover {
-  box-shadow: inset 0 1px 0 var(--surface-rim), 0 6px 20px var(--acc-soft);
+  background-color: color-mix(in oklab, var(--acc) 12%, rgba(255, 255, 255, .24)) !important;
+  box-shadow: var(--raise-shadow), 0 6px 20px var(--acc-soft);
 }
 .ds-c.light-mode .car-stage::after { -webkit-text-stroke-color: color-mix(in oklab, var(--acc) 75%, transparent); opacity: .5; }
 .ds-c.light-mode .car-stage::before { opacity: .8; }
@@ -1409,7 +1472,12 @@ body.ds-c:not(.light-mode)::after { background: radial-gradient(closest-side, rg
 /* 不支持 backdrop-filter / 性能模式 / 减弱透明度：退回实色，保证可读 */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ds-c .dropdown-menu { background-color: var(--cell); } }
 body.ds-c.performance-mode .dropdown-menu { --dd-bg: var(--cell); -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--cell); }
-@media (prefers-reduced-transparency: reduce) { .ds-c .dropdown-menu { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--cell); } }
+@media (prefers-reduced-transparency: reduce) {
+  .ds-c .dropdown-menu { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--cell); }
+  .ds-c.light-mode #carDropdown,
+  .ds-c.light-mode #mateDropdown,
+  .ds-c.light-mode .form-control:focus { background-color: var(--cell); }
+}
 /* 菜单里的悬停 / 选中底色同样用半透明填充 */
 .ds-c .dropdown-option:hover { background: var(--fill-hover); }
 .ds-c .dropdown-option.selected { background: var(--fill); }
@@ -1456,8 +1524,14 @@ body.ds-c.performance-mode .dropdown-menu { --dd-bg: var(--cell); -webkit-backdr
 .ds-c .pv-step-btn, .ds-c .pv-sub-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 0; border: 0; cursor: pointer;
   background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--sep); transition: transform .1s, background .15s; }
 .ds-c.light-mode .pv-step-btn, .ds-c.light-mode .pv-sub-btn {
-  background: var(--raise);
-  box-shadow: inset 0 1px 0 var(--surface-rim), inset 0 0 0 1px var(--sep);
+  background-color: var(--raise);
+  background-image: var(--raise-glint);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .84), inset 0 0 0 1px rgba(17, 24, 39, .09), 0 1px 3px rgba(24, 32, 56, .06);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ds-c.light-mode .pv-step-btn:hover, .ds-c.light-mode .pv-sub-btn:hover {
+    background-color: rgba(255, 255, 255, .54);
+  }
 }
 .ds-c .pv-step-btn { width: 34px; height: 34px; border-radius: 10px; }
 .ds-c .pv-sub-btn { width: 30px; height: 30px; border-radius: 50%; }
@@ -1510,6 +1584,7 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
     -webkit-backdrop-filter: blur(30px) saturate(1.7); backdrop-filter: blur(30px) saturate(1.7);
     box-shadow: inset 0 1px 0 var(--menu-rim), 0 -12px 40px rgba(0, 0, 0, .35);
     transform: translateY(102%); visibility: hidden; transition: transform .34s cubic-bezier(.2, .8, .2, 1), visibility 0s .34s; }
+  .ds-c.light-mode .pv-sheet.dropdown-container { background-image: var(--surface-glint); }
   body.ds-c.pv-sheet-open .pv-sheet.dropdown-container { transform: none; visibility: visible; transition: transform .34s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
   body.ds-c.pv-sheet-open { overflow: hidden; }
   body.ds-c.pv-sheet-open .ds-dock { transform: translate(-50%, 150%); opacity: 0; pointer-events: none; }
@@ -1556,7 +1631,39 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
 .ds-c .sub-input.pv-x-val { justify-content: center; }
 .ds-c .pv-x-ph { color: var(--ink-3); font-weight: 500 !important; }
 .ds-c .pv-export { --surface: rgba(28, 29, 35, .94); --menu-bg: var(--cell); --raise: rgba(255, 255, 255, .075); }
-.ds-c.light-mode .pv-export { --surface: #ffffff; --raise: #ffffff; --bg: #eef0f5; }
+.ds-c.light-mode .pv-export { --surface: #ffffff; --raise: #ffffff; --chip-glass: #f6f7fa; --bg: #eef0f5; }
+.ds-c.light-mode .pv-export .mode-thumb,
+.ds-c.light-mode .pv-export .empower-seg-thumb { background-color: var(--raise); background-image: none; }
+.ds-c.light-mode .pv-export .car-list-btn,
+.ds-c.light-mode .pv-export .nitro-item.selected { background-color: var(--raise) !important; background-image: none; }
+.ds-c.light-mode .pv-export .chip-tag.is-energy,
+.ds-c.light-mode .pv-export .chip-tile.is-on { background-color: var(--acc-soft); background-image: none; border-color: var(--acc); }
+.ds-c.light-mode .pv-export .chip-seg button.is-on { background-color: var(--acc-soft); }
+.ds-c .pv-export .chip-slot { background-color: var(--surface); background-image: none; border-color: var(--sep); }
+.ds-c .pv-export .chip-slot.is-empty { background-color: var(--fill); border-color: var(--sep); }
+.ds-c .pv-export .chip-slot.is-filled,
+.ds-c .pv-export .chip-slot.is-empty.is-open { background-color: var(--acc-soft); background-image: none; border-color: var(--acc); }
+.ds-c .pv-export .chip-ico,
+.ds-c .pv-export .chip-tile .chip-ico { background-color: var(--fill); background-image: none; border-color: var(--sep); }
+.ds-c .pv-export .chip-tag.is-energy,
+.ds-c .pv-export .chip-seg button.is-on,
+.ds-c .pv-export .chip-tile.is-on,
+.ds-c .pv-export .chip-slot.is-empty.is-open .chip-add-ico,
+.ds-c .pv-export .chip-tile:not(.is-locked) .chip-tile-lock { background-color: var(--acc-soft); border-color: var(--acc); }
+.ds-c .pv-export .chip-tile.is-locked,
+.ds-c.light-mode .pv-export .chip-tile.is-locked { background-color: var(--surface); }
+.ds-c .pv-export .chain-step.is-ok { box-shadow: none; border: 1.5px solid var(--pass); }
+.ds-c .pv-export .chain-step.is-bad { box-shadow: none; border: 1.5px solid var(--fail); }
+.ds-c.light-mode .pv-export .chip-slot.is-filled,
+.ds-c.light-mode .pv-export .chip-slot.is-empty.is-open { background-color: #f6f7fa !important; }
+.ds-c .pv-export .cp-group { background: var(--tray); border-color: var(--tray-line); }
+.ds-c .pv-export .empower-grid .empower-item.active { background-image: none; }
+.ds-c .pv-export .badge-yellow { background: rgba(251, 192, 45, .16); border-color: rgba(251, 192, 45, .38); }
+.ds-c .pv-export .badge-red,
+.ds-c .pv-export .empower-sp-badge { background: rgba(255, 82, 82, .16); border-color: rgba(255, 82, 82, .38); }
+.ds-c .pv-export .badge-green { background: rgba(76, 175, 80, .16); border-color: rgba(76, 175, 80, .38); }
+.ds-c .pv-export .badge-purple { background: rgba(171, 71, 188, .16); border-color: rgba(171, 71, 188, .38); }
+.ds-c .pv-export .empower-calc-badge { border-color: var(--acc); }
 .ds-c .pv-export .card { background-image: none; }
 .ds-c .pv-export .nitro-item.selected { background-image: none; }
 .ds-c .pv-export .car-stage::before, .ds-c .pv-export .car-stage::after { content: none; }
@@ -1586,7 +1693,7 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
 .ds-c .empower-sub-options .sub-label { flex: 1 0 100%; }
 .ds-c .empower-sub-options .sub-input { width: 48px; }
 /* 长截图：html2canvas 会把 inset 阴影画成粗色带 —— 导出时去掉所有阴影与折叠箭头 */
-.ds-c .pv-export, .ds-c .pv-export * { box-shadow: none !important; }
+.ds-c .pv-export, .ds-c .pv-export * { box-shadow: none !important; pointer-events: none !important; }
 .ds-c .pv-export .pv-collapsible > .card-title::after { content: none; }
 
 /* =====================================================================
@@ -1603,7 +1710,7 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
 /* 浅色：车辆背后不再是灰色的模糊层，给车一块干净的亮底（中心白、向四周淡出） */
 @media (max-width: 849px) {
   .ds-c.light-mode .car-stage {
-    background: radial-gradient(70% 62% at 50% 52%, rgba(255, 255, 255, .96) 0%, rgba(255, 255, 255, .82) 42%, rgba(255, 255, 255, 0) 76%);
+    background: radial-gradient(70% 62% at 50% 52%, rgba(255, 255, 255, .58) 0%, rgba(255, 255, 255, .28) 44%, rgba(255, 255, 255, 0) 76%);
   }
 }
 .ds-c.light-mode .car-hero { background-color: var(--surface); }
@@ -1621,7 +1728,10 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
 /* 选车面板缩略图：原站给浅色下拉里的所有 img 加了 brightness(.6)（本意是压暗定位 / 专精小图标），
    车图也被一起压暗成了「黑黢黢」—— 车图单独豁免，并在浅色下给一块白底 */
 .ds-c .pv-thumb img { filter: none !important; }
-.ds-c.light-mode .pv-sheet .pv-thumb { background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px rgba(20, 24, 40, .06); }
+.ds-c.light-mode .pv-sheet .pv-thumb {
+  background: rgba(255, 255, 255, .34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), inset 0 0 0 1px rgba(17, 24, 39, .06);
+}
 
 /* 深色：品级描边大字 —— 只有描边、不填充；用品质色的亮色版、中等粗细与透明度，
    亮背景上看得清，暗背景上也不抢车的视线 */
@@ -1654,7 +1764,10 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
   .ds-c:not(.light-mode) { --dd-bg: rgba(28, 29, 36, .93); --dd-head: #1d1e25; }
   @supports (color: color-mix(in oklab, red, blue)) {
     .ds-c:not(.light-mode) { --dd-bg: color-mix(in oklab, var(--acc) 7%, rgba(26, 27, 34, .93)); --dd-head: color-mix(in oklab, var(--acc) 7%, #1c1d23); }
-    .ds-c.light-mode { --dd-bg: color-mix(in oklab, var(--acc) 3%, rgba(255, 255, 255, .86)); --dd-head: color-mix(in oklab, var(--acc) 3%, rgba(246, 248, 252, .94)); }
+    .ds-c.light-mode {
+      --dd-bg: color-mix(in oklab, var(--acc) 3%, rgba(255, 255, 255, .68));
+      --dd-head: color-mix(in oklab, var(--acc) 3%, rgba(242, 245, 251, .78));
+    }
   }
   .ds-c #carDropdown, .ds-c #mateDropdown { background-color: var(--dd-bg); }
   /* 长截图：html2canvas 不认 color-mix 算出来的 oklab()，导出克隆里换回纯色（同 .pv-export 里的 --menu-bg） */
@@ -1672,7 +1785,11 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
   .ds-c #carDropdown .dropdown-option { min-height: 56px; padding: 7px 12px 7px 8px; gap: 14px; }
   .ds-c #carDropdown .pv-thumb { display: block; flex: none; width: 76px; height: 42px; border-radius: 10px; overflow: hidden; background: var(--fill); }
   .ds-c #carDropdown .pv-thumb img { width: 100% !important; height: 100% !important; object-fit: contain; display: block; }
-  .ds-c.light-mode #carDropdown .pv-thumb { background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px rgba(20, 24, 40, .06); }
+  .ds-c.light-mode #carDropdown .pv-thumb,
+  .ds-c.light-mode #mateDropdown .pv-thumb {
+    background: rgba(255, 255, 255, .34);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), inset 0 0 0 1px rgba(17, 24, 39, .06);
+  }
 
   /* 车辆展示卡与选车卡等高 */
   .ds-c .cp-hero { align-items: stretch; }
@@ -1751,9 +1868,10 @@ body.calc-boot[data-calc-mode="team"] [data-modes]:not([data-modes~="team"]) { d
   background: var(--raise); box-shadow: inset 0 0 0 1.5px var(--acc), 0 8px 20px -12px rgba(0, 0, 0, .45);
   transition: transform .46s cubic-bezier(.3, .8, .2, 1), width .46s cubic-bezier(.3, .8, .2, 1), height .3s, box-shadow .3s; }
 .ds-c.light-mode .mode-thumb {
-  background: var(--raise);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1.5px var(--acc),
-              0 6px 16px -8px rgba(24, 32, 56, .24);
+  background-color: color-mix(in oklab, var(--acc) 5%, rgba(255, 255, 255, .14));
+  background-image: var(--raise-glint);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), inset 0 0 0 1.5px var(--acc),
+              0 4px 12px -6px rgba(24, 32, 56, .16);
 }
 .ds-c .mode-thumb.no-anim { transition: none; }
 .ds-c .mode-opt { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 0; padding: 11px 14px;
@@ -1829,6 +1947,10 @@ body.ds-c[data-calc-mode="support"] .cp-team .section-divider > span::before,
 body.ds-c[data-calc-mode="solo"] .cp-team[data-title="support"] .section-divider > span::before { content: "SUPPORT · 辅助供能"; }
 body.ds-c[data-calc-mode="team"] .cp-team .section-divider > span::before,
 body.ds-c[data-calc-mode="solo"] .cp-team[data-title="team"] .section-divider > span::before { content: "TEAM SOUL · 团魂获能"; }
+body.en-mode.ds-c[data-calc-mode="support"] .cp-team .section-divider > span::before,
+body.en-mode.ds-c[data-calc-mode="solo"] .cp-team[data-title="support"] .section-divider > span::before { content: "SUPPORT · ASSIST"; }
+body.en-mode.ds-c[data-calc-mode="team"] .cp-team .section-divider > span::before,
+body.en-mode.ds-c[data-calc-mode="solo"] .cp-team[data-title="team"] .section-divider > span::before { content: "TEAM SOUL · GAIN"; }
 /* ↑ 切回先机汇能时组队区要收起：标题保留最后一个模式的字，收起途中不会先塌一行 */
 .ds-c .tm-grid { display: grid; gap: 12px; align-items: end; }
 .ds-c .tm-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1947,7 +2069,6 @@ body[data-calc-mode="team"] .chip-card .chip-t-team { display: inline; }
   .ds-c #mateDropdown .dropdown-option { min-height: 56px; padding: 7px 12px 7px 8px; gap: 14px; }
   .ds-c #mateDropdown .pv-thumb { display: block; flex: none; width: 76px; height: 42px; border-radius: 10px; overflow: hidden; background: var(--fill); }
   .ds-c #mateDropdown .pv-thumb img { width: 100% !important; height: 100% !important; object-fit: contain; display: block; }
-  .ds-c.light-mode #mateDropdown .pv-thumb { background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px rgba(20, 24, 40, .06); }
 }
 /* 手机：列表被搬进底部选车面板，样式与主选车列表一致 */
 .ds-c .pv-sheet .pv-sheet-t-mate { display: none; }
@@ -2137,14 +2258,23 @@ body[data-calc-mode="team"] .chip-card .chip-t-team { display: inline; }
   box-shadow: inset 0 1px 0 var(--menu-rim), 0 16px 42px rgba(0, 0, 0, .28); }
 .ds-c .chip-picker-head { display: flex; align-items: center; gap: 10px; margin: 0 2px 10px; min-height: 36px; }
 .ds-c .chip-picker-title { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; color: var(--ink); }
-.ds-c .chip-search { flex: 1 1 140px; max-width: 220px; height: 36px; padding: 0 14px; border-radius: 999px;
-  background-color: var(--surface);
-  border: 1px solid var(--surface-edge);
-  box-shadow: inset 0 1px 0 var(--surface-rim), inset 0 1px 2px rgba(0, 0, 0, .15);
+.ds-c .chip-search { flex: 1 1 140px; max-width: 220px; height: 36px; padding: 0 14px; border-radius: var(--r-md);
+  background-color: var(--fill);
+  border: 1px solid var(--fill-2);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12);
   color: var(--ink); font: 500 13px var(--sans);
   transition: border-color .2s, box-shadow .2s; }
-.ds-c .chip-search:focus { outline: none; border-color: var(--acc);
-  box-shadow: inset 0 1px 0 var(--surface-rim), 0 0 0 2px color-mix(in oklab, var(--acc) 30%, transparent); }
+.ds-c .chip-search:focus { outline: none; background-color: var(--cell); border-color: var(--acc);
+  box-shadow: inset 0 0 0 1px var(--acc); }
+.ds-c:not(.light-mode) .chip-search:not(:where(.pv-export *)) {
+  background-color: var(--surface);
+  border-color: var(--surface-edge);
+  box-shadow: inset 0 1px 0 var(--surface-rim), inset 0 1px 2px rgba(0, 0, 0, .15);
+}
+.ds-c:not(.light-mode) .chip-search:focus:not(:where(.pv-export *)) {
+  border-color: var(--acc);
+  box-shadow: inset 0 1px 0 var(--surface-rim), 0 0 0 2px color-mix(in oklab, var(--acc) 30%, transparent);
+}
 .ds-c .chip-search::placeholder { color: var(--ink-3); }
 
 /* 芯片列表自适应高度（上限约原 2.5 倍）+ 内部细滚动条视口 + 三大分类排版 */
@@ -2165,9 +2295,9 @@ body[data-calc-mode="team"] .chip-card .chip-t-team { display: inline; }
 .ds-c .chip-cat-head { display: flex; align-items: center; gap: 8px; margin: 0 2px 8px; min-width: 0; }
 .ds-c .chip-cat-title { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--ink-2); white-space: nowrap; }
 .ds-c .chip-cat-count { padding: 0 6px; border-radius: 999px; font-size: 10.5px; font-weight: 600; line-height: 17px;
-  color: var(--ink-3); background: var(--fill-1); border: 1px solid var(--surface-edge); flex-shrink: 0; }
+  color: var(--ink-3); background: var(--fill); border: 1px solid var(--surface-edge); flex-shrink: 0; }
 .ds-c .chip-cat-sub { font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ds-c .chip-cat-line { flex: 1; min-width: 12px; height: 1px; background: var(--fill-1); }
+.ds-c .chip-cat-line { flex: 1; min-width: 12px; height: 1px; background: var(--fill); }
 
 .ds-c .chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
 
@@ -2209,6 +2339,88 @@ body[data-calc-mode="team"] .chip-card .chip-t-team { display: inline; }
   background: var(--acc) var(--check-acc) no-repeat center / 13px 13px; opacity: 0; transform: scale(.5); transition: opacity .2s, transform .25s cubic-bezier(.3, 1.4, .5, 1); }
 .ds-c .chip-tile.is-on .chip-tile-check { opacity: 1; transform: none; }
 .ds-c .chip-empty { padding: 14px 8px 6px; text-align: center; font-size: 13px; color: var(--ink-3); }
+.ds-c.light-mode .chip-picker {
+  background-color: rgba(17, 24, 39, .045);
+  background-image: none;
+  border-color: rgba(17, 24, 39, .085);
+  box-shadow: inset 0 1px 2px rgba(24, 32, 56, .06);
+}
+.ds-c.light-mode .chip-slot:not(.is-empty):not(.is-filled),
+.ds-c.light-mode .chip-tile:not(.is-on):not(.is-locked) {
+  background-color: rgba(255, 255, 255, .24);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, 0) 65%);
+  border-color: rgba(255, 255, 255, .44);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .66), 0 3px 10px -4px rgba(24, 32, 56, .08);
+}
+.ds-c.light-mode .chip-slot.is-empty {
+  background-color: rgba(255, 255, 255, .18);
+  background-image: none;
+  border-color: rgba(17, 24, 39, .18);
+  box-shadow: none;
+}
+.ds-c.light-mode .chip-slot.is-empty:not(.is-open):hover {
+  background-color: rgba(255, 255, 255, .36);
+  border-color: color-mix(in oklab, var(--acc) 50%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .84), 0 6px 16px -6px rgba(24, 32, 56, .12);
+}
+.ds-c.light-mode .chip-slot.is-empty.is-open,
+.ds-c.light-mode .chip-slot.is-filled {
+  background-color: color-mix(in oklab, var(--acc) 9%, rgba(255, 255, 255, .34));
+  border-color: var(--acc);
+}
+.ds-c.light-mode .chip-tile:not(:disabled):not(.is-on):hover {
+  background-color: color-mix(in oklab, var(--acc) 10%, rgba(255, 255, 255, .32));
+}
+.ds-c.light-mode .chip-tile.is-on {
+  background-color: color-mix(in oklab, var(--acc) 16%, rgba(255, 255, 255, .32));
+}
+.ds-c.light-mode .chip-tile.is-locked {
+  background-color: rgba(255, 255, 255, .14);
+  border-color: rgba(17, 24, 39, .07);
+}
+.ds-c.light-mode .chip-tile.is-locked .chip-tile-lock {
+  background: rgba(220, 38, 38, .10);
+  border-color: rgba(220, 38, 38, .32);
+  color: #dc2626;
+}
+.ds-c.light-mode .chip-add-ico,
+.ds-c.light-mode .chip-act:not(:hover),
+.ds-c.light-mode .chip-tag:not(.is-energy) {
+  background-color: var(--raise);
+  background-image: var(--raise-glint);
+  border-color: rgba(17, 24, 39, .09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .84), 0 2px 6px rgba(24, 32, 56, .08);
+}
+.ds-c.light-mode .chip-tag.is-energy {
+  background-color: color-mix(in oklab, var(--acc) 16%, rgba(255, 255, 255, .42));
+  border-color: color-mix(in oklab, var(--acc) 55%, transparent);
+}
+.ds-c.light-mode .chip-ico,
+.ds-c.light-mode .chip-tile .chip-ico {
+  background-color: rgba(255, 255, 255, .26);
+  border-color: rgba(255, 255, 255, .46);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .68), 0 2px 8px rgba(24, 32, 56, .06);
+}
+.ds-c.light-mode .chip-seg {
+  background-color: var(--fill);
+  border-color: rgba(17, 24, 39, .08);
+  box-shadow: inset 0 1px 2px rgba(24, 32, 56, .06);
+}
+.ds-c.light-mode .chip-seg button:not(.is-on):hover {
+  background-color: var(--fill-hover);
+}
+.ds-c.light-mode .chip-seg button.is-on {
+  background-color: color-mix(in oklab, var(--acc) 16%, rgba(255, 255, 255, .46));
+}
+.ds-c.light-mode .chip-search {
+  background-color: var(--fill);
+  border: 0;
+  box-shadow: inset 0 0 0 1px transparent;
+}
+.ds-c.light-mode .chip-search:focus {
+  background-color: rgba(255, 255, 255, .44);
+  box-shadow: inset 0 0 0 2px var(--acc);
+}
 /* 全宽横幅（电脑端）：左图标 + 标题/描述，右紧凑分段开关，最右卸下按钮，垂直居中一线排开 */
 @media (min-width: 850px) {
   .ds-c .chips-card { margin-top: 16px; }
@@ -2806,6 +3018,21 @@ html.lt-no-trans *::after {
 .ds-c .cp-btn.profile-danger:hover { background-color: color-mix(in oklab, var(--fail) 30%, var(--surface)); border-color: var(--fail); transform: translateY(-1px); }
 .ds-c .cp-btn.profile-danger:focus-visible, .ds-c .cp-btn:focus-visible, .profile-dialog .cp-modal-close:focus-visible { outline: 2px solid var(--fail-fill); outline-offset: 2px; }
 .ds-c .cp-btn:not(.profile-danger):focus-visible, .profile-dialog .cp-modal-close:focus-visible { outline-color: var(--acc); }
+.ds-c.light-mode .profile-dialog .profile-nick-card {
+  background-color: color-mix(in oklab, var(--acc) 9%, rgba(255, 255, 255, .36));
+}
+.ds-c.light-mode .profile-dialog .profile-nick-input:focus {
+  background-color: rgba(255, 255, 255, .48);
+}
+.ds-c.light-mode .profile-dialog .cp-btn:not(.cp-btn-save):not(.profile-danger) {
+  background-color: var(--raise);
+  background-image: var(--raise-glint);
+  border-color: rgba(17, 24, 39, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82);
+}
+.ds-c.light-mode .profile-dialog .cp-btn:not(.cp-btn-save):not(.profile-danger):hover {
+  background-color: rgba(255, 255, 255, .54);
+}
 /* 长按确认：视觉与交互对齐后台 .btn-hold（填充条 + 圆环） */
 .profile-dialog .profile-hold-hint { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); transition: color .18s ease; }
 .profile-dialog .profile-hold-hint.is-holding { color: var(--fail); font-weight: 600; }

@@ -301,7 +301,11 @@
     document.body.classList.add('ds-has-car');
     var url = car.src, key = ambKey(url);
     var cur = ambLayers[ambOn];
-    if (cur.classList.contains('is-on') && cur.dataset.key === key) return;   // 没换车、没换主题
+    if (cur.classList.contains('is-on') && cur.dataset.key === key) {
+      ambToken++;
+      if (ambLayers.length > 1) ambLayers[1 - ambOn].dataset.pending = '';
+      return;
+    }
     var next = ambLayers.length < 2 ? cur : ambLayers[1 - ambOn];
     if (next.dataset.pending === key) return;                                // 同一张图已经在加载
     var token = ++ambToken;
@@ -377,6 +381,7 @@
   var ZG_SCALE = .5;                       // 画布内部像素 = CSS 像素 × 0.5（模糊光晕，放大后看不出）
   var zgCanvas = $('dsZoneGlow');
   var zgCtx = (zgCanvas && zgCanvas.getContext) ? zgCanvas.getContext('2d') : null;
+  var zgRM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var zgQueued = false, zgRT = 0;
 
   function zgAt(keys, p) {                 // 按滚动进度做线性插值
@@ -444,7 +449,7 @@
     }
   }
   function zgDraw(force) {
-    if (!zgCtx || !zgCanvas.width) return;
+    if (zgRM || !zgCtx || !zgCanvas.width) return;
     if (document.body.classList.contains('performance-mode')) return;
     var W = zgCanvas.width, H = zgCanvas.height;
     var doc = document.documentElement;
@@ -459,7 +464,7 @@
     zgDrawTo(zgCtx, W, H, document.body.classList.contains('light-mode'), cols.A.c);
   }
   function zgSchedule() {
-    if (zgQueued) return;
+    if (zgRM || zgQueued) return;
     if (document.body.classList.contains('performance-mode')) return;
     zgQueued = true;
     requestAnimationFrame(function () { zgQueued = false; zgDraw(); });
