@@ -230,7 +230,7 @@
       var meta = metas[0];
       for (var i = 1; i < metas.length; i++) metas[i].parentNode.removeChild(metas[i]);
       if (meta.hasAttribute('media')) meta.removeAttribute('media');
-      var color = light ? '#f2f2f6' : '#000000';
+      var color = light ? '#e4e7ef' : '#000000';
       if (meta.getAttribute('content') !== color) meta.setAttribute('content', color);
     }
   }
@@ -588,6 +588,135 @@
     }, 220);
   }, { passive: true });
 
+  // ---------- 玻璃卡片的指针柔光 ----------
+  var resetCardSheen = (function () {
+    var finePointerMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var LG_SHEEN_SEL = '.card, .mode-switch, .tutorial-details, .footer-legal, .bottom-image-wrapper, .cp-modal-dialog, .dropdown-menu';
+    // iPadOS 的桌面站点模式会报告 Mac UA，接入鼠标时仍需禁用柔光。
+    var mobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    var activeCard = null, frame = null, pointer = null;
+    var cachedRect = null, rectDirty = false;
+    var cutFrames = new Map();
+
+    function canSheen() {
+      return !mobileDevice && finePointerMQ.matches && !reducedMotionMQ.matches && !document.body.classList.contains('performance-mode');
+    }
+    function deactivate() {
+      if (activeCard) activeCard.classList.remove('lg-sheen-on');
+      activeCard = null;
+      cachedRect = null;
+      rectDirty = false;
+    }
+    function clearCut(card) {
+      var cutFrame = cutFrames.get(card);
+      if (cutFrame === undefined) return;
+      cancelAnimationFrame(cutFrame);
+      cutFrames.delete(card);
+      card.classList.remove('lg-sheen-cut');
+    }
+    function reset() {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      pointer = null;
+      deactivate();
+      cutFrames.forEach(function (_, card) { clearCut(card); });
+    }
+    function cardAt(target) {
+      if (!target || !target.closest || target.closest('.pv-export, .lt-snap-body')) return null;
+      var card = target.closest(LG_SHEEN_SEL);
+      return card && document.body.contains(card) ? card : null;
+    }
+    function measureCard(card) {
+      var rect = card.getBoundingClientRect();
+      cachedRect = {
+        left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom,
+        clientLeft: card.clientLeft, clientTop: card.clientTop
+      };
+      rectDirty = false;
+      // 随弹窗内部滚动补偿伪元素的位置，使光斑留在可视表面。
+      var scrollLeft = card.scrollLeft;
+      var scrollTop = card.scrollTop;
+      if (scrollLeft || scrollTop) {
+        card.style.setProperty('--lg-scroll', scrollLeft + 'px ' + scrollTop + 'px');
+      } else {
+        card.style.removeProperty('--lg-scroll');
+      }
+    }
+    function writePosition(card) {
+      var rect = cachedRect;
+      // 菜单可以伸出卡片，指针只有在卡片边界内才需要打光。
+      if (pointer.x < rect.left || pointer.x >= rect.right || pointer.y < rect.top || pointer.y >= rect.bottom) return false;
+      card.style.setProperty('--lg-mx', Math.round(pointer.x - rect.left - rect.clientLeft) + 'px');
+      card.style.setProperty('--lg-my', Math.round(pointer.y - rect.top - rect.clientTop) + 'px');
+      return true;
+    }
+    function activate(card) {
+      var prev = activeCard;
+      // 同步写入首帧坐标，再启用淡入。
+      measureCard(card);
+      if (!writePosition(card)) { deactivate(); return; }
+      if (prev && (prev.contains(card) || card.contains(prev))) {
+        prev.classList.add('lg-sheen-cut');
+        cutFrames.set(prev, requestAnimationFrame(function () {
+          // 在恢复过渡前让浏览器应用熄光样式。
+          window.getComputedStyle(prev, '::before').opacity;
+          clearCut(prev);
+        }));
+      }
+      if (prev) prev.classList.remove('lg-sheen-on');
+      clearCut(card);
+      activeCard = card;
+      activeCard.classList.add('lg-sheen-on');
+    }
+    function update() {
+      frame = null;
+      if (!canSheen() || !activeCard || !pointer) { reset(); return; }
+      var card = activeCard;
+      if (rectDirty) {
+        card = cardAt(document.elementFromPoint(pointer.x, pointer.y));
+      }
+      if (!card) reset();
+      else if (card !== activeCard) activate(card);
+      else {
+        if (rectDirty) measureCard(card);
+        if (!writePosition(card)) deactivate();
+      }
+    }
+    function schedule() {
+      if (frame === null) frame = requestAnimationFrame(update);
+    }
+    document.addEventListener('pointermove', function (e) {
+      if (!canSheen() || (e.pointerType && e.pointerType !== 'mouse')) { reset(); return; }
+      var card = cardAt(e.target);
+      if (!card) { reset(); return; }
+      pointer = { x: e.clientX, y: e.clientY };
+      if (card !== activeCard) activate(card);
+      else schedule();
+    }, { passive: true });
+    document.addEventListener('pointerleave', reset, { passive: true });
+    document.documentElement.addEventListener('pointerleave', reset, { passive: true });
+    document.addEventListener('pointercancel', reset, { passive: true });
+    document.addEventListener('visibilitychange', reset);
+    function recheckPointer() {
+      if (!activeCard || !pointer) return;
+      rectDirty = true;
+      schedule();
+    }
+    document.addEventListener('scroll', recheckPointer, { passive: true, capture: true });
+    window.addEventListener('resize', recheckPointer, { passive: true });
+    window.addEventListener('blur', reset);
+    function onMediaChange() {
+      if (!canSheen()) reset();
+    }
+    [finePointerMQ, reducedMotionMQ].forEach(function (mq) {
+      if (mq.addEventListener) mq.addEventListener('change', onMediaChange);
+      else if (mq.addListener) mq.addListener(onMediaChange);
+    });
+    return reset;
+  })();
+
   // ---------- 菜单里的「动画效果」开关 ----------
   // 完全由用户手动控制，不再做任何自动判断（原来那套按帧率自动降级的逻辑已删，
   // 它在真机上读数不可靠，老误报「检测到卡顿」）。关掉 = 给 body 加 performance-mode。
@@ -603,6 +732,7 @@
   window.paintAnimFx = paintAnimFx;
   window.toggleAnimFx = function () {
     var off = document.body.classList.toggle('performance-mode');
+    if (off) resetCardSheen();
     try { localStorage.setItem('animFx', off ? 'off' : 'on'); } catch (e) {}
     paintAnimFx();
     // 先让开关滑过去（看得见切换结果），再收起菜单，好看清页面上的变化

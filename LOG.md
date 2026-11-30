@@ -82,3 +82,35 @@
 - 涉及文件：`index.html`、`community-plans.js`、`sw.js`、`scripts/test-identity-sync.py`、本日志与索引。
 - 发布面：前端计算器、社区及 PWA；离线浏览器回归通过，尚未部署，未轮换密钥。
 - git 状态：未提交；保留原有未跟踪视频工程。
+
+## 2026-11-30 PC 端液态玻璃鼠标手电筒打光适配
+
+- 改动：在 `style.css` 新增仅 PC 细指针（`@media (hover: hover) and (pointer: fine)`）生效的 `::before` 径向镜面高光与长图/快照/性能模式隔离，在 `view.js` 新增 rAF 指针追踪、首帧同步定位、滚轮/缩放重检及性能开关联动，`sw.js` 缓存递增至 `calc-shell-v87`。
+- 原因：在 PC 端鼠标移动至各玻璃卡片表面时提供顺滑的手电筒打光视觉反馈，同时保持移动端零开销与零残留。
+- 涉及文件：`style.css`、`view.js`、`sw.js`、本日志与索引。
+- 验证：`node --check view.js`/`sw.js` 通过；Playwright 桌面端（1440×900 深/浅色、选车下拉菜单、性能模式、`.pv-export` 隔离）与移动端（375×812 触屏）截图与断言全量通过，`scripts/test-ace-core.py` 回归通过。
+- git 状态：仅本地修改，待提交发布。
+
+## 2026-11-30 零视觉降级性能优化与浅色模式打光清晰化
+
+- 改动：① `liquid-theme.js` 切换动画架构加速（Tier 1 改用 `adoptedStyleSheets` + `CSSStyleRule.style.setProperty` 单规则原地更新替代每帧重写 `<style>.textContent`，移除冗余强制回流，SVG 路径脏检查；Tier 2 Shadow DOM 降级将 `getComputedStyle` 扫描从 1500+ 节点收窄至 11 次并剪枝未展开隐藏下拉菜单 DOM；100% 保持原版 96/24/20 几何波形精度）；② `style.css` + `view.js` 新增卡片 `rect` 缓存（同卡连续滑动 0 次 `getBoundingClientRect`）、以 `.lg-sheen-cut` 替代 `:has(.lg-sheen-on)`、移除 `.pv-odo-dec`/`.pv-odo-t` 常驻 `will-change`（完整保留赋能/装置图标原有 `drop-shadow`）；③ `sw.js` 递增至 `calc-shell-v88`。
+- 原因：解决移动端（含夸克浏览器）深浅色切换动画卡顿并消除全站高频交互隐性性能热点，同时严守零视觉降级。
+- 涉及文件：`liquid-theme.js`、`style.css`、`view.js`、`sw.js`、本日志与索引。
+- 验证：`node --check` 全部通过；Playwright 实测 PC 同卡滑动 0 次 `getBoundingClientRect`、移动端 Tier 1/Tier 2 零残留零报错（Tier 2 `getComputedStyle` 仅 11 次，准备耗时 ~23ms）；`scripts/test-ace-core.py` 回归通过。
+- git 状态：仅本地修改，待提交发布。
+
+## 2026-11-30 浅色模式全站液态玻璃重塑与纯白手电筒打光回归
+
+- 改动：① 浅色画布压沉半档至冷雾银 `#e4e7ef` + 斜向渐变与增强车图环境光（`opacity: .42`），同步更新 `view.js` 的 `theme-color` 与 `liquid-theme.js` 的 3 处浅色液滴/快照底色；② 全站浅色一级卡片（`.card`/`.car-hero`/`.mode-switch`/`.tutorial-details`/`.footer-legal`/`.bottom-image-wrapper`/`.top-bar .nav-btn`/`.cp-card-item`）统一改为 `44%` 透明白玻璃 + 斜向镜面渐变 + 三向内棱边高光；③ 消除浅色实白补丁（`.empower-seg-thumb`/`.mode-thumb`/`.empower-item.active`/`.nitro-item.selected`/`.car-list-btn`/`.empower-sub-options`/`.extra-body`/`.pv-step-btn`/`.form-control:focus` 等统一改用 `72%` 结晶白 `--raise`；弹窗 `.cp-modal-dialog` 采用 `84%` 高可读磨砂玻璃）；④ PC 端浅色打光回归纯净白光手电筒（`280px`、`rgba(255,255,255,.86)`），将 `.mode-switch` 纳入打光目标，并新增零特异性 `:where(...) > * { position: relative; }` 将光斑精准置于玻璃底板之上、文字之下；⑤ 深色模式 100% 保持原样；`sw.js` 递增至 `calc-shell-v89`。
+- 原因：解决浅色模式整体过白、卡片不透明与深色模式割裂的问题，并在透明白玻璃上以更高反差呈现纯净白色手电筒打光。
+- 涉及文件：`style.css`、`community-plans.css`、`view.js`、`liquid-theme.js`、`sw.js`、本日志与索引。
+- 验证：`node --check` 全部通过；Playwright 全区域（PC 未选车/传说车首屏、中段核心+赋能、下段结果区、选车下拉、个人信息弹窗、深色对照、移动端 375×812）截图验收通过；`scripts/test-ace-core.py` 回归通过。
+- git 状态：仅本地修改，待提交发布。
+
+## 2026-11-30 菜单液态玻璃打光统一与手机系统返回键关弹窗
+
+- 改动：① 菜单面板质感与打光统一（`style.css` 将桌面端 `--dd-bg` 实底收窄至 `#carDropdown`/`#mateDropdown` 长列表专用，解放 `#authorMenu` 与轻量 `.dropdown-menu` 回归通透磨砂液态玻璃 + 16px 圆角 + 三向棱边高光，在不改动 `position: absolute` 前提下接入 PC 指针柔光与零洗白文字层级；`view.js` 将 `.dropdown-menu` 加入 `LG_SHEEN_SEL` 并加固 `e.pointerType !== 'mouse'` 拦截，确保手机和平板触屏/触控笔绝不显示打光）；② 全站弹窗系统返回键绑定（`v4.js` 新增轻量 Token 历史栈 `window.__pvModalBack`，支持多层叠加逐层关闭、同帧切弹窗槽位复用防误关、手动关闭微任务回收防历史栈残留及 `file://` 容错，接入手机主/队友选车抽屉、`profile.js` 全部 3 层个人信息弹窗与 `community-plans.js` 全部 4 个社区弹窗）；③ `sw.js` 递增至 `calc-shell-v90`。
+- 原因：解决 PC 端左上角菜单无打光且质感偏实的问题，杜绝手机/平板误显打光，并让手机端按系统返回键可逐层关闭各类弹窗与选车抽屉。
+- 涉及文件：`style.css`、`view.js`、`v4.js`、`profile.js`、`community-plans.js`、`sw.js`、本日志与索引。
+- 验证：`node --check` 全部通过；Playwright 本地 HTTP 实测 PC 深/浅色菜单质感与打光截图通过、手机(375×812)/平板(820×1180)零打光通过、手机系统返回键 6 大场景（选车抽屉、个人信息、多层叠加、同帧切通知弹窗、提交方案弹窗、手动关窗后一次返回退回上一页）全部通过；`scripts/test-ace-core.py` 回归通过。
+- git 状态：准备提交并推送至 `main`。

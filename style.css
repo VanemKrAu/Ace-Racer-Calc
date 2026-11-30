@@ -365,7 +365,7 @@ body[data-theme-mode="light"] .theme-ico .ico:nth-child(1) { display: inline-blo
 body.ds-c .ds-ambient canvas.is-on { opacity: .55; }
 /* 浅色底本身亮，模糊车辆要更实一点才看得见；.3 让背景的亮度起伏与深色模式 .55 基本持平
    （实测 浅色 .3 起伏 std 15.5 / 深色 .55 std 15.7） */
-body.ds-c.light-mode .ds-ambient canvas.is-on { opacity: .3; }
+body.ds-c.light-mode .ds-ambient canvas.is-on { opacity: .42; }
 /* 只有选了车才把这层提升为独立合成层（省一块大纹理），拖窗口时它就只做合成、不再重新模糊 */
 body.ds-c.ds-has-car .ds-ambient canvas { will-change: transform, opacity; }
 .ds-c .ds-ambient::after { content: ""; position: absolute; inset: 0; opacity: .07; background-size: 170px 170px;
@@ -501,7 +501,9 @@ input, select, textarea, button { touch-action: manipulation; }
 }
 
 .ds-c.light-mode .empower-seg-thumb {
-  background: #fff;
+  background: var(--raise);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1.5px var(--acc),
+              0 4px 12px -6px rgba(24, 32, 56, .22);
 }
 
 .ds-c .empower-seg-thumb.no-anim {
@@ -779,7 +781,7 @@ input, select, textarea, button { touch-action: manipulation; }
   box-shadow: 0 4px 16px -6px rgba(0, 0, 0, .4);
 }
 .ds-c.light-mode .empower-grid .empower-item.active {
-  background-color: #fff;
+  background-color: var(--raise);
 }
 
 /* 单选互斥变灰与同系冲突变灰：平滑半透明淡出，彻底变灰禁点 */
@@ -1124,6 +1126,24 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
   --fill: rgba(118, 118, 128, .11); --fill-2: rgba(118, 118, 128, .22); --fill-hover: rgba(118, 118, 128, .16);
   --sep: rgba(60, 60, 67, .12);
 }
+.ds-c.light-mode {
+  --bg: #e4e7ef;
+  --surface: rgba(255, 255, 255, .44);
+  --surface-rim: rgba(255, 255, 255, .94);
+  --surface-edge: rgba(255, 255, 255, .72);
+  --surface-drop: 0 12px 32px -12px rgba(24, 32, 56, .13), 0 2px 6px rgba(24, 32, 56, .04);
+  --surface-glint: linear-gradient(160deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .04) 54%, rgba(255, 255, 255, .16) 100%);
+  --surface-shadow: inset 0 1px 0 var(--surface-rim), inset 1px 0 0 rgba(255, 255, 255, .56),
+                    inset 0 -1px 0 rgba(255, 255, 255, .36), inset 0 0 0 1px var(--surface-edge),
+                    0 0 0 1px rgba(17, 24, 39, .055), var(--surface-drop);
+  --raise: rgba(255, 255, 255, .72);
+  --fill: rgba(17, 24, 39, .058);
+  --fill-hover: rgba(17, 24, 39, .095);
+  --fill-2: rgba(17, 24, 39, .145);
+  --sep: rgba(17, 24, 39, .085);
+  --tray: rgba(17, 24, 39, .048);
+  --tray-line: rgba(255, 255, 255, .52);
+}
 .ds-c:not(.light-mode) {
   --bg: #05060a;
   --surface: rgba(22, 23, 29, .62);
@@ -1137,7 +1157,10 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
 /* 表面带一点当前赛车的品质色（传说金 / 史诗紫 / 稀有蓝 / 普通绿），整页跟着车「换皮」 */
 @supports (color: color-mix(in oklab, red, blue)) {
   .ds-c:not(.light-mode) { --surface: color-mix(in oklab, var(--acc) 8%, rgba(18, 19, 25, .6)); }
-  .ds-c.light-mode { --surface: color-mix(in oklab, var(--acc) 3%, rgba(255, 255, 255, .86)); }
+  .ds-c.light-mode { --surface: color-mix(in oklab, var(--acc) 3%, rgba(255, 255, 255, .44)); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ds-c.light-mode { --surface: rgba(255, 255, 255, .94); --raise: #ffffff; }
 }
 
 /* ---------- 1. 玻璃卡片 ---------- */
@@ -1146,7 +1169,14 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
   background-image: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, 0) 140px);
   box-shadow: inset 0 1px 0 var(--surface-rim), inset 0 0 0 1px var(--surface-edge), var(--surface-drop);
 }
-.ds-c.light-mode .card, .ds-c.light-mode .tutorial-details, .ds-c.light-mode .footer-legal, .ds-c.light-mode .bottom-image-wrapper { background-image: none; }
+.ds-c.light-mode .card:where(:not(.result-card, .tm-result)),
+.ds-c.light-mode .tutorial-details,
+.ds-c.light-mode .footer-legal,
+.ds-c.light-mode .bottom-image-wrapper,
+.ds-c.light-mode .mode-switch {
+  background-image: var(--surface-glint);
+  box-shadow: var(--surface-shadow);
+}
 /* 顶栏三个按钮（菜单 / 主题 / 语言）：与卡片同一套半透明玻璃，不再是实心块 */
 .ds-c .top-bar .nav-btn {
   background-color: var(--surface);
@@ -1154,7 +1184,10 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
   box-shadow: inset 0 1px 0 var(--surface-rim), inset 0 0 0 1px var(--surface-edge), var(--surface-drop);
   transition: background-color .15s, transform .15s;
 }
-.ds-c.light-mode .top-bar .nav-btn { background-image: none; }
+.ds-c.light-mode .top-bar .nav-btn {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .06));
+  box-shadow: var(--surface-shadow);
+}
 .ds-c .top-bar .nav-btn:hover { background-color: var(--surface); background-image: linear-gradient(var(--fill-hover), var(--fill-hover)); }
 .ds-c .top-bar .nav-btn:active { transform: scale(.96); }
 /* 「动画效果」开关：菜单项右侧一个迷你开关（与页面里其他开关同一套画法，只是缩小一号），
@@ -1176,6 +1209,12 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
 .ds-c:not(.light-mode) .share-btn > .ico,
 .ds-c:not(.light-mode) .share-btn .pv-share-ico,
 .ds-c:not(.light-mode) .cp-split > span { background-color: var(--raise); }
+.ds-c.light-mode .empower-sub-options,
+.ds-c.light-mode .extra-body,
+.ds-c.light-mode .cp-split > span,
+.ds-c.light-mode .form-control:focus,
+.ds-c.light-mode .share-btn > .ico,
+.ds-c.light-mode .share-btn .pv-share-ico { background-color: var(--raise); }
 .ds-c .nitro-item.selected { background-image: linear-gradient(180deg, color-mix(in oklab, var(--acc) 16%, transparent), transparent); }
 
 /* ---------- 2. 背景：分区光随滚动漂移 ---------- */
@@ -1187,12 +1226,12 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
 }
 .ds-c.light-mode .ds-ambient {
   background:
-    radial-gradient(70% 42% at 50% -6%, color-mix(in oklab, var(--acc) 22%, transparent), transparent 72%),
-    radial-gradient(55% 40% at 108% 30%, color-mix(in oklab, var(--acc) 10%, transparent), transparent 70%),
-    #f3f4f8;
+    radial-gradient(70% 42% at 50% -6%, color-mix(in oklab, var(--acc) 26%, transparent), transparent 72%),
+    radial-gradient(55% 40% at 108% 30%, color-mix(in oklab, var(--acc) 14%, transparent), transparent 70%),
+    linear-gradient(160deg, #eceff5 0%, #e1e5ee 55%, #e7eaf2 100%);
 }
 body.ds-c .ds-ambient canvas.is-on { opacity: .62; }
-body.ds-c.light-mode .ds-ambient canvas.is-on { opacity: .34; }
+body.ds-c.light-mode .ds-ambient canvas.is-on { opacity: .42; }
 /* 分区光：三团随滚动漂移的光（首发 / 循环 / 基础属性），统一画在一块低分辨率画布上 ——
    绘制逻辑见 view.js 里的 dsZoneGlow。三团光的 keyframes（位置 / 缩放 / 透明度）与原来逐项一致，
    包括缩放那点「呼吸」都保留了。
@@ -1314,10 +1353,16 @@ body.ds-c:has(input[type="number"]:focus, input[type="text"]:focus) .ds-dock { t
   .ds-c .ds-ambient canvas { top: 48%; }
   body.ds-c:not(.light-mode) .ds-ambient canvas.is-on { opacity: .72; }
 }
-/* 浅色：凸起层与标签保持实白，避免「脏玻璃」发灰 */
+/* 浅色凸起层与标签共用半透明底色和顶部高光 */
 .ds-c.light-mode #carPreviewTags > span:not(:first-child),
 .ds-c.light-mode .nitro-item.selected,
-.ds-c.light-mode .car-list-btn { background-color: rgba(255,255,255,.9) !important; }
+.ds-c.light-mode .car-list-btn {
+  background-color: var(--raise) !important;
+  box-shadow: inset 0 1px 0 var(--surface-rim);
+}
+.ds-c.light-mode .car-list-btn:hover {
+  box-shadow: inset 0 1px 0 var(--surface-rim), 0 6px 20px var(--acc-soft);
+}
 .ds-c.light-mode .car-stage::after { -webkit-text-stroke-color: color-mix(in oklab, var(--acc) 75%, transparent); opacity: .5; }
 .ds-c.light-mode .car-stage::before { opacity: .8; }
 /* 卡片标题与徽标在窄屏换行时，徽标单独一行，不再把标题挤成两行 */
@@ -1341,22 +1386,29 @@ body.ds-c:not(.light-mode)::after { background: radial-gradient(closest-side, rg
 /* ---------- 下拉菜单也换成玻璃材质 ----------
    下拉浮在内容上方，单靠半透明会让底下的文字透出来、读不清，
    所以这里用真正的 backdrop-filter 模糊（菜单面积小、只在打开时存在，成本可以忽略）。 */
-.ds-c { --menu-bg: rgba(255, 255, 255, .72); --menu-rim: rgba(255, 255, 255, .9); --menu-edge: rgba(20, 24, 40, .08); }
-.ds-c:not(.light-mode) { --menu-bg: rgba(30, 31, 38, .66); --menu-rim: rgba(255, 255, 255, .1); --menu-edge: rgba(255, 255, 255, .07); }
+.ds-c { --menu-bg: rgba(255, 255, 255, .62); --menu-rim: rgba(255, 255, 255, .9); --menu-edge: rgba(20, 24, 40, .08); }
+.ds-c:not(.light-mode) { --menu-bg: rgba(22, 23, 30, .68); --menu-rim: rgba(255, 255, 255, .1); --menu-edge: rgba(255, 255, 255, .07); }
 @supports (color: color-mix(in oklab, red, blue)) {
-  .ds-c:not(.light-mode) { --menu-bg: color-mix(in oklab, var(--acc) 8%, rgba(26, 27, 34, .66)); }
-  .ds-c.light-mode { --menu-bg: color-mix(in oklab, var(--acc) 3%, rgba(255, 255, 255, .74)); }
+  .ds-c:not(.light-mode) { --menu-bg: color-mix(in oklab, var(--acc) 8%, rgba(22, 23, 30, .68)); }
+  .ds-c.light-mode { --menu-bg: color-mix(in oklab, var(--acc) 3%, rgba(255, 255, 255, .62)); }
 }
 .ds-c .dropdown-menu {
   background-color: var(--menu-bg);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 120px);
-  -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7);
-  box-shadow: inset 0 1px 0 var(--menu-rim), inset 0 0 0 1px var(--menu-edge), 0 18px 48px rgba(0, 0, 0, .28);
+  -webkit-backdrop-filter: blur(26px) saturate(1.85);
+  backdrop-filter: blur(26px) saturate(1.85);
+  box-shadow: inset 0 1px 0 var(--surface-rim), inset 0 0 0 1px var(--surface-edge), 0 18px 48px rgba(0, 0, 0, .42);
 }
-.ds-c.light-mode .dropdown-menu { background-image: none; box-shadow: inset 0 1px 0 var(--menu-rim), inset 0 0 0 1px var(--menu-edge), 0 16px 40px rgba(30, 34, 70, .18); }
+.ds-c.light-mode .dropdown-menu {
+  background-image: var(--surface-glint);
+  box-shadow: inset 0 1px 0 var(--surface-rim), inset 1px 0 0 rgba(255, 255, 255, .56),
+    inset 0 -1px 0 rgba(255, 255, 255, .36), inset 0 0 0 1px var(--surface-edge),
+    0 0 0 1px rgba(17, 24, 39, .06), 0 18px 44px -10px rgba(24, 32, 56, .18);
+}
+.ds-c #authorMenu { border-radius: 16px; }
 /* 不支持 backdrop-filter / 性能模式 / 减弱透明度：退回实色，保证可读 */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ds-c .dropdown-menu { background-color: var(--cell); } }
-body.ds-c.performance-mode .dropdown-menu { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--cell); }
+body.ds-c.performance-mode .dropdown-menu { --dd-bg: var(--cell); -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--cell); }
 @media (prefers-reduced-transparency: reduce) { .ds-c .dropdown-menu { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--cell); } }
 /* 菜单里的悬停 / 选中底色同样用半透明填充 */
 .ds-c .dropdown-option:hover { background: var(--fill-hover); }
@@ -1403,7 +1455,10 @@ body.ds-c.performance-mode .dropdown-menu { -webkit-backdrop-filter: none; backd
 .ds-c .pv-step { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: flex; gap: 4px; }
 .ds-c .pv-step-btn, .ds-c .pv-sub-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 0; border: 0; cursor: pointer;
   background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--sep); transition: transform .1s, background .15s; }
-.ds-c.light-mode .pv-step-btn, .ds-c.light-mode .pv-sub-btn { background: #fff; }
+.ds-c.light-mode .pv-step-btn, .ds-c.light-mode .pv-sub-btn {
+  background: var(--raise);
+  box-shadow: inset 0 1px 0 var(--surface-rim), inset 0 0 0 1px var(--sep);
+}
 .ds-c .pv-step-btn { width: 34px; height: 34px; border-radius: 10px; }
 .ds-c .pv-sub-btn { width: 30px; height: 30px; border-radius: 50%; }
 .ds-c .pv-step-btn .ico, .ds-c .pv-sub-btn .ico { width: 15px; height: 15px; }
@@ -1431,7 +1486,10 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
   .ds-c .site-footer { gap: 0; margin-top: 24px; padding: 2px 16px; border-radius: var(--r-lg);
     background-color: var(--surface); background-image: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, 0) 140px);
     box-shadow: inset 0 1px 0 var(--surface-rim), inset 0 0 0 1px var(--surface-edge), var(--surface-drop); }
-  .ds-c.light-mode .site-footer { background-image: none; }
+  .ds-c.light-mode .site-footer {
+    background-image: var(--surface-glint);
+    box-shadow: var(--surface-shadow);
+  }
   .ds-c .site-footer > .card, .ds-c .site-footer > .footer-legal, .ds-c .site-footer > .bottom-image-wrapper {
     background: none !important; box-shadow: none !important; border-radius: 0; padding: 16px 0; }
   .ds-c .site-footer > * + * { border-top: 1px solid var(--sep); }
@@ -1498,7 +1556,7 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
 .ds-c .sub-input.pv-x-val { justify-content: center; }
 .ds-c .pv-x-ph { color: var(--ink-3); font-weight: 500 !important; }
 .ds-c .pv-export { --surface: rgba(28, 29, 35, .94); --menu-bg: var(--cell); --raise: rgba(255, 255, 255, .075); }
-.ds-c.light-mode .pv-export { --surface: #ffffff; --raise: #ffffff; }
+.ds-c.light-mode .pv-export { --surface: #ffffff; --raise: #ffffff; --bg: #eef0f5; }
 .ds-c .pv-export .card { background-image: none; }
 .ds-c .pv-export .nitro-item.selected { background-image: none; }
 .ds-c .pv-export .car-stage::before, .ds-c .pv-export .car-stage::after { content: none; }
@@ -1548,7 +1606,7 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
     background: radial-gradient(70% 62% at 50% 52%, rgba(255, 255, 255, .96) 0%, rgba(255, 255, 255, .82) 42%, rgba(255, 255, 255, 0) 76%);
   }
 }
-.ds-c.light-mode .car-hero { background-color: rgba(255, 255, 255, .9); }
+.ds-c.light-mode .car-hero { background-color: var(--surface); }
 
 /* 浅色：品质描边大字加深（用更深的品质墨色 + 稍粗的描边） */
 .ds-c.light-mode .car-stage::after { -webkit-text-stroke: 1.5px var(--acc-ink); opacity: .55; }
@@ -1563,7 +1621,7 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
 /* 选车面板缩略图：原站给浅色下拉里的所有 img 加了 brightness(.6)（本意是压暗定位 / 专精小图标），
    车图也被一起压暗成了「黑黢黢」—— 车图单独豁免，并在浅色下给一块白底 */
 .ds-c .pv-thumb img { filter: none !important; }
-.ds-c.light-mode .pv-sheet .pv-thumb { background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 24, 40, .06); }
+.ds-c.light-mode .pv-sheet .pv-thumb { background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px rgba(20, 24, 40, .06); }
 
 /* 深色：品级描边大字 —— 只有描边、不填充；用品质色的亮色版、中等粗细与透明度，
    亮背景上看得清，暗背景上也不抢车的视线 */
@@ -1596,9 +1654,9 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
   .ds-c:not(.light-mode) { --dd-bg: rgba(28, 29, 36, .93); --dd-head: #1d1e25; }
   @supports (color: color-mix(in oklab, red, blue)) {
     .ds-c:not(.light-mode) { --dd-bg: color-mix(in oklab, var(--acc) 7%, rgba(26, 27, 34, .93)); --dd-head: color-mix(in oklab, var(--acc) 7%, #1c1d23); }
-    .ds-c.light-mode { --dd-bg: color-mix(in oklab, var(--acc) 3%, rgba(255, 255, 255, .95)); --dd-head: color-mix(in oklab, var(--acc) 3%, #fff); }
+    .ds-c.light-mode { --dd-bg: color-mix(in oklab, var(--acc) 3%, rgba(255, 255, 255, .86)); --dd-head: color-mix(in oklab, var(--acc) 3%, rgba(246, 248, 252, .94)); }
   }
-  .ds-c .dropdown-menu { background-color: var(--dd-bg); }
+  .ds-c #carDropdown, .ds-c #mateDropdown { background-color: var(--dd-bg); }
   /* 长截图：html2canvas 不认 color-mix 算出来的 oklab()，导出克隆里换回纯色（同 .pv-export 里的 --menu-bg） */
   .ds-c .pv-export { --dd-bg: var(--cell); --dd-head: var(--cell); }
 
@@ -1614,7 +1672,7 @@ details.tutorial-details.pv-js.pv-closing summary .dropdown-icon { transform: no
   .ds-c #carDropdown .dropdown-option { min-height: 56px; padding: 7px 12px 7px 8px; gap: 14px; }
   .ds-c #carDropdown .pv-thumb { display: block; flex: none; width: 76px; height: 42px; border-radius: 10px; overflow: hidden; background: var(--fill); }
   .ds-c #carDropdown .pv-thumb img { width: 100% !important; height: 100% !important; object-fit: contain; display: block; }
-  .ds-c.light-mode #carDropdown .pv-thumb { background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 24, 40, .06); }
+  .ds-c.light-mode #carDropdown .pv-thumb { background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px rgba(20, 24, 40, .06); }
 
   /* 车辆展示卡与选车卡等高 */
   .ds-c .cp-hero { align-items: stretch; }
@@ -1688,12 +1746,15 @@ body.calc-boot[data-calc-mode="team"] [data-modes]:not([data-modes~="team"]) { d
 .ds-c .mode-switch { margin: 0 0 20px; padding: 6px; border-radius: var(--r-lg);
   background-color: var(--surface); background-image: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, 0) 140px);
   box-shadow: inset 0 1px 0 var(--surface-rim), inset 0 0 0 1px var(--surface-edge), var(--surface-drop); }
-.ds-c.light-mode .mode-switch { background-image: none; }
 .ds-c .mode-seg { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 .ds-c .mode-thumb { position: absolute; z-index: 0; left: 0; top: 0; width: 0; height: 0; border-radius: 15px; pointer-events: none;
   background: var(--raise); box-shadow: inset 0 0 0 1.5px var(--acc), 0 8px 20px -12px rgba(0, 0, 0, .45);
   transition: transform .46s cubic-bezier(.3, .8, .2, 1), width .46s cubic-bezier(.3, .8, .2, 1), height .3s, box-shadow .3s; }
-.ds-c.light-mode .mode-thumb { background: #fff; }
+.ds-c.light-mode .mode-thumb {
+  background: var(--raise);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1.5px var(--acc),
+              0 6px 16px -8px rgba(24, 32, 56, .24);
+}
 .ds-c .mode-thumb.no-anim { transition: none; }
 .ds-c .mode-opt { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 0; padding: 11px 14px;
   border: 0; border-radius: 15px; background: transparent; color: var(--ink-2); text-align: left; cursor: pointer; font: inherit;
@@ -1886,7 +1947,7 @@ body[data-calc-mode="team"] .chip-card .chip-t-team { display: inline; }
   .ds-c #mateDropdown .dropdown-option { min-height: 56px; padding: 7px 12px 7px 8px; gap: 14px; }
   .ds-c #mateDropdown .pv-thumb { display: block; flex: none; width: 76px; height: 42px; border-radius: 10px; overflow: hidden; background: var(--fill); }
   .ds-c #mateDropdown .pv-thumb img { width: 100% !important; height: 100% !important; object-fit: contain; display: block; }
-  .ds-c.light-mode #mateDropdown .pv-thumb { background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 24, 40, .06); }
+  .ds-c.light-mode #mateDropdown .pv-thumb { background: rgba(255, 255, 255, .72); box-shadow: inset 0 0 0 1px rgba(20, 24, 40, .06); }
 }
 /* 手机：列表被搬进底部选车面板，样式与主选车列表一致 */
 .ds-c .pv-sheet .pv-sheet-t-mate { display: none; }
@@ -2427,7 +2488,6 @@ body.ds-c:has(input[type="number"]:focus, input[type="text"]:focus) .ds-dock {
   transform: translate3d(0, 0, 0) scale(1);
   transform-origin: left baseline;
   transition: max-width .22s cubic-bezier(.22, 1, .36, 1), opacity .18s cubic-bezier(.22, 1, .36, 1), transform .22s cubic-bezier(.22, 1, .36, 1);
-  will-change: max-width, opacity, transform;
 }
 body.ds-c.is-dragging-slider .pv-odo-dec {
   transition: none !important;
@@ -2451,7 +2511,6 @@ body.ds-c.is-dragging-slider .pv-odo-dec {
 .ds-c .pv-odo-t {
   display: flex;
   flex-direction: column;
-  will-change: transform;
   transition: transform .2s cubic-bezier(.22, 1, .36, 1);
 }
 .ds-c .pv-odo-d[data-slot="d3"] > .pv-odo-t { transition-duration: .18s; }
@@ -2769,4 +2828,98 @@ html.lt-no-trans *::after {
 @media (prefers-reduced-motion: reduce) {
   .ds-c .btn-hold::before, .btn-hold .hold-ring-progress, .profile-dialog .profile-hold-hint { transition: none !important; }
   .ds-c .btn-hold.is-holding { transform: none; outline: 2px solid var(--fail); outline-offset: -4px; }
+}
+
+/* ---------- 液态主题切换的 Shadow DOM 快照 ---------- */
+.lt-snap-backdrop { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.lt-snap-viewport { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.lt-snap-viewport > .lt-snap-html {
+  display: block; position: relative !important; width: 100% !important;
+  min-height: 100% !important; height: auto !important; overflow: visible !important;
+  margin: 0 !important; padding: 0 !important; background: transparent !important;
+  background-color: transparent !important;
+}
+.lt-snap-viewport > .lt-snap-html > .lt-snap-body {
+  display: block; position: relative; width: 100%; min-height: 100%; margin: 0;
+  background: transparent !important; background-color: transparent !important;
+}
+.lt-snap-viewport, .lt-snap-viewport *, .lt-snap-viewport *::before, .lt-snap-viewport *::after {
+  transition: none !important; transition-duration: 0s !important;
+  animation: none !important; animation-duration: 0s !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  will-change: auto !important;
+  mix-blend-mode: normal !important;
+}
+.lt-snap-body .ds-ambient::after { content: none !important; display: none !important; }
+.lt-snap-body .card::before { content: none !important; display: none !important; }
+.lt-snap-body.ds-c .ds-dock { background: rgb(26, 27, 34) !important; }
+.lt-snap-body.ds-c.light-mode .ds-dock { background: rgb(250, 250, 252) !important; }
+
+/* ---------- 玻璃卡片的指针柔光 ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .ds-c {
+    --lg-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --lg-sheen: rgba(255, 255, 255, 0.18);
+  }
+
+  .ds-c :where(.card, .tutorial-details, .footer-legal,
+    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch) {
+    position: relative;
+    --lg-scroll: none;
+  }
+  .ds-c .dropdown-menu { --lg-scroll: none; }
+  :where(.ds-c .card, .ds-c .tutorial-details, .ds-c .footer-legal,
+    .ds-c .bottom-image-wrapper, .ds-c .cp-modal-dialog, .ds-c .mode-switch, .ds-c .dropdown-menu) > * { position: relative; }
+  .ds-c :where(.card, .tutorial-details, .footer-legal,
+    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    translate: var(--lg-scroll);
+    opacity: 0;
+    background: radial-gradient(
+      260px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
+      var(--lg-sheen), transparent 72%
+    );
+    transition: opacity 280ms var(--lg-spring);
+  }
+  .ds-c.light-mode :where(.card, .tutorial-details, .footer-legal,
+    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu)::before {
+    background: radial-gradient(
+      280px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
+      rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.42) 38%, transparent 74%
+    );
+  }
+  .ds-c .lg-sheen-on::before {
+    opacity: 0.85;
+  }
+  .ds-c.light-mode .lg-sheen-on::before {
+    opacity: 0.92;
+  }
+  /* 父子卡片交接时立即熄灭上一层，避免淡出还没结束就叠光。 */
+  .ds-c .lg-sheen-cut::before {
+    opacity: 0;
+    transition: none;
+  }
+
+  body.ds-c.performance-mode :where(.card, .tutorial-details, .footer-legal,
+    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu)::before,
+  .ds-c :where(.card, .tutorial-details, .footer-legal,
+    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu):where(.pv-export, .pv-export *)::before,
+  :where(.card, .tutorial-details, .footer-legal,
+    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu):where(.lt-snap-body, .lt-snap-body *)::before {
+    content: none !important;
+    display: none !important;
+    opacity: 0 !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-c :where(.card, .tutorial-details, .footer-legal,
+      .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu)::before {
+      content: none !important;
+      display: none !important;
+      opacity: 0 !important;
+    }
+  }
 }
