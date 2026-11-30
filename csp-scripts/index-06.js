@@ -33,10 +33,13 @@
         if (touched && (lo === 0 || cur < lo)) lo = cur;   // 只记交互期间的谷值
       }
       var mods = document.body.className.split(' ').filter(function (c) { return /^(performance-mode|diag-)/.test(c); });
-      el.textContent = 'FPS ' + cur + (lo ? '   最低 ' + lo : '')
-        + '\n主题 ' + (document.body.classList.contains('light-mode') ? '浅色' : '深色')
-        + '   动画 ' + (document.body.classList.contains('performance-mode') ? '关' : '开')
-        + '\n模式 ' + (mods.join('+').replace(/diag-/g, '') || '正常');
+      var en = typeof currentLang !== 'undefined' && currentLang === 'en';
+      var light = document.body.classList.contains('light-mode');
+      var animOff = document.body.classList.contains('performance-mode');
+      el.textContent = 'FPS ' + cur + (lo ? (en ? '   Min ' : '   最低 ') + lo : '')
+        + (en ? '\nTheme ' : '\n主题 ') + (light ? (en ? 'Light' : '浅色') : (en ? 'Dark' : '深色'))
+        + (en ? '   Anim ' : '   动画 ') + (animOff ? (en ? 'Off' : '关') : (en ? 'On' : '开'))
+        + (en ? '\nMode ' : '\n模式 ') + (mods.join('+').replace(/diag-/g, '') || (en ? 'Normal' : '正常'));
       requestAnimationFrame(tick);
     })(performance.now());
     ['scroll', 'touchstart', 'touchmove', 'pointerdown'].forEach(function (ev) {

@@ -400,15 +400,15 @@ body[data-calc-mode="support"] #communityPlansContainer {
   --cp-tree-color: #0284c7;
 }
 
-:root[data-theme="light"] .ds-c .cp-section-pro {
+.ds-c.light-mode .cp-section-pro {
   --cp-tree-color: #d97706;
 }
 
-:root[data-theme="light"] .ds-c .cp-section-partner {
+.ds-c.light-mode .cp-section-partner {
   --cp-tree-color: #0d9488;
 }
 
-:root[data-theme="light"] .ds-c .cp-section-community {
+.ds-c.light-mode .cp-section-community {
   --cp-tree-color: #2563eb;
 }
 
@@ -721,7 +721,7 @@ body[data-calc-mode="support"] #communityPlansContainer {
   opacity: 0.46;
 }
 
-:root[data-theme="light"] .ds-c .cp-tree-svg {
+.ds-c.light-mode .cp-tree-svg {
   opacity: 0.42;
 }
 
@@ -754,8 +754,10 @@ body[data-calc-mode="support"] #communityPlansContainer {
 }
 
 .ds-c.light-mode .cp-card-item {
-  background-image: linear-gradient(160deg, rgba(255, 255, 255, .32) 0%, rgba(255, 255, 255, .04) 60%, rgba(255, 255, 255, .14) 100%);
-  box-shadow: inset 0 1px 0 var(--surface-rim), inset 1px 0 0 rgba(255, 255, 255, .48), 0 4px 14px rgba(24, 32, 56, .07);
+  background-color: var(--chip-glass, rgba(255, 255, 255, .28));
+  background-image: var(--raise-glint);
+  border-color: rgba(255, 255, 255, .56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .86), inset 1px 0 0 rgba(255, 255, 255, .44), 0 4px 14px -4px rgba(24, 32, 56, .08);
 }
 
 .ds-c .cp-card-item:hover {
@@ -912,15 +914,15 @@ body[data-calc-mode="support"] #communityPlansContainer {
   opacity: 0.9;
 }
 
-:root[data-theme="light"] .ds-c .cp-author-partner-badge,
-:root[data-theme="light"] .ds-c .cp-section-partner .cp-sec-icon-box,
-:root[data-theme="light"] .ds-c .cp-section-partner .cp-sec-count,
-:root[data-theme="light"] .ds-c .cp-badge-partner {
+.ds-c.light-mode .cp-author-partner-badge,
+.ds-c.light-mode .cp-section-partner .cp-sec-icon-box,
+.ds-c.light-mode .cp-section-partner .cp-sec-count,
+.ds-c.light-mode .cp-badge-partner {
   color: #0d9488;
 }
 
-:root[data-theme="light"] .ds-c .cp-author-partner-badge:hover,
-:root[data-theme="light"] .ds-c .cp-author-partner-badge:focus-visible {
+.ds-c.light-mode .cp-author-partner-badge:hover,
+.ds-c.light-mode .cp-author-partner-badge:focus-visible {
   color: #ffffff;
 }
 
@@ -1695,6 +1697,16 @@ body[data-calc-mode="support"] #communityPlansContainer {
   transition: color .15s ease, background-color .15s ease, border-color .15s ease;
 }
 
+.ds-c.light-mode .cp-del-btn:not(:hover),
+.ds-c.light-mode .cp-edit-btn:not(:hover),
+.ds-c.light-mode .cp-upload-btn:not(:hover) {
+  color: var(--ink);
+  background-color: var(--raise);
+  background-image: var(--raise-glint);
+  border-color: rgba(17, 24, 39, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82);
+}
+
 .ds-c .cp-upload-btn .ico {
   width: 14px;
   height: 14px;
@@ -1951,9 +1963,16 @@ body.cp-modal-locked {
 }
 
 .ds-c.light-mode .cp-modal-dialog {
-  background-color: rgba(246, 248, 253, .84);
-  -webkit-backdrop-filter: blur(24px) saturate(1.8);
-  backdrop-filter: blur(24px) saturate(1.8);
+  background-color: rgba(242, 245, 252, .72);
+  background-image: var(--surface-glint);
+  -webkit-backdrop-filter: blur(28px) saturate(1.85);
+  backdrop-filter: blur(28px) saturate(1.85);
+  box-shadow: var(--surface-shadow);
+}
+@supports (color: color-mix(in oklab, red, blue)) {
+  .ds-c.light-mode .cp-modal-dialog {
+    background-color: color-mix(in oklab, var(--acc) 2.5%, rgba(242, 245, 252, .68));
+  }
 }
 
 @keyframes cpScaleIn {
@@ -2891,7 +2910,7 @@ body.ds-c.performance-mode .cp-pro-apply-box {
   flex: none;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-  color: var(--ink2);
+  color: var(--ink-2);
 }
 
 @media (max-width: 760px) {
@@ -3056,12 +3075,15 @@ body.ds-c.performance-mode .cp-pro-apply-box {
   -webkit-backdrop-filter: blur(16px);
   transform: translate(-50%, -14px);
   opacity: 0;
-  transition: opacity .22s var(--ease-out), transform .26s var(--ease-spring);
+  transition: opacity .22s cubic-bezier(.2, .8, .2, 1), transform .26s cubic-bezier(.22, 1, .36, 1);
 }
 
 .cp-editing-bar.is-show {
   transform: translate(-50%, 0);
   opacity: 1;
+}
+.cp-editing-bar:not(.is-show) {
+  pointer-events: none;
 }
 
 .cp-eb-ico {
@@ -3149,5 +3171,176 @@ body.ds-c.performance-mode .cp-pro-apply-box {
   .cp-editing-bar { top: 8px; padding: 8px 10px; gap: 8px; }
   .cp-eb-text span { display: none; }
   .cp-eb-btn { padding: 0 10px; }
+}
+
+/* ==========================================================================
+   浅色模式（日间雾银液态玻璃）社区方案库与弹窗补全
+   ========================================================================== */
+.ds-c.light-mode .cp-vote-btn:not(.is-voted):not(:hover) {
+  background-color: var(--raise);
+  background-image: var(--raise-glint);
+  border-color: rgba(17, 24, 39, .09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82);
+}
+.ds-c.light-mode .cp-empty-box {
+  background-color: rgba(255, 255, 255, .20);
+  border-color: rgba(17, 24, 39, .14);
+}
+.ds-c.light-mode .cp-seg-thumb {
+  background: color-mix(in oklab, var(--acc) 16%, rgba(255, 255, 255, .42));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .86), 0 2px 6px rgba(24, 32, 56, .08);
+}
+.ds-c.light-mode .cp-btn.cp-btn-cancel,
+.ds-c.light-mode .cp-btn.cp-ann-cta-btn,
+.ds-c.light-mode .cp-btn.cp-notif-mark-all,
+.ds-c.light-mode .cp-icon-btn,
+.ds-c.light-mode .cp-fold-btn {
+  background-color: var(--raise);
+  background-image: var(--raise-glint);
+  border: 1px solid rgba(17, 24, 39, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82);
+}
+.ds-c.light-mode .cp-btn.cp-btn-cancel:hover,
+.ds-c.light-mode .cp-btn.cp-ann-cta-btn:hover,
+.ds-c.light-mode .cp-btn.cp-notif-mark-all:hover,
+.ds-c.light-mode .cp-icon-btn:hover,
+.ds-c.light-mode .cp-fold-btn:hover {
+  background-color: rgba(255, 255, 255, .54);
+}
+.ds-c.light-mode .cp-proof-card-badge,
+.ds-c.light-mode .cp-proof-btn-reupload {
+  background-color: var(--raise);
+  background-image: var(--raise-glint);
+  border-color: rgba(17, 24, 39, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82);
+}
+.ds-c.light-mode .cp-editing-bar {
+  background-color: rgba(244, 247, 252, .72);
+  background-image: var(--surface-glint);
+  box-shadow: var(--surface-shadow);
+}
+.ds-c.light-mode .cp-badge-pro,
+.ds-c.light-mode .cp-badge-pending { color: #b45309; }
+.ds-c.light-mode .cp-badge-community { color: #0284c7; }
+.ds-c.light-mode .cp-badge-mode-team:not(.is-disabled) { color: #7c3aed; }
+.ds-c.light-mode .cp-badge-approved,
+.ds-c.light-mode .cp-apply-btn.is-applied,
+.ds-c.light-mode .cp-apply-btn.is-applied .ico,
+.ds-c.light-mode .cp-site-banner.is-success .ico { color: #059669; }
+.ds-c.light-mode .cp-badge-rejected,
+.ds-c.light-mode .cp-reject-banner-lbl,
+.ds-c.light-mode .cp-reject-banner-more,
+.ds-c.light-mode .cp-reject-status-label { color: #dc2626; }
+.ds-c.light-mode .cp-author-link-btn.is-bili { color: #be185d; }
+.ds-c.light-mode .cp-author-link-btn.is-bili:hover { background: #be185d; border-color: #be185d; color: #fff; }
+.ds-c.light-mode .cp-author-link-btn.is-douyin { color: #0369a1; }
+.ds-c.light-mode .cp-author-link-btn.is-douyin:hover { background: #0369a1; border-color: #0369a1; color: #fff; }
+@media (prefers-reduced-transparency: reduce) {
+  .ds-c.light-mode .cp-modal-dialog {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--cell);
+    background-image: none;
+  }
+}
+
+/* 长截图导出：剥离方案库内所有可见的 color-mix(in oklab, ...) 回退纯色，防止 html2canvas 解析 oklab() 报错 */
+.ds-c .pv-export .cp-btn-save,
+.ds-c .pv-export .cp-btn-undo,
+.ds-c .pv-export .cp-apply-btn,
+.ds-c .pv-export .cp-lazy-btn {
+  background-color: var(--fill);
+  background-image: none;
+  border-color: var(--sep);
+}
+.ds-c .pv-export .cp-apply-btn.is-applied {
+  background-color: var(--pass-soft);
+  border-color: var(--pass);
+  color: var(--pass);
+}
+.ds-c .pv-export .cp-sec-icon-box,
+.ds-c .pv-export .cp-sec-count {
+  background-color: var(--fill);
+  border-color: var(--sep);
+}
+.ds-c .pv-export .cp-sec-title-row::after {
+  background: var(--sep);
+}
+.ds-c .pv-export .cp-section {
+  --cp-tree-line: var(--sep);
+}
+.ds-c .pv-export .cp-seg-track {
+  background-color: var(--fill);
+  border-color: var(--sep);
+}
+.ds-c .pv-export .cp-seg-thumb {
+  background-color: var(--raise);
+  border-color: var(--acc);
+}
+.ds-c .pv-export .cp-card-item {
+  background-color: var(--surface);
+  background-image: none;
+  border-color: var(--sep);
+}
+.ds-c .pv-export .cp-card-item.is-applied {
+  background-color: var(--acc-soft);
+  border-color: var(--acc);
+}
+.ds-c .pv-export .cp-card-item.is-mode-disabled {
+  background-color: var(--fill);
+  border-color: var(--sep);
+}
+.ds-c .pv-export .cp-specs-panel,
+.ds-c .pv-export .cp-lazy-footer {
+  background-color: var(--fill);
+}
+.ds-c .pv-export .cp-card-note-box {
+  border-left-color: var(--acc);
+}
+.ds-c .pv-export .cp-note-label,
+.ds-c .pv-export .cp-author-link-btn,
+.ds-c .pv-export .cp-site-banner,
+.ds-c .pv-export .cp-site-banner-more {
+  background-color: var(--acc-soft);
+  border-color: var(--sep);
+}
+.ds-c .pv-export .cp-vote-btn {
+  background-color: var(--fill);
+  border-color: var(--sep);
+}
+.ds-c .pv-export .cp-vote-btn.is-voted,
+.ds-c .pv-export .cp-badge-rejected,
+.ds-c .pv-export .cp-card-reject-banner {
+  background-color: var(--fail-soft);
+  border-color: var(--fail);
+}
+.ds-c .pv-export .cp-del-btn,
+.ds-c .pv-export .cp-edit-btn,
+.ds-c .pv-export .cp-upload-btn {
+  background-color: var(--fill);
+  border-color: var(--sep);
+}
+.ds-c .pv-export .cp-badge-pro,
+.ds-c .pv-export .cp-badge-pending,
+.ds-c .pv-export .cp-site-banner.is-warn {
+  background-color: var(--warn-soft);
+  border-color: var(--warn);
+}
+.ds-c .pv-export .cp-badge-approved,
+.ds-c .pv-export .cp-badge-active,
+.ds-c .pv-export .cp-badge-partner,
+.ds-c .pv-export .cp-author-partner-badge,
+.ds-c .pv-export .cp-badge-community,
+.ds-c .pv-export .cp-badge-mode-team,
+.ds-c .pv-export .cp-badge-cleaned,
+.ds-c .pv-export .cp-site-banner.is-success {
+  background-color: var(--fill);
+  border-color: var(--sep);
+}
+.ds-c .pv-export .cp-player-id {
+  border-bottom-color: var(--ink-3);
+}
+.ds-c .pv-export .cp-off-chip-cell:hover {
+  border-color: var(--sep);
 }
 

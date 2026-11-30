@@ -114,3 +114,31 @@
 - 涉及文件：`style.css`、`view.js`、`v4.js`、`profile.js`、`community-plans.js`、`sw.js`、本日志与索引。
 - 验证：`node --check` 全部通过；Playwright 本地 HTTP 实测 PC 深/浅色菜单质感与打光截图通过、手机(375×812)/平板(820×1180)零打光通过、手机系统返回键 6 大场景（选车抽屉、个人信息、多层叠加、同帧切通知弹窗、提交方案弹窗、手动关窗后一次返回退回上一页）全部通过；`scripts/test-ace-core.py` 回归通过。
 - git 状态：准备提交并推送至 `main`。
+
+## 2026-12-01 浅色模式全站按钮与控件液态玻璃彻底适配
+
+- 改动：① 重校准 `style.css` 浅色模式浮起与嵌套玻璃变量（`--raise` 从 `.72` 下调至 `.36`，新增 `--raise-glint`、`--raise-shadow`、`--chip-glass`，消除卡片内多层叠白）；② 全面适配遗漏实白/高亮控件：用零额外特异性 `:where(.nav-btn:not(.select-btn))` 接管非顶栏通用按钮并校准顶栏 `.top-bar .nav-btn`、模式/赋能滑块 `.mode-thumb`/`.empower-seg-thumb`、选车按钮 `.car-list-btn`、氮气选中磁贴、车辆定位/专精标签、整数步进器 `.pv-step-btn`/`.pv-sub-btn`、赋能激活卡/清空钮/徽标/展开体、分享图标圆底、特殊芯片全套组件（顺手修复 `var(--fill-1)` 拼写）、PC 选车下拉与缩略图、手机选车抽屉与舞台光晕、底部液态玻璃胶囊及个人信息弹窗；③ 全面补齐 `community-plans.css` 浅色适配：修复失效的 `:root[data-theme="light"]` 为 `.ds-c.light-mode`，修复删除/编辑/上传图标按钮在浅色下纯白隐形（深色模式保持 `#ffffff` 不变），消除方案卡片/投票钮/空态箱/弹窗/编辑条叠白，补齐浅色高对比度状态徽章字色、修复 `--ink2` 与 `--ease-out`/`--ease-spring` 未定义变量，并完善 `prefers-reduced-transparency` 与 `.pv-export` 长图导出实色兜底；④ `sw.js` 递增至 `calc-shell-v91`。
+- 原因：清除浅色模式下残留旧版高亮度纯白按钮与嵌套叠白控件，修复社区图标与失效主题选择器，实现全站日间雾银液态玻璃视觉零割裂。
+- 涉及文件：`style.css`、`community-plans.css`、`sw.js`、本日志与索引。
+- 验证：Playwright 全区域（PC 首屏/选车下拉/方案库/基础+赋能/特殊芯片/测算结果/分享页脚/个人信息弹窗/深色对照、移动端 375×812 首屏与选车抽屉）DOM 审计残留实白按钮归零与真图逐张验收通过；`scripts/test-ace-core.py` 核心回归通过。
+- git 状态：仅本地修改，待确认后提交推送。
+
+## 2026-12-01 芯片库浅色减白与搜索框圆角统一
+
+- 芯片搜索框复用选车搜索框的 14px 圆角。深色搜索框保留原有配色、边框和焦点阴影。
+- 浅色芯片库降低面板、磁贴和图标底板的亮度，按规格调整悬停、选中和锁定状态。长图导出继续使用兼容颜色，PWA 缓存升至 `calc-shell-v93`。
+- Chrome 核验桌面深浅色与移动端浅色截图，桌面两种主题均成功导出 PNG。
+
+## 2026-12-01 赋能、诊断与个人信息双语更新
+
+- 个人信息的昵称、身份凭据提示和无障碍标签已支持中英文，PWA 缓存升至 `calc-shell-v94`。
+- 24 项赋能文案、赋能状态刷新和帧率诊断的改动已整理为本地补丁。当前会话对这三个目标文件的写入被拒绝，补丁尚待应用。
+- `node --check` 验证个人信息脚本及补丁中的两个 CSP 脚本。已核对 24 项双语文案、3 段子选项、语言切换、冲突提示和诊断标签。浏览器截图核验受访问权限阻塞。
+
+## 2026-12-01 全站双语全量补全、分组眉标与最终核验
+
+- 改动：① 应用并扩展双语补丁覆盖 `index.html`（24 项赋能名称、系别徽标与技能说明）、`csp-scripts/index-11.js`（赋能槽位状态不截断英文名、同系冲突提示、`toggleLanguage()` 联动赋能/特殊芯片/方案库/`window.__pvRefreshCollapse` 实时刷新）及 `csp-scripts/index-06.js`（帧率诊断浮层）；② 重构 `community-plans.js` 补全方案库全量双语字典（赋能、增益装置、特殊芯片、官方 AI 权重/赛道与段位、时间/社交平台、筛选排序条、空态/懒加载/弹窗/通知/批注/校验/提示与 `onLanguageChanged()` 钩子，同时保留提交者昵称及用户自填标题与备注原文）；③ 为 `style.css` 7 处 `.section-divider > span::before` 分组眉标伪元素补充 `body.en-mode` 英文译文；④ 为 `v4.js` `CHIP_NAME_EN` 补充选车芯片槽位英文 `title`，并递增 `sw.js` 缓存至 `calc-shell-v95`。
+- 原因：解决英文模式下方案库、赋能、手机折叠摘要、槽位悬停标签及分组眉标残留中文的问题，并完成全量跨端回归验收。
+- 涉及文件：`index.html`、`style.css`、`community-plans.js`、`csp-scripts/index-06.js`、`csp-scripts/index-11.js`、`v4.js`、`sw.js`、`profile.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 全量通过；`scripts/test-ace-core.py` 回归通过；导出克隆 `oklab` 检测 0 命中；Playwright 全流程验证浅色 `.chip-picker` 降白（`rgba(17, 24, 39, 0.043)`）与 `.chip-search` 圆角统一（`14px`，对齐 `#carSearch`）、PC 深浅色导出 PNG（`王牌计算器_20261130.png` / `Ace_Calc_20261130.png`）、PC 与移动端英文模式 DOM 可见中文残留清零（仅保留语言按钮 `中文 / English` 标识）及全部截图人工核查通过。
+- git 状态：待安全扫描及临时产物清理后执行本地提交。
