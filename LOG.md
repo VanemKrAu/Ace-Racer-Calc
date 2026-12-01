@@ -172,3 +172,11 @@
 - 涉及文件：`index.html`、`csp-scripts/index-05.js`、`style.css`、`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check`、`scripts/test-ace-core.py`、`scripts/test-identity-sync.py` 与 Playwright 暗/浅反系统主题首帧、926px 画布延展、`.ds-dock` 距底 `26px`/桌面 `16px`、双列对称与移动端截图核验全部通过。
 - git 状态：安全清理临时文件后已本地提交（待用户确认推送）。
+
+## 2026-12-01 恢复手机端 dock 原有底距，仅保留纯小白条背景沉浸
+
+- 改动：彻底撤回 `3534754` 中对 `.ds-dock`/`.copy-toast` 增加 `max(10px, ...)` 与 `safe-area-max-inset-bottom` 导致 dock 被额外顶高的问题；恢复 `.ds-dock` 为原版 `bottom: calc(16px + env(safe-area-inset-bottom, 0px))`、`.copy-toast` 为原版 `bottom: calc(82px + env(safe-area-inset-bottom, 0px))`、移除 `:root` 保底增量；仅保留 `<head>` 阶段 `theme-color` 首帧锁定、`.ds-ambient`/`#dsZoneGlow` 纯背景向下越底铺满及浅色渐变末梢 `#e4e7ef` 同色拼接；`sw.js` 缓存升至 `calc-shell-v100`。
+- 原因：触控保底和 `safe-area-max-inset-bottom` 抬高了手机端透明 dock 栏位置。
+- 涉及文件：`style.css`、`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`scripts/test-ace-core.py` 及 Playwright 移动端验证通过（`.ds-dock` `bottom: 16px` 恢复原位，`.ds-ambient` 与 `#dsZoneGlow` 延展至 `916px`，`overflowX: false`）。
+- git 状态：已清理临时文件并本地提交（等待用户确认后推送）。
