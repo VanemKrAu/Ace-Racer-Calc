@@ -1956,6 +1956,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
        function _stopSlide(el) {
            if (el.__pvA) { el.__pvA.cancel(); el.__pvA = null; }
            if (el.__pvK) { el.__pvK.forEach(function (x) { x.cancel(); }); el.__pvK = null; }
+           el.classList.remove('is-morphing');
            el.style.overflow = '';
        }
        function _motionOK() {
@@ -1972,8 +1973,12 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            var M = window.__pvMorph;
            var parentHidden = !el.parentElement || el.parentElement.getClientRects().length === 0;
            if (instant || parentHidden || !M || !_motionOK()) { _stopSlide(el); el.classList.toggle('is-gone', !show); return; }
-           if (show) M(el, true, _SLIDE_KEYS, [el], function () { el.classList.remove('is-gone'); return _boxOf(el); }, null, gone);
-           else M(el, false, _SLIDE_KEYS, [el], function () { return {}; }, function () { el.classList.add('is-gone'); });
+           var isPicker = el.id === 'chipPicker';
+           var pickHead = isPicker ? el.querySelector('.chip-picker-head') : null;
+           var kids = isPicker ? (pickHead ? [pickHead] : []) : [el];
+           if (isPicker) el.classList.add('is-morphing');
+           if (show) M(el, true, _SLIDE_KEYS, kids, function () { el.classList.remove('is-gone'); return _boxOf(el); }, isPicker ? function () { el.classList.remove('is-morphing'); } : null, gone);
+           else M(el, false, _SLIDE_KEYS, kids, function () { return {}; }, function () { el.classList.remove('is-morphing'); el.classList.add('is-gone'); });
        }
        // 已显示的内联提示框 / 说明条在内容或行数变化时，平滑过渡外框高度并触发内部文字微浮淡入
        function _morphInlineBox(el, nextHtml, onMutate, hostEl, noHeight) {
@@ -3071,7 +3076,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
 
         /* ---------- 渲染 ---------- */
         function _chipIcoHtml(def) {
-            var ch = (def.name.zh || def.id).charAt(0);
+            var ch = _chipTxt(def.name || def.id).charAt(0).toUpperCase();
             var src = def.icon ? ((typeof _ICONS !== 'undefined' && _ICONS[def.icon]) || (CHIP_ICON_DIR + def.icon)) : '';
             return '<span class="chip-ico' + (src ? '' : ' is-fb') + '" aria-hidden="true">'
                 + (src ? '<img src="' + _chipAttr(src) + '" alt="" decoding="async" draggable="false">' : '')
@@ -3263,6 +3268,22 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                     _chipsOn.push({ id: id, opts: _chipDefaultOpts(def) });
                     _chipNewId = id;
                 }
+            }
+            var wasPickerOpen = _chipPickerWant;
+            var card = _chipEl('cardChips');
+            if (wasPickerOpen && card && _motionOK() && card.offsetParent !== null) {
+                var hn = _chipEl('inputHuineng');
+                var beforeHn = hn ? hn.value : '';
+                _flipHeight(card, function () {
+                    _chipPickerSet(false, true);
+                    if (typeof _selectedCar !== 'undefined' && _selectedCar) applyChipLimits(_selectedCar);
+                    renderChips(true);
+                });
+                if (typeof _selectedCar !== 'undefined' && _selectedCar && hn && beforeHn !== hn.value) {
+                    showToast(_('装备王牌核心后，汇能已调整为未增幅上限', 'Huineng adjusted to the non-boosted limit for Ace Core'));
+                }
+                _chipAfterRender();
+                return;
             }
             var slots = _chipEl('chipSlots');
             if (slots && _motionOK() && slots.offsetParent !== null) {
@@ -4363,8 +4384,29 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
         function initApp() {
             if (currentLang === 'en') document.body.classList.add('en-mode');
 
-            var ctb = document.getElementById('closeTutorialBtn');
-            if (ctb) ctb.title = currentLang === 'en' ? 'Dismiss' : '不再显示';
+            window._prewarmChipIcons = function () {
+                var grid = _chipEl('chipGrid');
+                if (!grid) return;
+                [].forEach.call(grid.querySelectorAll('img'), function (img) {
+                    if (typeof img.decode === 'function') img.decode().catch(function () {});
+                });
+            };
+            window._syncStaticA11yLabels = function () {
+                var en = currentLang === 'en';
+                var ctb = document.getElementById('closeTutorialBtn');
+                if (ctb) {
+                    var lbl = en ? 'Dismiss' : '不再显示';
+                    ctb.title = lbl;
+                    ctb.setAttribute('aria-label', lbl);
+                }
+                var dock = document.querySelector('nav.ds-dock');
+                if (dock) dock.setAttribute('aria-label', en ? 'Result overview' : '结果速览');
+                var cr = document.getElementById('counterRange');
+                if (cr) cr.setAttribute('aria-label', en ? 'Counter ratio' : '反制比例');
+                var dr = document.getElementById('debuffRange');
+                if (dr) dr.setAttribute('aria-label', en ? 'Charge efficiency reduction' : '充能效率降低');
+            };
+            window._syncStaticA11yLabels();
 
            updateAutoCalcUI();
            updateNitroCountUI();
@@ -4374,6 +4416,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            updateDeviceUI(true);
 
            renderChips(true);
+           (window.requestIdleCallback || function (fn) { return setTimeout(fn, 220); })(window._prewarmChipIcons);
             var isLoadedFromLink = loadConfigFromUrl();
            updateEmpowerStateUI();
            syncSupportFilter('solo', getCalcMode());
@@ -4476,8 +4519,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                 metaAppTitle.content = currentLang === 'en' ? 'Ace Calc' : '王牌计算器';
             }
             document.getElementById('langBtnText').textContent = currentLang === 'en' ? '中文 / English' : 'English / 中文';
-            var ctb = document.getElementById('closeTutorialBtn');
-            if (ctb) ctb.title = currentLang === 'en' ? 'Dismiss' : '不再显示';
+            if (typeof window._syncStaticA11yLabels === 'function') window._syncStaticA11yLabels();
             // Sync checkbox height on init
             setTimeout(function(){
                 var _si = document.getElementById('baseUltDuration');
@@ -4488,6 +4530,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             // Refresh UI for language switch
             document.getElementById('carSearch').placeholder = currentLang === 'en' ? 'Search car name...' : '搜索赛车名称...';
             if (typeof populateFilters === 'function') populateFilters();
+            if (typeof refreshFilterLabels === 'function') refreshFilterLabels();
             if (typeof populateCarGrid === 'function') populateCarGrid();
             if (typeof filterCarList === 'function') filterCarList();
             if (_selectedCar && typeof updateCarPreview === 'function') updateCarPreview(_selectedCar);

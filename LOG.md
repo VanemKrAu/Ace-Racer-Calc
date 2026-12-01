@@ -148,3 +148,11 @@
 - 两层滚动背景按大视口预留高度，画布在窗口或可视视口变化后按帧更新。首屏与液态主题切换同步根元素和浏览器栏颜色，固定控件避开安全区，PWA 缓存升至 `calc-shell-v96`。
 - Chrome 移动模拟已验证视口增高和安全区尺寸。1440×900 桌面双列布局与修改前一致，深浅主题 PNG 导出、核心回归与 JS 语法检查通过。Android 系统手势栏显示待真机复核。
 - 三个受限文件的改动通过补丁交付，浏览器验证已加载补丁内容。
+
+## 2026-12-01 安卓 Via 特殊芯片动画优化与双语无障碍修复
+
+- 改动：① 零视觉降级优化 Android Via/WebView 特殊芯片展开/收起/装备动效：`style.css` 将移动端 `.chip-picker-scroll` 固定 `506px` 改为自适应上限 `min(380px, 52vh)`、为 `.chip-tile` 增加 `contain: layout style`、动画期对 `.chip-picker.is-morphing .chip-picker-scroll` 施加 `pointer-events: none; contain: layout paint`；`csp-scripts/index-11.js` `slideShow()` 仅对轻量 `.chip-picker-head` 做淡入微移以消除整块毛玻璃列表离屏重绘，并在 `chipEquip()` 中以单次 `#cardChips` `_flipHeight` 合并收库与建槽，辅以闲时图标 `img.decode()` 预热。② 修复 UI/双语/无障碍细节：`csp-scripts/index-08.js` 抽取 `_renderCarMetaPreview()` 统一 `updateCarPreview` 与 `pickCar`（补齐 5 类自充能回显）并新增 `refreshFilterLabels()` 统一 `All Specs` 与中英切换筛选标签同步；`csp-scripts/index-11.js` 修复 `.chip-ico-fb` 英文首字母及 `_syncStaticA11yLabels()`（同步关闭按钮、结果 dock 与双滑块 `aria-label`）；`index.html` 与 `csp-scripts/index-bindings.js` 为 `#authorMenu` 选项补全键盘 `tabindex`/`role`/`Enter`/`Space` 操作并将装饰性 `.dev-ico`/`.empower-ico` `alt` 置空；`v4.js` 为步进按钮补全双语 `aria-label` 并让 `setupFold()` 在宽窄屏动态切换时幂等挂载；`sw.js` 递增缓存至 `calc-shell-v97`。
+- 原因：解决安卓 Via 浏览器打开及装备特殊芯片卡顿问题，同时消除选车预览分叉、英文模式下筛选/标签/图标残留中文与菜单键盘不可达问题。
+- 涉及文件：`style.css`、`csp-scripts/index-11.js`、`csp-scripts/index-08.js`、`csp-scripts/index-bindings.js`、`index.html`、`v4.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 语法检查全通过；`scripts/test-ace-core.py`、`scripts/test-identity-sync.py` 回归全通过；Playwright（1440×900 与 375×812 深浅色、动态缩放、EN 全检、`#authorMenu` 键盘操作、`pickCar`/`updateCarPreview` 一致性及芯片开合帧测量）全通过且截图视觉核验零降级、零错位。
+- git 状态：安全扫描与临时文件清理后拟本地提交（不推送远程）。
