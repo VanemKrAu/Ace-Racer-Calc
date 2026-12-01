@@ -17,6 +17,6 @@ function syncBrowserTheme(light) {
 (function () {
   var light = false;
   try { light = localStorage.getItem('theme') === 'light'; } catch (e) {}
-  document.body.classList.toggle('light-mode', light);
+  if (document.body) document.body.classList.toggle('light-mode', light);
   syncBrowserTheme(light);
 }());
