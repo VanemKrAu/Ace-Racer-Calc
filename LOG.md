@@ -156,3 +156,11 @@
 - 涉及文件：`style.css`、`csp-scripts/index-11.js`、`csp-scripts/index-08.js`、`csp-scripts/index-bindings.js`、`index.html`、`v4.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 语法检查全通过；`scripts/test-ace-core.py`、`scripts/test-identity-sync.py` 回归全通过；Playwright（1440×900 与 375×812 深浅色、动态缩放、EN 全检、`#authorMenu` 键盘操作、`pickCar`/`updateCarPreview` 一致性及芯片开合帧测量）全通过且截图视觉核验零降级、零错位。
 - git 状态：安全扫描与临时文件清理后拟本地提交（不推送远程）。
+
+## 2026-12-01 恢复芯片选择与切换完整组合动画
+
+- 改动：修复 `921da4f` 中误将芯片选择/切换的收起与槽位展开动画跳过的问题——移除 `csp-scripts/index-11.js` `chipEquip()` 的 `instant=true` 早返回分支并恢复 `slideShow()` 整块 `[el]` 淡入/微移/淡出过渡；`style.css` 为 `.chip-picker.is-morphing` 补充动画期 `will-change: height, opacity, transform`（保留全部阴影、渐变与玻璃样式，并延续闲时图标预解码与移动端 `min(380px, 52vh)` 受控高度）；`sw.js` 递增缓存至 `calc-shell-v98`。
+- 原因：`chipEquip()` 误传 `_chipPickerSet(false, true)` 与 `renderChips(true)` 导致点选或更换芯片时列表直接闪烁消失、切换动画丢失。
+- 涉及文件：`csp-scripts/index-11.js`、`style.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check`、`scripts/test-ace-core.py`、`scripts/test-identity-sync.py` 与 Playwright 桌面/移动双端动画实测（开库 `__pvA`/`__pvK`、装备与更换芯片 `#chipPicker` 收起 + `#chipSlots` `__pvFlip` + `.chip-slot.is-new`、动画结束 `.is-morphing` 清理）全通过。
+- git 状态：已清理临时验证脚本并拟本地提交（等待用户确认后推送）。
