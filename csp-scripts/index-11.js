@@ -1974,11 +1974,9 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            var parentHidden = !el.parentElement || el.parentElement.getClientRects().length === 0;
            if (instant || parentHidden || !M || !_motionOK()) { _stopSlide(el); el.classList.toggle('is-gone', !show); return; }
            var isPicker = el.id === 'chipPicker';
-           var pickHead = isPicker ? el.querySelector('.chip-picker-head') : null;
-           var kids = isPicker ? (pickHead ? [pickHead] : []) : [el];
            if (isPicker) el.classList.add('is-morphing');
-           if (show) M(el, true, _SLIDE_KEYS, kids, function () { el.classList.remove('is-gone'); return _boxOf(el); }, isPicker ? function () { el.classList.remove('is-morphing'); } : null, gone);
-           else M(el, false, _SLIDE_KEYS, kids, function () { return {}; }, function () { el.classList.remove('is-morphing'); el.classList.add('is-gone'); });
+           if (show) M(el, true, _SLIDE_KEYS, [el], function () { el.classList.remove('is-gone'); return _boxOf(el); }, isPicker ? function () { el.classList.remove('is-morphing'); } : null, gone);
+           else M(el, false, _SLIDE_KEYS, [el], function () { return {}; }, function () { el.classList.remove('is-morphing'); el.classList.add('is-gone'); });
        }
        // 已显示的内联提示框 / 说明条在内容或行数变化时，平滑过渡外框高度并触发内部文字微浮淡入
        function _morphInlineBox(el, nextHtml, onMutate, hostEl, noHeight) {
@@ -3268,22 +3266,6 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                     _chipsOn.push({ id: id, opts: _chipDefaultOpts(def) });
                     _chipNewId = id;
                 }
-            }
-            var wasPickerOpen = _chipPickerWant;
-            var card = _chipEl('cardChips');
-            if (wasPickerOpen && card && _motionOK() && card.offsetParent !== null) {
-                var hn = _chipEl('inputHuineng');
-                var beforeHn = hn ? hn.value : '';
-                _flipHeight(card, function () {
-                    _chipPickerSet(false, true);
-                    if (typeof _selectedCar !== 'undefined' && _selectedCar) applyChipLimits(_selectedCar);
-                    renderChips(true);
-                });
-                if (typeof _selectedCar !== 'undefined' && _selectedCar && hn && beforeHn !== hn.value) {
-                    showToast(_('装备王牌核心后，汇能已调整为未增幅上限', 'Huineng adjusted to the non-boosted limit for Ace Core'));
-                }
-                _chipAfterRender();
-                return;
             }
             var slots = _chipEl('chipSlots');
             if (slots && _motionOK() && slots.offsetParent !== null) {

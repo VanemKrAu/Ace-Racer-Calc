@@ -2296,6 +2296,7 @@ body[data-calc-mode="team"] .chip-card .chip-t-team { display: inline; }
   scrollbar-width: thin;
   scrollbar-color: var(--fill-2) transparent;
 }
+.ds-c .chip-picker.is-morphing { will-change: height, opacity, transform; }
 .ds-c .chip-picker.is-morphing .chip-picker-scroll { pointer-events: none; contain: layout paint; }
 .ds-c .chip-picker-scroll::-webkit-scrollbar { width: 5px; }
 .ds-c .chip-picker-scroll::-webkit-scrollbar-track { background: transparent; }
