@@ -2296,6 +2296,7 @@ body[data-calc-mode="team"] .chip-card .chip-t-team { display: inline; }
   scrollbar-width: thin;
   scrollbar-color: var(--fill-2) transparent;
 }
+.ds-c .chip-picker.is-morphing .chip-picker-scroll { pointer-events: none; contain: layout paint; }
 .ds-c .chip-picker-scroll::-webkit-scrollbar { width: 5px; }
 .ds-c .chip-picker-scroll::-webkit-scrollbar-track { background: transparent; }
 .ds-c .chip-picker-scroll::-webkit-scrollbar-thumb { background: var(--fill-2); border-radius: 999px; }
@@ -2311,7 +2312,7 @@ body[data-calc-mode="team"] .chip-card .chip-t-team { display: inline; }
 .ds-c .chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
 
 /* 芯片候选项：高质感毛玻璃独立卡片（解决纯黑矩形） */
-.ds-c .chip-tile { position: relative; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 38px 10px 10px; border-radius: 14px;
+.ds-c .chip-tile { position: relative; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 38px 10px 10px; border-radius: 14px; contain: layout style;
   background-color: var(--surface);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 80px);
   border: 1px solid var(--surface-edge);
@@ -2439,7 +2440,7 @@ body[data-calc-mode="team"] .chip-card .chip-t-team { display: inline; }
   .ds-c .chip-slot.is-filled .chip-acts { order: 3; margin-left: 0; }
 }
 @media (max-width: 849px) {
-  .ds-c .chip-picker-scroll { height: 506px; }
+  .ds-c .chip-picker-scroll { height: auto; max-height: min(380px, 52vh); }
   .ds-c .chip-grid { grid-template-columns: 1fr; }
   .ds-c .chip-slot.is-filled { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 12px; align-items: center; }
   .ds-c .chip-slot.is-filled .chip-body { display: contents; }

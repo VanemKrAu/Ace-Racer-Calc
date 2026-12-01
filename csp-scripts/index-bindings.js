@@ -31,6 +31,18 @@
     if (el) el.addEventListener(type, handler);
   }
 
+  function onActivate(selector, handler, root) {
+    var el = (root || document).querySelector(selector);
+    if (!el) return;
+    el.addEventListener('click', handler);
+    el.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        handler.call(this, event);
+      }
+    });
+  }
+
   function onAll(selector, type, handler, root) {
     var list = (root || document).querySelectorAll(selector);
     for (var i = 0; i < list.length; i++) {
@@ -49,9 +61,9 @@
 
     // 顶部栏与菜单
     on('#authorBtn', 'click', function () { toggleAuthorMenu(); });
-    on('#authorMenu > div.dropdown-option:not(.pv-fx-opt)', 'click', function () { resetTutorial(); });
-    on('#animFxOption', 'click', function () { toggleAnimFx(); });
-    on('#autoDraftOption', 'click', function () { toggleAutoDraft(); });
+    onActivate('#authorMenu > div.dropdown-option:not(.pv-fx-opt)', function () { resetTutorial(); });
+    onActivate('#animFxOption', function () { toggleAnimFx(); });
+    onActivate('#autoDraftOption', function () { toggleAutoDraft(); });
     on('#langToggleBtn', 'click', function () { toggleLanguage(); });
     on('#themeBtn', 'click', function () { toggleTheme(); });
     on('#closeTutorialBtn', 'click', function (event) {

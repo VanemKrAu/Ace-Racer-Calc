@@ -337,22 +337,27 @@
         }
     }
 
-    function updateCarPreview(car) {
-        // 打开带配置的分享链接走的是这条分支（不经过 pickCar），上限与夹取也得跟着刷新
-        if (typeof applyChipLimits === 'function') applyChipLimits(car);
+    function _renderCarMetaPreview(car) {
         document.getElementById('carPreviewPlaceholder').style.display = 'none';
         document.getElementById('carPreviewName').style.display = '';
         document.getElementById('carPreviewName').textContent = _n(car) + ' (' + _pos(car.position) + ')';
+        var autoEl = document.getElementById('carPreviewAutoMsg');
+        autoEl.style.display = '';
         var filledItems = [_("大招阈值","Ult Threshold"), _("基础双充","Base Dual Charge"), _("氮气时长","Nitro Dur")];
         if (car.ult_duration) filledItems.push(_("大招时长","Ult Dur"));
         if (car.ult_charge_first) filledItems.push(_("起步额外充能","Start Bonus"));
-        var autoEl = document.getElementById('carPreviewAutoMsg');
-        autoEl.style.display = '';
+        if (car.nitro_charge) filledItems.push(_("氮气自充能","Nitro SC"));
+        if (car.ult_charge_loop) filledItems.push(_("大招自充能","Ult SC"));
+        if (car.per_sec_charge) filledItems.push(_("每秒自充能","PerSec SC"));
+        if (car.sp_charge) filledItems.push(_("SP自充能","SP Charge"));
+        if (car.custom_charge) filledItems.push(_("自定义触发自充能","Custom Trig SC"));
         var msgHtml = _('\u2713 \u5DF2\u81EA\u52A8\u586B\u5145\uFF1A', '\u2713 Auto-filled: ') + filledItems.join(_('\u3001', ', '));
         if (!car.ult_duration) {
-            msgHtml += _('<br><span style=\"color:var(--warning);font-weight:bold;\"><svg class=\"ico pv-warn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5 2.8 19.5h18.4L12 3.5z\"/><path d=\"M12 10v4.2M12 17v.01\"/></svg>该车无固定大招时长，大招时长和其他参数请手动填写</span>', '<br><span style=\"color:var(--warning);font-weight:bold;\"><svg class=\"ico pv-warn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5 2.8 19.5h18.4L12 3.5z\"/><path d=\"M12 10v4.2M12 17v.01\"/></svg>This car has no fixed ult duration, ult and other params need manual input</span>');
+            msgHtml += _('<br><span style=\"color:var(--warning);font-weight:bold;\">' + _WARN_ICO + '该车无固定大招时长，大招时长和其他参数请手动填写</span>',
+                '<br><span style=\"color:var(--warning);font-weight:bold;\">' + _WARN_ICO + 'This car has no fixed ult duration, ult and other params need manual input</span>');
         } else {
-            msgHtml += _('<br><span style=\"color:var(--warning);font-weight:bold;\"><svg class=\"ico pv-warn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5 2.8 19.5h18.4L12 3.5z\"/><path d=\"M12 10v4.2M12 17v.01\"/></svg>其他参数请手动调整</span>', '<br><span style=\"color:var(--warning);font-weight:bold;\"><svg class=\"ico pv-warn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5 2.8 19.5h18.4L12 3.5z\"/><path d=\"M12 10v4.2M12 17v.01\"/></svg>Other params need manual tuning</span>');
+            msgHtml += _('<br><span style=\"color:var(--warning);font-weight:bold;\">' + _WARN_ICO + '其他参数请手动调整</span>',
+                '<br><span style=\"color:var(--warning);font-weight:bold;\">' + _WARN_ICO + 'Other params need manual tuning</span>');
         }
         // 条件触发类自充能 (custom_charge)：数值自动填，「触发次数」必须由用户按跑法手填
         if (car.custom_charge) {
@@ -401,6 +406,12 @@
             + ' &nbsp;|&nbsp; ace_charge: <b>' + (car.ace_charge || '?') + '</b>'
             + (car.ult_duration ? ' &nbsp;|&nbsp; ' + _("大招时长:","Ult Dur:") + ' <b>' + car.ult_duration + 's</b>' : '')
             + (car.has_sp ? ' &nbsp;|&nbsp; <span class="car-badge">SP</span>' : '');
+    }
+
+    function updateCarPreview(car) {
+        // 打开带配置的分享链接走的是这条分支（不经过 pickCar），上限与夹取也得跟着刷新
+        if (typeof applyChipLimits === 'function') applyChipLimits(car);
+        _renderCarMetaPreview(car);
     }
 
     // Flash system for auto-filled sections（持续呼吸闪烁，直到用户选中/修改卡片内任意数值或切车后停止）
@@ -712,76 +723,7 @@
             flashSection('extraCustomSection', ['valCustomTrig', 'customTrigFirstCount', 'customTrigLoopCount']);
         }
 
-        document.getElementById('carPreviewPlaceholder').style.display = 'none';
-        document.getElementById('carPreviewName').style.display = '';
-        document.getElementById('carPreviewName').textContent = _n(car) + ' (' + _pos(car.position) + ')';
-        // Show auto-fill info message
-        var autoEl2 = document.getElementById('carPreviewAutoMsg');
-        autoEl2.style.display = '';
-        // Build green message dynamically
-        var filledItems = [_("大招阈值","Ult Threshold"), _("基础双充","Base Dual Charge"), _("氮气时长","Nitro Dur")];
-        if (car.ult_duration) filledItems.push(_("大招时长","Ult Dur"));
-        if (car.ult_charge_first) filledItems.push(_("起步额外充能","Start Bonus"));
-        if (car.nitro_charge) filledItems.push(_("氮气自充能","Nitro SC"));
-        if (car.ult_charge_loop) filledItems.push(_("大招自充能","Ult SC"));
-        if (car.per_sec_charge) filledItems.push(_("每秒自充能","PerSec SC"));
-        if (car.sp_charge) filledItems.push(_("SP自充能","SP Charge"));
-        if (car.custom_charge) filledItems.push(_("自定义触发自充能","Custom Trig SC"));
-        var msgHtml = _('\u2713 \u5DF2\u81EA\u52A8\u586B\u5145\uFF1A', '\u2713 Auto-filled: ') + filledItems.join(_('\u3001', ', '));
-        if (!car.ult_duration) {
-            msgHtml += _('<br><span style=\"color:var(--warning);font-weight:bold;\"><svg class=\"ico pv-warn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5 2.8 19.5h18.4L12 3.5z\"/><path d=\"M12 10v4.2M12 17v.01\"/></svg>该车无固定大招时长，大招时长和其他参数请手动填写</span>', '<br><span style=\"color:var(--warning);font-weight:bold;\"><svg class=\"ico pv-warn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5 2.8 19.5h18.4L12 3.5z\"/><path d=\"M12 10v4.2M12 17v.01\"/></svg>This car has no fixed ult duration, ult and other params need manual input</span>');
-        } else {
-            msgHtml += _('<br><span style=\"color:var(--warning);font-weight:bold;\"><svg class=\"ico pv-warn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5 2.8 19.5h18.4L12 3.5z\"/><path d=\"M12 10v4.2M12 17v.01\"/></svg>其他参数请手动调整</span>', '<br><span style=\"color:var(--warning);font-weight:bold;\"><svg class=\"ico pv-warn\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5 2.8 19.5h18.4L12 3.5z\"/><path d=\"M12 10v4.2M12 17v.01\"/></svg>Other params need manual tuning</span>');
-        }
-        // 条件触发类自充能 (custom_charge)：数值自动填，「触发次数」必须由用户按跑法手填
-        if (car.custom_charge) {
-            var _trigDesc = car.custom_charge_every
-                ? _('每 ' + car.custom_charge_every + ' 次触发记 1 次', '1 trigger per ' + car.custom_charge_every + ' events')
-                : _('每次触发均生效', 'every trigger counts');
-            msgHtml += _('<br><span style="color:var(--warning);font-weight:bold;">' + _WARN_ICO + '该车自充能不是「每次放大招必给」，而是条件触发（' + _trigDesc + '）：「首发一大触发次数 / 循环内触发次数」请按跑法手动填写</span>',
-                '<br><span style="color:var(--warning);font-weight:bold;">' + _WARN_ICO + 'This self-charge is conditional, not granted on every ult (' + _trigDesc + ') — fill the 1st-ult / loop trigger counts manually.</span>');
-        }
-        // 大招连发 (ult_chain)：一管能量实得两段大招，时长已按两段累计填入
-        if (car.ult_chain) {
-            msgHtml += _('<br><span style="color:var(--warning);font-weight:bold;">' + _WARN_ICO + '该车大招连发：大招时长已按两段累计填入</span>',
-                '<br><span style="color:var(--warning);font-weight:bold;">' + _WARN_ICO + 'Ult chain: ult duration filled as two stacked ults.</span>');
-        }
-        msgHtml += _('<br>\u8BE6\u7EC6\u8F66\u8F86\u6280\u80FD\u8BF7\u53C2\u8003 \u2192', '<br>Details \u2192') + ' <a href=\"https://reca.seimu.cn/ace-racer/vehicles/' + car.id + '\" target=\"_blank\" style=\"color:var(--primary);text-decoration:underline;font-weight:bold;\">' + _('瑞卡情报站-', 'Racer Wiki-') + _n(car) + '</a>';
-        if (window._morphInlineBox) window._morphInlineBox(autoEl2, '<span class="pv-box-in">' + msgHtml + '</span>'); else autoEl2.innerHTML = msgHtml;
-        var chipInfo = document.getElementById('carPreviewChips');
-        if (car.chip_slots) {
-            chipInfo.style.display = 'flex';
-            chipInfo.innerHTML = '';
-            for (var ci = 0; ci < car.chip_slots.length; ci++) {
-                var sym = car.chip_slots[ci];
-                var iconNum = '1';
-                if (sym === '\u25CB') iconNum = '1';
-                else if (sym === 'V' || sym === 'v') iconNum = '2';
-                else if (sym === '\u25E3') iconNum = '3';
-                else if (sym === '\u25B3') iconNum = '4';
-                else if (sym === '\u25C7') iconNum = '5';
-                chipInfo.innerHTML += (window.__pvChip ? __pvChip(sym) : '<img loading=\"lazy\" src=\"' + _ICONS['carport_new_skill_chip_none_icon_' + iconNum + '.png'] + '\" style=\"width:30px;height:30px;object-fit:contain;\">');
-            }
-        }
-        var img = document.getElementById('carImage');
-        // Try local image, fallback to placeholder on error
-        img.onerror = function() { this.src = _ICONS['icon_mhyck_m.png']; this.onerror = null; };
-        img.src = _CAR_IMG[car.id] || ('data/26-07-15_29734784_android/full/' + encodeURI(car.asset_dir + '/body/' + car.id + '_m.png'));
-        _setQualityBg(car);
-        // Sync checkbox card
-        setTimeout(function() { _syncSpecLayout(); }, 50);
-        img.alt = _n(car);
-        img.style.display = '';
-        img.loading = 'lazy';
-        _playCarEnter();
-
-        var info = document.getElementById('carSelectInfo');
-        info.style.display = 'flex';
-        info.innerHTML = '<b>' + _n(car) + '</b>'
-            + ' &nbsp;|&nbsp; ' + _pos(car.position) + ' / ' + _spec(car.specialization)
-            + ' &nbsp;|&nbsp; ace_charge: <b>' + (car.ace_charge || '?') + '</b>'
-            + (car.ult_duration ? ' &nbsp;|&nbsp; ' + _("大招时长:","Ult Dur:") + ' <b>' + car.ult_duration + 's</b>' : '')
-            + (car.has_sp ? ' &nbsp;|&nbsp; <span class="car-badge">SP</span>' : '');
+        _renderCarMetaPreview(car);
         if (typeof fillSupportFromCar === 'function') fillSupportFromCar(car);   // 辅助充能：读取这辆车给队友的辅助充能
         calculate();   // 自动填充全部写完之后再算一次
         if (typeof window.__pvRefreshCollapse === 'function') window.__pvRefreshCollapse(false);
@@ -842,17 +784,34 @@
         _toggleDropdown(document.getElementById(menuId));
     }
 
+    function _paintFilterLabel(type) {
+        if (type === 'pos') {
+            var pv = _filterPos;
+            var pExcl = pv.charAt(0) === '!', pRaw = pExcl ? pv.slice(1) : pv;
+            var pIcon = (pRaw && !pExcl) ? getPosIcon(pRaw) : '';
+            var posLbl = document.getElementById('filterPosLabel');
+            if (posLbl) posLbl.innerHTML = (pIcon ? '<img src=\"' + pIcon + '\" style=\"width:16px;height:16px;vertical-align:middle;margin-right:8px;\">' : '') + (pv ? (pExcl ? _('非', 'Non-') + _pos(pRaw) : _pos(pRaw)) : _('全部定位', 'All Positions'));
+        } else {
+            var sv = _filterSpec;
+            var sIcon = sv ? getSpecIcon(sv) : '';
+            var specLbl = document.getElementById('filterSpecLabel');
+            if (specLbl) specLbl.innerHTML = (sIcon ? '<img src=\"' + sIcon + '\" style=\"width:16px;height:16px;vertical-align:middle;margin-right:8px;\">' : '') + (sv ? _spec(sv) : _('全部专精', 'All Specs'));
+        }
+    }
+
+    function refreshFilterLabels() {
+        _paintFilterLabel('pos');
+        _paintFilterLabel('spec');
+    }
+
     function selectFilter(type, value) {
         if (type === 'pos') {
             _filterPos = value;
-            var pExcl = value.charAt(0) === '!', pRaw = pExcl ? value.slice(1) : value;
-                var pIcon = (pRaw && !pExcl) ? getPosIcon(pRaw) : '';
-            document.getElementById('filterPosLabel').innerHTML = (pIcon ? '<img src=\"' + pIcon + '\" style=\"width:16px;height:16px;vertical-align:middle;margin-right:8px;\">' : '') + (value ? (pExcl ? _('非', 'Non-') + _pos(pRaw) : _pos(pRaw)) : _('全部定位', 'All Positions'));
+            _paintFilterLabel('pos');
             _closeDropdown(document.getElementById('filterPosMenu'));
         } else {
             _filterSpec = value;
-            var sIcon = value ? getSpecIcon(value) : '';
-            document.getElementById('filterSpecLabel').innerHTML = (sIcon ? '<img src=\"' + sIcon + '\" style=\"width:16px;height:16px;vertical-align:middle;margin-right:8px;\">' : '') + (value ? _spec(value) : _('全部专精', 'All Specializations'));
+            _paintFilterLabel('spec');
             _closeDropdown(document.getElementById('filterSpecMenu'));
         }
         filterCarList();

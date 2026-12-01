@@ -373,7 +373,7 @@
   }
   function setupCollapse() {
     if (!isMobile() && document.body.classList.contains('pv-sheet-open')) closeSheet();
-    if (isMobile()) mountCollapse(); else unmountCollapse();
+    if (isMobile()) { mountCollapse(); setupFold(); } else unmountCollapse();
   }
   // 收起规则：有值自动展开；只在首次加载 / 换车时自动收起空卡片 ——
   // 用户正在卡片里操作（例如关掉最后一个赋能）时不会突然收起；用户手动开合过的卡片以后都按用户的来
@@ -432,7 +432,7 @@
   }
   function stepBtn(d, cls) {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = cls; b.setAttribute('aria-label', d > 0 ? '加 1' : '减 1');
+    b.type = 'button'; b.className = cls; b.setAttribute('aria-label', d > 0 ? L('加 1', 'Increase by 1') : L('减 1', 'Decrease by 1'));
     b.innerHTML = svg(IC[d > 0 ? 'plus' : 'minus']);
     b.dataset.d = d;
     return b;
@@ -460,7 +460,8 @@
   function setupFold() {
     if (!isMobile()) return;
     ['formulaDisplayFirst', 'formulaDisplayLoop', 'formulaChain', 'formulaSupport', 'formulaTeamIn'].forEach(function (id) {
-      var box = $(id); if (!box) return;
+      var box = $(id); if (!box || box.dataset.pvFoldBound === '1') return;
+      box.dataset.pvFoldBound = '1';
       box.classList.add('pv-fold-closed');
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'pv-fold-btn';
@@ -486,7 +487,7 @@
     });
     // 页脚：鸣谢里的「上榜条件」长段落收进一个可展开项
     var tc = document.querySelector('.thanks-card .card-text');
-    if (tc) {
+    if (tc && !tc.closest('.pv-mini-details')) {
       var det = document.createElement('details'); det.className = 'pv-mini-details';
       var sm = document.createElement('summary');
       sm.innerHTML = '<span class="zh">上榜条件</span><span class="lang-en">How to get listed</span>' + svg(IC.chevron);
@@ -889,7 +890,7 @@
       return st0(rendered, rendered.indexOf('<span class="pv-toast ') === 0);
     };
     var tl = window.toggleLanguage;
-    if (typeof tl === 'function') window.toggleLanguage = function () { var r = tl.apply(this, arguments); document.dispatchEvent(new Event('pv-lang')); if (proxy) proxy.placeholder = L('搜索车名 / 拼音首字母', 'Search name / pinyin'); paintQual(); return r; };
+    if (typeof tl === 'function') window.toggleLanguage = function () { var r = tl.apply(this, arguments); document.dispatchEvent(new Event('pv-lang')); if (proxy) proxy.placeholder = L('搜索车名 / 拼音首字母', 'Search name / pinyin'); [].forEach.call(document.querySelectorAll('.pv-step-btn, .pv-sub-btn'), function (b) { b.setAttribute('aria-label', (+b.dataset.d) > 0 ? L('加 1', 'Increase by 1') : L('减 1', 'Decrease by 1')); }); paintQual(); return r; };
     setTimeout(function () {
       setupCollapse();
       setupSteppers();
