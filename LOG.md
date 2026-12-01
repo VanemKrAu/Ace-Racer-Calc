@@ -164,3 +164,11 @@
 - 涉及文件：`csp-scripts/index-11.js`、`style.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check`、`scripts/test-ace-core.py`、`scripts/test-identity-sync.py` 与 Playwright 桌面/移动双端动画实测（开库 `__pvA`/`__pvK`、装备与更换芯片 `#chipPicker` 收起 + `#chipSlots` `__pvFlip` + `.chip-slot.is-new`、动画结束 `.is-morphing` 清理）全通过。
 - git 状态：已清理临时验证脚本并拟本地提交（等待用户确认后推送）。
+
+## 2026-12-01 安卓手势小白条全面屏沉浸深化
+
+- 改动：① `index.html` 与 `csp-scripts/index-05.js` 将首帧 `theme-color`、`html` 底色与 `color-scheme` 同步提前至 `<head>` 阶段（移除按系统深浅偏好的双 `media` 竞争），解决手机端系统主题与页面默认深色不一致时首帧状态栏/小白条错色；② `style.css` 统一 `:root` 四向安全区令牌（支持 Chrome 135+ `env(safe-area-max-inset-bottom)` 与触控设备 `pointer: coarse` 10px 兜底以防部分 Via/Android WebView `env()` 漏报为 0 压线，PC 端保持 `0px`）；③ 将 `.ds-ambient` 与 `.ds-zoneglow` 改为 `width: 100%; height: 100%` 并向移动端底缘延展 `var(--app-inset-bottom) + 72px`（修复 `<canvas>` 替换元素 `height: auto` 截断底部 82px），同时把浅色模式 `.ds-ambient` 渐变终点对齐为 `#e4e7ef` 与系统 `theme-color`/`html` 零色差拼接；④ 为 `.app-container`、`.ds-dock`、`.copy-toast`、`.pv-sheet-list`、`community-plans.css` `.cp-modal-overlay`/`.cp-editing-bar` 统一接入 `--app-inset-*`（`.pv-export` 导出克隆置零四向 inset）；⑤ `sw.js` 缓存升至 `calc-shell-v99`。
+- 原因：完善 Android Via / Chrome Edge-to-Edge 手势小白条沉浸、消除底部背景裁切/色差与悬浮胶囊贴底压线。
+- 涉及文件：`index.html`、`csp-scripts/index-05.js`、`style.css`、`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check`、`scripts/test-ace-core.py`、`scripts/test-identity-sync.py` 与 Playwright 暗/浅反系统主题首帧、926px 画布延展、`.ds-dock` 距底 `26px`/桌面 `16px`、双列对称与移动端截图核验全部通过。
+- git 状态：安全清理临时文件后已本地提交（待用户确认推送）。
