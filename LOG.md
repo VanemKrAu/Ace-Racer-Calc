@@ -142,3 +142,9 @@
 - 涉及文件：`index.html`、`style.css`、`community-plans.js`、`csp-scripts/index-06.js`、`csp-scripts/index-11.js`、`v4.js`、`sw.js`、`profile.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 全量通过；`scripts/test-ace-core.py` 回归通过；导出克隆 `oklab` 检测 0 命中；Playwright 全流程验证浅色 `.chip-picker` 降白（`rgba(17, 24, 39, 0.043)`）与 `.chip-search` 圆角统一（`14px`，对齐 `#carSearch`）、PC 深浅色导出 PNG（`王牌计算器_20261130.png` / `Ace_Calc_20261130.png`）、PC 与移动端英文模式 DOM 可见中文残留清零（仅保留语言按钮 `中文 / English` 标识）及全部截图人工核查通过。
 - git 状态：待安全扫描及临时产物清理后执行本地提交。
+
+## 2026-12-01 Android Chrome 滚动背景与手势栏适配
+
+- 两层滚动背景按大视口预留高度，画布在窗口或可视视口变化后按帧更新。首屏与液态主题切换同步根元素和浏览器栏颜色，固定控件避开安全区，PWA 缓存升至 `calc-shell-v96`。
+- Chrome 移动模拟已验证视口增高和安全区尺寸。1440×900 桌面双列布局与修改前一致，深浅主题 PNG 导出、核心回归与 JS 语法检查通过。Android 系统手势栏显示待真机复核。
+- 三个受限文件的改动通过补丁交付，浏览器验证已加载补丁内容。

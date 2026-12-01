@@ -466,6 +466,7 @@
 
     var snapHtml = document.createElement('html');
     snapHtml.className = 'lt-snap-html ' + (docEl.className || '');
+    snapHtml.classList.toggle('light-mode', toLight);
     snapHtml.style.colorScheme = toLight ? 'light' : 'dark';
     if (docEl.attributes) {
       for (var da = 0; da < docEl.attributes.length; da++) {
