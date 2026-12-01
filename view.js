@@ -219,20 +219,7 @@
   function syncTheme() {
     var light = document.body.classList.contains('light-mode');
     setData('themeMode', light ? 'light' : 'dark');
-    // 页面本身默认就是深色，但滚动条、原生控件这些
-    // UA 部件仍会跟着系统走 —— 这里把 color-scheme 钉在 <html> 上，让它们跟随页面主题。
-    var cs = light ? 'light' : 'dark';
-    if (document.documentElement.style.colorScheme !== cs) document.documentElement.style.colorScheme = cs;
-    // 手机地址栏 / 安装成 PWA 后的状态栏底色（theme-color）：
-    // 只保留一条 meta、去掉 media 条件，主题一变就同步改写它。
-    var metas = document.querySelectorAll('meta[name="theme-color"]');
-    if (metas.length) {
-      var meta = metas[0];
-      for (var i = 1; i < metas.length; i++) metas[i].parentNode.removeChild(metas[i]);
-      if (meta.hasAttribute('media')) meta.removeAttribute('media');
-      var color = light ? '#e4e7ef' : '#000000';
-      if (meta.getAttribute('content') !== color) meta.setAttribute('content', color);
-    }
+    if (typeof syncBrowserTheme === 'function') syncBrowserTheme(light);
   }
   var Q = { '普通': 'common', '稀有': 'rare', '史诗': 'epic', '传说': 'legend' };
   function syncQuality() {
@@ -382,7 +369,7 @@
   var zgCanvas = $('dsZoneGlow');
   var zgCtx = (zgCanvas && zgCanvas.getContext) ? zgCanvas.getContext('2d') : null;
   var zgRM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var zgQueued = false, zgRT = 0;
+  var zgQueued = false, zgResizeQueued = false;
 
   function zgAt(keys, p) {                 // 按滚动进度做线性插值
     var i = 0;
@@ -472,11 +459,20 @@
   function zgResize() {
     if (!zgCanvas) return;
     var w = Math.max(1, Math.round((window.innerWidth || 1) * ZG_SCALE));
-    var h = Math.max(1, Math.round((window.innerHeight || 1) * ZG_SCALE));
+    var viewportHeight = Math.max(window.innerHeight || 1, zgCanvas.clientHeight || 0);
+    var h = Math.max(1, Math.round(viewportHeight * ZG_SCALE));
     if (zgCanvas.width !== w) zgCanvas.width = w;
     if (zgCanvas.height !== h) zgCanvas.height = h;
     zgSyncMaxScroll();
-    zgDraw(true);
+    zgDraw();
+  }
+  function zgScheduleResize() {
+    if (zgResizeQueued) return;
+    zgResizeQueued = true;
+    requestAnimationFrame(function () {
+      zgResizeQueued = false;
+      zgResize();
+    });
   }
   if (zgCtx) {
     zgResize();
@@ -484,7 +480,8 @@
       new ResizeObserver(zgSyncMaxScroll).observe(document.body);
     }
     zgCanvas.classList.add('is-on');
-    window.addEventListener('resize', function () { clearTimeout(zgRT); zgRT = setTimeout(zgResize, 180); }, { passive: true });
+    window.addEventListener('resize', zgScheduleResize, { passive: true });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', zgScheduleResize, { passive: true });
     zgSchedule();
   }
 

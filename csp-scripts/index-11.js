@@ -459,7 +459,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            clone.style.width = exactWidth + 'px';
            clone.style.maxWidth = 'none';
            clone.style.margin = '0';
-           clone.style.padding = getComputedStyle(appContainer).padding;
+           clone.style.padding = getComputedStyle(clone).padding;
            clone.style.boxSizing = 'border-box';
            
            var targetHeight = clone.offsetHeight;
