@@ -2420,17 +2420,28 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                var wasDragging = dragging;
                activePtr = null;
                dragging = false;
+               if (!wasDragging) {
+                   setDragTarget(null);
+                   seg.classList.remove('is-dragging');
+                   if (th) th.classList.remove('no-anim');
+                   return;
+               }
+               suppressClickUntil = Date.now() + 140;
+               var targetMode = (commit && target) ? target.getAttribute('data-mode') : null;
+               var willSwitch = Boolean(targetMode && targetMode !== getCalcMode());
+               if (willSwitch) {
+                   // 先在 is-dragging (transition: none) 保护下把 .is-on 预切到目标按钮，避免松手瞬间新旧图标状态回弹闪烁
+                   var allOpts = getOpts();
+                   for (var k = 0; k < allOpts.length; k++) {
+                       allOpts[k].classList.toggle('is-on', allOpts[k] === target);
+                   }
+               }
                setDragTarget(null);
                seg.classList.remove('is-dragging');
                if (th) th.classList.remove('no-anim');
-               if (!wasDragging) return;
-               suppressClickUntil = Date.now() + 140;
-               if (commit && target) {
-                   var targetMode = target.getAttribute('data-mode');
-                   if (targetMode && targetMode !== getCalcMode()) {
-                       setCalcMode(targetMode);
-                       return;
-                   }
+               if (willSwitch) {
+                   setCalcMode(targetMode);
+                   return;
                }
                placeModeThumb(false);
            }
