@@ -2400,7 +2400,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                th.style.height = h + 'px';
                th.style.transform = 'translate(' + clampedLeft + 'px,' + top + 'px)';
 
-               // 以滑块中心距离最近者判定当前悬停模式
+               // 以滑块中心距离最近者判定当前悬停模式（带轻量滞回，避免临界线快速往返抖动闪烁）
                var centerX = clampedLeft + w / 2;
                var best = opts[0], bestDist = Infinity;
                for (var j = 0; j < opts.length; j++) {
@@ -2409,6 +2409,14 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                    if (dist < bestDist) {
                        bestDist = dist;
                        best = opts[j];
+                   }
+               }
+               if (lastTargetOpt && best !== lastTargetOpt && opts.indexOf(lastTargetOpt) >= 0) {
+                   var curCenter = lastTargetOpt.offsetLeft + lastTargetOpt.offsetWidth / 2;
+                   var curDist = Math.abs(centerX - curCenter);
+                   var hysteresis = Math.min(12, best.offsetWidth * 0.08);
+                   if (curDist - bestDist < hysteresis) {
+                       best = lastTargetOpt;
                    }
                }
                setDragTarget(best);

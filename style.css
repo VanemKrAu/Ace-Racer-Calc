@@ -1885,10 +1885,9 @@ body.calc-boot[data-calc-mode="team"] [data-modes]:not([data-modes~="team"]) { d
 .ds-c .mode-thumb.no-anim,
 .ds-c .mode-seg.is-dragging .mode-thumb { transition: none; }
 .ds-c .mode-seg.is-dragging { cursor: grabbing; }
-.ds-c .mode-seg.is-dragging .mode-opt,
-.ds-c .mode-seg.is-dragging .mode-ico,
-.ds-c .mode-seg.is-dragging .mode-sub { transition: none; }
-.ds-c .mode-seg.is-dragging .mode-opt { cursor: grabbing; }
+.ds-c .mode-seg.is-dragging .mode-opt { cursor: grabbing; transition: color .18s cubic-bezier(.22, .61, .36, 1); }
+.ds-c .mode-seg.is-dragging .mode-ico { transition: background-color .18s cubic-bezier(.22, .61, .36, 1), color .18s cubic-bezier(.22, .61, .36, 1), transform .18s cubic-bezier(.22, .61, .36, 1); }
+.ds-c .mode-seg.is-dragging .mode-sub { transition: color .18s cubic-bezier(.22, .61, .36, 1); }
 .ds-c .mode-seg.is-dragging .mode-opt:hover { background: transparent; }
 .ds-c .mode-seg.is-dragging .mode-opt:active { transform: none; }
 .ds-c .mode-seg.is-dragging .mode-thumb { box-shadow: inset 0 0 0 1.5px var(--acc), 0 10px 24px -10px rgba(0, 0, 0, .55); }
