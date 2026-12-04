@@ -2341,6 +2341,158 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            th.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
            if (noAnim) { void th.offsetWidth; th.classList.remove('no-anim'); }
        }
+       // 拖动模式高亮框：鼠标或触摸按住横向拖动时，高亮方框实时跟随移动，松手即切换到所在模式
+       function initModeSegDrag() {
+           var seg = document.querySelector('.mode-seg');
+           if (!seg || seg.dataset.dragInit) return;
+           seg.dataset.dragInit = '1';
+           var activePtr = null;
+           var startX = 0, startY = 0;
+           var dragging = false;
+           var grabOffset = 0;
+           var lastTargetOpt = null;
+           var suppressClickUntil = 0;
+
+           function getOpts() {
+               return Array.prototype.slice.call(seg.querySelectorAll('.mode-opt')).filter(function (o) {
+                   return o.offsetWidth > 0;
+               });
+           }
+
+           function setDragTarget(opt) {
+               if (lastTargetOpt === opt) return;
+               if (lastTargetOpt) lastTargetOpt.classList.remove('is-drag-target');
+               lastTargetOpt = opt || null;
+               if (lastTargetOpt) lastTargetOpt.classList.add('is-drag-target');
+           }
+
+           function updateThumbAt(clientX) {
+               var th = seg.querySelector('.mode-thumb');
+               var opts = getOpts();
+               if (!th || !opts.length) return;
+               var segRect = seg.getBoundingClientRect();
+               var minLeft = opts[0].offsetLeft;
+               var maxLeft = opts[opts.length - 1].offsetLeft;
+               var rawLeft = (clientX - segRect.left) - grabOffset;
+               var clampedLeft = Math.max(minLeft, Math.min(maxLeft, rawLeft));
+
+               // 根据当前左边界在相邻两格之间插值宽高
+               var w = opts[0].offsetWidth, h = opts[0].offsetHeight, top = opts[0].offsetTop;
+               for (var i = 0; i < opts.length - 1; i++) {
+                   var a = opts[i], b = opts[i + 1];
+                   if (clampedLeft >= a.offsetLeft && clampedLeft <= b.offsetLeft) {
+                       var span = b.offsetLeft - a.offsetLeft;
+                       var t = span > 0 ? (clampedLeft - a.offsetLeft) / span : 0;
+                       w = a.offsetWidth + (b.offsetWidth - a.offsetWidth) * t;
+                       h = a.offsetHeight + (b.offsetHeight - a.offsetHeight) * t;
+                       top = a.offsetTop + (b.offsetTop - a.offsetTop) * t;
+                       break;
+                   }
+               }
+               if (clampedLeft >= opts[opts.length - 1].offsetLeft) {
+                   var last = opts[opts.length - 1];
+                   w = last.offsetWidth;
+                   h = last.offsetHeight;
+                   top = last.offsetTop;
+               }
+
+               th.style.width = w + 'px';
+               th.style.height = h + 'px';
+               th.style.transform = 'translate(' + clampedLeft + 'px,' + top + 'px)';
+
+               // 以滑块中心距离最近者判定当前悬停模式
+               var centerX = clampedLeft + w / 2;
+               var best = opts[0], bestDist = Infinity;
+               for (var j = 0; j < opts.length; j++) {
+                   var optCenter = opts[j].offsetLeft + opts[j].offsetWidth / 2;
+                   var dist = Math.abs(centerX - optCenter);
+                   if (dist < bestDist) {
+                       bestDist = dist;
+                       best = opts[j];
+                   }
+               }
+               setDragTarget(best);
+           }
+
+           function finishDrag(commit) {
+               var th = seg.querySelector('.mode-thumb');
+               var target = lastTargetOpt;
+               var wasDragging = dragging;
+               activePtr = null;
+               dragging = false;
+               setDragTarget(null);
+               seg.classList.remove('is-dragging');
+               if (th) th.classList.remove('no-anim');
+               if (!wasDragging) return;
+               suppressClickUntil = Date.now() + 140;
+               if (commit && target) {
+                   var targetMode = target.getAttribute('data-mode');
+                   if (targetMode && targetMode !== getCalcMode()) {
+                       setCalcMode(targetMode);
+                       return;
+                   }
+               }
+               placeModeThumb(false);
+           }
+
+           seg.addEventListener('pointerdown', function (e) {
+               if (e.isPrimary === false) return;
+               if (e.pointerType === 'mouse' && e.button !== 0) return;
+               var downOpt = e.target && e.target.closest ? e.target.closest('.mode-opt') : null;
+               if (!downOpt || !seg.contains(downOpt)) return;
+               var onOpt = seg.querySelector('.mode-opt.is-on') || downOpt;
+               var segRect = seg.getBoundingClientRect();
+               activePtr = e.pointerId;
+               startX = e.clientX;
+               startY = e.clientY;
+               dragging = false;
+               if (downOpt === onOpt) {
+                   grabOffset = (e.clientX - segRect.left) - onOpt.offsetLeft;
+               } else {
+                   grabOffset = onOpt.offsetWidth / 2;
+               }
+           });
+
+           seg.addEventListener('pointermove', function (e) {
+               if (activePtr === null || e.pointerId !== activePtr) return;
+               var dx = e.clientX - startX;
+               var dy = e.clientY - startY;
+               if (!dragging) {
+                   if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+                   if (Math.abs(dy) > Math.abs(dx) * 1.15) {
+                       activePtr = null;
+                       return;
+                   }
+                   dragging = true;
+                   var th = seg.querySelector('.mode-thumb');
+                   if (th) th.classList.add('no-anim');
+                   seg.classList.add('is-dragging');
+                   try { seg.setPointerCapture(e.pointerId); } catch (err) {}
+               }
+               updateThumbAt(e.clientX);
+           });
+
+           function onPtrEnd(e, commit) {
+               if (activePtr === null || e.pointerId !== activePtr) return;
+               if (dragging) {
+                   try {
+                       if (seg.hasPointerCapture && seg.hasPointerCapture(e.pointerId)) {
+                           seg.releasePointerCapture(e.pointerId);
+                       }
+                   } catch (err) {}
+               }
+               finishDrag(commit);
+           }
+
+           seg.addEventListener('pointerup', function (e) { onPtrEnd(e, true); });
+           seg.addEventListener('pointercancel', function (e) { onPtrEnd(e, false); });
+           seg.addEventListener('click', function (e) {
+               if (Date.now() < suppressClickUntil) {
+                   e.preventDefault();
+                   e.stopPropagation();
+               }
+           }, true);
+       }
        // 模式说明：三段叠在一起交叉淡入淡出，外框高度量当前那段后过渡过去（CSS 负责动画）
        function syncModeDesc(instant) {
            var box = document.querySelector('.mode-desc'), on = box && box.querySelector('.md-' + getCalcMode());
@@ -4408,11 +4560,13 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                 placeModeThumb(true);
                 if (typeof placeEmpowerThumb === 'function') placeEmpowerThumb(true);
             });
+            initModeSegDrag();
             if (window.ResizeObserver) {
                 var modeSegEl = document.querySelector('.mode-seg');
                 if (modeSegEl) {
                     var _lastModeW = modeSegEl.offsetWidth, _lastModeH = modeSegEl.offsetHeight;
                     new ResizeObserver(function () {
+                        if (modeSegEl.classList.contains('is-dragging')) return;
                         var w = modeSegEl.offsetWidth, h = modeSegEl.offsetHeight;
                         if (!w || (Math.abs(w - _lastModeW) < 0.5 && Math.abs(h - _lastModeH) < 0.5)) return;
                         _lastModeW = w;

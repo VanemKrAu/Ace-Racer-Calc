@@ -1872,7 +1872,7 @@ body.calc-boot[data-calc-mode="team"] [data-modes]:not([data-modes~="team"]) { d
 .ds-c .mode-switch { margin: 0 0 20px; padding: 6px; border-radius: var(--r-lg);
   background-color: var(--surface); background-image: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, 0) 140px);
   box-shadow: inset 0 1px 0 var(--surface-rim), inset 0 0 0 1px var(--surface-edge), var(--surface-drop); }
-.ds-c .mode-seg { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.ds-c .mode-seg { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .ds-c .mode-thumb { position: absolute; z-index: 0; left: 0; top: 0; width: 0; height: 0; border-radius: 15px; pointer-events: none;
   background: var(--raise); box-shadow: inset 0 0 0 1.5px var(--acc), 0 8px 20px -12px rgba(0, 0, 0, .45);
   transition: transform .46s cubic-bezier(.3, .8, .2, 1), width .46s cubic-bezier(.3, .8, .2, 1), height .3s, box-shadow .3s; }
@@ -1882,7 +1882,19 @@ body.calc-boot[data-calc-mode="team"] [data-modes]:not([data-modes~="team"]) { d
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), inset 0 0 0 1.5px var(--acc),
               0 4px 12px -6px rgba(24, 32, 56, .16);
 }
-.ds-c .mode-thumb.no-anim { transition: none; }
+.ds-c .mode-thumb.no-anim,
+.ds-c .mode-seg.is-dragging .mode-thumb { transition: none; }
+.ds-c .mode-seg.is-dragging { cursor: grabbing; }
+.ds-c .mode-seg.is-dragging .mode-opt { cursor: grabbing; }
+.ds-c .mode-seg.is-dragging .mode-opt:active { transform: none; }
+.ds-c .mode-seg.is-dragging .mode-thumb { box-shadow: inset 0 0 0 1.5px var(--acc), 0 10px 24px -10px rgba(0, 0, 0, .55); }
+.ds-c.light-mode .mode-seg.is-dragging .mode-thumb { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .78), inset 0 0 0 1.5px var(--acc), 0 6px 16px -6px rgba(24, 32, 56, .22); }
+.ds-c .mode-seg.is-dragging .mode-opt:not(.is-drag-target) { color: var(--ink-2); }
+.ds-c .mode-seg.is-dragging .mode-opt:not(.is-drag-target) .mode-ico { background: var(--fill); color: var(--ink-2); transform: none; }
+.ds-c .mode-seg.is-dragging .mode-opt:not(.is-drag-target) .mode-sub { color: var(--ink-3); }
+.ds-c .mode-seg.is-dragging .mode-opt.is-drag-target { color: var(--ink); }
+.ds-c .mode-seg.is-dragging .mode-opt.is-drag-target .mode-ico { background: var(--acc); color: var(--on-acc); transform: scale(1.04); }
+.ds-c .mode-seg.is-dragging .mode-opt.is-drag-target .mode-sub { color: var(--ink-2); }
 .ds-c .mode-opt { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 0; padding: 11px 14px;
   border: 0; border-radius: 15px; background: transparent; color: var(--ink-2); text-align: left; cursor: pointer; font: inherit;
   transition: background-color .2s, color .3s, transform .12s; }
