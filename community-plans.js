@@ -738,6 +738,7 @@
     emptyBox: '<svg class="ico cp-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
     emptyCar: '<svg class="ico cp-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C2.1 10.7 2 10.9 2 11v5c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
     chevron: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    swap: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>',
     copy: '<svg class="ico cp-ico-def" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     check: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
     checkCopy: '<svg class="ico cp-ico-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -1555,8 +1556,8 @@
         return { valid: false, message: bi('请输入方案名称', 'Enter a setup name') };
       }
       var t = title.trim();
-      if (Utils.charCount(t) > 15) {
-        return { valid: false, message: bi('方案名称不能超过 15 个字', 'Setup names can contain up to 15 characters') };
+      if (Utils.charCount(t) > 50) {
+        return { valid: false, message: bi('方案名称不能超过 50 个字', 'Setup names can contain up to 50 characters') };
       }
       if (/^(.)\1{3,}\d*$/.test(t)) {
         return { valid: false, message: bi('【方案名称不合规】方案名称不能为纯连续重复字符 (如 aaaaa / aaaa1)，请输入有意义的方案名', 'Choose a descriptive setup name instead of repeating characters (e.g. aaaaa or aaaa1)') };
@@ -3186,6 +3187,15 @@
       var presetWrap = cardEl.querySelector('.cp-preset-wrap');
       if (presetWrap) {
         CommunityPlans._bindPresetDrawerEvents(cardEl, presetWrap, meta);
+        var headerPresetBadge = cardEl.querySelector('.cp-badge-presets');
+        if (headerPresetBadge) {
+          headerPresetBadge.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            CommunityPlans._togglePresetDrawer(presetWrap, true);
+            var trg = presetWrap.querySelector('.cp-preset-trigger');
+            if (trg) trg.focus({ preventScroll: true });
+          });
+        }
       }
     },
 
@@ -3325,6 +3335,12 @@
             var curText = wrapEl.querySelector('.cp-preset-cur');
             if (curText) {
               curText.innerHTML = languageSpans(chosen.zhText, chosen.enText);
+              if (cpMotionOK() && typeof curText.animate === 'function') {
+                curText.animate(
+                  [{ opacity: 0.4, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }],
+                  { duration: 180, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+                );
+              }
             }
 
             // 原地刷新先机 / 汇能 / 团魂大字数值并触发轻微上浮反馈
@@ -3352,10 +3368,6 @@
             // 若当前方案已经套用，切到别的档位时把底部按钮切换为「一键套用」提示用户可应用新选档位
             var isMatchedApplied = (state.activeAppliedPlanId === meta.planId) && (state.activeAppliedPresetIdx === chosen.index);
             cardEl.classList.toggle('is-applied', isMatchedApplied);
-            var activeBadge = cardEl.querySelector('.cp-badge-active');
-            if (activeBadge) {
-              activeBadge.style.display = isMatchedApplied ? '' : 'none';
-            }
             var applyBtn = cardEl.querySelector('.cp-apply-btn');
             if (applyBtn && !meta.isModeDisabled) {
               applyBtn.classList.toggle('is-applied', isMatchedApplied);
@@ -3484,14 +3496,14 @@
         presetWrapHtml = [
           '<div class="cp-preset-wrap">',
           '  <div class="cp-preset-bar">',
-          '    <div class="cp-preset-label-grp">',
-          '      <span class="cp-preset-title">' + languageSpans('配比档位', 'Presets') + '</span>',
-          '      <span class="cp-preset-count">' + languageSpans('共 ' + presets.length + ' 档', presets.length + ' options') + '</span>',
-          '    </div>',
-          '    <button type="button" class="cp-preset-trigger" aria-expanded="false"' + languageAttr('title', '点击展开或收起全部先机/汇能档位', 'Toggle preset options') + '>',
+          '    <span class="cp-preset-title">' + languageSpans('配比档位', 'Presets') + '</span>',
+          '    <button type="button" class="cp-preset-trigger" aria-expanded="false"' + languageAttr('title', '点击展开或收起同方案的其他先机/汇能档位', 'Toggle other ratio presets') + '>',
+          '      <span class="cp-preset-ico">' + Icons.swap + '</span>',
           '      <span class="cp-preset-cur">' + languageSpans(curPreset.zhText, curPreset.enText) + '</span>',
+          '      <span class="cp-preset-pill">' + languageSpans(presets.length + '档', presets.length) + '</span>',
           '      <span class="cp-preset-arrow">' + Icons.chevron + '</span>',
           '    </button>',
+          '    <span class="cp-preset-hint">' + languageSpans('可按个人芯片切换不同先机/汇能', 'Switch ratios to match your chips') + '</span>',
           '  </div>',
           '  <div class="cp-preset-drawer" hidden>',
           '    <div class="cp-preset-drawer-inner">',
@@ -3549,6 +3561,10 @@
         ? '<a class="cp-author-partner-badge" href="https://aceracer.top/" target="_blank" rel="noopener noreferrer"' + ' title="' + bi('点击前往合作友站 https://aceracer.top/', 'Visit our partner at https://aceracer.top/') + '"' + '>' + Icons.partner + '<span>' + bi('友站', 'Partner') + '</span></a>'
         : '';
 
+      var presetsBadge = presets.length >= 2
+        ? '<button type="button" class="cp-card-badge cp-badge-presets"' + languageAttr('title', '当前方案含多种芯片配比档位，点击在左侧切换选择', 'Multiple ratio presets included — click to switch below') + '>' + Icons.swap + ' ' + languageSpans('含 ' + presets.length + ' 档配比 · 可自选', presets.length + ' presets · Pick') + '</button>'
+        : '';
+
       return [
         '<article class="cp-card-item ' + (isPartnerPlan ? 'is-partner ' : '') + (isProPlan ? 'is-pro' : '') + ' ' + (isApplied ? 'is-applied' : '') + ' ' + (isModeDisabled ? 'is-mode-disabled' : '') + '">',
         '  <div class="cp-card-head">',
@@ -3558,7 +3574,7 @@
         badgeText,
         modeBadge,
         auditStatusBadge,
-        (isApplied ? '<span class="cp-card-badge cp-badge-active">' + Icons.check + ' ' + bi('生效中', 'Active') + '</span>' : ''),
+        presetsBadge,
         '      </div>',
         '    </div>',
         '    <div class="cp-card-meta">',
@@ -4043,11 +4059,11 @@
         '    </div>',
         '    <div class="form-group cp-form-group">',
         '      <div class="cp-label-row">',
-        '        <label class="form-label" for="cpInputTitle">' + languageSpans('方案名称', 'Setup name') + ' <span style="color:var(--fail,#e53935);">*</span> ' + languageSpans('(必填，15字以内)', '(required, up to 15 characters)') + '</label>',
-        '        <span id="cpTitleCounter" class="cp-input-count">0/15</span>',
+        '        <label class="form-label" for="cpInputTitle">' + languageSpans('方案名称', 'Setup name') + ' <span style="color:var(--fail,#e53935);">*</span> ' + languageSpans('(必填，50字以内)', '(required, up to 50 characters)') + '</label>',
+        '        <span id="cpTitleCounter" class="cp-input-count">0/50</span>',
         '      </div>',
         '      <div class="input-wrapper">',
-        '        <input type="text" id="cpInputTitle" class="form-control cp-modal-input"' + languageAttr('placeholder', '例如：大招连发稳健装', 'e.g. Reliable Ult chain') + ' maxlength="15" autocomplete="off">',
+        '        <input type="text" id="cpInputTitle" class="form-control cp-modal-input"' + languageAttr('placeholder', '例如：大招连发稳健装', 'e.g. Reliable Ult chain') + ' maxlength="50" autocomplete="off">',
         '      </div>',
         '    </div>',
         '    <div class="form-group cp-form-group">',
@@ -4244,12 +4260,12 @@
       var countEl = document.getElementById('cpTitleCounter');
       if (!countEl) return;
       var len = Utils.charCount(el.value);
-      if (len > 15) {
-        el.value = Utils.truncateChars(el.value, 15);
-        len = 15;
+      if (len > 50) {
+        el.value = Utils.truncateChars(el.value, 50);
+        len = 50;
       }
-      countEl.textContent = len + '/15';
-      if (len >= 15) countEl.classList.add('is-limit');
+      countEl.textContent = len + '/50';
+      if (len >= 50) countEl.classList.add('is-limit');
       else countEl.classList.remove('is-limit');
     },
 
