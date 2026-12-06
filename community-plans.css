@@ -2772,7 +2772,10 @@ body.ds-c.performance-mode .cp-btn-save.is-success .cp-save-ok-ico .ico,
 body.ds-c.performance-mode .cp-section,
 body.ds-c.performance-mode .cp-empty-box,
 body.ds-c.performance-mode .cp-community-section,
-body.ds-c.performance-mode .cp-pro-apply-box {
+body.ds-c.performance-mode .cp-pro-apply-box,
+body.ds-c.performance-mode .cp-preset-trigger,
+body.ds-c.performance-mode .cp-preset-arrow,
+body.ds-c.performance-mode .cp-preset-opt {
   animation: none !important;
   transition: none !important;
 }
@@ -2789,7 +2792,10 @@ body.ds-c.performance-mode .cp-pro-apply-box {
   .ds-c .cp-section,
   .ds-c .cp-empty-box,
   .ds-c .cp-community-section,
-  .ds-c .cp-pro-apply-box {
+  .ds-c .cp-pro-apply-box,
+  .ds-c .cp-preset-trigger,
+  .ds-c .cp-preset-arrow,
+  .ds-c .cp-preset-opt {
     animation: none !important;
     transition: none !important;
   }
@@ -3343,5 +3349,249 @@ body.ds-c.performance-mode .cp-pro-apply-box {
 }
 .ds-c .pv-export .cp-off-chip-cell:hover {
   border-color: var(--sep);
+}
+
+/* ==========================================
+   同方案多配比档位折叠抽屉（默认收起 + 原位弹性展开）
+   ========================================== */
+.ds-c .cp-preset-wrap {
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--surface-edge);
+}
+
+.ds-c .cp-preset-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.ds-c .cp-preset-label-grp {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.ds-c .cp-preset-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.ds-c .cp-preset-count {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--fill);
+  border: 1px solid var(--surface-edge);
+  white-space: nowrap;
+}
+
+.ds-c .cp-preset-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  background: var(--fill);
+  border: 1px solid var(--surface-edge);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 0;
+  transition: background-color .16s ease, border-color .18s ease, box-shadow .18s ease, transform .14s ease;
+}
+
+.ds-c .cp-preset-trigger:hover {
+  background: var(--fill-hover);
+  border-color: color-mix(in oklab, var(--acc) 36%, var(--surface-edge));
+}
+
+.ds-c .cp-preset-trigger:active {
+  transform: scale(0.97);
+}
+
+.ds-c .cp-preset-trigger:focus-visible,
+.ds-c .cp-preset-opt:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 1px;
+}
+
+.ds-c .cp-preset-wrap.is-open .cp-preset-trigger {
+  border-color: var(--acc);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--acc) 14%, transparent), var(--fill));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--acc) 22%, transparent);
+}
+
+.ds-c .cp-preset-cur {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-c .cp-preset-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--ink-2);
+  transition: transform .24s cubic-bezier(0.22, 1.15, 0.36, 1), color .18s ease;
+}
+
+.ds-c .cp-preset-arrow .ico {
+  width: 13px;
+  height: 13px;
+}
+
+.ds-c .cp-preset-wrap.is-open .cp-preset-arrow {
+  transform: rotate(180deg);
+  color: var(--acc);
+}
+
+.ds-c .cp-preset-drawer {
+  max-height: 164px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fill-2) transparent;
+}
+
+.ds-c .cp-preset-drawer[hidden] {
+  display: none;
+}
+
+.ds-c .cp-preset-drawer-inner {
+  padding: 2px 1px;
+}
+
+.ds-c .cp-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 6px;
+}
+
+.ds-c .cp-preset-opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 8px;
+  border-radius: var(--r-sm);
+  background: var(--fill);
+  border: 1px solid var(--surface-edge);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color .15s ease, border-color .16s ease, color .15s ease, transform .12s ease;
+}
+
+.ds-c .cp-preset-opt:hover {
+  background: var(--fill-hover);
+  color: var(--ink);
+  border-color: color-mix(in oklab, var(--acc) 35%, var(--surface-edge));
+}
+
+.ds-c .cp-preset-opt:active {
+  transform: scale(0.97);
+}
+
+.ds-c .cp-preset-opt.is-active {
+  color: var(--ink);
+  border-color: var(--acc);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--acc) 16%, transparent), color-mix(in oklab, var(--acc) 5%, var(--fill)));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--acc) 26%, transparent);
+}
+
+.ds-c .cp-preset-opt.is-applied-opt:not(.is-active) {
+  border-color: color-mix(in oklab, var(--acc) 42%, var(--surface-edge));
+}
+
+.ds-c .cp-preset-opt-idx {
+  flex: none;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-3);
+  padding: 1px 4px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ds-c.light-mode .cp-preset-opt-idx {
+  background: rgba(17, 24, 39, 0.06);
+}
+
+.ds-c .cp-preset-opt.is-active .cp-preset-opt-idx {
+  color: var(--acc);
+  background: color-mix(in oklab, var(--acc) 16%, transparent);
+}
+
+.ds-c .cp-preset-opt-val {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-c .pv-export .cp-preset-trigger,
+.ds-c .pv-export .cp-preset-opt,
+.ds-c .pv-export .cp-preset-count {
+  background-color: var(--fill);
+  border-color: var(--sep);
+}
+
+@media (max-width: 640px) {
+  .ds-c .cp-preset-drawer {
+    max-height: 148px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ds-c .cp-preset-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .ds-c .cp-preset-trigger {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .ds-c .cp-preset-opt {
+    min-height: 34px;
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 374px) {
+  .ds-c .cp-preset-title {
+    font-size: 10.5px;
+  }
+
+  .ds-c .cp-preset-count {
+    display: none;
+  }
+
+  .ds-c .cp-preset-opt {
+    padding: 4px 6px;
+    gap: 4px;
+    font-size: 10.5px;
+  }
 }
 
