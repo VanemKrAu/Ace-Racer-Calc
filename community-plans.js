@@ -1961,6 +1961,10 @@
     // 赛车变更联动
     onCarChanged: function (carOrId) {
       var prevCarId = state.currentCarId;
+      var nextCarId = !carOrId ? null : (typeof carOrId === 'object' ? carOrId.id : carOrId);
+      if (nextCarId && prevCarId !== null && String(prevCarId) === String(nextCarId) && state.isFetchingRemote) {
+        return;
+      }
       if (!carOrId) {
         state.currentCarId = null;
         state.currentCar = null;
@@ -2007,7 +2011,7 @@
       }
       if (state.currentCarId && state.currentCarId !== -1) {
         CommunityPlans.fetchRemotePlans(state.currentCarId, { page: 1, append: false });
-        CommunityPlans.fetchOfficialChips(state.currentCarId);
+        CommunityPlans.fetchOfficialChips(state.currentCarId, { skipSyncRender: true });
         CommunityPlans.syncPendingPlanStatuses();
         // 切车后立即覆盖更新新车的洁净草稿，避免旧车改动残留并在未满防抖期刷新时复现
         if (!state._isRestoringDraft && !window.isRestoringConfig) {
@@ -2244,14 +2248,17 @@
         });
     },
 
-    // 拉取官方 AI 推荐芯片数据（带按车型内存缓存，避免重复请求）
-    fetchOfficialChips: function (carId) {
+    // 拉取官方 AI 推荐芯片数据（带按车型内存缓存，避免重复请求及整表闪烁）
+    fetchOfficialChips: function (carId, opts) {
       if (!carId || carId === -1) return;
       var key = String(carId);
+      var skipSyncRender = Boolean(opts && opts.skipSyncRender);
       if (state.officialChipsByCar[key]) {
         state.officialChips = state.officialChipsByCar[key];
         state.isFetchingOfficial = false;
-        CommunityPlans.renderPlans({ preserveScroll: true });
+        if (!skipSyncRender && !state.isFetchingRemote) {
+          CommunityPlans._mountOfficialSectionOnly();
+        }
         return;
       }
 
@@ -2271,7 +2278,10 @@
             var payload = resObj.data.data;
             state.officialChipsByCar[key] = payload;
             state.officialChips = payload;
-            CommunityPlans.renderPlans({ preserveScroll: true });
+            // 若主列表仍在加载首屏，则静默等 fetchRemotePlans 合并渲染，绝不在中途闪切一次半成品列表
+            if (!state.isFetchingRemote) {
+              CommunityPlans._mountOfficialSectionOnly();
+            }
           }
         })
         .catch(function (err) {
@@ -2279,6 +2289,59 @@
           state.isFetchingOfficial = false;
           console.log('[CommunityPlans] 官方AI推荐拉取降级:', err && err.message ? err.message : err);
         });
+    },
+
+    _mountOfficialSectionOnly: function () {
+      var stream = document.getElementById('cpSectionsStream');
+      var viewport = document.getElementById('cpScrollViewport');
+      if (!stream || !viewport || stream.querySelector('.cp-loading-box')) {
+        CommunityPlans.renderPlans({ preserveScroll: true });
+        return;
+      }
+      var currentMode = (typeof window.getCalcMode === 'function')
+        ? window.getCalcMode()
+        : (document.body.getAttribute('data-calc-mode') || 'solo');
+      var officialHtml = CommunityPlans.renderOfficialSection(currentMode);
+      if (!officialHtml) return;
+      var existingSec = viewport.querySelector('.cp-section-official');
+      if (existingSec) {
+        var holder = document.createElement('div');
+        holder.innerHTML = officialHtml;
+        var nextSec = holder.firstElementChild;
+        if (nextSec) {
+          existingSec.replaceWith(nextSec);
+          var btn = nextSec.querySelector('.cp-apply-btn');
+          if (btn) btn.addEventListener('click', function () { CommunityPlans.applyOfficialPlan('16-99'); });
+        }
+      } else {
+        var emptyFilter = viewport.querySelector('.cp-filter-empty');
+        if (emptyFilter) {
+          CommunityPlans.renderPlans({ preserveScroll: true });
+          return;
+        }
+        var mineSec = viewport.querySelector('.cp-section-mine');
+        var tmp = document.createElement('div');
+        tmp.innerHTML = officialHtml;
+        var newSec = tmp.firstElementChild;
+        if (newSec) {
+          if (mineSec && mineSec.parentNode === viewport) {
+            mineSec.insertAdjacentElement('afterend', newSec);
+          } else {
+            viewport.insertAdjacentElement('afterbegin', newSec);
+          }
+          var applyBtn = newSec.querySelector('.cp-apply-btn');
+          if (applyBtn) applyBtn.addEventListener('click', function () { CommunityPlans.applyOfficialPlan('16-99'); });
+        }
+      }
+      var badge = document.getElementById('cpCurrentCarBadge');
+      if (badge && state.currentCar) {
+        var carName = getCarDisplayName(state.currentCar, bi('未知', 'Unknown'));
+        var curCount = Math.max(Number(state.allCarTotal) || 0, Number(state.remoteTotal) || 0);
+        badge.textContent = carName + ' (' + (curCount + 1) + bi(' 方案)', ')');
+        state.allCarTotal = curCount + 1;
+      }
+      CommunityPlans._layoutTreeLines();
+      CommunityPlans._scheduleTreeLayout();
     },
 
     switchOfficialTier: function (tierKey) {
@@ -2807,6 +2870,19 @@
       }
 
       // 4. 更新标题栏徽标与折叠状态联动（无方案时也保持展开，仅遵从用户手动折叠状态）
+      var isInitialRemoteLoading = Boolean(state.isFetchingRemote && loadedRemoteCount === 0 && localList.length === 0 && baseProList.length === 0);
+      var visibleHasOfficial = Boolean(hasOfficialData && !isInitialRemoteLoading);
+      var visibleTotal = isInitialRemoteLoading ? 0 : totalPlans;
+
+      // 如果正在拉取首屏且同一个 Loading 占位已经在屏上展示，原样保活，严禁摧毁重建导致加载页闪烁
+      var existingLoadingBox = stream.querySelector('.cp-loading-box');
+      if (isInitialRemoteLoading && existingLoadingBox && existingLoadingBox.getAttribute('data-loading-car') === curIdStr) {
+        if (badge) {
+          badge.textContent = bi(carName + ' · 加载中...', 'Loading...');
+        }
+        return;
+      }
+
       // 官方 AI 推荐也算一套方案：还在拉取、或已经有数据时，不能走进「暂无方案」早退
       var isCarTrulyEmpty = (
         totalPlans === 0 &&
@@ -2844,8 +2920,8 @@
 
       // 有方案、正在加载或正在筛选模式时更新标题徽标
       if (badge) {
-        var knownTotal = Math.max(totalPlans, state.allCarTotal || 0);
-        badge.textContent = (state.isFetchingRemote || state.isFetchingOfficial) && totalPlans === 0
+        var knownTotal = Math.max(visibleTotal, state.allCarTotal || 0);
+        badge.textContent = ((state.isFetchingRemote || state.isFetchingOfficial) && visibleTotal === 0) || isInitialRemoteLoading
           ? bi(carName + ' · 加载中...', 'Loading...')
           : carName + ' (' + knownTotal + bi(' 方案)', ')');
       }
@@ -2920,14 +2996,14 @@
       }
 
       var cardMetas = [];
-      if ((state.isFetchingRemote || state.isFetchingOfficial) && filteredTotal === 0 && !hasOfficialData) {
+      if (isInitialRemoteLoading || ((state.isFetchingRemote || state.isFetchingOfficial) && filteredTotal === 0 && !visibleHasOfficial)) {
         viewportHtml.push([
-          '<div class="cp-empty-box">',
+          '<div class="cp-empty-box cp-loading-box" data-loading-car="' + Utils.escapeHtml(curIdStr) + '">',
           '  <div class="cp-empty-title">' + bi('正在加载社区方案...', 'Loading community setups...') + '</div>',
           '  <div class="cp-empty-desc">' + bi('仅按需拉取当前车型第 1 页方案，请稍候', 'Fetching the first page of setups for this car') + '</div>',
           '</div>'
         ].join(''));
-      } else if (filteredTotal === 0 && !hasOfficialData) {
+      } else if (filteredTotal === 0 && !visibleHasOfficial) {
         var filterLabel = getModeLabel(state.filterMode);
         viewportHtml.push([
           '<div class="cp-empty-box cp-filter-empty">',
@@ -2965,7 +3041,7 @@
       // ==========================================
       // 【分类 2】：官方 AI 推荐 (游戏服务端 AI Lab 大数据芯片推荐，位于本地保存之下、友站分享之上)
       // ==========================================
-      var officialHtml = CommunityPlans.renderOfficialSection(currentMode);
+      var officialHtml = isInitialRemoteLoading ? '' : CommunityPlans.renderOfficialSection(currentMode);
       if (officialHtml) {
         viewportHtml.push(officialHtml);
       }
@@ -3562,7 +3638,11 @@
         : '';
 
       var presetsBadge = presets.length >= 2
-        ? '<button type="button" class="cp-card-badge cp-badge-presets"' + languageAttr('title', '当前方案含多种芯片配比档位，点击在左侧切换选择', 'Multiple ratio presets included — click to switch below') + '>' + Icons.swap + ' ' + languageSpans('含 ' + presets.length + ' 档配比 · 可自选', presets.length + ' presets · Pick') + '</button>'
+        ? '<button type="button" class="cp-card-badge cp-badge-presets"' + languageAttr('title', '当前方案含多种芯片配比档位，点击在左侧切换选择', 'Multiple ratio presets included — click to switch below') + '>' +
+            Icons.swap +
+            ' <span class="cp-badge-txt-wide">' + languageSpans('含 ' + presets.length + ' 档配比 · 可自选', presets.length + ' presets · Pick') + '</span>' +
+            '<span class="cp-badge-txt-compact">' + languageSpans(presets.length + '档可自选', presets.length + ' presets') + '</span>' +
+          '</button>'
         : '';
 
       return [
@@ -4486,7 +4566,7 @@
         id: Utils.uuid(),
         car_id: state.currentCarId,
         car_name: state.currentCar ? state.currentCar.name : '',
-        title: Utils.truncateChars(title, 15),
+        title: Utils.truncateChars(title, 50),
         notes: notes,
         author: author || '热心车友',
         links: links,
@@ -5089,7 +5169,9 @@
         state.identityApiReady = true;
         state._ownedSyncAt = Date.now();
         Utils.setStorage(STORAGE_KEYS.PLANS, state.savedPlans);
-        CommunityPlans.renderPlans({ preserveScroll: true });
+        if (!state.isFetchingRemote && (fetched.length > 0 || missing.length > 0 || approvedCurrentCar)) {
+          CommunityPlans.renderPlans({ preserveScroll: true });
+        }
         CommunityPlans.syncPendingPlanStatuses({ force: true });
         if (approvedCurrentCar && state.currentCarId) CommunityPlans.fetchRemotePlans(state.currentCarId, { page: 1, append: false, preserveScroll: true });
       }).catch(function () {

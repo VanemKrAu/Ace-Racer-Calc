@@ -216,3 +216,11 @@
 - 改动：移除 `community-plans.css` 中 `.cp-preset-wrap.is-open .cp-preset-trigger` 及 `.is-open .cp-preset-arrow` 的 `var(--acc)` 暖金强调色，改为低调的中性展开态边框/底色与 `var(--ink)` 箭头，使抽屉展开后的唯一视觉焦点集中在当前选中档位 `.cp-preset-opt.is-active` 上；升级 `sw.js` 缓存至 `calc-shell-v108`。
 - 涉及文件：`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 与 `gitleaks` 扫描通过后推送至 `origin/main`。
+
+## 2026-12-07 修复切车加载多次闪烁与手机端右上角提示勋章换行挤占
+
+- 改动：
+  1. 解决切车加载闪烁：在 `community-plans.js` 中为 `onCarChanged` 补充同车并发去重保护，为 `fetchOfficialChips` 增加 `{ skipSyncRender: true }` 与 `_mountOfficialSectionOnly()` 局部增量挂载，加载阶段统一保活 `.cp-loading-box[data-loading-car]` 避免 `stream.innerHTML` 多次重写重播 `cpRiseIn` 动画，且 `syncOwnedPlans` 无实质改动或主列表拉取中不再重绘列表；顺手将本地保存残留的 `Utils.truncateChars(title, 15)` 同步修正为 `50`。
+  2. 优化手机端右上角提示勋章：恢复 `≤640px` 下 `.cp-card-header-line` 为水平不换行双栏、`.cp-card-badges` 右上角右对齐叠放，并增设 `.cp-badge-txt-compact`（手机显示紧凑「`N档可自选`」），确保长标题左侧折行的同时提示勋章稳稳钉在首行右上角不与下方作者/友站徽章挤压；升级 `sw.js` 至 `calc-shell-v109`。
+- 涉及文件：`community-plans.js`、`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 延迟模拟 `MutationObserver` 重建次数检验、手机 `375px` 截图与 `gitleaks` 安全扫描通过后推送 `origin/main`。
