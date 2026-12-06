@@ -131,19 +131,22 @@
         );
     }
 
+    function _iconUrl(key) {
+        return (_ICONS && _ICONS[key]) || ('data/icon/' + key);
+    }
     function getPosIcon(pos) {
         if (!pos) return '';
-        if (pos.indexOf('\u7ADE\u901F') >= 0) return (_ICONS||{})['commonnew_icon_racing1.png'] || '';
-        if (pos.indexOf('\u8F85\u52A9') >= 0) return (_ICONS||{})['commonnew_icon_auxiliary1.png'] || '';
-        if (pos.indexOf('\u5E72\u6270') >= 0) return (_ICONS||{})['commonnew_icon_interference1.png'] || '';
-        if (pos.indexOf('\u5929\u5E73') >= 0) return (_ICONS||{})['commonnew_icon_auncel1.png'] || '';
+        if (pos.indexOf('\u7ADE\u901F') >= 0) return _iconUrl('commonnew_icon_racing1.png');
+        if (pos.indexOf('\u8F85\u52A9') >= 0) return _iconUrl('commonnew_icon_auxiliary1.png');
+        if (pos.indexOf('\u5E72\u6270') >= 0) return _iconUrl('commonnew_icon_interference1.png');
+        if (pos.indexOf('\u5929\u5E73') >= 0) return _iconUrl('commonnew_icon_auncel1.png');
         return '';
     }
     function getSpecIcon(spec) {
         if (!spec) return '';
-        if (spec.indexOf('\u5C71\u8DEF') >= 0) return (_ICONS||{})['new_carport_icon_mountainroad.png'] || '';
-        if (spec.indexOf('\u573A\u5730') >= 0) return (_ICONS||{})['new_carport_icon_court.png'] || '';
-        if (spec.indexOf('\u57CE\u5E02') >= 0) return (_ICONS||{})['new_carport_icon_city.png'] || '';
+        if (spec.indexOf('\u5C71\u8DEF') >= 0) return _iconUrl('new_carport_icon_mountainroad.png');
+        if (spec.indexOf('\u573A\u5730') >= 0) return _iconUrl('new_carport_icon_court.png');
+        if (spec.indexOf('\u57CE\u5E02') >= 0) return _iconUrl('new_carport_icon_city.png');
         return '';
     }
 
@@ -408,12 +411,27 @@
                 else if (sym === '\u25E3') iconNum = '3';
                 else if (sym === '\u25B3') iconNum = '4';
                 else if (sym === '\u25C7') iconNum = '5';
-                chipInfo.innerHTML += (window.__pvChip ? __pvChip(sym) : '<img loading=\"lazy\" src=\"' + _ICONS['carport_new_skill_chip_none_icon_' + iconNum + '.png'] + '\" style=\"width:30px;height:30px;object-fit:contain;\">');
+                chipInfo.innerHTML += (window.__pvChip ? __pvChip(sym) : '<img loading=\"lazy\" src=\"' + _iconUrl('carport_new_skill_chip_none_icon_' + iconNum + '.png') + '\" style=\"width:30px;height:30px;object-fit:contain;\">');
             }
         }
         var img = document.getElementById('carImage');
-        img.onerror = function() { this.src = _ICONS['icon_mhyck_m.png']; this.onerror = null; };
-        img.src = _CAR_IMG[car.id] || ('data/26-07-15_29734784_android/full/' + encodeURI(car.asset_dir + '/body/' + car.id + '_m.png'));
+        var localCarSrc = car.asset_dir ? ('data/26-07-15_29734784_android/full/' + encodeURI(car.asset_dir + '/body/' + car.id + '_m.png')) : '';
+        var cdnCarSrc = (typeof _CAR_IMG !== 'undefined' && _CAR_IMG[car.id]) ? _CAR_IMG[car.id] : '';
+        var phSrc = (_ICONS && _ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png';
+        img.dataset.carStage = cdnCarSrc ? 'cdn' : 'local';
+        img.onerror = function() {
+            if (this.dataset.carStage === 'cdn' && localCarSrc) {
+                this.dataset.carStage = 'local';
+                this.src = localCarSrc;
+                return;
+            }
+            if (this.dataset.carStage !== 'ph') {
+                this.dataset.carStage = 'ph';
+                this.onerror = null;
+                this.src = phSrc;
+            }
+        };
+        img.src = cdnCarSrc || localCarSrc || phSrc;
         _setQualityBg(car);
         // Sync checkbox card
         setTimeout(function() { _syncSpecLayout(); }, 50);
@@ -655,7 +673,7 @@
             if (oldBar) oldBar.remove();
             var ut = document.getElementById('carPreviewTags');
             if (ut) ut.style.display = 'none';
-            img.src = _ICONS['icon_mhyck_m.png'];
+            img.src = (_ICONS && _ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png';
             img.alt = _("未上线车辆", "Unreleased Car");
             img.style.display = '';
             img.loading = 'lazy';

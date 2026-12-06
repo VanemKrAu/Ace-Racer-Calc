@@ -3259,9 +3259,11 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
         /* ---------- 渲染 ---------- */
         function _chipIcoHtml(def) {
             var ch = _chipTxt(def.name || def.id).charAt(0).toUpperCase();
-            var src = def.icon ? ((typeof _ICONS !== 'undefined' && _ICONS[def.icon]) || (CHIP_ICON_DIR + def.icon)) : '';
+            var localSrc = def.icon ? (CHIP_ICON_DIR + def.icon) : '';
+            var src = def.icon ? ((typeof _ICONS !== 'undefined' && _ICONS[def.icon]) || localSrc) : '';
+            var fbAttr = (localSrc && localSrc !== src) ? (' data-local-src="' + _chipAttr(localSrc) + '"') : '';
             return '<span class="chip-ico' + (src ? '' : ' is-fb') + '" aria-hidden="true">'
-                + (src ? '<img src="' + _chipAttr(src) + '" alt="" decoding="async" draggable="false">' : '')
+                + (src ? '<img src="' + _chipAttr(src) + '"' + fbAttr + ' alt="" decoding="async" draggable="false">' : '')
                 + '<span class="chip-ico-fb">' + ch + '</span></span>';
         }
         function _chipTagsHtml(def, inst) {
@@ -3499,6 +3501,11 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             card.addEventListener('error', function (e) {
                 var img = e && e.target;
                 if (img && img.tagName === 'IMG' && img.parentNode && img.parentNode.classList && img.parentNode.classList.contains('chip-ico')) {
+                    if (img.dataset && img.dataset.localSrc && img.dataset.cspFallbackApplied !== '1') {
+                        img.dataset.cspFallbackApplied = '1';
+                        img.src = img.dataset.localSrc;
+                        return;
+                    }
                     img.parentNode.classList.add('is-fb');
                     img.remove();
                 }
@@ -3866,8 +3873,14 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            return h;
        }
        function _thumbHtml(id) {
-           var src = id > 0 ? (typeof _CAR_IMG !== 'undefined' && _CAR_IMG[id]) : ((typeof _ICONS !== 'undefined' && _ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png');
-           return '<span class="pv-thumb">' + (src ? '<img loading="lazy" decoding="async" alt="" src="' + src + '">' : '') + '</span>';
+           var localSrc = 'data/icon/icon_mhyck_m.png';
+           if (id > 0) {
+               var carObj = _carById(id);
+               localSrc = (carObj && carObj.asset_dir) ? ('data/26-07-15_29734784_android/full/' + encodeURI(carObj.asset_dir + '/body/' + id + '_m.png')) : '';
+           }
+           var src = id > 0 ? ((typeof _CAR_IMG !== 'undefined' && _CAR_IMG[id]) || localSrc) : ((typeof _ICONS !== 'undefined' && _ICONS['icon_mhyck_m.png']) || localSrc);
+           var fbAttr = (localSrc && localSrc !== src) ? (' data-local-src="' + _chipAttr(localSrc) + '"') : '';
+           return '<span class="pv-thumb">' + (src ? '<img loading="lazy" decoding="async" alt="" src="' + _chipAttr(src) + '"' + fbAttr + '>' : '') + '</span>';
        }
        function populateMateList() {
            var dd = document.getElementById('mateDropdown');
@@ -3897,6 +3910,11 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                dd.addEventListener('error', function (e) {
                    var img = e && e.target;
                    if (img && img.tagName === 'IMG' && img.parentNode && img.parentNode.classList && img.parentNode.classList.contains('pv-thumb')) {
+                       if (img.dataset && img.dataset.localSrc && img.dataset.cspFallbackApplied !== '1') {
+                           img.dataset.cspFallbackApplied = '1';
+                           img.src = img.dataset.localSrc;
+                           return;
+                       }
                        img.remove();
                    }
                }, true);

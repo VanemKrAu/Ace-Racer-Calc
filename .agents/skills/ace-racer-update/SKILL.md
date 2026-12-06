@@ -400,7 +400,7 @@ console.log(JSON.stringify(car, null, 2));
 
 ### 6.1 即将上线车辆
 
-1. **展示图片**：仅提取车身 `_m.png` 放至 `data/icon/upcoming_<id>.png`（或在确认后传 CDN），不放进 `full/vehicles/`。
+1. **展示图片**：仅提取车身 `_m.png` 放至 `data/icon/upcoming_<id>.png`（同步上传 B 站图床进 `_CAR_IMG[<id>]`，保留本地文件作兜底），严禁放进 `full/vehicles/`。
 2. **脱敏数据**：在 `car-database.js` 末尾与 `scripts/extract-cars.js` 输出块同步维护独立的 `UPCOMING_CARS` 数组，只放 `id`、`name`、`name_en`、`search_text`、`img`、`comingSoon: true`（`CAR_DATABASE` 保持不变）。
 3. **列表渲染与拦截**：
    - `csp-scripts/index-08.js` 在 `populateCarGrid()` 的「未上线车辆（手动填写）」正下方渲染 `UPCOMING_CARS`，使用 `data-upcoming-id="<id>"`（**不设 `data-id`**）与 `.is-coming-soon`、`aria-disabled="true"`，右侧展示 `.pv-soon-badge`（`即将上线 / Coming Soon`），不渲染定位/专精图标和右侧数值。
@@ -408,7 +408,7 @@ console.log(JSON.stringify(car, null, 2));
 
 ### 6.2 即将上线芯片（或其他扩展项）
 
-1. **展示图标**：仅提取芯片小图标放至 `data/icon/chip_<key>.png`。
+1. **展示图标**：仅提取芯片小图标放至 `data/icon/chip_<key>.png`（并执行 `upload-bili.mjs` 与 `update.mjs --cdn-only` 写入 `_ICONS`，保留本地文件作兜底）。
 2. **注册表占位**：在 `csp-scripts/index-11.js` 的 `CHIP_REGISTRY` 对应分类下新增 `comingSoon: true` 条目，仅保留 `id`、`category`、`icon`、`name` 与占位 `desc`（`该芯片即将上线，敬请期待。` / `This chip is coming soon. Stay tuned.`），不写 `allowLabel`、`canEquip`、`stats` 或任何能量/阈值字段。
 3. **禁用与拦截**：
    - 卡片带有 `.is-coming-soon` 与原生 `disabled`，头部标注 `.chip-tile-lock.is-soon`（`即将上线 / Coming Soon`），副标题仅显示 `敬请期待 / Stay tuned`。
@@ -416,7 +416,9 @@ console.log(JSON.stringify(car, null, 2));
 
 ### 6.3 缓存更新与上线转正
 
-- 每次改动需递增 `sw.js` 的 `CACHE_NAME`，并将新图标加入 `PRECACHE`。
+- 每次改动需递增 `sw.js` 的 `CACHE_NAME`，并将新图标加入 `PRECACHE`；
+- 全站所有图片遵循「优先 B 站 CDN，CDN 失效自动回退仓库本地」两层防范（由 `index-bindings.js` 全局捕获 + `index-08.js`/`index-11.js`/`v4.js`/`community-plans.js` 局部 `data-local-src` 协同保障）；
+- 只刷新 CDN 映射（不重建数据库）时，可运行 `node scripts/upload-bili.mjs` 后执行 `node scripts/update.mjs --cdn-only`；
 - 正式上线转正时：从 `UPCOMING_CARS` / `comingSoon` 移除，再按本 skill 第 1~5 节正式入库并完成人工裁决。
 
 ---

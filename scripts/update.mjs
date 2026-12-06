@@ -41,7 +41,8 @@ function step(msg) {
 // 手工投放的包放在仓库根的 updata/ 下（可能还套一层批次目录，如 updata/26-09-18_delta/single-10019）。
 const fromIdx = process.argv.indexOf('--from');
 const FROM = fromIdx >= 0 ? process.argv[fromIdx + 1] : null;
-const carIds = process.argv.slice(2).filter(a => a !== '--from' && a !== FROM);
+const CDN_ONLY = process.argv.includes('--cdn-only');
+const carIds = process.argv.slice(2).filter(a => a !== '--from' && a !== FROM && a !== '--cdn-only');
 
 const sourceRoots = [FROM, join(ROOT, 'update'), join(ROOT, 'updata'), DATA].filter(Boolean);
 
@@ -93,6 +94,7 @@ function copyDir(src, dst) {
   }
 }
 
+if (!CDN_ONLY) {
 // ── Step 1: Discover new car data ──
 step('1. Discover new single-car data');
 if (FROM) log('FROM', `使用指定导出目录: ${FROM}`);
@@ -158,6 +160,7 @@ execSync('node scripts/extract-cars.js', { cwd: ROOT, stdio: 'inherit' });
 // ── Step 3: Upload new images to B站 CDN ──
 step('3. Upload new images to B站 CDN');
 execSync('node scripts/upload-bili.mjs', { cwd: ROOT, stdio: 'inherit' });
+}
 
 // ── Step 4: Regenerate the external CDN URL mapping ──
 step('4. Regenerate CDN code in cdn-icons.js');
@@ -175,6 +178,9 @@ const carUrls = {};
 for (const [key, url] of Object.entries(mapping)) {
   if (key.startsWith('full/')) {
     const m = key.match(/(\d+)_m\.png$/);
+    if (m) carUrls[m[1]] = url;
+  } else if (key.startsWith('data/icon/upcoming_')) {
+    const m = key.match(/upcoming_(\d+)\.png$/);
     if (m) carUrls[m[1]] = url;
   }
 }

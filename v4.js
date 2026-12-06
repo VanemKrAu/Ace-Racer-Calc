@@ -542,13 +542,31 @@
       var upId = parseInt(o.getAttribute('data-upcoming-id'), 10);
       var id = parseInt(o.getAttribute('data-id'), 10);
       var t = document.createElement('span'); t.className = 'pv-thumb';
-      var src = !isNaN(upId)
-        ? ((uMap[upId] && uMap[upId].img) || (typeof _ICONS !== 'undefined' && _ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png')
-        : (id > 0 ? (typeof _CAR_IMG !== 'undefined' && _CAR_IMG[id]) : ((typeof _ICONS !== 'undefined' && _ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png'));
+      var phCdn = (typeof _ICONS !== 'undefined' && _ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png';
+      var src = '', localSrc = '';
+      if (!isNaN(upId)) {
+        localSrc = (uMap[upId] && uMap[upId].img) || 'data/icon/icon_mhyck_m.png';
+        src = (typeof _CAR_IMG !== 'undefined' && _CAR_IMG[upId]) || localSrc;
+      } else if (id > 0) {
+        var carObj = carById(id);
+        localSrc = (carObj && carObj.asset_dir) ? ('data/26-07-15_29734784_android/full/' + encodeURI(carObj.asset_dir + '/body/' + id + '_m.png')) : '';
+        src = (typeof _CAR_IMG !== 'undefined' && _CAR_IMG[id]) || localSrc;
+      } else {
+        localSrc = 'data/icon/icon_mhyck_m.png';
+        src = phCdn;
+      }
       if (src) {
         var im = document.createElement('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = '';
+        if (localSrc && localSrc !== src) im.dataset.localSrc = localSrc;
         im.src = src;
-        im.onerror = function () { this.remove(); };
+        im.onerror = function () {
+          if (this.dataset.localSrc && this.dataset.cspFallbackApplied !== '1') {
+            this.dataset.cspFallbackApplied = '1';
+            this.src = this.dataset.localSrc;
+            return;
+          }
+          this.remove();
+        };
         t.appendChild(im);
       }
       o.insertBefore(t, o.firstChild);

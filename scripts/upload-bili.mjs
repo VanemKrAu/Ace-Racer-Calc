@@ -109,7 +109,40 @@ async function uploadOne(relPath, absPath) {
   }
 }
 
+function collectIconFiles(dir, prefix = '') {
+  const results = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const abs = join(dir, entry.name);
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      results.push(...collectIconFiles(abs, rel));
+    } else if (/\.(png|jpg|jpeg|webp)$/i.test(entry.name)) {
+      results.push({ relKey: `data/icon/${rel}`, absPath: abs });
+    }
+  }
+  return results;
+}
+
 async function main() {
+  let iconUp = 0;
+  if (existsSync(iconDir)) {
+    const iconFiles = collectIconFiles(iconDir);
+    for (const { relKey, absPath } of iconFiles) {
+      if (mapping[relKey]) continue;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          await uploadOne(relKey, absPath);
+          iconUp++;
+          await sleep(1200);
+          break;
+        } catch (e) {
+          await sleep(5000);
+          if (attempt === 2) console.error(`  GIVE UP ${relKey}`);
+        }
+      }
+    }
+    console.log(`Uploaded ${iconUp} new icon images`);
+  }
   if (existsSync(assetsDir)) {
     const carDirs = readdirSync(assetsDir).filter(d => statSync(join(assetsDir, d)).isDirectory());
     let up = 0;
