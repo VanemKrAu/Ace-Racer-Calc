@@ -12,7 +12,12 @@ updata/
 video/
 video-community/
 Claude outputs/
-data/*/full/
+data/*/full/vehicles/
+data/*/full/assets/*/skill-icons/
+data/*/full/assets/*/skins/
+data/*/full/assets/*/body/*_s.png
+data/*/full/packages/
+data/*/full/*.json
 data/*/single-*/
 *.zip
 scripts/

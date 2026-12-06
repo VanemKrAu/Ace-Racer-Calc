@@ -196,3 +196,11 @@
 - 涉及文件：`data/bili-url-mapping.json`、`cdn-icons.js`、`scripts/upload-bili.mjs`、`scripts/update.mjs`、`csp-scripts/index-bindings.js`、`csp-scripts/index-08.js`、`csp-scripts/index-11.js`、`v4.js`、`community-plans.js`、`sw.js`、`.agents/skills/ace-racer-update/SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`scripts/test-ace-core.py` 回归全通过；`node --check` 全部 JS 语法通过；Playwright 全阻断 `https://i0.hdslb.com/**` 实测（84 次优先 CDN 请求触发后，品牌图、4 个增益装置、24 个赋能、11 个特殊芯片、选车下拉与主车图、辅助车下拉全部回退本地加载且 `naturalWidth > 0`，并核验 `fallback_offline_cdn.png` 截图零裂图）。
 - git 状态：已清理临时验证文件并做本地提交（等待用户确认后推送）。
+
+## 2026-12-06 放行 Vercel 线上车辆兜底图
+
+- 改动：将 `.vercelignore` 中的 `data/*/full/` 细化为仅排除 `vehicles/`、`skill-icons/`、`skins/`、`*_s.png`、`packages/` 与 `*.json`，精确放行 199 辆正式车的 `body/*_m.png` 上线至 Vercel 作为 B 站 CDN 异常时的仓库兜底。
+- 原因：确保线上生产环境与本地一样实现全量 200 辆车图「优先 CDN → 仓库兜底」闭环，单次部署体积控制在 ~35.9 MB，远低于 Vercel 10 GB 存储限额。
+- 涉及文件：`.vercelignore`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：按 `.vercelignore` 通配规则核对，精确放行 199 个 `*_m.png`、排除 199 个 `vehicles/*.json` 与 `assets.json`；执行 `gitleaks` 扫描后本地提交并推送至 `origin/main`。
+- git 状态：准备与 `b784046` 一并推送至 `origin/main`。
