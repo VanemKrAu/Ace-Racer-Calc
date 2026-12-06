@@ -224,3 +224,9 @@
   2. 优化手机端右上角提示勋章：恢复 `≤640px` 下 `.cp-card-header-line` 为水平不换行双栏、`.cp-card-badges` 右上角右对齐叠放，并增设 `.cp-badge-txt-compact`（手机显示紧凑「`N档可自选`」），确保长标题左侧折行的同时提示勋章稳稳钉在首行右上角不与下方作者/友站徽章挤压；升级 `sw.js` 至 `calc-shell-v109`。
 - 涉及文件：`community-plans.js`、`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 延迟模拟 `MutationObserver` 重建次数检验、手机 `375px` 截图与 `gitleaks` 安全扫描通过后推送 `origin/main`。
+
+## 2026-12-07 为前端方案列表排序补充全序兜底键并对齐后端排序规则
+
+- 改动：完善 `community-plans.js` 中 `sortByCompatAndMetric()`：在同适配桶内按 `hot`（先赞数降序、次时间降序）或 `latest`（先时间降序、次赞数降序）比较后，追加 `title` + `id` 确定性字典序兜底，与后端保持严格全序一致；同步升级 `sw.js` 至 `calc-shell-v110`。
+- 涉及文件：`community-plans.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 语法检查与 `gitleaks` 扫描通过后提交推送至 `origin/main`。
