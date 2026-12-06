@@ -8327,3 +8327,13 @@ const CAR_DATABASE = [
     "release_at": null
   }
 ];
+const UPCOMING_CARS = [
+  {
+    "id": 12086,
+    "name": "奥迪 RS e-tron GT",
+    "name_en": "Audi RS e-tron GT",
+    "search_text": "aodi rs e-tron gt ad audi",
+    "img": "data/icon/upcoming_12086.png",
+    "comingSoon": true
+  }
+];

@@ -3108,6 +3108,46 @@ html.lt-no-trans *::after {
 .lt-snap-body.ds-c .ds-dock { background: rgb(26, 27, 34) !important; }
 .lt-snap-body.ds-c.light-mode .ds-dock { background: rgb(250, 250, 252) !important; }
 
+/* ---------- 即将上线徽章与不可选态（车辆列表 & 特殊芯片） ---------- */
+.ds-c .dropdown-option.is-coming-soon {
+  opacity: .62;
+  cursor: not-allowed;
+}
+.ds-c .dropdown-option.is-coming-soon:hover,
+.ds-c.light-mode .dropdown-option.is-coming-soon:hover {
+  background: transparent;
+}
+.ds-c .pv-soon-badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, .14);
+  border: 1px solid rgba(251, 191, 36, .38);
+}
+.ds-c.light-mode .pv-soon-badge {
+  color: #b45309;
+  background: rgba(217, 119, 6, .12);
+  border-color: rgba(217, 119, 6, .34);
+}
+.ds-c .chip-tile.is-coming-soon {
+  opacity: .62;
+}
+.ds-c .chip-tile-lock.is-soon {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, .14);
+  border-color: rgba(251, 191, 36, .38);
+}
+.ds-c.light-mode .chip-tile-lock.is-soon {
+  color: #b45309;
+  background: rgba(217, 119, 6, .12);
+  border-color: rgba(217, 119, 6, .34);
+}
+
 /* ---------- 玻璃卡片的指针柔光 ---------- */
 @media (hover: hover) and (pointer: fine) {
   .ds-c {

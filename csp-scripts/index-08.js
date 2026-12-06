@@ -191,6 +191,15 @@
             + '<span style="flex:1;"><span style="opacity:0.5;"><svg class=\"ico pv-q\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17v.01\"/></svg></span> ' + _("未上线车辆", "Unreleased Car") + '</span>'
             + '<span style="font-size:11px;color:var(--text-muted);">' + _("手动填写", "Manual Input") + '</span>'
             + '</div>';
+        // 即将上线车辆（脱敏占位，不可选中）
+        var upcoming = (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) ? UPCOMING_CARS : [];
+        for (var ui = 0; ui < upcoming.length; ui++) {
+            var uc = upcoming[ui];
+            html += '<div class=\"dropdown-option is-coming-soon\" data-upcoming-id=\"' + uc.id + '\" aria-disabled=\"true\">'
+                + '<span class=\"pv-opt-name\" style=\"flex:1;\">' + _n(uc) + '</span>'
+                + '<span class=\"pv-soon-badge\">' + _("即将上线", "Coming Soon") + '</span>'
+                + '</div>';
+        }
         var sortedCars = sortCarsByAdded();
         for (var i = 0; i < sortedCars.length; i++) {
             var c = sortedCars[i];
@@ -211,7 +220,7 @@
             list.__cspCarClickBound = true;
             list.addEventListener('click', function (event) {
                 var opt = event.target && event.target.closest ? event.target.closest('.dropdown-option[data-id]') : null;
-                if (!opt || !list.contains(opt)) return;
+                if (!opt || !list.contains(opt) || opt.classList.contains('is-coming-soon')) return;
                 var cid = parseInt(opt.getAttribute('data-id'), 10);
                 if (!isNaN(cid)) {
                     pickCar(cid);
@@ -243,6 +252,19 @@
         var matchCount = 0;
         for (var i = 0; i < items.length; i++) {
             var isSpecial = items[i].getAttribute('data-id') === '-1';
+            var upcomingId = parseInt(items[i].getAttribute('data-upcoming-id'), 10);
+            var isComingSoon = !isNaN(upcomingId) || items[i].classList.contains('is-coming-soon');
+            if (isComingSoon) {
+                var showUpcoming = !pos && !spec;
+                if (showUpcoming && q) {
+                    var uc = null, uList = (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) ? UPCOMING_CARS : [];
+                    for (var ui = 0; ui < uList.length; ui++) { if (uList[ui].id === upcomingId) { uc = uList[ui]; break; } }
+                    var uq = uc ? (uc.__q || (uc.__q = (uc.name + ' ' + (uc.name_en || '') + ' ' + (uc.search_text || '')).toLowerCase())) : items[i].textContent.toLowerCase();
+                    showUpcoming = uq.indexOf(q) >= 0;
+                }
+                items[i].style.display = showUpcoming ? '' : 'none';
+                continue;
+            }
             var id = parseInt(items[i].getAttribute('data-id'), 10);
             var matchName = !q;
             if (!matchName) {
@@ -608,6 +630,8 @@
     }
 
     function pickCar(id) {
+        var uList = (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) ? UPCOMING_CARS : [];
+        for (var ui = 0; ui < uList.length; ui++) { if (uList[ui].id === id) return; }
         // 切换车辆时若处于「编辑已上传方案」状态，直接退出编辑
         if (window.CommunityPlans && typeof window.CommunityPlans.notifyCarChanged === 'function') {
             window.CommunityPlans.notifyCarChanged(id);

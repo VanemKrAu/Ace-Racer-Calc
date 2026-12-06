@@ -2923,6 +2923,15 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                 }
             },
             {
+                id: 'zhulong', category: 'heroine', icon: 'chip_zhulong.png',
+                comingSoon: true,
+                name: { zh: '烛龙之芯', en: 'Zhulong Chip' },
+                desc: {
+                    zh: '该芯片即将上线，敬请期待。',
+                    en: 'This chip is coming soon. Stay tuned.'
+                }
+            },
+            {
                 id: 'hardman', category: 'overclock', icon: 'chip_hardman.png',
                 name: { zh: '超频：硬汉模式', en: 'Overclock: Hardman Mode' },
                 allowLabel: { zh: '限战神 / 道奇 SRT 392', en: 'Ares / Challenger SRT 392' },
@@ -3098,9 +3107,13 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             return { n: n, mean: s / n, peak: p, sum: s };
         }
         function _chipCanEquip(def, car) {
-            if (!def) return false;
+            if (!def || def.comingSoon) return false;
             if (typeof def.canEquip === 'function') return !!def.canEquip(car);
             return true;
+        }
+        function _chipTileSub(def) {
+            if (def && def.comingSoon) return _chipTxt({ zh: '敬请期待', en: 'Stay tuned' });
+            return _chipEnergyTags(def).concat(def.stats || []).map(_chipTxt).join(' · ');
         }
         function _chipPruneByCar(car) {
             var prevLen = _chipsOn.length;
@@ -3302,15 +3315,17 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                     for (var i = 0; i < CHIP_REGISTRY.length; i++) {
                         var d = CHIP_REGISTRY[i], tile = tileMap[d.id];
                         if (!tile) { matchedAll = false; break; }
-                        var on = _chipIndex(d.id) >= 0;
-                        var locked = !_chipCanEquip(d, curCar);
+                        var soon = !!d.comingSoon;
+                        var on = !soon && _chipIndex(d.id) >= 0;
+                        var locked = !soon && !_chipCanEquip(d, curCar);
                         var type = _chipSlotType(d);
                         var wrongSwap = _chipSwapTarget && _chipSlotType(_chipDef(_chipSwapTarget)) !== type;
                         var full = _chipCount(type) >= _chipCapacity(type);
-                        var disabled = locked || wrongSwap || (!_chipSwapTarget && full && !on) || (_chipSwapTarget && on && d.id !== _chipSwapTarget);
-                        var sub = _chipEnergyTags(d).concat(d.stats || []).map(_chipTxt).join(' · ');
+                        var disabled = soon || locked || wrongSwap || (!_chipSwapTarget && full && !on) || (_chipSwapTarget && on && d.id !== _chipSwapTarget);
+                        var sub = _chipTileSub(d);
                         tile.classList.toggle('is-on', on);
                         tile.classList.toggle('is-locked', locked);
+                        tile.classList.toggle('is-coming-soon', soon);
                         tile.setAttribute('aria-pressed', on ? 'true' : 'false');
                         tile.disabled = !!disabled;
                         var subEl = tile.querySelector('.chip-tile-sub');
@@ -3328,22 +3343,27 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                 var items = CHIP_REGISTRY.filter(function (d) {
                     if (d.category !== cat.id) return false;
                     if (!q) return true;
-                    var hay = (d.name.zh + ' ' + d.name.en + ' ' + d.desc.zh + ' ' + d.desc.en + ' ' + (d.allowLabel ? d.allowLabel.zh + ' ' + d.allowLabel.en : '') + ' ' + catKw).toLowerCase();
+                    var hay = d.comingSoon
+                        ? (d.name.zh + ' ' + d.name.en + ' 即将上线 coming soon 敬请期待 ' + catKw).toLowerCase()
+                        : (d.name.zh + ' ' + d.name.en + ' ' + d.desc.zh + ' ' + d.desc.en + ' ' + (d.allowLabel ? d.allowLabel.zh + ' ' + d.allowLabel.en : '') + ' ' + catKw).toLowerCase();
                     return hay.indexOf(q) >= 0;
                 });
                 if (!items.length) return '';
                 total += items.length;
                 var subHead = cat.subZh ? '<span class="chip-cat-sub">' + _c2(cat.subZh, cat.subEn) + '</span>' : '';
                 var tilesHtml = items.map(function (d) {
-                    var on = _chipIndex(d.id) >= 0;
-                    var locked = !_chipCanEquip(d, curCar);
-                    var sub = _chipEnergyTags(d).concat(d.stats || []).map(_chipTxt).join(' · ');
+                    var soon = !!d.comingSoon;
+                    var on = !soon && _chipIndex(d.id) >= 0;
+                    var locked = !soon && !_chipCanEquip(d, curCar);
+                    var sub = _chipTileSub(d);
                     var type = _chipSlotType(d);
                     var wrongSwap = _chipSwapTarget && _chipSlotType(_chipDef(_chipSwapTarget)) !== type;
                     var full = _chipCount(type) >= _chipCapacity(type);
-                    var disabled = locked || wrongSwap || (!_chipSwapTarget && full && !on) || (_chipSwapTarget && on && d.id !== _chipSwapTarget);
-                    var lockBadge = d.allowLabel ? '<span class="chip-tile-lock">' + _chipAttr(_chipTxt(d.allowLabel)) + '</span>' : '';
-                    return '<button type="button" class="chip-tile' + (on ? ' is-on' : '') + (locked ? ' is-locked' : '') + '" data-act="pick" data-id="' + _chipAttr(d.id) + '" aria-pressed="' + on + '"' + (disabled ? ' disabled' : '') + '>'
+                    var disabled = soon || locked || wrongSwap || (!_chipSwapTarget && full && !on) || (_chipSwapTarget && on && d.id !== _chipSwapTarget);
+                    var lockBadge = soon
+                        ? '<span class="chip-tile-lock is-soon">' + _c2('即将上线', 'Coming Soon') + '</span>'
+                        : (d.allowLabel ? '<span class="chip-tile-lock">' + _chipAttr(_chipTxt(d.allowLabel)) + '</span>' : '');
+                    return '<button type="button" class="chip-tile' + (on ? ' is-on' : '') + (locked ? ' is-locked' : '') + (soon ? ' is-coming-soon' : '') + '" data-act="pick" data-id="' + _chipAttr(d.id) + '" aria-pressed="' + on + '"' + (disabled ? ' disabled' : '') + '>'
                         + _chipIcoHtml(d) + '<span class="chip-tile-main"><span class="chip-tile-head"><span class="chip-tile-name">' + _c2(d.name.zh, d.name.en) + '</span>' + lockBadge + '</span><span class="chip-tile-sub">' + _chipAttr(sub) + '</span></span>'
                         + '<span class="chip-tile-check" aria-hidden="true"></span></button>';
                 }).join('');
@@ -3409,7 +3429,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
         }
         function chipEquip(id) {
             var def = _chipDef(id);
-            if (!def) return;
+            if (!def || def.comingSoon) return;
             var type = _chipSlotType(def);
             var curCar = typeof _selectedCar !== 'undefined' ? _selectedCar : null;
             var at = _chipIndex(id);
@@ -3532,7 +3552,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             if (str && str !== '0') String(str).split('-').forEach(function (part) {
                 var dot = part.indexOf('.'), id = dot < 0 ? part : part.slice(0, dot);
                 var def = _chipDef(id);
-                if (!def || _chipIndex(id) >= 0) return;
+                if (!def || def.comingSoon || _chipIndex(id) >= 0) return;
                 var type = _chipSlotType(def);
                 // 分享链接先恢复芯片、后恢复车辆；暂存 V 芯片后再按实际车辆裁剪。
                 var limit = forceKeep && type === 'v' ? 7 : _chipCapacity(type);
