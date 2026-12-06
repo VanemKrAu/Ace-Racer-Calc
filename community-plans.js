@@ -497,6 +497,55 @@
     return isTeamOnlyPlan(p) ? 'team' : 'solo';
   }
 
+  function getPlanPresetOptions(p) {
+    var param = p || {};
+    var raw = Array.isArray(param.alt_presets) ? param.alt_presets : [];
+    if (raw.length < 2) return [];
+    var isTeam = isTeamOnlyPlan(param);
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var item = raw[i];
+      if (!item || typeof item !== 'object') continue;
+      var x = item.xianji !== undefined && item.xianji !== null && item.xianji !== '' ? (Number(item.xianji) || 0) : 0;
+      var h = item.huineng !== undefined && item.huineng !== null && item.huineng !== '' ? (Number(item.huineng) || 0) : 0;
+      var rawT = item.tuanhun !== undefined ? item.tuanhun : item.team_spirit;
+      var hasT = isTeam && rawT !== undefined && rawT !== null && rawT !== '';
+      var t = hasT ? (Number(rawT) || 0) : undefined;
+      var zhText = fmtPlanNum(x) + '先 · ' + fmtPlanNum(h) + '汇' + (hasT && t > 0 ? (' · ' + fmtPlanNum(t) + '魂') : '');
+      var enText = fmtPlanNum(x) + ' / ' + fmtPlanNum(h) + (hasT && t > 0 ? (' / ' + fmtPlanNum(t)) : '');
+      out.push({
+        index: out.length,
+        xianji: x,
+        huineng: h,
+        tuanhun: t,
+        label: item.label ? String(item.label).trim() : '',
+        zhText: zhText,
+        enText: enText
+      });
+    }
+    return out.length >= 2 ? out : [];
+  }
+
+  function getEffectivePlanParams(plan, presetIdx) {
+    var base = (plan && plan.params) ? plan.params : {};
+    var presets = getPlanPresetOptions(base);
+    if (presets.length < 2) return base;
+    var safeIdx = Number.isFinite(Number(presetIdx)) ? Math.max(0, Math.min(presets.length - 1, Number(presetIdx))) : 0;
+    var chosen = presets[safeIdx] || presets[0];
+    var copy = {};
+    var keys = Object.keys(base);
+    for (var i = 0; i < keys.length; i++) {
+      copy[keys[i]] = base[keys[i]];
+    }
+    copy.xianji = chosen.xianji;
+    copy.huineng = chosen.huineng;
+    if (chosen.tuanhun !== undefined && isTeamOnlyPlan(base)) {
+      copy.tuanhun = chosen.tuanhun;
+      copy.team_spirit = chosen.tuanhun;
+    }
+    return copy;
+  }
+
   function isPlanCompatibleWithMode(p, calcMode) {
     if (calcMode === 'solo') {
       return !isTeamOnlyPlan(p);
@@ -532,14 +581,14 @@
 
     // 黄色高亮顶行（先机、汇能、第二模式下的团魂、反制：手机端强制同一行展示）
     var hlCells = [
-      { lbl: bi('先机', 'Xianji'), val: fmtPlanNum(xianji) + '%', cls: 'is-acc' },
-      { lbl: bi('汇能', 'Huineng'), val: fmtPlanNum(huineng) + '%', cls: 'is-acc' }
+      { key: 'xianji', lbl: bi('先机', 'Xianji'), val: fmtPlanNum(xianji) + '%', cls: 'is-acc' },
+      { key: 'huineng', lbl: bi('汇能', 'Huineng'), val: fmtPlanNum(huineng) + '%', cls: 'is-acc' }
     ];
     if (tuanhun > 0 || param.calc_mode === 'team') {
-      hlCells.push({ lbl: bi('团魂', 'Soul'), val: fmtPlanNum(tuanhun) + '%', cls: 'is-acc' });
+      hlCells.push({ key: 'tuanhun', lbl: bi('团魂', 'Soul'), val: fmtPlanNum(tuanhun) + '%', cls: 'is-acc' });
     }
     if (!devKey && counterRange > 0) {
-      hlCells.push({ lbl: bi('反制', 'Counter'), val: fmtPlanNum(counterRange) + '%', cls: 'is-acc' });
+      hlCells.push({ key: 'counter', lbl: bi('反制', 'Counter'), val: fmtPlanNum(counterRange) + '%', cls: 'is-acc' });
     }
 
     var specCells = [];
@@ -744,6 +793,8 @@
     deviceFp: '',           // 稳定硬件设备指纹（32~64 位小写 hex）
     lastSnapshot: null,     // 用于一键撤销还原的表单快照
     activeAppliedPlanId: null, // 当前已套用的方案 ID (用于高亮正在生效)
+    activeAppliedPresetIdx: 0, // 当前已套用的方案档位索引
+    selectedPresetIdxMap: {},  // 各方案当前预览选中的档位索引映射
     appliedSource: null,    // 记录最近一次套用的方案元信息 { id, title, isOther, buildSig }
     hasUndoAvailable: false,
     userCollapsed: false,   // 仅在用户主动点击标题栏或折叠按钮时更新；默认始终保持展开
@@ -1948,6 +1999,7 @@
         state.lastSnapshot = null;
         state.hasUndoAvailable = false;
         state.activeAppliedPlanId = null;
+        state.activeAppliedPresetIdx = 0;
         state.appliedSource = null;
         var undoBtn = document.getElementById('cpBtnUndo');
         if (undoBtn) undoBtn.style.display = 'none';
@@ -3131,11 +3183,207 @@
       if (applyBtn && !meta.isModeDisabled) {
         applyBtn.addEventListener('click', function () { CommunityPlans.applyPlanById(meta.planId); });
       }
+      var presetWrap = cardEl.querySelector('.cp-preset-wrap');
+      if (presetWrap) {
+        CommunityPlans._bindPresetDrawerEvents(cardEl, presetWrap, meta);
+      }
+    },
+
+    _animateTreeSyncFor: function (drawerEl, ms) {
+      var stop = false;
+      var start = performance.now();
+      function step(now) {
+        if (stop || !drawerEl || !drawerEl.isConnected) return;
+        CommunityPlans._layoutTreeLines();
+        if (now - start < ms + 40) {
+          requestAnimationFrame(step);
+        }
+      }
+      requestAnimationFrame(step);
+      return function () { stop = true; };
+    },
+
+    _togglePresetDrawer: function (wrapEl, forceOpen) {
+      var trigger = wrapEl.querySelector('.cp-preset-trigger');
+      var drawer = wrapEl.querySelector('.cp-preset-drawer');
+      if (!trigger || !drawer) return;
+      var currentlyOpen = wrapEl.classList.contains('is-open');
+      var nextOpen = typeof forceOpen === 'boolean' ? forceOpen : !currentlyOpen;
+      if (nextOpen === currentlyOpen) return;
+
+      if (drawer.__cpDrawerAnim) {
+        try { drawer.__cpDrawerAnim.cancel(); } catch (_) {}
+        drawer.__cpDrawerAnim = null;
+      }
+      if (drawer.__cpCancelTreeSync) {
+        drawer.__cpCancelTreeSync();
+        drawer.__cpCancelTreeSync = null;
+      }
+      if (wrapEl.__cpCloseTimer) {
+        clearTimeout(wrapEl.__cpCloseTimer);
+        wrapEl.__cpCloseTimer = null;
+      }
+
+      var reduced = !cpMotionOK();
+      if (nextOpen) {
+        wrapEl.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        drawer.hidden = false;
+        drawer.style.height = 'auto';
+        var inner = drawer.querySelector('.cp-preset-drawer-inner');
+        var rawH = inner ? inner.getBoundingClientRect().height : drawer.scrollHeight;
+        var cs = getComputedStyle(drawer);
+        var maxH = parseFloat(cs.maxHeight);
+        var targetH = (Number.isFinite(maxH) && maxH > 0) ? Math.min(rawH, maxH) : rawH;
+        if (reduced || typeof drawer.animate !== 'function' || targetH < 2) {
+          drawer.style.height = '';
+          CommunityPlans._layoutTreeLines();
+          return;
+        }
+        drawer.style.overflow = 'hidden';
+        drawer.__cpCancelTreeSync = CommunityPlans._animateTreeSyncFor(drawer, 280);
+        var aOpen = drawer.animate(
+          [{ height: '0px', opacity: 0 }, { height: targetH + 'px', opacity: 1 }],
+          { duration: 270, easing: 'cubic-bezier(0.22, 1.15, 0.36, 1)', fill: 'forwards' }
+        );
+        drawer.__cpDrawerAnim = aOpen;
+        var opts = drawer.querySelectorAll('.cp-preset-opt');
+        for (var i = 0; i < opts.length; i++) {
+          if (typeof opts[i].animate === 'function') {
+            opts[i].animate(
+              [{ opacity: 0, transform: 'translateY(-5px) scale(0.95)' }, { opacity: 1, transform: 'none' }],
+              { duration: 210, delay: Math.min(i * 20, 120), easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'both' }
+            );
+          }
+        }
+        aOpen.onfinish = function () {
+          if (drawer.__cpDrawerAnim !== aOpen) return;
+          drawer.__cpDrawerAnim = null;
+          if (drawer.__cpCancelTreeSync) { drawer.__cpCancelTreeSync(); drawer.__cpCancelTreeSync = null; }
+          try { aOpen.cancel(); } catch (_) {}
+          drawer.style.height = '';
+          drawer.style.overflow = '';
+          CommunityPlans._layoutTreeLines();
+        };
+      } else {
+        var curH = drawer.getBoundingClientRect().height;
+        wrapEl.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+        if (reduced || typeof drawer.animate !== 'function' || curH < 2) {
+          drawer.hidden = true;
+          drawer.style.height = '';
+          drawer.style.overflow = '';
+          CommunityPlans._layoutTreeLines();
+          return;
+        }
+        drawer.style.overflow = 'hidden';
+        drawer.__cpCancelTreeSync = CommunityPlans._animateTreeSyncFor(drawer, 210);
+        var aClose = drawer.animate(
+          [{ height: curH + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+          { duration: 200, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+        );
+        drawer.__cpDrawerAnim = aClose;
+        aClose.onfinish = function () {
+          if (drawer.__cpDrawerAnim !== aClose) return;
+          drawer.__cpDrawerAnim = null;
+          if (drawer.__cpCancelTreeSync) { drawer.__cpCancelTreeSync(); drawer.__cpCancelTreeSync = null; }
+          try { aClose.cancel(); } catch (_) {}
+          drawer.hidden = true;
+          drawer.style.height = '';
+          drawer.style.overflow = '';
+          CommunityPlans._layoutTreeLines();
+        };
+      }
+    },
+
+    _bindPresetDrawerEvents: function (cardEl, wrapEl, meta) {
+      var trigger = wrapEl.querySelector('.cp-preset-trigger');
+      var opts = wrapEl.querySelectorAll('.cp-preset-opt');
+      if (trigger) {
+        trigger.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          CommunityPlans._togglePresetDrawer(wrapEl);
+        });
+      }
+      for (var i = 0; i < opts.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            var idx = Number(btn.getAttribute('data-preset-idx')) || 0;
+            var plan = state.proPlans.find(function (x) { return x.id === meta.planId; }) ||
+                       state.remotePlans.find(function (x) { return x.id === meta.planId; }) ||
+                       state.savedPlans.find(function (x) { return x.id === meta.planId; });
+            var presets = plan && plan.params ? getPlanPresetOptions(plan.params) : [];
+            if (!presets.length) return;
+            var chosen = presets[idx] || presets[0];
+            state.selectedPresetIdxMap[meta.planId] = chosen.index;
+
+            var allOpts = wrapEl.querySelectorAll('.cp-preset-opt');
+            for (var j = 0; j < allOpts.length; j++) {
+              allOpts[j].classList.toggle('is-active', Number(allOpts[j].getAttribute('data-preset-idx')) === chosen.index);
+            }
+            var curText = wrapEl.querySelector('.cp-preset-cur');
+            if (curText) {
+              curText.innerHTML = languageSpans(chosen.zhText, chosen.enText);
+            }
+
+            // 原地刷新先机 / 汇能 / 团魂大字数值并触发轻微上浮反馈
+            var mapVal = {
+              xianji: fmtPlanNum(chosen.xianji) + '%',
+              huineng: fmtPlanNum(chosen.huineng) + '%'
+            };
+            if (chosen.tuanhun !== undefined) {
+              mapVal.tuanhun = fmtPlanNum(chosen.tuanhun) + '%';
+            }
+            Object.keys(mapVal).forEach(function (hk) {
+              var cellVal = cardEl.querySelector('.cp-spec-hl-cell[data-hl-key="' + hk + '"] .cp-spec-val');
+              if (cellVal) {
+                cellVal.textContent = mapVal[hk];
+                cellVal.setAttribute('title', mapVal[hk]);
+                if (cpMotionOK() && typeof cellVal.animate === 'function') {
+                  cellVal.animate(
+                    [{ opacity: 0.35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+                    { duration: 180, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+                  );
+                }
+              }
+            });
+
+            // 若当前方案已经套用，切到别的档位时把底部按钮切换为「一键套用」提示用户可应用新选档位
+            var isMatchedApplied = (state.activeAppliedPlanId === meta.planId) && (state.activeAppliedPresetIdx === chosen.index);
+            cardEl.classList.toggle('is-applied', isMatchedApplied);
+            var activeBadge = cardEl.querySelector('.cp-badge-active');
+            if (activeBadge) {
+              activeBadge.style.display = isMatchedApplied ? '' : 'none';
+            }
+            var applyBtn = cardEl.querySelector('.cp-apply-btn');
+            if (applyBtn && !meta.isModeDisabled) {
+              applyBtn.classList.toggle('is-applied', isMatchedApplied);
+              applyBtn.innerHTML = (isMatchedApplied ? Icons.check : Icons.apply) +
+                '<span class="zh">' + (isMatchedApplied ? '已套用' : '一键套用') + '</span>' +
+                '<span class="lang-en">' + (isMatchedApplied ? 'Applied' : 'Apply') + '</span>';
+            }
+
+            // 微停顿 65ms 让眼睛确认高亮选中后优雅收起抽屉
+            if (wrapEl.__cpCloseTimer) clearTimeout(wrapEl.__cpCloseTimer);
+            wrapEl.__cpCloseTimer = setTimeout(function () {
+              wrapEl.__cpCloseTimer = null;
+              CommunityPlans._togglePresetDrawer(wrapEl, false);
+            }, cpMotionOK() ? 65 : 0);
+          });
+        })(opts[i]);
+      }
     },
 
     // 渲染结构化三层方案卡片（全端统一清晰排版，杜绝内部嵌套小方框堆砌）
     renderPlanItem: function (item, type, calcMode, metaOut) {
-      var p = item.params || {};
+      var rawParams = item.params || {};
+      var presets = getPlanPresetOptions(rawParams);
+      var rawSelIdx = state.selectedPresetIdxMap[item.id];
+      var curPresetIdx = (presets.length >= 2 && Number.isFinite(Number(rawSelIdx)))
+        ? Math.max(0, Math.min(presets.length - 1, Number(rawSelIdx)))
+        : 0;
+      var p = presets.length >= 2 ? getEffectivePlanParams(item, curPresetIdx) : rawParams;
       var currentCalcMode = calcMode || ((typeof window.getCalcMode === 'function')
         ? window.getCalcMode()
         : (document.body.getAttribute('data-calc-mode') || 'solo'));
@@ -3145,7 +3393,8 @@
       var safeRemoteId = item.remote_status === 'cleaned' ? '' : Utils.safeId(item.remote_id);
       var safePlayerId = Utils.safeId(item.player_id);
       var isVoted = Boolean(item.isVoted || state.votedMap[item.id] || (item.remote_id && state.votedMap[item.remote_id]));
-      var isApplied = (state.activeAppliedPlanId === item.id);
+      var isSamePlanApplied = (state.activeAppliedPlanId === item.id);
+      var isApplied = isSamePlanApplied && (presets.length < 2 || state.activeAppliedPresetIdx === curPresetIdx);
       var isPartnerPlan = Boolean(item.isPartner || item.is_partner || type === 'partner');
       var isProPlan = !isPartnerPlan && Boolean(item.isPro || item.is_pro || type === 'pro');
       var isLocalPlan = (type === 'local');
@@ -3219,9 +3468,45 @@
         }
       }
 
+      // 仅当同一方案存在 >=2 组先机/汇能档位时，渲染折叠态「配比档位」切换抽屉
+      var presetWrapHtml = '';
+      if (presets.length >= 2) {
+        var curPreset = presets[curPresetIdx] || presets[0];
+        var optHtml = presets.map(function (pr) {
+          var isCurOpt = (pr.index === curPreset.index);
+          var isAppliedOpt = isSamePlanApplied && (state.activeAppliedPresetIdx === pr.index);
+          var idxStr = (pr.index + 1 < 10 ? '0' : '') + (pr.index + 1);
+          return '<button type="button" class="cp-preset-opt' + (isCurOpt ? ' is-active' : '') + (isAppliedOpt ? ' is-applied-opt' : '') + '" data-preset-idx="' + pr.index + '">' +
+            '<span class="cp-preset-opt-idx">' + idxStr + '</span>' +
+            '<span class="cp-preset-opt-val">' + languageSpans(pr.zhText, pr.enText) + '</span>' +
+            '</button>';
+        }).join('');
+        presetWrapHtml = [
+          '<div class="cp-preset-wrap">',
+          '  <div class="cp-preset-bar">',
+          '    <div class="cp-preset-label-grp">',
+          '      <span class="cp-preset-title">' + languageSpans('配比档位', 'Presets') + '</span>',
+          '      <span class="cp-preset-count">' + languageSpans('共 ' + presets.length + ' 档', presets.length + ' options') + '</span>',
+          '    </div>',
+          '    <button type="button" class="cp-preset-trigger" aria-expanded="false"' + languageAttr('title', '点击展开或收起全部先机/汇能档位', 'Toggle preset options') + '>',
+          '      <span class="cp-preset-cur">' + languageSpans(curPreset.zhText, curPreset.enText) + '</span>',
+          '      <span class="cp-preset-arrow">' + Icons.chevron + '</span>',
+          '    </button>',
+          '  </div>',
+          '  <div class="cp-preset-drawer" hidden>',
+          '    <div class="cp-preset-drawer-inner">',
+          '      <div class="cp-preset-grid">',
+          optHtml,
+          '      </div>',
+          '    </div>',
+          '  </div>',
+          '</div>'
+        ].join('');
+      }
+
       // 构建黄色高亮同行区（先机、汇能、团魂(模式2)、反制：手机端稳排同一行）
       var hlCellsHtml = details.hlCells.map(function (c) {
-        return '<div class="cp-spec-hl-cell"><span class="cp-spec-lbl">' + Utils.escapeHtml(c.lbl) + '</span><span class="cp-spec-val is-acc" title="' + Utils.escapeHtml(c.val) + '">' + Utils.escapeHtml(c.val) + '</span></div>';
+        return '<div class="cp-spec-hl-cell" data-hl-key="' + Utils.escapeHtml(c.key || '') + '"><span class="cp-spec-lbl">' + Utils.escapeHtml(c.lbl) + '</span><span class="cp-spec-val is-acc" title="' + Utils.escapeHtml(c.val) + '">' + Utils.escapeHtml(c.val) + '</span></div>';
       }).join('');
       var hlRowHtml = details.hlCells.length > 0
         ? '<div class="cp-specs-hl-row" style="--hl-cols:' + details.hlCells.length + '">' + hlCellsHtml + '</div>'
@@ -3285,6 +3570,7 @@
         '    </div>',
         '  </div>',
         '  <div class="cp-specs-panel">',
+        presetWrapHtml,
         hlRowHtml,
         specGridHtml,
         specsExtraHtml,
@@ -5374,22 +5660,30 @@
         return;
       }
 
+      var curPresetIdx = Number.isFinite(Number(state.selectedPresetIdxMap[planId]))
+        ? Math.max(0, Number(state.selectedPresetIdxMap[planId]))
+        : 0;
+      var effectiveParams = getEffectivePlanParams(plan, curPresetIdx);
+      var presets = getPlanPresetOptions(plan.params);
+      if (presets.length >= 2 && curPresetIdx >= presets.length) curPresetIdx = 0;
+
       state.lastSnapshot = ParamsIO.capture();
       state.hasUndoAvailable = true;
       state.activeAppliedPlanId = planId;
+      state.activeAppliedPresetIdx = curPresetIdx;
       var isOwnLocal = Boolean(localFound && (!localFound.remote_id || (state.ownedRemoteIds && state.ownedRemoteIds[localFound.remote_id]) || (localFound.remote_status === 'cleaned' && localFound.owner_identity_hash === state.currentIdentityHash)));
       var isOwnRemote = Boolean(remoteFound && remoteFound.viewer_is_author);
 
       var undoBtn = document.getElementById('cpBtnUndo');
       if (undoBtn) undoBtn.style.display = 'inline-flex';
 
-      ParamsIO.apply(plan.params);
+      ParamsIO.apply(effectiveParams);
       var appliedCapture = ParamsIO.capture();
       state.appliedSource = {
         id: plan.id,
         title: plan.title,
         isOther: !isOwnLocal && !isOwnRemote,
-        sourceBuildSig: Utils.computeLocalBuildSig(plan.car_id || state.currentCarId, plan.params),
+        sourceBuildSig: Utils.computeLocalBuildSig(plan.car_id || state.currentCarId, effectiveParams),
         appliedDomSig: Utils.computeLocalBuildSig(state.currentCarId, appliedCapture)
       };
       CommunityPlans.renderPlans({ preserveScroll: true });
@@ -5400,7 +5694,10 @@
         cardChips.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
-      CommunityPlans.toast(bi('已成功套用方案「', 'Applied setup “') + (plan.title || bi('未命名方案', 'Untitled Setup')) + bi('」', '”'));
+      var presetSuffix = presets.length >= 2 && presets[curPresetIdx]
+        ? ' (' + bi(presets[curPresetIdx].zhText, presets[curPresetIdx].enText) + ')'
+        : '';
+      CommunityPlans.toast(bi('已成功套用方案「', 'Applied setup “') + (plan.title || bi('未命名方案', 'Untitled Setup')) + bi('」', '”') + presetSuffix);
     },
 
     // 撤销还原
@@ -5423,6 +5720,7 @@
       state.lastSnapshot = null;
       state.hasUndoAvailable = false;
       state.activeAppliedPlanId = null;
+      state.activeAppliedPresetIdx = 0;
       state.appliedSource = null;
 
       var undoBtn = document.getElementById('cpBtnUndo');
