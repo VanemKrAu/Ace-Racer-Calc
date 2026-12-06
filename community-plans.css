@@ -3451,9 +3451,9 @@ body.ds-c.performance-mode .cp-preset-opt {
 }
 
 .ds-c .cp-preset-wrap.is-open .cp-preset-trigger {
-  border-color: var(--acc);
-  background: linear-gradient(180deg, color-mix(in oklab, var(--acc) 14%, transparent), var(--fill));
-  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--acc) 22%, transparent);
+  border-color: color-mix(in oklab, var(--ink) 22%, var(--surface-edge));
+  background: var(--fill-hover);
+  box-shadow: none;
 }
 
 .ds-c .cp-preset-ico {
@@ -3508,7 +3508,7 @@ body.ds-c.performance-mode .cp-preset-opt {
 
 .ds-c .cp-preset-wrap.is-open .cp-preset-arrow {
   transform: rotate(180deg);
-  color: var(--acc);
+  color: var(--ink);
 }
 
 .ds-c .cp-preset-hint {
