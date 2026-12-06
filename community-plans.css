@@ -816,12 +816,12 @@ body[data-calc-mode="support"] #communityPlansContainer {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 12px;
+  flex-wrap: nowrap;
 }
 
 .ds-c .cp-card-item .cp-card-title {
-  flex: 1 1 160px;
+  flex: 1 1 auto;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -829,7 +829,8 @@ body[data-calc-mode="support"] #communityPlansContainer {
   font-size: 14px;
   font-weight: 700;
   color: var(--ink);
-  line-height: 1.3;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
   word-break: break-word;
   width: auto;
 }
@@ -837,9 +838,11 @@ body[data-calc-mode="support"] #communityPlansContainer {
 .ds-c .cp-card-badges {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: flex-end;
+  gap: 5px;
   flex-wrap: wrap;
   flex: none;
+  padding-top: 1px;
 }
 
 /* 归属明确的分区内隐藏与分区标题/驳回横幅重复的装饰性徽章，只保留差异化状态标识 */
@@ -3352,8 +3355,40 @@ body.ds-c.performance-mode .cp-preset-opt {
 }
 
 /* ==========================================
-   同方案多配比档位折叠抽屉（默认收起 + 原位弹性展开）
+   同方案多配比档位折叠抽屉（右上角强调色提示勋章 + 左侧素净选择器）
    ========================================== */
+.ds-c .cp-badge-presets {
+  cursor: pointer;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color .16s ease, border-color .16s ease, transform .12s ease;
+}
+
+.ds-c .cp-badge-presets:hover {
+  background: rgba(56, 189, 248, 0.20);
+  border-color: rgba(56, 189, 248, 0.58);
+}
+
+.ds-c .cp-badge-presets:active {
+  transform: scale(0.97);
+}
+
+.ds-c .cp-badge-presets .ico {
+  width: 11px;
+  height: 11px;
+}
+
+.ds-c.light-mode .cp-badge-presets {
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.10);
+  border-color: rgba(2, 132, 199, 0.30);
+}
+
 .ds-c .cp-preset-wrap {
   padding-bottom: 6px;
   border-bottom: 1px dashed var(--surface-edge);
@@ -3362,17 +3397,9 @@ body.ds-c.performance-mode .cp-preset-opt {
 .ds-c .cp-preset-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
-  flex-wrap: nowrap;
-}
-
-.ds-c .cp-preset-label-grp {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  flex-shrink: 1;
+  flex-wrap: wrap;
 }
 
 .ds-c .cp-preset-title {
@@ -3380,24 +3407,14 @@ body.ds-c.performance-mode .cp-preset-opt {
   font-weight: 600;
   color: var(--ink-2);
   white-space: nowrap;
-}
-
-.ds-c .cp-preset-count {
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--fill);
-  border: 1px solid var(--surface-edge);
-  white-space: nowrap;
+  flex: none;
 }
 
 .ds-c .cp-preset-trigger {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 28px;
   padding: 4px 10px;
   border-radius: var(--r-sm);
   background: var(--fill);
@@ -3407,9 +3424,9 @@ body.ds-c.performance-mode .cp-preset-opt {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  min-width: 0;
   max-width: 100%;
-  flex-shrink: 0;
+  min-width: 0;
+  flex: 0 1 auto;
   transition: background-color .16s ease, border-color .18s ease, box-shadow .18s ease, transform .14s ease;
 }
 
@@ -3428,10 +3445,28 @@ body.ds-c.performance-mode .cp-preset-opt {
   outline-offset: 1px;
 }
 
+.ds-c .cp-badge-presets:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+
 .ds-c .cp-preset-wrap.is-open .cp-preset-trigger {
   border-color: var(--acc);
   background: linear-gradient(180deg, color-mix(in oklab, var(--acc) 14%, transparent), var(--fill));
   box-shadow: inset 0 1px 0 color-mix(in oklab, var(--acc) 22%, transparent);
+}
+
+.ds-c .cp-preset-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--ink-3);
+}
+
+.ds-c .cp-preset-ico .ico {
+  width: 12px;
+  height: 12px;
 }
 
 .ds-c .cp-preset-cur {
@@ -3439,6 +3474,22 @@ body.ds-c.performance-mode .cp-preset-opt {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.ds-c .cp-preset-pill {
+  flex: none;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: var(--ink-3);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--surface-edge);
+  white-space: nowrap;
+}
+
+.ds-c.light-mode .cp-preset-pill {
+  background: rgba(17, 24, 39, 0.05);
 }
 
 .ds-c .cp-preset-arrow {
@@ -3458,6 +3509,18 @@ body.ds-c.performance-mode .cp-preset-opt {
 .ds-c .cp-preset-wrap.is-open .cp-preset-arrow {
   transform: rotate(180deg);
   color: var(--acc);
+}
+
+.ds-c .cp-preset-hint {
+  font-size: 11px;
+  color: var(--ink-3);
+  line-height: 1.3;
+}
+
+.ds-c .cp-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 168px));
+  gap: 6px;
 }
 
 .ds-c .cp-preset-drawer {
@@ -3551,12 +3614,28 @@ body.ds-c.performance-mode .cp-preset-opt {
 
 .ds-c .pv-export .cp-preset-trigger,
 .ds-c .pv-export .cp-preset-opt,
-.ds-c .pv-export .cp-preset-count {
+.ds-c .pv-export .cp-badge-presets {
   background-color: var(--fill);
   border-color: var(--sep);
 }
 
 @media (max-width: 640px) {
+  .ds-c .cp-card-header-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .ds-c .cp-card-item .cp-card-title {
+    width: 100%;
+    flex: none;
+  }
+
+  .ds-c .cp-card-badges {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
   .ds-c .cp-preset-drawer {
     max-height: 148px;
     -webkit-overflow-scrolling: touch;
@@ -3564,18 +3643,41 @@ body.ds-c.performance-mode .cp-preset-opt {
 
   .ds-c .cp-preset-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
+    gap: 4px;
+  }
+
+  .ds-c .cp-preset-bar {
+    flex-wrap: nowrap;
+    gap: 6px;
   }
 
   .ds-c .cp-preset-trigger {
-    padding: 4px 8px;
+    min-height: 30px;
+    padding: 4px 7px;
+    gap: 4px;
     font-size: 11px;
+  }
+
+  .ds-c .cp-preset-pill {
+    padding: 1px 5px;
+    font-size: 10px;
+  }
+
+  .ds-c .cp-preset-hint {
+    display: none;
   }
 
   .ds-c .cp-preset-opt {
     min-height: 34px;
-    padding: 5px 7px;
-    font-size: 11px;
+    padding: 4px 5px;
+    gap: 3px;
+    font-size: 10px;
+  }
+
+  .ds-c .cp-preset-opt-idx {
+    padding: 0;
+    background: transparent;
+    font-size: 9px;
   }
 }
 
@@ -3584,8 +3686,13 @@ body.ds-c.performance-mode .cp-preset-opt {
     font-size: 10.5px;
   }
 
-  .ds-c .cp-preset-count {
-    display: none;
+  .ds-c .cp-preset-pill {
+    font-size: 10px;
+    padding: 1px 4px;
+  }
+
+  .ds-c .cp-preset-cur {
+    font-size: 11px;
   }
 
   .ds-c .cp-preset-opt {

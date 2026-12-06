@@ -204,3 +204,9 @@
 - 涉及文件：`.vercelignore`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：按 `.vercelignore` 通配规则核对，精确放行 199 个 `*_m.png`、排除 199 个 `vehicles/*.json` 与 `assets.json`；执行 `gitleaks` 扫描后本地提交并推送至 `origin/main`。
 - git 状态：准备与 `b784046` 一并推送至 `origin/main`。
+
+## 2026-12-06 放宽前端方案名称上限至 50 字并重构多档位引导与左对齐切换器
+
+- 改动：将 `community-plans.js` 中投稿/编辑弹窗的 `cpInputTitle` `maxlength`、实时字符计数 `cpTitleCounter`、`PlanValidator.validate` 及提示文案由 `15` 字统一放宽至 `50` 字；在多档位卡片右上角 `.cp-card-badges` 新增带强调色的可点击提示徽章 `.cp-badge-presets`（`含 N 档配比 · 可自选`）并移除右上角冗余「生效中」徽章；优化 `.cp-card-header-line` 多端防冲突排版（PC 严格左右不掉落、手机端整齐上下两行），将左对齐 `.cp-preset-trigger` 恢复为素净中性玻璃样式以免抢占主操作视觉焦点；升级 `sw.js` 缓存至 `calc-shell-v107`。
+- 涉及文件：`community-plans.js`、`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright PC（1440px）与手机（375px）渲染截图自检 + 语法与 `gitleaks` 扫描通过后推送至 `origin/main`。
