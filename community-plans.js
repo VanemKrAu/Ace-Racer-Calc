@@ -2933,15 +2933,26 @@
           return resolvePlanMode(item.params) === state.filterMode;
         });
       };
+      var compareLex = function (a, b) {
+        var sa = String(a || '');
+        var sb = String(b || '');
+        return sa < sb ? -1 : (sa > sb ? 1 : 0);
+      };
       var sortByCompatAndMetric = function (list) {
         return list.slice().sort(function (a, b) {
           var compatA = isPlanCompatibleWithMode(a.params, currentMode) ? 1 : 0;
           var compatB = isPlanCompatibleWithMode(b.params, currentMode) ? 1 : 0;
           if (compatA !== compatB) return compatB - compatA;
+          var timeDiff = (Number(b.created_at) || 0) - (Number(a.created_at) || 0);
+          var voteDiff = (Number(b.votes) || 0) - (Number(a.votes) || 0);
           if (state.sortMode === 'latest') {
-            return (Number(b.created_at) || 0) - (Number(a.created_at) || 0);
+            if (timeDiff !== 0) return timeDiff;
+            if (voteDiff !== 0) return voteDiff;
+          } else {
+            if (voteDiff !== 0) return voteDiff;
+            if (timeDiff !== 0) return timeDiff;
           }
-          return (Number(b.votes) || 0) - (Number(a.votes) || 0);
+          return compareLex(a.title, b.title) || compareLex(a.id, b.id);
         });
       };
 
