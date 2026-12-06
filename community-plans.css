@@ -3378,9 +3378,14 @@ body.ds-c.performance-mode .cp-preset-opt {
   transform: scale(0.97);
 }
 
+.ds-c .cp-badge-txt-compact {
+  display: none;
+}
+
 .ds-c .cp-badge-presets .ico {
   width: 11px;
   height: 11px;
+  flex: none;
 }
 
 .ds-c.light-mode .cp-badge-presets {
@@ -3621,19 +3626,27 @@ body.ds-c.performance-mode .cp-preset-opt {
 
 @media (max-width: 640px) {
   .ds-c .cp-card-header-line {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .ds-c .cp-card-item .cp-card-title {
-    width: 100%;
-    flex: none;
+    gap: 8px;
+    flex-wrap: nowrap;
   }
 
   .ds-c .cp-card-badges {
-    justify-content: flex-start;
-    padding-top: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .ds-c .cp-badge-txt-wide {
+    display: none;
+  }
+
+  .ds-c .cp-badge-txt-compact {
+    display: inline;
+  }
+
+  .ds-c .cp-badge-presets {
+    padding: 2px 6px;
+    font-size: 10px;
   }
 
   .ds-c .cp-preset-drawer {
