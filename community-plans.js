@@ -2296,13 +2296,21 @@
     },
 
     _renderOfficialChipIcon: function (info) {
+      var icons = (typeof window._ICONS !== 'undefined' && window._ICONS) ? window._ICONS : null;
       if (info && info.iconFile) {
-        return '<img src="data/icon/official/' + Utils.escapeHtml(info.iconFile) + '" class="cp-off-chip-img" alt="" loading="lazy">';
+        var offKey = 'official/' + info.iconFile;
+        var offLocal = 'data/icon/' + offKey;
+        var offSrc = (icons && (icons[offKey] || icons[info.iconFile])) || offLocal;
+        var offFb = (offSrc !== offLocal) ? (' data-local-src="' + Utils.escapeHtml(offLocal) + '"') : '';
+        return '<img src="' + Utils.escapeHtml(offSrc) + '"' + offFb + ' class="cp-off-chip-img" alt="" loading="lazy">';
       }
       if (info && info.calcId) {
         var def = typeof window._chipDef === 'function' ? window._chipDef(info.calcId) : null;
         var icon = def && def.icon ? def.icon : 'chip_' + info.calcId + '.png';
-        return '<img src="data/icon/' + Utils.escapeHtml(icon) + '" class="cp-off-chip-img" alt="" loading="lazy">';
+        var chipLocal = 'data/icon/' + icon;
+        var chipSrc = (icons && icons[icon]) || chipLocal;
+        var chipFb = (chipSrc !== chipLocal) ? (' data-local-src="' + Utils.escapeHtml(chipLocal) + '"') : '';
+        return '<img src="' + Utils.escapeHtml(chipSrc) + '"' + chipFb + ' class="cp-off-chip-img" alt="" loading="lazy">';
       }
       var sym = (info && info.shape) ? String(info.shape) : '';
       if (sym.indexOf('V') >= 0) sym = 'V';
@@ -2939,7 +2947,7 @@
         viewportHtml.push([
           '<div class="cp-section cp-section-pro">',
           '  <div class="cp-sec-header">',
-          '    <img src="data/icon/pro_helmet_m.png" class="cp-sec-pro-icon" alt="" loading="lazy">',
+          '    <img src="' + Utils.escapeHtml(((typeof window._ICONS !== 'undefined' && window._ICONS && window._ICONS['pro_helmet_m.png']) || 'data/icon/pro_helmet_m.png')) + '" data-local-src="data/icon/pro_helmet_m.png" class="cp-sec-pro-icon" alt="" loading="lazy">',
           '    <div class="cp-sec-info">',
           '      <div class="cp-sec-title-row">',
         '        <span class="cp-sec-title"><span class="zh">国服顶尖</span><span class="lang-en">Pro Master Setups</span></span>',
@@ -3796,7 +3804,7 @@
         '      <div class="cp-setting-switch-row cp-pro-apply-row" style="' + (allowPro ? '' : 'display:none;') + '">',
         '        <div class="cp-setting-switch-info">',
         '          <div class="cp-pro-apply-badge-line">',
-        '            <img src="data/icon/pro_helmet_m.png" class="cp-sec-pro-icon" alt="" style="width:20px;height:20px;">',
+        '            <img src="' + Utils.escapeHtml(((typeof window._ICONS !== 'undefined' && window._ICONS && window._ICONS['pro_helmet_m.png']) || 'data/icon/pro_helmet_m.png')) + '" data-local-src="data/icon/pro_helmet_m.png" class="cp-sec-pro-icon" alt="" style="width:20px;height:20px;">',
         '            <span class="cp-setting-switch-title">' + languageSpans('申请入选「国服顶尖方案池」', 'Apply for the Top Pro Pool') + '</span>',
         '          </div>',
         '          <span class="cp-setting-switch-desc">' + languageSpans('开放车友自证通道；需审核双截图凭证，审核通过后置入国服推荐列表', 'Submit two screenshots for review. Approved setups appear in Top Pro.') + '</span>',

@@ -188,3 +188,11 @@
 - 涉及文件：`data/icon/upcoming_12086.png`、`data/icon/chip_zhulong.png`、`car-database.js`、`scripts/extract-cars.js`、`csp-scripts/index-08.js`、`v4.js`、`csp-scripts/index-11.js`、`style.css`、`sw.js`、`.agents/skills/ace-racer-update/SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`scripts/test-ace-core.py` 回归测试全通过；Playwright（1440×900 深浅色与 375×812 移动端）验收通过，含前端零敏感字段静态扫描、点击/`pickCar(12086)`/`?car=12086`/`chipEquip('zhulong')`/`chipRestore('zhulong')` 拦截验证、双语切换与多端截图视觉核验。
 - git 状态：已通过安全扫描，准备精确暂存本次改动并提交推送（不纳入未跟踪的 `video-community/`）。
+
+## 2026-12-06 全量补齐 B 站 CDN 图床与双层本地兜底机制
+
+- 改动：① 升级 `scripts/upload-bili.mjs` 递归扫描并上传 `data/icon/` 全部 76 个缺失图标（含即将上线车图、9 个特殊芯片、车神头盔、24 个赋能与 41 个官方芯片），`data/bili-url-mapping.json` 映射总数达 295；② `scripts/update.mjs` 新增 `--cdn-only` 模式并支持将 `upcoming_*.png` 自动写入 `_CAR_IMG`，重建后的 `cdn-icons.js` 覆盖 200 张车图与 96 个图标（100% 覆盖）；③ `csp-scripts/index-bindings.js` 实现 `<head>` 阶段全局捕获兜底（支持 `data-local-src`、`.brand-mark -> icon.png`、`DEV_IMG_FALLBACKS` 与 `_ICONS` 反向表），切换本地路径时自动移除 `crossorigin` 并 `stopPropagation()` 防止同一轮事件误删子容器图片，同时在 `DOMContentLoaded` 将 24 个 `.empower-ico` 优先切换为 B 站 CDN；④ `csp-scripts/index-08.js`、`v4.js`、`csp-scripts/index-11.js` 与 `community-plans.js` 统一改为优先走 `_CAR_IMG`/`_ICONS` CDN，并在加载失败时先回退本地仓库文件（本地再失败才降级占位/首字母/移除）；⑤ `sw.js` 递增缓存至 `calc-shell-v105`，并同步更新 `.agents/skills/ace-racer-update/SKILL.md`。
+- 原因：兼顾国内 B 站 CDN 秒开加载速度与极端网络/防盗链异常下的仓库零裂图兜底。
+- 涉及文件：`data/bili-url-mapping.json`、`cdn-icons.js`、`scripts/upload-bili.mjs`、`scripts/update.mjs`、`csp-scripts/index-bindings.js`、`csp-scripts/index-08.js`、`csp-scripts/index-11.js`、`v4.js`、`community-plans.js`、`sw.js`、`.agents/skills/ace-racer-update/SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`scripts/test-ace-core.py` 回归全通过；`node --check` 全部 JS 语法通过；Playwright 全阻断 `https://i0.hdslb.com/**` 实测（84 次优先 CDN 请求触发后，品牌图、4 个增益装置、24 个赋能、11 个特殊芯片、选车下拉与主车图、辅助车下拉全部回退本地加载且 `naturalWidth > 0`，并核验 `fallback_offline_cdn.png` 截图零裂图）。
+- git 状态：已清理临时验证文件并做本地提交（等待用户确认后推送）。

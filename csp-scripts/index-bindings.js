@@ -3,27 +3,57 @@
   'use strict';
 
   var DEV_IMG_FALLBACKS = [
+    { sel: '.brand-mark', fallback: 'icon.png' },
     { sel: '#dev_item_loop .dev-ico', fallback: 'data/icon/racer_icon_buff_9.png' },
     { sel: '#dev_item_chg .dev-ico', fallback: 'data/icon/racer_icon_buff_4.png' },
     { sel: '#dev_item_schg .dev-ico', fallback: 'data/icon/racer_icon_buff_7.png' },
     { sel: '#dev_item_acc .dev-ico', fallback: 'data/icon/racer_icon_buff_2.png' }
   ];
 
-  function applyDevImgFallback(img) {
-    if (!img || img.tagName !== 'IMG' || img.dataset.cspFallbackApplied === '1') return;
+  var _revIconMap = null;
+  function getRevIconMap() {
+    if (_revIconMap || typeof _ICONS === 'undefined' || !_ICONS) return _revIconMap;
+    var map = {};
+    var keys = Object.keys(_ICONS);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i], url = _ICONS[k];
+      if (url && !map[url]) map[url] = 'data/icon/' + k;
+    }
+    _revIconMap = map;
+    return map;
+  }
+
+  function resolveLocalImgFallback(img) {
+    if (!img || img.tagName !== 'IMG') return '';
+    if (img.dataset && img.dataset.localSrc) return img.dataset.localSrc;
     for (var i = 0; i < DEV_IMG_FALLBACKS.length; i++) {
       var item = DEV_IMG_FALLBACKS[i];
-      if (typeof img.matches === 'function' && img.matches(item.sel)) {
-        img.dataset.cspFallbackApplied = '1';
-        img.src = item.fallback;
-        return;
-      }
+      if (typeof img.matches === 'function' && img.matches(item.sel)) return item.fallback;
     }
+    var cur = img.getAttribute('src') || '';
+    var rev = getRevIconMap();
+    if (rev && rev[cur]) return rev[cur];
+    return '';
+  }
+
+  function applyDevImgFallback(img, event) {
+    if (!img || img.tagName !== 'IMG' || img.dataset.cspFallbackApplied === '1') return;
+    // carImage 若自带分步兜底逻辑则仅在提供 data-local-src 时接管
+    if (img.id === 'carImage' && !(img.dataset && img.dataset.localSrc)) return;
+    var fallback = resolveLocalImgFallback(img);
+    if (!fallback) return;
+    var cur = img.getAttribute('src') || '';
+    if (cur === fallback) return;
+    img.dataset.cspFallbackApplied = '1';
+    if (img.hasAttribute('crossorigin')) img.removeAttribute('crossorigin');
+    img.src = fallback;
+    // 阻断同一轮 CDN 失败事件继续向下传给子容器（如 #cardChips / #mateDropdown / img.onerror），避免刚切到本地就被误删
+    if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
   }
 
   // 在 <head> 阶段即挂载捕获监听器，避免首屏图片在 DOMContentLoaded 前加载失败而漏掉 error 事件
   document.addEventListener('error', function (event) {
-    applyDevImgFallback(event && event.target);
+    applyDevImgFallback(event && event.target, event);
   }, true);
 
   function on(selector, type, handler, root) {
@@ -51,7 +81,23 @@
   }
 
   function bindStaticControls() {
-    // 兜底检查已在 DOMContentLoaded 前加载失败的增益装置图标
+    // 24 个赋能图标优先切到 B 站 CDN，原仓库路径留作失效兜底
+    if (typeof _ICONS !== 'undefined' && _ICONS) {
+      var empImgs = document.querySelectorAll('.empower-ico');
+      for (var ei = 0; ei < empImgs.length; ei++) {
+        var eImg = empImgs[ei];
+        var raw = eImg.getAttribute('src') || '';
+        if (raw.indexOf('data/icon/') === 0) {
+          var relKey = raw.slice('data/icon/'.length);
+          if (_ICONS[relKey]) {
+            eImg.dataset.localSrc = raw;
+            eImg.src = _ICONS[relKey];
+          }
+        }
+      }
+    }
+
+    // 兜底检查已在 DOMContentLoaded 前加载失败的静态/增益装置图标
     for (var i = 0; i < DEV_IMG_FALLBACKS.length; i++) {
       var img = document.querySelector(DEV_IMG_FALLBACKS[i].sel);
       if (img && img.complete && img.naturalWidth === 0) {
