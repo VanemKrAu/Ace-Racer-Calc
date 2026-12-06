@@ -210,3 +210,9 @@
 - 改动：将 `community-plans.js` 中投稿/编辑弹窗的 `cpInputTitle` `maxlength`、实时字符计数 `cpTitleCounter`、`PlanValidator.validate` 及提示文案由 `15` 字统一放宽至 `50` 字；在多档位卡片右上角 `.cp-card-badges` 新增带强调色的可点击提示徽章 `.cp-badge-presets`（`含 N 档配比 · 可自选`）并移除右上角冗余「生效中」徽章；优化 `.cp-card-header-line` 多端防冲突排版（PC 严格左右不掉落、手机端整齐上下两行），将左对齐 `.cp-preset-trigger` 恢复为素净中性玻璃样式以免抢占主操作视觉焦点；升级 `sw.js` 缓存至 `calc-shell-v107`。
 - 涉及文件：`community-plans.js`、`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright PC（1440px）与手机（375px）渲染截图自检 + 语法与 `gitleaks` 扫描通过后推送至 `origin/main`。
+
+## 2026-12-07 消除配比档位展开按钮与选中项双高亮冲突
+
+- 改动：移除 `community-plans.css` 中 `.cp-preset-wrap.is-open .cp-preset-trigger` 及 `.is-open .cp-preset-arrow` 的 `var(--acc)` 暖金强调色，改为低调的中性展开态边框/底色与 `var(--ink)` 箭头，使抽屉展开后的唯一视觉焦点集中在当前选中档位 `.cp-preset-opt.is-active` 上；升级 `sw.js` 缓存至 `calc-shell-v108`。
+- 涉及文件：`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 与 `gitleaks` 扫描通过后推送至 `origin/main`。
