@@ -388,7 +388,40 @@ console.log(JSON.stringify(car, null, 2));
 
 ---
 
-## 6 · B 站 Cookie 维护
+## 6 · 即将上线预告（脱敏占位，不可选中）
+
+当用户提供尚未正式上线的新车、新芯片或其他未公开模块包，要求「放进列表预告、不可选中、前端不泄露数据、标即将上线徽章」时，**严禁走正式数据提取流程**，一律按以下脱敏占位规范处理：
+
+### 核心铁律（零泄露 + 物理不可选）
+
+1. **禁止入库源文件**：绝不可把未公开车辆/芯片的源 JSON 复制进 git 跟踪目录（如 `data/.../full/vehicles/`），也不得登记进 `CAR_DATABASE`、`ADDED_AT` 或 `data/car-overrides.json`。
+2. **禁止泄露属性与数值**：前端任何文件（`car-database.js`、`index-08.js`、`index-11.js`、`v4.js`、`community-plans.js`、`LOG.md` 等）严禁写入未公开的定位、专精、品质、充能、时长、槽位、排期时间戳、专属车辆限制或效果数值文本。
+3. **检查历史残留**：接入未上线芯片时，同步核查 `community-plans.js` 的 `OFFICIAL_CHIP_META` 中是否已有对应编号的早期条目。
+
+### 6.1 即将上线车辆
+
+1. **展示图片**：仅提取车身 `_m.png` 放至 `data/icon/upcoming_<id>.png`（或在确认后传 CDN），不放进 `full/vehicles/`。
+2. **脱敏数据**：在 `car-database.js` 末尾与 `scripts/extract-cars.js` 输出块同步维护独立的 `UPCOMING_CARS` 数组，只放 `id`、`name`、`name_en`、`search_text`、`img`、`comingSoon: true`（`CAR_DATABASE` 保持不变）。
+3. **列表渲染与拦截**：
+   - `csp-scripts/index-08.js` 在 `populateCarGrid()` 的「未上线车辆（手动填写）」正下方渲染 `UPCOMING_CARS`，使用 `data-upcoming-id="<id>"`（**不设 `data-id`**）与 `.is-coming-soon`、`aria-disabled="true"`，右侧展示 `.pv-soon-badge`（`即将上线 / Coming Soon`），不渲染定位/专精图标和右侧数值。
+   - 点击监听与 `pickCar()` 均拦截不可选；`filterCarList()` 与 `v4.js`（`decorateList` / `applyQual` / `fixCount`）负责挂缩略图、按定位/专精/品质筛选时隐藏、按名称/拼音搜索时可见且不误报空列表提示、也不计入可选数量。
+
+### 6.2 即将上线芯片（或其他扩展项）
+
+1. **展示图标**：仅提取芯片小图标放至 `data/icon/chip_<key>.png`。
+2. **注册表占位**：在 `csp-scripts/index-11.js` 的 `CHIP_REGISTRY` 对应分类下新增 `comingSoon: true` 条目，仅保留 `id`、`category`、`icon`、`name` 与占位 `desc`（`该芯片即将上线，敬请期待。` / `This chip is coming soon. Stay tuned.`），不写 `allowLabel`、`canEquip`、`stats` 或任何能量/阈值字段。
+3. **禁用与拦截**：
+   - 卡片带有 `.is-coming-soon` 与原生 `disabled`，头部标注 `.chip-tile-lock.is-soon`（`即将上线 / Coming Soon`），副标题仅显示 `敬请期待 / Stay tuned`。
+   - `_chipCanEquip`、`chipEquip`、`chipRestore` 全链路拦截（含 `?chips=` 分享参数）。
+
+### 6.3 缓存更新与上线转正
+
+- 每次改动需递增 `sw.js` 的 `CACHE_NAME`，并将新图标加入 `PRECACHE`。
+- 正式上线转正时：从 `UPCOMING_CARS` / `comingSoon` 移除，再按本 skill 第 1~5 节正式入库并完成人工裁决。
+
+---
+
+## 7 · B 站 Cookie 维护
 
 `scripts/upload-bili.mjs` 从环境变量或 `.agent_tmp/bili-cookies.json` 读取 cookie:
 - 环境变量: `BILI_SESSDATA` + `BILI_JCT`
@@ -401,7 +434,7 @@ console.log(JSON.stringify(car, null, 2));
 
 ---
 
-## 7 · Git 推送
+## 8 · Git 推送
 
 ```bash
 python3 /workspace/photo-to-svg/tools/secret_scan.py --staged   # 环境里没有 gitleaks，用这个
@@ -418,7 +451,7 @@ git push
 
 ---
 
-## 8 · 文件说明
+## 9 · 文件说明
 
 | 文件 | 作用 |
 |------|------|

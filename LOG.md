@@ -180,3 +180,11 @@
 - 涉及文件：`style.css`、`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`scripts/test-ace-core.py` 及 Playwright 移动端验证通过（`.ds-dock` `bottom: 16px` 恢复原位，`.ds-ambient` 与 `#dsZoneGlow` 延展至 `916px`，`overflowX: false`）。
 - git 状态：已清理临时文件并本地提交（等待用户确认后推送）。
+
+## 2026-12-06 新增即将上线车辆与芯片脱敏占位展示
+
+- 改动：① 新增本地展示图标 `data/icon/upcoming_12086.png` 与 `data/icon/chip_zhulong.png`；② 在 `car-database.js` 末尾与 `scripts/extract-cars.js` 中增加独立的脱敏 `UPCOMING_CARS` 占位清单（仅含 ID、中英文名称、拼音搜索词与展示图路径，不含定位/专精/品质/充能/时长/排期等数据），`CAR_DATABASE` 保持原 199 辆不变；③ `csp-scripts/index-08.js` 与 `v4.js` 将即将上线车辆渲染于选车列表「未上线车辆（手动填写）」正下方，标注「即将上线 / Coming Soon」徽章，禁用点击并拦截 `pickCar()`、定位/专精/品质筛选与 `?car=` 参数选中，同时避免搜索命中时误报空列表提示；④ `csp-scripts/index-11.js` 在 `CHIP_REGISTRY` 车姬芯片分类下新增 `zhulong`（烛龙之芯）`comingSoon: true` 占位项，仅展示「敬请期待 / Stay tuned」与「即将上线 / Coming Soon」徽章，隐藏全部限制与效果数值，并在 `_chipCanEquip`、`chipEquip`、`chipRestore` 及 `<button disabled>` 全链路拦截装配；⑤ `style.css` 补充深浅色统一的 `.is-coming-soon` 不可选态与琥珀金 `.pv-soon-badge` / `.chip-tile-lock.is-soon` 徽章样式；⑥ `sw.js` 递增缓存至 `calc-shell-v104` 并预缓存两张新图标。
+- 原因：在列表与芯片库中提前预告即将上线内容，同时严格保证前端零数据泄露与完全不可选中。
+- 涉及文件：`data/icon/upcoming_12086.png`、`data/icon/chip_zhulong.png`、`car-database.js`、`scripts/extract-cars.js`、`csp-scripts/index-08.js`、`v4.js`、`csp-scripts/index-11.js`、`style.css`、`sw.js`、`.agents/skills/ace-racer-update/SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`scripts/test-ace-core.py` 回归测试全通过；Playwright（1440×900 深浅色与 375×812 移动端）验收通过，含前端零敏感字段静态扫描、点击/`pickCar(12086)`/`?car=12086`/`chipEquip('zhulong')`/`chipRestore('zhulong')` 拦截验证、双语切换与多端截图视觉核验。
+- git 状态：已通过安全扫描，准备精确暂存本次改动并提交推送（不纳入未跟踪的 `video-community/`）。

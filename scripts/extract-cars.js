@@ -879,7 +879,19 @@ const jsContent = `// Auto-generated car database - DO NOT EDIT MANUALLY
 const CAR_DATABASE = ${JSON.stringify(cars, null, 2)};
 `;
 
-fs.writeFileSync(outputFile, jsContent, 'utf-8');
+const UPCOMING_CARS = [
+  {
+    id: 12086,
+    name: '奥迪 RS e-tron GT',
+    name_en: 'Audi RS e-tron GT',
+    search_text: 'aodi rs e-tron gt ad audi',
+    img: 'data/icon/upcoming_12086.png',
+    comingSoon: true,
+  },
+];
+
+const jsOutput = jsContent + `const UPCOMING_CARS = ${JSON.stringify(UPCOMING_CARS, null, 2)};\n`;
+fs.writeFileSync(outputFile, jsOutput, 'utf-8');
 console.log(`Extracted ${cars.length} cars to ${outputFile}`);
 console.log(`Applied ${Object.keys(OVERRIDE_FIELDS).length} human rulings from data/car-overrides.json`);
 

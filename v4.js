@@ -533,11 +533,18 @@
   function decorateList() {
     var dd0 = $('carDropdown');
     if (dd0 && dd0.__decorated && dd0.querySelector('.pv-thumb')) return;
+    var uMap = {};
+    if (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) {
+      for (var ui = 0; ui < UPCOMING_CARS.length; ui++) uMap[UPCOMING_CARS[ui].id] = UPCOMING_CARS[ui];
+    }
     [].forEach.call(document.querySelectorAll('#carDropdown .dropdown-option'), function (o) {
-      var id = parseInt(o.getAttribute('data-id'), 10);
       if (o.querySelector('.pv-thumb')) return;
+      var upId = parseInt(o.getAttribute('data-upcoming-id'), 10);
+      var id = parseInt(o.getAttribute('data-id'), 10);
       var t = document.createElement('span'); t.className = 'pv-thumb';
-      var src = id > 0 ? (typeof _CAR_IMG !== 'undefined' && _CAR_IMG[id]) : ((typeof _ICONS !== 'undefined' && _ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png');
+      var src = !isNaN(upId)
+        ? ((uMap[upId] && uMap[upId].img) || (typeof _ICONS !== 'undefined' && _ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png')
+        : (id > 0 ? (typeof _CAR_IMG !== 'undefined' && _CAR_IMG[id]) : ((typeof _ICONS !== 'undefined' && _ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png'));
       if (src) {
         var im = document.createElement('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = '';
         im.src = src;
@@ -558,6 +565,7 @@
   function applyQual() {
     if (!qualFilter) return;
     [].forEach.call(document.querySelectorAll('#carDropdown .dropdown-option'), function (o) {
+      if (o.classList.contains('is-coming-soon')) { o.style.display = 'none'; return; }
       var id = parseInt(o.getAttribute('data-id'), 10);
       if (id > 0) { var c = carById(id); if (c && c.quality !== qualFilter) o.style.display = 'none'; }
     });
@@ -577,10 +585,13 @@
   function fixCount() {
     var dd = $('carDropdown'); if (!dd) return;
     var n = [].filter.call(dd.querySelectorAll('.dropdown-option'), function (o) {
-      return o.getAttribute('data-id') !== '-1' && o.style.display !== 'none';
+      return o.getAttribute('data-id') !== '-1' && !o.classList.contains('is-coming-soon') && o.style.display !== 'none';
     }).length;
+    var hasSoonVisible = [].some.call(dd.querySelectorAll('.dropdown-option.is-coming-soon'), function (o) {
+      return o.style.display !== 'none';
+    });
     var empty = dd.querySelector(':scope > .pv-dd-empty');
-    if (!n) {
+    if (!n && !hasSoonVisible) {
       if (!empty) { empty = document.createElement('div'); empty.className = 'pv-dd-empty'; dd.appendChild(empty); }
       empty.textContent = L('没有符合条件的车辆', 'No cars match');
     } else if (empty) empty.remove();
