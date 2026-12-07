@@ -283,3 +283,12 @@
   3. 同步更新 `car-database.js` 与 `data/car-overrides.json`。
 - 涉及文件：`car-database.js`、`data/car-overrides.json`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 语法检查、JSON 格式校验与本地前后端同步核验通过。
+
+## 2026-12-07 独立「带入首发溢出能量」开关卡片并修复手机端溢出
+
+- 改动：
+  1. 在 `index.html` 将 `#loopCarryRow`（「带入首发溢出能量」开关）从绿色结果卡 `#resultCardLoop` 内部移出，包裹进独立卡片 `.card.loop-carry-card#loopCarryCard`，放在 `#calcAreaLoop > .cp-group-body` 中 `.nitro-count-card` 与 `#resultCardLoop` 之间；
+  2. 在 `style.css` 移除该开关上的 `tm-switch-field` 黄色强调样式与 `height: 46px` 覆盖冲突，新增 `.ds-c .loop-carry-card` / `.ds-c .loop-carry-row` 中性玻璃卡片布局与 `height: auto; min-height: 54px; padding: 12px 14px 12px 16px` 自适应高度，消除手机端三行文字上下溢出；
+  3. 递增 `sw.js` 缓存版本至 `calc-shell-v115`。
+- 涉及文件：`index.html`、`style.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 手机端（375×812 深/浅双色与开关切换）及桌面端（1440×1200）真实渲染截图检查，`scrollHeight/clientHeight` 无溢出且重载复位正常；`node --check sw.js` 语法检查通过。
