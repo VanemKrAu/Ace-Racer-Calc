@@ -257,3 +257,12 @@
   3. 递增 `sw.js` 至 `calc-shell-v113`。
 - 涉及文件：`community-plans.js`、`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 语法检查、Playwright PC（1440px）与手机（375px）深浅双色渲染截图检查及 `gitleaks` 扫描。
+
+## 2026-12-07 修复车辆库缺失起步充能、满级降阈、常驻充能与 26-12-03 数值同步
+
+- 改动：
+  1. 排查确认布加迪 Veyron 等友站方案首发不达标源于车库数据缺失（而非前端 `ParamsIO` 逻辑回退）：对照 `26-12-03_29938408_android` 官方解包数据与 `26-07-15` 满级技能面板，补齐缺失的起步/初始充能（`12098` `ult_charge_first: 13`、`10006` `ult_charge_first: 30`、`10010` & `12024` `init_ratio: 2000`）、满级大招降阈（`10081` `72%`、`10098` & `10084` `80%`）、常驻被动充能（`10057` `per_sec_charge: 1.5`、`12021` `ult_charge_loop: 8`），并同步 14 项 `ace_charge`/`nitro_duration`/`ult_duration`/`cost_ratio`/`chip_slots`/`speed_limit` 热更变动，累计更新 `car-database.js` 共 23 辆车；
+  2. 严守「严禁脚本硬编码判断，必须通读语义后人工裁决」原则，不依赖正则扩写，将上述 23 辆车基于技能原文/数据表通读判定的数值及逐条 `evidence` 全部写入 `data/car-overrides.json`；
+  3. 在 `AGENTS.md` 新增最高红线第 6 条（数据提取与语义判断零硬编码铁律）；递增 `sw.js` 至 `calc-shell-v114` 以便客户端刷新静态车辆数据缓存。
+- 涉及文件：`car-database.js`、`data/car-overrides.json`、`AGENTS.md`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 语法检查、前后端 199 车逐字段核对、全量友站方案首发重算模拟及 `gitleaks` 安全扫描通过。
