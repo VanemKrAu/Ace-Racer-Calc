@@ -1846,11 +1846,16 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                _tmHL = _tmSuggest(_tmE, 'huineng', _tmCur(), function (st) { return _tmLoop(_tmE, st.h, st.s) >= target; });
            var _reqLine = document.getElementById('loopReqLine');
            if (_reqLine) {
-               var _rq = tdx.mode !== 'team' ? _("先机要求：0% (起步后先机芯片对循环彻底失效)", "Xianji req: 0% (Ineffective in loop)")
-                   : _tmSoulDep ? (_tmSL !== null ? _("团魂要求：循环至少 ", "Team Soul req: the loop needs ") + _tmSL + _("%（团魂同时放大首发与循环）", "% (Soul boosts both the 1st ult and the loop)")
+               if (tdx.mode !== 'team') {
+                   _reqLine.textContent = '';
+                   _reqLine.hidden = true;
+               } else {
+                   _reqLine.hidden = false;
+                   var _rq = _tmSoulDep ? (_tmSL !== null ? _("团魂要求：循环至少 ", "Team Soul req: the loop needs ") + _tmSL + _("%（团魂同时放大首发与循环）", "% (Soul boosts both the 1st ult and the loop)")
                                                   : _("团魂要求：拉到上限 ", "Team Soul req: even the ") + SOUL_MAX + _("% 循环也不够", "% cap can’t hold the loop"))
-                   : _("团魂要求：不适用（循环里没有受团魂影响的能量）", "Team Soul req: N/A (nothing in the loop scales with Soul)");
-               if (_reqLine.textContent !== _rq) _morphInlineBox(_reqLine, _rq);
+                       : _("团魂要求：不适用（循环里没有受团魂影响的能量）", "Team Soul req: N/A (nothing in the loop scales with Soul)");
+                   if (_reqLine.textContent !== _rq) _morphInlineBox(_reqLine, _rq);
+               }
            }
 
            var reqHuinengLoop = 0;
