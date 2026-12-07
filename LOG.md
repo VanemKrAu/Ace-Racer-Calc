@@ -293,11 +293,11 @@
 - 涉及文件：`index.html`、`style.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 手机端（375×812 深/浅双色与开关切换）及桌面端（1440×1200）真实渲染截图检查，`scrollHeight/clientHeight` 无溢出且重载复位正常；`node --check sw.js` 语法检查通过。
 
-## 2026-12-07 精简「带入首发溢出能量」为 40px 紧凑单行中性开关条
+## 2026-12-07 将「带入首发溢出能量」并入上方氮气卡片底部并同步主题色
 
 - 改动：
-  1. 在 `index.html` 移除多余的 `.card.loop-carry-card` 外壳，避免移动端 `.ds-c .card`（1135 行）覆盖出双层空白与臃肿卡片体积，直接保留单行 `<label class="loop-carry-row">` 与精简数字占位 `#loopCarrySub`；
-  2. 在 `style.css` 将 `.ds-c .loop-carry-row` 重构为 `40px` 紧凑单行微玻璃条（`padding: 7px 10px 7px 14px`、`margin: -2px 0`、`13px` 标题、`12px` 等宽数字附注 + `38×22px` 迷你开关 `.loop-carry-switch`），开启态不写死强调色，直接继承 `.ui-switch:checked` 的网站主题变量 `--acc`（随所选车辆品质变色）；
-  3. 在 `csp-scripts/index-11.js` 精简 `#loopCarrySub` 动态状态文案为 `已关闭` / `待首发达成` / `+X.XXX%`，同步切换 `.has-carry` 高亮态；递增 `sw.js` 至 `calc-shell-v117`。
+  1. 在 `index.html` 将 `#loopCarryRow` 从两卡之间移入上方 `.card.nitro-count-card` 最底部，恢复后续大招循环区为纯粹的两卡片结构（输入卡 + 结果卡）；
+  2. 在 `style.css` 去除开关的硬编码绿色强调色（继承全站 `.ui-switch:checked` 的 `var(--acc)` 主题变量，随车辆评级自动变色），并改为 `1px solid var(--sep)` 顶部分隔线的内置行样式，移除悬停时标题文字变色高亮；
+  3. 递增 `sw.js` 缓存版本至 `calc-shell-v118`。
 - 涉及文件：`index.html`、`style.css`、`csp-scripts/index-11.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
-- 验证：`node --check` 校验 `index-11.js` 与 `sw.js` 通过；Playwright 手机端（375×812 深/浅双色、带 `+65.560%` 溢出与关闭切换）及桌面端（1440×1200）实测 `rowH=40`、单行零溢出。
+- 验证：`node --check` 校验 `sw.js` 通过；Playwright 手机端（375×812 深/浅双色与开关切换）及桌面端（1440×1200）实测双卡结构完整、悬停标题字色不变且随车辆主题变色。
