@@ -161,6 +161,7 @@
       function () { calculate(); }
     );
     onAll('#queyi_sub_self, #queyi_sub_enemy', 'change', function () { calculate(); });
+    on('#chkLoopCarryFirst', 'change', function () { calculate(); });
 
     // 氮气规格单选与时长同步
     onAll('input[name="nitroRadio"]', 'change', function () { handleNitroRadioChange(); });

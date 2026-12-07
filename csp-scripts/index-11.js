@@ -671,6 +671,21 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                        if (radio) {
                            radio.checked = true;
                            handleNitroRadioChange(true);
+
+           // 后续循环携带首发溢出开关：默认始终开启且不做记忆（刷新 / bfcache 重进一律回开）
+           var resetLoopCarrySwitch = function () {
+               var chk = document.getElementById('chkLoopCarryFirst');
+               var row = document.getElementById('loopCarryRow');
+               if (chk) chk.checked = true;
+               if (row) row.classList.add('on');
+           };
+           resetLoopCarrySwitch();
+           window.addEventListener('pageshow', function (ev) {
+               if (ev && ev.persisted) {
+                   resetLoopCarrySwitch();
+                   calculate();
+               }
+           });
                        }
 
                        document.getElementById('baseUltDuration').value = arr[5 + offset];
@@ -1797,6 +1812,27 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            var loopGrandTotal = loopFixedEmpower + loopHuaxinOutput + loopNitroTotalOutput + loopExtraUltOutput + loopPerSecOutput + loopCustomTrigOutput + tdx.loop + (chipAggRes.loop || 0);
 
            loopGrandTotal = Math.floor(loopGrandTotal * 1000 + 0.000001) / 1000;
+
+           var carryChkEl = document.getElementById('chkLoopCarryFirst');
+           var carryRowEl = document.getElementById('loopCarryRow');
+           var carrySubEl = document.getElementById('loopCarrySub');
+           var carryFirstOn = carryChkEl ? Boolean(carryChkEl.checked) : true;
+           if (carryRowEl) carryRowEl.classList.toggle('on', carryFirstOn);
+           var firstAchieved = firstUltTotal >= targetFirst;
+           var firstOverflowCarry = (carryFirstOn && firstAchieved && typeof _chainCarry === 'function')
+               ? (_chainCarry(Math.round(firstUltTotal * 1000)) / 1000)
+               : 0;
+           var loopEffectiveTotal = Math.floor((loopGrandTotal + firstOverflowCarry) * 1000 + 0.000001) / 1000;
+           if (carrySubEl) {
+               var nextCarrySub = !carryFirstOn
+                   ? _('已关闭：不考虑首发转结能量，从头按纯循环计算', 'Off: ignoring 1st-ult overflow, calc from scratch')
+                   : (!firstAchieved
+                       ? _('首发尚未达成，暂不转移溢出（+0.000%）', '1st ult not ready yet — no overflow carried (+0.000%)')
+                       : (firstOverflowCarry > 0
+                           ? _('已转入首发溢出 +', 'Carrying 1st-ult overflow +') + firstOverflowCarry.toFixed(3) + _('%（首发 ', '% (1st ') + firstUltTotal.toFixed(3) + _('% − 100%）', '% - 100%)')
+                           : _('首发未超 100%，无溢出可转入（+0.000%）', '1st ult not above 100% — no overflow (+0.000%)')));
+               if (carrySubEl.textContent !== nextCarrySub) carrySubEl.textContent = nextCarrySub;
+           }
            // 团魂获能：循环吃不吃团魂、循环至少要多少团魂（整数，上限 200）—— 循环卡的提示改用团魂来说
            var _tmSoulDep = false, _tmSL = null;
            if (tdx.mode === 'team') {
@@ -1869,19 +1905,42 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                formulaLoopStr += _("⑧ 特殊芯片循环充能：+", "8. Special Chip Loop: +") + stepLoop_Chip + "%<br>";
            }
            formulaLoopStr += "-------------------------<<br>";
-           formulaLoopStr += "<b>" + _("循环总产出：", "Loop Total Output: ") + stepLoop_Empower + " + " + stepLoop_Huaxin + " + " + stepLoop_Nitro + (extraUltLoopVal > 0 ? " + " + stepLoop_ExtraUlt : "") + (extraPerSecLoopVal > 0 ? " + " + stepLoop_ExtraPerSec : "") + (customTrigLoopCount > 0 ? " + " + stepLoop_CustomTrig : "") + (stepLoop_Dev ? " + " + stepLoop_Dev : "") + (stepLoop_Team ? " + " + stepLoop_Team : "") + (stepLoop_Chip ? " + " + stepLoop_Chip : "") + " = " + loopGrandTotal.toFixed(3) + "%</b><br>";
-           formulaLoopStr += "<b>" + _("及格线判定：当前产出(", "Passing Check: Output(") + loopGrandTotal.toFixed(3) + _(")  vs  大招阀门(", ") vs Ult Valve(") + targetLoop + "%)</b>";
+           var loopSumExpr = stepLoop_Empower + " + " + stepLoop_Huaxin + " + " + stepLoop_Nitro + (extraUltLoopVal > 0 ? " + " + stepLoop_ExtraUlt : "") + (extraPerSecLoopVal > 0 ? " + " + stepLoop_ExtraPerSec : "") + (customTrigLoopCount > 0 ? " + " + stepLoop_CustomTrig : "") + (stepLoop_Dev ? " + " + stepLoop_Dev : "") + (stepLoop_Team ? " + " + stepLoop_Team : "") + (stepLoop_Chip ? " + " + stepLoop_Chip : "");
+           if (carryFirstOn) {
+               formulaLoopStr += _("循环自身产出：", "Loop Self Output: ") + loopSumExpr + " = <b>" + loopGrandTotal.toFixed(3) + "%</b><br>";
+               if (firstOverflowCarry > 0) {
+                   formulaLoopStr += _("⑨ 首发溢出转结：", "9. 1st-Ult Overflow Carry: ") + _("首发(", "1st(") + firstUltTotal.toFixed(3) + "%) − 100% = <b>+" + firstOverflowCarry.toFixed(3) + "%</b><br>";
+               } else {
+                   formulaLoopStr += _("⑨ 首发溢出转结：", "9. 1st-Ult Overflow Carry: ") + "<b>0.000%</b>" + (!firstAchieved ? _("（首发未达成）", " (1st not ready)") : _("（首发未超 100%）", " (<= 100%)")) + "<br>";
+               }
+               formulaLoopStr += "<b>" + _("循环可用总计：", "Loop Available Total: ") + loopGrandTotal.toFixed(3) + " + " + firstOverflowCarry.toFixed(3) + " = " + loopEffectiveTotal.toFixed(3) + "%</b><br>";
+           } else {
+               formulaLoopStr += _("（已关闭首发溢出转结，不考虑转结能量从头计算）<br>", "(1st-ult overflow carry off — calculated from scratch)<br>");
+               formulaLoopStr += "<b>" + _("循环总产出：", "Loop Total Output: ") + loopSumExpr + " = " + loopGrandTotal.toFixed(3) + "%</b><br>";
+           }
+           formulaLoopStr += "<b>" + _("及格线判定：当前产出(", "Passing Check: Output(") + loopEffectiveTotal.toFixed(3) + _(")  vs  大招阀门(", ") vs Ult Valve(") + targetLoop + "%)</b>";
            formulaLoop.innerHTML = formulaLoopStr;
 
-           if (loopGrandTotal >= targetLoop) {
-               resValLoop.innerHTML = "<span class='emoji-fix'>✅</span> " + _("循环跑通 (产出: ", "Loop Completed (Output: ") + loopGrandTotal.toFixed(3) + "%)";
-               var diff = huineng - reqHuinengLoop;
-               if (diff >= 0) {
-                   var _detLoopHtml = "<span style='color:var(--success);'><span class='emoji-fix'>✅</span> <b>" + _("全盘跑通", "Fully Completed") + "</b>" + (_tmSoulDep && _tmSL !== null
-                       ? _("：当前团魂（", ": Current Team Soul (") + tdx.soul + _("%）达到循环底线（底线：团魂 ", "%) meets the loop baseline (Baseline: Soul ") + _tmSL + _("%），火力倾泻不断档！", "%), continuous firepower!")
-                       : _("：当前输入的汇能（", ": Current Huineng input (") + huineng.toFixed(1) + _("%）超过循环底线（底线：", "%) exceeds loop baseline (Baseline: ") + Math.max(0, reqHuinengLoop).toFixed(3) + _("%），火力倾泻不断档！", "%), continuous firepower!")) + "</span>";
+           if (loopEffectiveTotal >= targetLoop) {
+               if (loopGrandTotal >= targetLoop) {
+                   resValLoop.innerHTML = "<span class='emoji-fix'>✅</span> " + _("循环跑通 (产出: ", "Loop Completed (Output: ") + loopEffectiveTotal.toFixed(3) + "%)";
+                   var diff = huineng - reqHuinengLoop;
+                   if (diff >= 0) {
+                       var _carryExtraNote = firstOverflowCarry > 0
+                           ? (_("（另已带入首发溢出 +", " (plus +") + firstOverflowCarry.toFixed(3) + _("%）", "% from 1st ult)"))
+                           : "";
+                       var _detLoopHtml = "<span style='color:var(--success);'><span class='emoji-fix'>✅</span> <b>" + _("全盘跑通", "Fully Completed") + "</b>" + (_tmSoulDep && _tmSL !== null
+                           ? _("：当前团魂（", ": Current Team Soul (") + tdx.soul + _("%）达到循环底线（底线：团魂 ", "%) meets the loop baseline (Baseline: Soul ") + _tmSL + _("%），火力倾泻不断档！", "%), continuous firepower!")
+                           : _("：当前输入的汇能（", ": Current Huineng input (") + huineng.toFixed(1) + _("%）超过循环底线（底线：", "%) exceeds loop baseline (Baseline: ") + Math.max(0, reqHuinengLoop).toFixed(3) + _("%），火力倾泻不断档！", "%), continuous firepower!")) + _carryExtraNote + "</span>";
+                   } else {
+                       var _detLoopHtml = "<span style='color:var(--warning);'>⚠️ <b>" + _("逻辑异常", "Logic Anomaly") + "</b>" + _("：虽然满足了阈值，但这应该是极端情况的浮点漂移。", ": Met threshold, likely float drift.") + "</span>";
+                   }
                } else {
-                   var _detLoopHtml = "<span style='color:var(--warning);'>⚠️ <b>" + _("逻辑异常", "Logic Anomaly") + "</b>" + _("：虽然满足了阈值，但这应该是极端情况的浮点漂移。", ": Met threshold, likely float drift.") + "</span>";
+                   resValLoop.innerHTML = "<span class='emoji-fix'>✅</span> " + _("本轮达成 (含溢出: ", "Loop Ready w/ Carry: ") + loopEffectiveTotal.toFixed(3) + "%)";
+                   var _pureBaseHint = _tmSoulDep && _tmSL !== null
+                       ? (_("团魂 ", "Team Soul ") + _tmSL + "%")
+                       : (_("汇能 ", "Huineng ") + Math.max(0, reqHuinengLoop).toFixed(3) + "%");
+                   var _detLoopHtml = "<span style='color:var(--success);'><span class='emoji-fix'>✅</span> <b>" + _("靠首发溢出跑通本轮", "Covered by 1st-Ult Overflow") + "</b>" + _("：纯循环自身产出为 ", ": Pure loop self-output is ") + loopGrandTotal.toFixed(3) + _("%，加上首发溢出转结 +", "%, plus 1st-ult overflow +") + firstOverflowCarry.toFixed(3) + _("% 后达到阀门（若要不靠首发实现后续无限续航，纯循环底线需 ", "% reaches threshold (unlimited self-loop needs ") + _pureBaseHint + _("）。", ").") + "</span>";
                }
            } else {
                resCardLoop.classList.add('error-state');
@@ -1890,15 +1949,18 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                    var _detLoopHtml = "⚠️ <b>" + _("致命断层", "Fatal Gap") + "</b>" + _("：缩减后的大招期间", ": Reduced Ult fits ") + "<b>" + _("可放氮气数为 0 个", "0 nitros") + "</b>"
                        + (_tmSL !== null ? _("，汇能帮不上忙；团魂至少要 ", " — Huineng can't help; Team Soul needs at least ") + "<strong>" + _tmSL + "%</strong>" + _("。", ".") : _("。接力必然溃败！", ". Relay will fail!"));
                } else {
-                   var loopDiff = Math.floor((targetLoop - loopGrandTotal) * 1000 + 0.000001) / 1000;
+                   var loopDiff = Math.floor((targetLoop - loopEffectiveTotal) * 1000 + 0.000001) / 1000;
                    resValLoop.innerHTML = "<span class='emoji-fix'>❌</span> " + _("循环失败 (缺口: ", "Loop Failed (Gap: ") + loopDiff.toFixed(3) + "%)";
+                   var _carryMissingNote = firstOverflowCarry > 0
+                       ? (_("（已计入首发溢出 +", " (even with +") + firstOverflowCarry.toFixed(3) + _("% 仍缺 ", "% 1st-ult carry, short ") + loopDiff.toFixed(3) + _("%）", "%)"))
+                       : "";
                    var _detLoopHtml = "⚠️ <b>" + _("循环断档", "Loop Disconnected") + "</b>" + (_tmSoulDep
-                       ? (_tmSL !== null ? _("：产出未达及格线！要实现连发，团魂至少要提到 ", ": Output missed! Needs Team Soul >= ") + "<strong>" + _tmSL + "%</strong>" + (_tmHL === null ? "" : _("，或汇能至少拉升至 ", ", or Huineng >= "))
+                       ? (_tmSL !== null ? _("：产出未达及格线！要实现纯循环连发，团魂至少要提到 ", ": Output missed! Pure loop needs Team Soul >= ") + "<strong>" + _tmSL + "%</strong>" + (_tmHL === null ? "" : _("，或汇能至少拉升至 ", ", or Huineng >= "))
                                          : _("：产出未达及格线！团魂拉到上限 ", ": Output missed! Even the ") + SOUL_MAX + _("% 也补不上，汇能至少需要被拉升至 ", "% Team Soul cap falls short; needs Huineng >= "))
                          + (_tmHL === undefined ? "<strong>" + reqHuinengLoop.toFixed(3) + "%</strong>" + _("。", ".")
                             : _tmHL === null ? _("（汇能拉满也补不上）", " (even maxed Huineng falls short)") + _("。", ".")
                             : "<strong>" + _tmHL.toFixed(1) + "%</strong>" + _("（团魂会按首发自动重算）", " (Soul re-solves for the 1st ult)") + _("。", "."))
-                       : _("：产出未达及格线！要实现连发，汇能至少需要被拉升至 ", ": Output missed! Needs Huineng >= ") + "<strong>" + reqHuinengLoop.toFixed(3) + "%</strong>" + _("。", "."));
+                       : _("：产出未达及格线！要实现纯循环连发，汇能至少需要被拉升至 ", ": Output missed! Pure loop needs Huineng >= ") + "<strong>" + reqHuinengLoop.toFixed(3) + "%</strong>" + _("。", ".")) + _carryMissingNote;
                }
            }
 
@@ -4662,6 +4724,21 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            document.addEventListener('pv-lang', function () { populateMateList(); renderMateSource(); renderSupportSource(); placeModeThumb(true); syncModeDesc(true); });
            
            handleNitroRadioChange(true);
+
+           // 后续循环携带首发溢出开关：默认始终开启且不做记忆（刷新 / bfcache 重进一律回开）
+           var resetLoopCarrySwitch = function () {
+               var chk = document.getElementById('chkLoopCarryFirst');
+               var row = document.getElementById('loopCarryRow');
+               if (chk) chk.checked = true;
+               if (row) row.classList.add('on');
+           };
+           resetLoopCarrySwitch();
+           window.addEventListener('pageshow', function (ev) {
+               if (ev && ev.persisted) {
+                   resetLoopCarrySwitch();
+                   calculate();
+               }
+           });
 
            if (isLoadedFromLink) {
                setTimeout(function(){

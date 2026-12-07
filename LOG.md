@@ -230,3 +230,12 @@
 - 改动：完善 `community-plans.js` 中 `sortByCompatAndMetric()`：在同适配桶内按 `hot`（先赞数降序、次时间降序）或 `latest`（先时间降序、次赞数降序）比较后，追加 `title` + `id` 确定性字典序兜底，与后端保持严格全序一致；同步升级 `sw.js` 至 `calc-shell-v110`。
 - 涉及文件：`community-plans.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 语法检查与 `gitleaks` 扫描通过后提交推送至 `origin/main`。
+
+## 2026-12-07 团魂占位车显示、多勋章防挤、5天以上日期格式及循环溢出开关
+
+- 改动：
+  1. 修复 `csp-scripts/index-08.js` 的 `filterCarList()`，使未标注定位的即将上线占位车在「团魂获能」自动设置的 `!辅助位` 排除筛选下正常显示；
+  2. 优化 `community-plans.js` 与 `community-plans.css`：将 `团魂模式` 标签移入 `.cp-card-meta` 作者信息行并隐藏「玩家上传」分区重复来源角标，限制 `.cp-card-badges` 占位宽度彻底避免右上角多勋章拥挤；修改 `Utils.formatTime()`，5 天（432000s）内显示相对时间，5 天及以上统一格式化为 `YYYY.MM.DD`（如 `2026.11.03`）；
+  3. 在 `index.html`、`style.css`、`csp-scripts/index-bindings.js`、`csp-scripts/index-11.js` 的 `#resultCardLoop` 中新增「带入首发溢出能量」开关（默认打开、不记忆且刷新/重进始终恢复开启），参照开局连发 `_chainCarry` 将首发达标且超 100% 的溢出能量转入后续大招循环计算与仪表盘总计，并与纯循环无限续航底线明确区分；递增 `sw.js` 至 `calc-shell-v111`。
+- 涉及文件：`index.html`、`style.css`、`community-plans.js`、`community-plans.css`、`csp-scripts/index-08.js`、`csp-scripts/index-bindings.js`、`csp-scripts/index-11.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 语法检查、Playwright（PC 1440px / 手机 375px 深浅双色与交互断言及截图自检）、`gitleaks` 安全扫描通过。
