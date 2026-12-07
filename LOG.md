@@ -239,3 +239,12 @@
   3. 在 `index.html`、`style.css`、`csp-scripts/index-bindings.js`、`csp-scripts/index-11.js` 的 `#resultCardLoop` 中新增「带入首发溢出能量」开关（默认打开、不记忆且刷新/重进始终恢复开启），参照开局连发 `_chainCarry` 将首发达标且超 100% 的溢出能量转入后续大招循环计算与仪表盘总计，并与纯循环无限续航底线明确区分；递增 `sw.js` 至 `calc-shell-v111`。
 - 涉及文件：`index.html`、`style.css`、`community-plans.js`、`community-plans.css`、`csp-scripts/index-08.js`、`csp-scripts/index-bindings.js`、`csp-scripts/index-11.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 语法检查、Playwright（PC 1440px / 手机 375px 深浅双色与交互断言及截图自检）、`gitleaks` 安全扫描通过。
+
+## 2026-12-07 核实重写 README、使用教程、更新 Skill 及文档零虚构规范
+
+- 改动：
+  1. 同步更新 `.agents/skills/ace-racer-update/SKILL.md`（与工作区根 Skill 一致）：补充团魂占位车在 `!辅助位` 排除下的可见性及 `#mateDropdown` 排除规则、`.vercelignore` 与 `sw.js` 同步要求，并将旧路径与扫秘命令更新为 Windows 工作区及 `gitleaks` 规范；
+  2. 对照 `car-database.js`（199 辆车、48 辆辅助、1 辆占位车）、`csp-scripts/index-11.js`（11 种特殊芯片：10 个可用 + 1 个 `zhulong` 占位，`xiuhua` 为「至美：羞花」）、`index.html`、`style.css` 核实源码，移除 `README.md` 中虚构的 `corner-shape`/`squircle`、「十字形」及跨库泄露词，更正过时数量与交互描述；
+  3. 重写 `index.html` `#notesContent` 使用说明（移除过时的顶栏选车标签说明，补入占位车、循环首发溢出开关、多档位与 5 天日期规则），更新 `AGENTS.md`（新增文档与引导文案零虚构铁律）与 `DOCS_INDEX.md`，递增 `sw.js` 至 `calc-shell-v112`。
+- 涉及文件：`.agents/skills/ace-racer-update/SKILL.md`、`AGENTS.md`、`DOCS_INDEX.md`、`README.md`、`index.html`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 语法检查与 `gitleaks` 安全扫描通过。
