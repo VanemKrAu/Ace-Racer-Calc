@@ -248,3 +248,12 @@
   3. 重写 `index.html` `#notesContent` 使用说明（移除过时的顶栏选车标签说明，补入占位车、循环首发溢出开关、多档位与 5 天日期规则），更新 `AGENTS.md`（新增文档与引导文案零虚构铁律）与 `DOCS_INDEX.md`，递增 `sw.js` 至 `calc-shell-v112`。
 - 涉及文件：`.agents/skills/ace-racer-update/SKILL.md`、`AGENTS.md`、`DOCS_INDEX.md`、`README.md`、`index.html`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 语法检查与 `gitleaks` 安全扫描通过。
+
+## 2026-12-07 将团魂模式徽章移回方案卡片右上角并优化手机端并排排版
+
+- 改动：
+  1. 在 `community-plans.js` 中将 `modeBadge`（「团魂模式」）从 `.cp-card-meta` 移回卡片右上角 `.cp-card-badges`，位于审核状态角标之后、`presetsBadge` 之前；
+  2. 在 `community-plans.css` 中清理 `.cp-card-meta .cp-badge-mode-team` 样式并统一 `.cp-card-badge` 的 `10.5px`/`1.25` 行高，同时在 `@media (max-width: 640px)` 将 `.cp-card-badges` 调整为横排右对齐自动折行、统一收紧所有徽章字号至 `10px`，保证手机端两枚徽章并排且不挤占长标题；
+  3. 递增 `sw.js` 至 `calc-shell-v113`。
+- 涉及文件：`community-plans.js`、`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 语法检查、Playwright PC（1440px）与手机（375px）深浅双色渲染截图检查及 `gitleaks` 扫描。
