@@ -274,3 +274,12 @@
   2. 定位并修正 `10072 摇尾萌萌虎` 辅助充能变动：在 `car-database.js`、`scripts/extract-cars.js`（`ASSIST_OVERRIDE`）与 `data/car-overrides.json` 将 `assist_charge` 由 `20` 更新为 `24`，二段点击补充说明由 `35%` 更新为 `32%`。
 - 涉及文件：`car-database.js`、`data/car-overrides.json`、`scripts/extract-cars.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 语法检查、JSON 格式验证与 `gitleaks` 安全扫描通过。
+
+## 2026-12-07 补齐法拉利 SF90 SP 自充能与百变小鹦触发充能
+
+- 改动：
+  1. 对 `12050 法拉利 SF90 XX Stradale` 按 SP 技能「剃刀切线」满 3 秒（每秒 6%）计入 `sp_charge: 18`（选车按 SP 规则默认首发 0 次 / 循环 1 次）；
+  2. 对 `12099 百变小鹦` 按被动「开局 25 秒模仿后获得 50% 大招能量」作为一次性条件触发事件计入 `custom_charge: 50`（触发时机与次数默认留 0 由用户按实战跑法自行填写）；
+  3. 同步更新 `car-database.js` 与 `data/car-overrides.json`。
+- 涉及文件：`car-database.js`、`data/car-overrides.json`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 语法检查、JSON 格式校验与本地前后端同步核验通过。
