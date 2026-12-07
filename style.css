@@ -1000,7 +1000,7 @@ input, select, textarea, button { touch-action: manipulation; }
 .ds-c .loop-carry-meta { flex: none; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-3); white-space: nowrap; }
 .ds-c .loop-carry-row.has-carry .loop-carry-meta { color: var(--pass); }
 .ds-c .ui-switch.loop-carry-switch { width: 38px; height: 22px; background-size: 18px 18px; background-position: 2px 50%; }
-.ds-c .ui-switch.loop-carry-switch:checked { background-color: var(--pass-fill); background-position: 18px 50%; }
+.ds-c .ui-switch.loop-carry-switch:checked { background-position: 18px 50%; }
 .ds-c .ds-gauge { padding: 12px 0 14px; }
 .ds-c .ds-gauge-top { margin-bottom: 10px; }
 .ds-c .ds-gauge-main { gap: 18px; }
