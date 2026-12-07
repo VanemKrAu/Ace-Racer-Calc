@@ -310,3 +310,11 @@
   3. 在 `csp-scripts/index-11.js` 调整 `tdx.mode !== 'team'` 时清空并隐藏 `#loopReqLine`，仅在团魂获能模式下展示团魂要求；递增 `sw.js` 至 `calc-shell-v119`。
 - 涉及文件：`index.html`、`style.css`、`csp-scripts/index-11.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 校验 `index-11.js` 与 `sw.js` 通过；Playwright 真实渲染确认普通模式下循环结果卡无黄字、切换团魂模式后正常显示团魂要求，随后执行 `gitleaks` 校验并推送。
+
+## 2026-12-07 统一「带入首发溢出能量」开关开启色为站点绿色变量
+
+- 改动：
+  1. 在 `style.css` 为 `.ds-c .ui-switch.loop-carry-switch:checked` 恢复站点语义绿色变量 `background-color: var(--pass-fill)`，与同行的绿色溢出手数提示及下方循环达标态保持视觉统一，避免传说车黄色主题带来的不协调感；
+  2. 递增 `sw.js` 缓存版本至 `calc-shell-v120`。
+- 涉及文件：`style.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 校验 `sw.js` 通过；Playwright 截图确认绿色开关渲染无误并执行 `gitleaks` 扫描后推送。
