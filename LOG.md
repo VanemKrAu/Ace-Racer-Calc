@@ -292,3 +292,12 @@
   3. 递增 `sw.js` 缓存版本至 `calc-shell-v115`。
 - 涉及文件：`index.html`、`style.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 手机端（375×812 深/浅双色与开关切换）及桌面端（1440×1200）真实渲染截图检查，`scrollHeight/clientHeight` 无溢出且重载复位正常；`node --check sw.js` 语法检查通过。
+
+## 2026-12-07 精简「带入首发溢出能量」为 40px 紧凑单行中性开关条
+
+- 改动：
+  1. 在 `index.html` 移除多余的 `.card.loop-carry-card` 外壳，避免移动端 `.ds-c .card`（1135 行）覆盖出双层空白与臃肿卡片体积，直接保留单行 `<label class="loop-carry-row">` 与精简数字占位 `#loopCarrySub`；
+  2. 在 `style.css` 将 `.ds-c .loop-carry-row` 重构为 `40px` 紧凑单行微玻璃条（`padding: 7px 10px 7px 14px`、`margin: -2px 0`、`13px` 标题、`12px` 等宽数字附注 + `38×22px` 迷你开关 `.loop-carry-switch`），并将开关开启态改用标准 `--pass-fill` 绿色；
+  3. 在 `csp-scripts/index-11.js` 精简 `#loopCarrySub` 动态状态文案为 `已关闭` / `待首发达成` / `+X.XXX%`，同步切换 `.has-carry` 高亮态；递增 `sw.js` 至 `calc-shell-v116`。
+- 涉及文件：`index.html`、`style.css`、`csp-scripts/index-11.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 校验 `index-11.js` 与 `sw.js` 通过；Playwright 手机端（375×812 深/浅双色、带 `+65.560%` 溢出与关闭切换）及桌面端（1440×1200）实测 `rowH=40`、单行零溢出。
