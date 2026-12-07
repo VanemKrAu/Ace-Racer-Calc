@@ -93,8 +93,8 @@ const ASSIST_OVERRIDE = {
   // 能读出数值，但给法有附加条件 / 附带效果：
   12072: { assist_note: '另有被动：开局暖车结束（第 10 秒）为队友提供 33%',
     assist_note_en: 'Passive: +33% to allies when the 10s warm-up ends' },
-  10072: { assist_note: '队友若在加速期间点击大招，还会额外获得 35%',
-    assist_note_en: 'Allies who tap ult during the boost get an extra 35%' },
+  10072: { assist_charge: 24, assist_note: '队友若在加速期间点击大招，还会额外获得 32%',
+    assist_note_en: 'Allies who tap ult during the boost get an extra 32%' },
   10063: { assist_note: '队友在 10 秒直线赋能内首次漂移时才获得',
     assist_note_en: 'Granted on the ally\'s first drift within the 10s state' },
   12003: { assist_note: '队友在 10 秒直线赋能内首次漂移时才获得',

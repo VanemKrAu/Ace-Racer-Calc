@@ -266,3 +266,11 @@
   3. 在 `AGENTS.md` 新增最高红线第 6 条（数据提取与语义判断零硬编码铁律）；递增 `sw.js` 至 `calc-shell-v114` 以便客户端刷新静态车辆数据缓存。
 - 涉及文件：`car-database.js`、`data/car-overrides.json`、`AGENTS.md`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 语法检查、前后端 199 车逐字段核对、全量友站方案首发重算模拟及 `gitleaks` 安全扫描通过。
+
+## 2026-12-07 核查 26-12-03 全量导出数据包并同步 10072 摇尾萌萌虎辅助充能
+
+- 改动：
+  1. 通读 `26-12-03_29938408_android\full`（198 辆分车详情、129 芯片及 24 天赋）中与 `07-15` 有差异的 35 辆车全文、全部 48 辆辅助车及 `balance.json`（29 项芯片 / 60 项天赋调整记录），确认除 `10020`/`10044`/`10098` 已按实测纠错的槽位外，先前修正的 `23` 辆车基线参数与官方全量数据包完全一致；
+  2. 定位并修正 `10072 摇尾萌萌虎` 辅助充能变动：在 `car-database.js`、`scripts/extract-cars.js`（`ASSIST_OVERRIDE`）与 `data/car-overrides.json` 将 `assist_charge` 由 `20` 更新为 `24`，二段点击补充说明由 `35%` 更新为 `32%`。
+- 涉及文件：`car-database.js`、`data/car-overrides.json`、`scripts/extract-cars.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 语法检查、JSON 格式验证与 `gitleaks` 安全扫描通过。

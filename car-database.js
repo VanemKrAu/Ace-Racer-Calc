@@ -5384,14 +5384,14 @@ const CAR_DATABASE = [
     "ult_charge_loop": null,
     "per_sec_charge": null,
     "sp_charge": null,
-    "assist_charge": 20,
+    "assist_charge": 24,
     "assist_kind": "once",
     "search_text": "yaoweimengmenghu ywmmh",
     "asset_dir": "assets/摇尾萌萌虎_10072",
     "added_at": null,
     "release_at": 1643299200000,
-    "assist_note": "队友若在加速期间点击大招，还会额外获得 35%",
-    "assist_note_en": "Allies who tap ult during the boost get an extra 35%"
+    "assist_note": "队友若在加速期间点击大招，还会额外获得 32%",
+    "assist_note_en": "Allies who tap ult during the boost get an extra 32%"
   },
   {
     "id": 10071,
