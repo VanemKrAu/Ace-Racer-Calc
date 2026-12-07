@@ -1822,15 +1822,14 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            var firstOverflowCarry = (carryFirstOn && firstAchieved && typeof _chainCarry === 'function')
                ? (_chainCarry(Math.round(firstUltTotal * 1000)) / 1000)
                : 0;
+           if (carryRowEl) carryRowEl.classList.toggle('has-carry', carryFirstOn && firstAchieved && firstOverflowCarry > 0);
            var loopEffectiveTotal = Math.floor((loopGrandTotal + firstOverflowCarry) * 1000 + 0.000001) / 1000;
            if (carrySubEl) {
                var nextCarrySub = !carryFirstOn
-                   ? _('已关闭：不考虑首发转结能量，从头按纯循环计算', 'Off: ignoring 1st-ult overflow, calc from scratch')
+                   ? _('已关闭', 'Off')
                    : (!firstAchieved
-                       ? _('首发尚未达成，暂不转移溢出（+0.000%）', '1st ult not ready yet — no overflow carried (+0.000%)')
-                       : (firstOverflowCarry > 0
-                           ? _('已转入首发溢出 +', 'Carrying 1st-ult overflow +') + firstOverflowCarry.toFixed(3) + _('%（首发 ', '% (1st ') + firstUltTotal.toFixed(3) + _('% − 100%）', '% - 100%)')
-                           : _('首发未超 100%，无溢出可转入（+0.000%）', '1st ult not above 100% — no overflow (+0.000%)')));
+                       ? _('待首发达成', '1st pending')
+                       : ('+' + firstOverflowCarry.toFixed(3) + '%'));
                if (carrySubEl.textContent !== nextCarrySub) carrySubEl.textContent = nextCarrySub;
            }
            // 团魂获能：循环吃不吃团魂、循环至少要多少团魂（整数，上限 200）—— 循环卡的提示改用团魂来说
