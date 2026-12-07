@@ -1333,6 +1333,13 @@ CD：45秒
 <div class="card result-card result-card-loop" id="resultCardLoop">
   <div class="result-title"><span class="zh">后续大招无限循环 底线要求</span><span class="lang-en">Infinite Loop Baseline Requirement</span></div>
   <div class="result-req" id="loopReqLine"><span class="zh">先机要求：0% (起步后先机芯片对循环彻底失效)</span><span class="lang-en">Xianji req: 0% (Ineffective in loop)</span></div>
+  <label class="tm-switch-field loop-carry-row on" id="loopCarryRow" for="chkLoopCarryFirst">
+    <div class="loop-carry-copy">
+      <span class="loop-carry-title"><span class="zh">带入首发溢出能量</span><span class="lang-en">Carry 1st-Ult Overflow</span></span>
+      <span class="loop-carry-sub" id="loopCarrySub"><span class="zh">默认开启：首发多出 100% 的部分转入循环</span><span class="lang-en">On by default: excess above 100% from 1st ult carries in</span></span>
+    </div>
+    <input type="checkbox" class="ui-switch" id="chkLoopCarryFirst" checked autocomplete="off">
+  </label>
   <div class="ds-gauge" data-for="loop"></div>
   <div class="result-num ds-sr" id="resultValueLoop">--</div>
   <div class="result-desc" id="resultDetailLoop"><span class="zh">等待测算循环状态...</span><span class="lang-en">Waiting to calc loop status...</span></div>

@@ -258,10 +258,15 @@
             var upcomingId = parseInt(items[i].getAttribute('data-upcoming-id'), 10);
             var isComingSoon = !isNaN(upcomingId) || items[i].classList.contains('is-coming-soon');
             if (isComingSoon) {
-                var showUpcoming = !pos && !spec;
+                var uc = null, uList = (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) ? UPCOMING_CARS : [];
+                for (var ui = 0; ui < uList.length; ui++) { if (uList[ui].id === upcomingId) { uc = uList[ui]; break; } }
+                var ucPos = uc && uc.position ? String(uc.position) : '';
+                var ucSpec = uc && uc.specialization ? String(uc.specialization) : '';
+                // 团魂获能自动设置「!辅助位」排除筛选；未标注定位的占位车在此排除过滤下应保持展示
+                var showUpcomingPos = !pos || (posExcl ? (!ucPos || ucPos !== posRaw) : (ucPos === posRaw));
+                var showUpcomingSpec = !spec || (ucSpec === spec);
+                var showUpcoming = showUpcomingPos && showUpcomingSpec;
                 if (showUpcoming && q) {
-                    var uc = null, uList = (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) ? UPCOMING_CARS : [];
-                    for (var ui = 0; ui < uList.length; ui++) { if (uList[ui].id === upcomingId) { uc = uList[ui]; break; } }
                     var uq = uc ? (uc.__q || (uc.__q = (uc.name + ' ' + (uc.name_en || '') + ' ' + (uc.search_text || '')).toLowerCase())) : items[i].textContent.toLowerCase();
                     showUpcoming = uq.indexOf(q) >= 0;
                 }

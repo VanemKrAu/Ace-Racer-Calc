@@ -841,12 +841,21 @@
     },
     formatTime: function (ts) {
       if (!ts) return bi('刚刚', 'Just now');
-      var diff = Math.floor((Date.now() - ts) / 1000);
-      if (diff < 60) return bi('刚刚', 'Just now');
-      if (diff < 3600) return Math.floor(diff / 60) + bi(' 分钟前', 'm ago');
-      if (diff < 86400) return Math.floor(diff / 3600) + bi(' 小时前', 'h ago');
-      if (diff < 2592000) return Math.floor(diff / 86400) + bi(' 天前', 'd ago');
-      return new Date(ts).toLocaleDateString();
+      var ms = Number(ts);
+      if (!Number.isFinite(ms) || ms <= 0) return '';
+      var diff = Math.floor((Date.now() - ms) / 1000);
+      if (diff >= 0 && diff < 432000) {
+        if (diff < 60) return bi('刚刚', 'Just now');
+        if (diff < 3600) return Math.floor(diff / 60) + bi(' 分钟前', 'm ago');
+        if (diff < 86400) return Math.floor(diff / 3600) + bi(' 小时前', 'h ago');
+        return Math.floor(diff / 86400) + bi(' 天前', 'd ago');
+      }
+      var d = new Date(ms);
+      if (isNaN(d.getTime())) return '';
+      var yyyy = d.getFullYear();
+      var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+      var dd = ('0' + d.getDate()).slice(-2);
+      return yyyy + '.' + mm + '.' + dd;
     },
     escapeHtml: function (str) {
       if (!str) return '';
@@ -3663,7 +3672,6 @@
         '      <h4 class="cp-card-title">' + Utils.escapeHtml(item.title || bi('未命名方案', 'Untitled Setup')) + '</h4>',
         '      <div class="cp-card-badges">',
         badgeText,
-        modeBadge,
         auditStatusBadge,
         presetsBadge,
         '      </div>',
@@ -3671,6 +3679,7 @@
         '    <div class="cp-card-meta">',
         '      <span class="cp-author-name">' + Utils.escapeHtml(item.author || bi('热心车友', 'Contributor')) + '</span>',
         partnerAuthorBadge,
+        modeBadge,
         (safePlayerId ? '      <button type="button" class="cp-player-id"' + ' title="' + bi('点击复制游戏ID', 'Copy player ID') + '"' + '><span>ID ' + Utils.escapeHtml(safePlayerId) + '</span><span class="cp-copy-icon">' + Icons.copy + Icons.checkCopy + '</span></button>' : ''),
         linksHtml,
         '      <span class="cp-meta-time">' + Utils.formatTime(item.created_at) + '</span>',
