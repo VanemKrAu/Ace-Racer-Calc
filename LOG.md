@@ -301,3 +301,12 @@
   3. 递增 `sw.js` 缓存版本至 `calc-shell-v118`。
 - 涉及文件：`index.html`、`style.css`、`csp-scripts/index-11.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 校验 `sw.js` 通过；Playwright 手机端（375×812 深/浅双色与开关切换）及桌面端（1440×1200）实测双卡结构完整、悬停标题字色不变且随车辆主题变色。
+
+## 2026-12-07 移除后续大招循环卡内的「先机要求 0%」黄字提示
+
+- 改动：
+  1. 在 `index.html` 清空 `#loopReqLine` 默认静态「先机要求：0%」黄字并设为 `hidden`；
+  2. 在 `style.css` 新增 `.ds-c .result-req:empty { display: none; }` 兜底隐藏空节点占位；
+  3. 在 `csp-scripts/index-11.js` 调整 `tdx.mode !== 'team'` 时清空并隐藏 `#loopReqLine`，仅在团魂获能模式下展示团魂要求；递增 `sw.js` 至 `calc-shell-v119`。
+- 涉及文件：`index.html`、`style.css`、`csp-scripts/index-11.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 校验 `index-11.js` 与 `sw.js` 通过；Playwright 真实渲染确认普通模式下循环结果卡无黄字、切换团魂模式后正常显示团魂要求，随后执行 `gitleaks` 校验并推送。

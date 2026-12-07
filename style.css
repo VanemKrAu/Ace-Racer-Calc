@@ -993,6 +993,7 @@ input, select, textarea, button { touch-action: manipulation; }
 .ds-c .result-card.error-state { --st: var(--fail); --st-fill: var(--fail-fill); --st-soft: var(--fail-soft); }
 .ds-c .result-title { font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .ds-c .result-req { margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--warn); }
+.ds-c .result-req:empty { display: none; }
 .ds-c .loop-carry-row { display: flex; align-items: center; gap: 10px; min-height: 28px; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--sep); cursor: pointer; }
 .ds-c .loop-carry-title { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 600; color: var(--ink-2); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ds-c .loop-carry-meta { flex: none; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-3); white-space: nowrap; }
