@@ -9,9 +9,8 @@ user-invocable: true
 
 项目路径: 仓库根目录 (clone 后进入项目目录)
 
-> ⚠ **改了这个文件本身，记得同步到本机已安装的 skill 目录。**
-> `/skills/ace-racer-update/` 才是 agent 实际加载的那一份；只改仓库里的，agent 读到的还是旧的。
-> 一条命令：`sh scripts/sync-skill.sh`
+> ⚠ **改了这个文件本身，记得保持双端同步。**
+> 主工作区实际加载目录为 `E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`，仓库内同步存档为 `Ace-Racer-Calc\.agents\skills\ace-racer-update\SKILL.md`；修改任一份时必须同步更新另一份。
 
 ---
 
@@ -404,7 +403,8 @@ console.log(JSON.stringify(car, null, 2));
 2. **脱敏数据**：在 `car-database.js` 末尾与 `scripts/extract-cars.js` 输出块同步维护独立的 `UPCOMING_CARS` 数组，只放 `id`、`name`、`name_en`、`search_text`、`img`、`comingSoon: true`（`CAR_DATABASE` 保持不变）。
 3. **列表渲染与拦截**：
    - `csp-scripts/index-08.js` 在 `populateCarGrid()` 的「未上线车辆（手动填写）」正下方渲染 `UPCOMING_CARS`，使用 `data-upcoming-id="<id>"`（**不设 `data-id`**）与 `.is-coming-soon`、`aria-disabled="true"`，右侧展示 `.pv-soon-badge`（`即将上线 / Coming Soon`），不渲染定位/专精图标和右侧数值。
-   - 点击监听与 `pickCar()` 均拦截不可选；`filterCarList()` 与 `v4.js`（`decorateList` / `applyQual` / `fixCount`）负责挂缩略图、按定位/专精/品质筛选时隐藏、按名称/拼音搜索时可见且不误报空列表提示、也不计入可选数量。
+   - 点击监听与 `pickCar()` 均拦截不可选；且**不得加入 `#mateDropdown` 队友辅助车列表**。
+   - `filterCarList()` 与 `v4.js`（`decorateList` / `applyQual` / `fixCount`）负责挂缩略图与筛选显示：对未标注定位的占位车，在「团魂获能」自动设置的 `!辅助位` 排除筛选下保持展示；仅当用户正向选定冲突定位、专精，或选中具体品质（`qualFilter !== ''`）时才隐藏；按名称/拼音搜索时正常命中展示、不误报空列表提示、且不计入可选实车数量。
 
 ### 6.2 即将上线芯片（或其他扩展项）
 
@@ -416,7 +416,7 @@ console.log(JSON.stringify(car, null, 2));
 
 ### 6.3 缓存更新与上线转正
 
-- 每次改动需递增 `sw.js` 的 `CACHE_NAME`，并将新图标加入 `PRECACHE`；
+- 每次改动需递增 `sw.js` 的 `CACHE_NAME`，并将新图标加入 `PRECACHE`；如新增了 `data/` 下非 `vehicles/` 静态图片，同步确认 `.vercelignore` 未意外排除该路径；
 - 全站所有图片遵循「优先 B 站 CDN，CDN 失效自动回退仓库本地」两层防范（由 `index-bindings.js` 全局捕获 + `index-08.js`/`index-11.js`/`v4.js`/`community-plans.js` 局部 `data-local-src` 协同保障）；
 - 只刷新 CDN 映射（不重建数据库）时，可运行 `node scripts/upload-bili.mjs` 后执行 `node scripts/update.mjs --cdn-only`；
 - 正式上线转正时：从 `UPCOMING_CARS` / `comingSoon` 移除，再按本 skill 第 1~5 节正式入库并完成人工裁决。
@@ -436,20 +436,18 @@ console.log(JSON.stringify(car, null, 2));
 
 ---
 
-## 8 · Git 推送
+## 8 · Git 检查与提交
 
-```bash
-python3 /workspace/photo-to-svg/tools/secret_scan.py --staged   # 环境里没有 gitleaks，用这个
+```powershell
+# 运行仓库安全检查（如工作区已挂载 gitleaks 与公开仓库 pre-commit 守卫）
+gitleaks detect --source . --verbose
 git add -A
 git commit -m "feat: ..."
-git push
 ```
 
-推送前检查：暂存区文件清单里没有 `.env` / `.pem` / `.key` / `credentials.json` / `*.secret` 等敏感文件。
-
-★ 如果这次动的是 `SKILL.md` 本身，推之前先跑一遍 `sh scripts/sync-skill.sh` ——
-  它会把这份 skill 同步到 `/skills/ace-racer-update/`（agent 实际加载的那份）。
-  漏了这一步，agent 下次加载到的还是旧流程。
+- 遵守 `Ace-Racer-Calc/AGENTS.md` 红线：**默认只做本地 `git commit`，未经用户明确允许严禁执行 `git push`**；
+- 推送前核对暂存区清单，确认没有 `.env` / `.pem` / `.key` / `credentials.json` / 后端私有路径或敏感信息。
+- ★ 如本次修改了 `SKILL.md` 本身，务必确保 `E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md` 与 `Ace-Racer-Calc\.agents\skills\ace-racer-update\SKILL.md` 两份内容保持同步一致。
 
 ---
 
@@ -460,7 +458,7 @@ git push
 | `scripts/update.mjs` | 主工作流脚本，一键完成复制数据、重建、传图 |
 | `scripts/extract-cars.js` | 从 `full/vehicles/*.json` 提取数据生成 `car-database.js`；顶部 `ADDED_AT` 表登记入库时间（列表排序 + 审核名单）；顶部 `FIELD_OVERRIDE` 是早期覆盖存档，**不要再往里加条目** |
 | `scripts/dump-car-skills.mjs` | **证据包生成器** —— 把一辆车的技能原文摊开（含灰色条件小字）+ 打印当前库值 + 归属自检。`--added` / `--unaudited` 可批量 |
-| `scripts/sync-skill.sh` | 把本 skill 同步到本机已安装目录 `/skills/ace-racer-update/`（**改完 SKILL.md 就要跑**） |
+| `scripts/sync-skill.sh` | 旧容器环境同步脚本（本机请直接保持主工作区 `.agents/skills/ace-racer-update/SKILL.md` 与仓库内副本同步） |
 | `scripts/upload-bili.mjs` | 上传新图片到 B站 CDN，保存 URL 映射 |
 | `data/car-overrides.json` | **人工裁决表** —— agent 读原文后的结论与依据，生成时优先级最高 |
 | `data/bili-url-mapping.json` | CDN URL → 本地路径映射表 |
