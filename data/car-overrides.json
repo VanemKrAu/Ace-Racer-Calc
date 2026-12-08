@@ -738,6 +738,16 @@
       "evidence": {
         "custom_charge": "26-12-03 special_passive_skill_desc 原文：「开局25秒时向当前敌方排名最前的赛车学习并进行模仿（若处在大招期间则将在大招结束时进行模仿），模仿后获得50%大招能量和5000集气量」。属开局 25 秒才发生且受大招结束时机影响的一次性触发事件，仅填百分比 50% 至 custom_charge，触发时机与次数留 0 由用户自行填写。"
       }
+    },
+    "12086": {
+      "name": "奥迪 RS e-tron GT",
+      "audited_at": "2026-12-08",
+      "fields": {},
+      "evidence": {
+        "结论": "通读 26-12-03 single-12086/vehicles/12086.json 全文及 vehicle_data.jsonl 确认脚本提取基础字段正确：传说干扰位、城市专精、ace_charge=3300、speed_limit=195（1级基础/满级197）、init_ratio=null、ult_duration=7、cost_ratio=1428、ult_threshold=100、chip_slots=○○△◇◇V、has_sp=false。",
+        "大招「一波三折」": "feature_desc：「加速推进，极速提升50km/h，持续7秒。加速开始时使随机1名敌方极速-5km/h、充能效率-3%、立即损失2000集气量；敌方受到2/3项干扰时各施加2/3次」。纯干扰加速大招，无自身充能或友方充能，不填 ult_charge_loop / custom_charge。",
+        "两次充能与专精被动": "richText.ace_time_effect「一波三折可以充能两次」为通用存两管大招措辞，不设 ult_chain；special_passive「偷梁换柱」（氮气速度-50%，开局使敌方氮气时间和速度与自身相同）与「空气动力学套件」尾流集气均无大招充能；ace_time_charge_condition（城市赛道专精使用氮气获额外大招充能）由前端勾选「赛道专精 +10%」处理，不填 nitro_charge。故全部额外自充能字段保持 null。"
+      }
     }
   }
 }

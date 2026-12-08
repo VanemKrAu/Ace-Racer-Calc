@@ -7,13 +7,14 @@ const outputFile = path.join(__dirname, '..', 'car-database.js');
 // 原始 JSONL 数据包位置：它不在本仓库内，默认按目录布局推算（工作区同级），
 // 换机器 / 换版本时用环境变量覆盖，不必改脚本：
 //     ACE_RAWDATA_DIR=<数据包目录> node scripts/extract-cars.js
-const RAW_PACKAGE = '26-09-18_29825663_android';
+const RAW_PACKAGE = '26-12-03_29938408_android';
 const rawDataDir = process.env.ACE_RAWDATA_DIR
   || path.resolve(__dirname, '..', '..', '..', 'AceRacer', 'AceRacing-Workbench', 'data', RAW_PACKAGE);
 
 // 车辆添加时间登记表（新增车辆时在此登记，用于列表"新车在上"排序）
 // 时间戳 = 该车加入网站的时间 (Date.now())
 const ADDED_AT = {
+  12086: 1796732535419, // 奥迪 RS e-tron GT (2026-12-08)
   12085: 1795011102055, // 兰博基尼 Urus
   12090: 1793097114796, // 终焉梦魇
   12101: 1792515865886, // 丰田 GR SUPRA
@@ -815,6 +816,7 @@ for (const file of files) {
           '奥迪 RS7 Sportback': 'rs7',
           '奥迪 RS 6 Avant': 'rs6',
           '奥迪 RS 3': 'rs3',
+          '奥迪 RS e-tron GT': 'etron,audietron,rs',
           '宾利 Flying Spur Mulliner': '飞驰',
           '讴歌 NSX': 'nsx',
           '比亚迪 汉': '汉',
@@ -879,16 +881,7 @@ const jsContent = `// Auto-generated car database - DO NOT EDIT MANUALLY
 const CAR_DATABASE = ${JSON.stringify(cars, null, 2)};
 `;
 
-const UPCOMING_CARS = [
-  {
-    id: 12086,
-    name: '奥迪 RS e-tron GT',
-    name_en: 'Audi RS e-tron GT',
-    search_text: 'aodi rs e-tron gt ad audi',
-    img: 'data/icon/upcoming_12086.png',
-    comingSoon: true,
-  },
-];
+const UPCOMING_CARS = [];
 
 const jsOutput = jsContent + `const UPCOMING_CARS = ${JSON.stringify(UPCOMING_CARS, null, 2)};\n`;
 fs.writeFileSync(outputFile, jsOutput, 'utf-8');
