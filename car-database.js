@@ -159,11 +159,11 @@ const CAR_DATABASE = [
     "ult_charge_loop": null,
     "per_sec_charge": null,
     "sp_charge": null,
-    "custom_charge": 50,
     "search_text": "baibianxiaoying bbxy",
     "asset_dir": "assets/百变小鹦_12099",
     "added_at": null,
-    "release_at": 1783008000000
+    "release_at": 1783008000000,
+    "custom_charge": 50
   },
   {
     "id": 12098,
@@ -662,6 +662,47 @@ const CAR_DATABASE = [
     "asset_dir": "assets/逍遥_12087",
     "added_at": null,
     "release_at": 1781798400000
+  },
+  {
+    "id": 12086,
+    "name": "奥迪 RS e-tron GT",
+    "name_en": "Audi RS e-tron GT",
+    "position": "干扰位",
+    "specialization": "城市",
+    "quality": "传说",
+    "ace_charge": 3300,
+    "ult_duration": 7,
+    "ult_type": "N2O_SETBACK",
+    "cost_ratio": 1428,
+    "has_sp": false,
+    "chip_slots": "○○△◇◇V",
+    "speed_limit": 195,
+    "speedup_ratio": 1.21,
+    "drift_coef": 600,
+    "drift_min": 1200,
+    "drift_max": 6000,
+    "init_ratio": null,
+    "drift_extra_charge": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1800
+      ]
+    ],
+    "nitro_duration": 6,
+    "ult_threshold": 100,
+    "nitro_charge": null,
+    "ult_charge_first": null,
+    "ult_charge_loop": null,
+    "per_sec_charge": null,
+    "sp_charge": null,
+    "search_text": "aodi rs e-tron gt ad etron,audietron,rs",
+    "asset_dir": "assets/奥迪 RS e-tron GT_12086",
+    "added_at": 1796732535419,
+    "release_at": 1796918400000
   },
   {
     "id": 12085,
@@ -4625,7 +4666,7 @@ const CAR_DATABASE = [
         1800
       ]
     ],
-    "nitro_duration": 6,
+    "nitro_duration": 5.2,
     "ult_threshold": 100,
     "nitro_charge": null,
     "ult_charge_first": null,
@@ -8328,13 +8369,4 @@ const CAR_DATABASE = [
     "release_at": null
   }
 ];
-const UPCOMING_CARS = [
-  {
-    "id": 12086,
-    "name": "奥迪 RS e-tron GT",
-    "name_en": "Audi RS e-tron GT",
-    "search_text": "aodi rs e-tron gt ad audi",
-    "img": "data/icon/upcoming_12086.png",
-    "comingSoon": true
-  }
-];
+const UPCOMING_CARS = [];

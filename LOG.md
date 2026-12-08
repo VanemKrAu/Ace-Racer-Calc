@@ -327,3 +327,12 @@
   3. 递增 `sw.js` 至 `calc-shell-v121`。
 - 涉及文件：`csp-scripts/index-11.js`、`community-plans.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 语法校验、`scripts/test-ace-core.py` 回归及 Playwright 手机端真实渲染截图核验全部通过。
+
+## 2026-12-08 正式上线新车 12086 奥迪 RS e-tron GT 并上传 CDN
+
+- 改动：
+  1. 将 `12086 奥迪 RS e-tron GT` 从 `UPCOMING_CARS` 脱敏预告转为正式入库车辆：通过 `scripts/update.mjs` 从 `26-12-03_29938408_android/single-12086` 复制车辆 JSON 与车身资源图并上传 B 站 CDN（`cdn-icons.js` 与 `data/bili-url-mapping.json` 已更新，图床 HTTP 200 校验通过），在 `scripts/extract-cars.js` 登记 `ADDED_AT` 与别名搜索词 `etron,audietron,rs`、清空 `UPCOMING_CARS` 并将 `RAW_PACKAGE` 同步为 `26-12-03_29938408_android`；
+  2. 人工通读 `12086.json` 全部技能文本后将逐字段裁决依据写入 `data/car-overrides.json`（传说干扰位、城市专精、`ace_charge: 3300`、大招时长 `7s`、`nitro_duration: 6s`、芯片槽 `○○△◇◇V`，无任何额外自充能）；同步带出 `26-12-03` 中 `10090 王牌方程式` 氮气时长 `6 → 5.2`；
+  3. 同步更新 `README.md`（收录数量更新为 200 辆）、`sw.js`（移除 `upcoming_12086.png` 预缓存并递增至 `calc-shell-v122`）。
+- 涉及文件：`car-database.js`、`cdn-icons.js`、`data/bili-url-mapping.json`、`data/car-overrides.json`、`data/26-07-15_29734784_android/full/...`、`scripts/extract-cars.js`、`README.md`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`dump-car-skills.mjs 12086`、`curl -sI` CDN 200 校验、`node --check`、`scripts/test-ace-core.py` 回归及 Playwright 新车选车与双端渲染截图验收全部通过。
