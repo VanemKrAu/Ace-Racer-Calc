@@ -318,3 +318,12 @@
   2. 递增 `sw.js` 缓存版本至 `calc-shell-v120`。
 - 涉及文件：`style.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 校验 `sw.js` 通过；Playwright 截图确认绿色开关渲染无误并执行 `gitleaks` 扫描后推送。
+
+## 2026-12-08 清晰标注隐匿猎手之芯「二大触发给三大」并去除偶数轮歧义
+
+- 改动：
+  1. 在 `csp-scripts/index-11.js` 与 `community-plans.js` 将周期触发芯片选项文案由易与“二大”混淆的 `偶数轮` 统一改名为 `触发轮`（英文 `Trigger`），保留“第 2 次使用大招（二大）放出时触发 +16%、充入三大”的实际计算逻辑不变；
+  2. 在 `csp-scripts/index-11.js` 的 ③ 区开局连发卡片摘要与解析盒中将芯片充能明确标注为 `+ 二大触发 X.XXX%` / `芯片(二大放出触发)`（一大触发同理），并在 ② 区解析盒 `⑧ 特殊芯片循环充能` 处为隔轮触发芯片补充 `（仅触发轮生效，如二大放完后充给三大）` 提示；
+  3. 递增 `sw.js` 至 `calc-shell-v121`。
+- 涉及文件：`csp-scripts/index-11.js`、`community-plans.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 语法校验、`scripts/test-ace-core.py` 回归及 Playwright 手机端真实渲染截图核验全部通过。

@@ -1906,7 +1906,9 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            }
            if (chipAggRes.loop > 0) {
                stepLoop_Chip = chipAggRes.loop.toFixed(3);
-               formulaLoopStr += _("⑧ 特殊芯片循环充能：+", "8. Special Chip Loop: +") + stepLoop_Chip + "%<br>";
+               var hasCyclicPeak = (chipAggRes.items || []).some(function (it) { return it && it.def && it.def.cycle > 1 && it.ur > 0; });
+               var loopChipHint = hasCyclicPeak ? _('（仅触发轮生效，如二大放完后充给三大）', ' (trigger rounds only, e.g. 2nd ult -> 3rd)') : '';
+               formulaLoopStr += _("⑧ 特殊芯片循环充能：+", "8. Special Chip Loop: +") + stepLoop_Chip + "%" + loopChipHint + "<br>";
            }
            formulaLoopStr += "-------------------------<<br>";
            var loopSumExpr = stepLoop_Empower + " + " + stepLoop_Huaxin + " + " + stepLoop_Nitro + (extraUltLoopVal > 0 ? " + " + stepLoop_ExtraUlt : "") + (extraPerSecLoopVal > 0 ? " + " + stepLoop_ExtraPerSec : "") + (customTrigLoopCount > 0 ? " + " + stepLoop_CustomTrig : "") + (stepLoop_Dev ? " + " + stepLoop_Dev : "") + (stepLoop_Team ? " + " + stepLoop_Team : "") + (stepLoop_Chip ? " + " + stepLoop_Chip : "");
@@ -2777,8 +2779,8 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                     _setVal('chainVal' + i, s3[0] + '<small>.' + s3[1] + '%</small>');
                     var thisReq = (i === 0 ? T1i : T2i);
                     var prevReq = (i === 1 ? T1i : T2i);
-                    var chipExtraText = (i === 1 && chipAfter1st > 0) ? (' + ' + _('芯片', 'chip ') + f3(chipAfter1st) + '%')
-                        : (i === 2 && chipAfter2nd > 0) ? (' + ' + _('芯片', 'chip ') + f3(chipAfter2nd) + '%') : '';
+                    var chipExtraText = (i === 1 && chipAfter1st > 0) ? (' + ' + _('一大触发 ', 'on 1st ult ') + f3(chipAfter1st) + '%')
+                        : (i === 2 && chipAfter2nd > 0) ? (' + ' + _('二大触发 ', 'on 2nd ult ') + f3(chipAfter2nd) + '%') : '';
                     how.textContent = i === 0 ? _('首发核算', 'from the 1st-ult calc')
                         : _('带入 ', 'carried ') + f3(_chainCarry(e[i - 1])) + _(' + 产出 ', ' + gained ') + f3(Pi) + chipExtraText;
                     out.textContent = ok[i] ? (i < 2 ? _('溢出 +', 'overflow +') + f3(_chainCarry(e[i])) + '%' : _('达成', 'fires')) : _('差 ', 'short ') + f3(thisReq - e[i]) + '%';
@@ -2809,11 +2811,11 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                 fb += _('及格线目标：一大 ', 'Passing Target: 1st ') + '<b>' + T1 + '%</b>' + _('，二大/三大 ', ', 2nd/3rd ') + '<b>' + T2 + '%</b>' + _('；每轮其他产出（不含开大触发芯片） ', '; other gain per loop (excluding ult-triggered chips) ') + '<b>' + f3(Pi) + '</b><br><br>';
                 fb += _('① 一大：首发核算 ', '1. 1st: first-ult calc ') + '<b>' + f3(Fi) + '</b>' + (ok[0] ? _(' → 放出，溢出 ', ' → fires, overflow ') + f3(_chainCarry(Fi)) : _(' → 未达成', ' → not ready')) + '<br>';
                 if (ok[0]) {
-                    var extraText2 = chipAfter1st > 0 ? (' + ' + _('芯片一大放出充能 ', 'chip 1st ult ') + f3(chipAfter1st)) : '';
+                    var extraText2 = chipAfter1st > 0 ? (' + ' + _('芯片(一大放出触发) ', 'chip (on 1st ult) ') + f3(chipAfter1st)) : '';
                     fb += _('② 二大：溢出 ', '2. 2nd: overflow ') + f3(_chainCarry(Fi)) + ' + ' + _('产出 ', 'gain ') + f3(Pi) + extraText2 + ' = <b>' + f3(e[1]) + '</b>' + (ok[1] ? _(' → 放出，溢出 ', ' → fires, overflow ') + f3(_chainCarry(e[1])) : _(' → 不够', ' → short')) + '<br>';
                 }
                 if (ok[1]) {
-                    var extraText3 = chipAfter2nd > 0 ? (' + ' + _('芯片二大放出充能 ', 'chip 2nd ult ') + f3(chipAfter2nd)) : '';
+                    var extraText3 = chipAfter2nd > 0 ? (' + ' + _('芯片(二大放出触发) ', 'chip (on 2nd ult) ') + f3(chipAfter2nd)) : '';
                     fb += _('③ 三大：溢出 ', '3. 3rd: overflow ') + f3(_chainCarry(e[1])) + ' + ' + _('产出 ', 'gain ') + f3(Pi) + extraText3 + ' = <b>' + f3(e[2]) + '</b>' + (ok[2] ? _(' → 放出', ' → fires') : _(' → 不够', ' → short')) + '<br>';
                 }
                 fb += '-------------------------<<br><b>' + _('连发判定：', 'Chain Check: ') + (brk < 0 ? _('一大 → 二大 → 三大 全部接上', '1st → 2nd → 3rd all fire') : _('断在', 'breaks at ') + names[brk]) + '</b>';
@@ -3214,13 +3216,13 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             return mult;
         }
 
-        /* ---------- 选项：有「周期内有的轮次不触发」的芯片，自动带一个循环口径选项（方案 B：稳妥循环 vs 偶数/触发轮） ---------- */
+        /* ---------- 选项：有「周期内有的轮次不触发」的芯片，自动带一个循环口径选项（稳妥循环 vs 触发轮） ---------- */
         function _chipOptionDefs(def) {
             var list = [], st = def.ultCharge ? _chipLoopStats(def) : null;
             if (st && st.n > 1 && st.peak > 0) {
                 var p = _chipPct(st.peak);
-                var peakLabelZh = st.n === 2 ? ('偶数轮 +' + p + '%') : ('触发轮 +' + p + '%');
-                var peakLabelEn = st.n === 2 ? ('Even Loop +' + p + '%') : ('Peak +' + p + '%');
+                var peakLabelZh = '触发轮 +' + p + '%';
+                var peakLabelEn = 'Trigger +' + p + '%';
                 list.push({
                     id: 'loopMode', def: 'peak',
                     label: { zh: '后续循环计入', en: 'Loop Calc Mode' },

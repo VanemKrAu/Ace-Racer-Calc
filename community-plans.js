@@ -418,7 +418,7 @@
               }
             }
             if (!matchedText && k === 'loopMode') {
-              matchedText = val === 'safe' ? bi('稳妥循环+0%', 'Safe loop+0%') : (val === 'peak' ? bi('偶数/触发轮', 'Proc loop') : String(val));
+              matchedText = val === 'safe' ? bi('稳妥循环+0%', 'Safe loop+0%') : (val === 'peak' ? bi('触发轮', 'Trigger loop') : String(val));
             } else if (!matchedText && k === 'hitState') {
               matchedText = val === 'hit' ? bi('已受撞击+0%', 'Hit+0%') : bi('未受撞击+45%', 'Unhit+45%');
             } else if (!matchedText && k === 'clicks') {
