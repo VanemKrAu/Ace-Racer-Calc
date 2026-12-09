@@ -2585,25 +2585,7 @@ body[data-calc-mode="team"] .chip-card .chip-t-team { display: inline; }
 .ds-c .pv-export .mode-thumb { transition: none; }
 
 /* ---------- 全站动效补齐与曲线升级 ---------- */
-/* 1) 自动填充卡片呼吸高亮（GPU 合成层 ::after + opacity 呼吸，持续闪烁至用户选中卡片内数值，零 box-shadow 重绘） */
-@keyframes pvCardFlash {
-  0%, 100% { opacity: .28; }
-  50% { opacity: 1; }
-}
-.ds-c .is-flashing { position: relative; }
-.ds-c .is-flashing::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: inset 0 0 0 1.5px rgba(var(--flash-rgb), .82), 0 0 14px -2px rgba(var(--flash-rgb), .34);
-  animation: pvCardFlash 1.4s cubic-bezier(.4, 0, .2, 1) infinite;
-  will-change: opacity;
-}
-.ds-c .pv-export .is-flashing::after { display: none; animation: none !important; }
-
-/* 2) 选车舞台与车辆信息换车入场动画（双 keyframes 交替重播，避免 void offsetWidth 强制同步重排） */
+/* 1) 选车舞台与车辆信息换车入场动画（双 keyframes 交替重播，避免 void offsetWidth 强制同步重排） */
 @keyframes pvCarEnter {
   from { opacity: 0; transform: translateY(7px) scale(.965); }
   to { opacity: 1; transform: none; }
@@ -3111,7 +3093,8 @@ html.lt-no-trans *::after {
   mix-blend-mode: normal !important;
 }
 .lt-snap-body .ds-ambient::after { content: none !important; display: none !important; }
-.lt-snap-body .card::before { content: none !important; display: none !important; }
+.lt-snap-body .card::before,
+.lt-snap-body .card::after { content: none !important; display: none !important; }
 .lt-snap-body.ds-c .ds-dock { background: rgb(26, 27, 34) !important; }
 .lt-snap-body.ds-c.light-mode .ds-dock { background: rgb(250, 250, 252) !important; }
 
@@ -3155,11 +3138,27 @@ html.lt-no-trans *::after {
   border-color: rgba(217, 119, 6, .34);
 }
 
-/* ---------- 玻璃卡片的指针柔光 ---------- */
+/* ---------- 玻璃卡片的指针柔光与边缘高光 ---------- */
 @media (hover: hover) and (pointer: fine) {
   .ds-c {
     --lg-spring: cubic-bezier(0.22, 1, 0.36, 1);
     --lg-sheen: rgba(255, 255, 255, 0.18);
+    --lg-sheen-rim: rgba(255, 255, 255, 0.84);
+    --lg-sheen-rim-tint: rgba(255, 255, 255, 0.28);
+  }
+  .ds-c.light-mode {
+    --lg-sheen-rim: rgba(255, 255, 255, 1);
+    --lg-sheen-rim-mid: rgba(37, 99, 235, 0.44);
+    --lg-sheen-rim-tint: rgba(56, 189, 248, 0.20);
+  }
+  @supports (color: color-mix(in srgb, red, blue)) {
+    .ds-c:not(.light-mode)[data-quality]:not([data-quality="none"]) {
+      --lg-sheen-rim-tint: color-mix(in srgb, var(--acc) 45%, transparent);
+    }
+    .ds-c.light-mode[data-quality]:not([data-quality="none"]) {
+      --lg-sheen-rim-mid: color-mix(in srgb, var(--acc-ink) 56%, transparent);
+      --lg-sheen-rim-tint: color-mix(in srgb, var(--acc) 26%, transparent);
+    }
   }
 
   .ds-c :where(.card, .tutorial-details, .footer-legal,
@@ -3192,31 +3191,77 @@ html.lt-no-trans *::after {
       rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.42) 38%, transparent 74%
     );
   }
+  /* 鼠标靠近边缘时的 1.5px 镜面边框折射，通过 mask-composite 仅保留边缘轮廓 */
+  .ds-c :where(.card, .tutorial-details, .footer-legal,
+    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    translate: var(--lg-scroll);
+    opacity: 0;
+    background: radial-gradient(
+      240px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
+      var(--lg-sheen-rim) 0%,
+      var(--lg-sheen-rim-tint) 38%,
+      transparent 72%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    transition: opacity 280ms var(--lg-spring);
+  }
+  .ds-c.light-mode :where(.card, .tutorial-details, .footer-legal,
+    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu)::after {
+    padding: 2px;
+    background: radial-gradient(
+      240px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
+      var(--lg-sheen-rim) 0%,
+      var(--lg-sheen-rim-mid) 26%,
+      var(--lg-sheen-rim-tint) 50%,
+      transparent 75%
+    );
+  }
   .ds-c .lg-sheen-on::before {
     opacity: 0.85;
   }
   .ds-c.light-mode .lg-sheen-on::before {
     opacity: 0.92;
   }
+  .ds-c .lg-sheen-on::after {
+    opacity: 0.95;
+  }
   /* 父子卡片交接时立即熄灭上一层，避免淡出还没结束就叠光。 */
-  .ds-c .lg-sheen-cut::before {
+  .ds-c .lg-sheen-cut::before,
+  .ds-c .lg-sheen-cut::after {
     opacity: 0;
     transition: none;
   }
 
   body.ds-c.performance-mode :where(.card, .tutorial-details, .footer-legal,
     .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu)::before,
+  body.ds-c.performance-mode :where(.card, .tutorial-details, .footer-legal,
+    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu)::after,
   .ds-c :where(.card, .tutorial-details, .footer-legal,
     .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu):where(.pv-export, .pv-export *)::before,
+  .ds-c :where(.card, .tutorial-details, .footer-legal,
+    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu):where(.pv-export, .pv-export *)::after,
   :where(.card, .tutorial-details, .footer-legal,
-    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu):where(.lt-snap-body, .lt-snap-body *)::before {
+    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu):where(.lt-snap-body, .lt-snap-body *)::before,
+  :where(.card, .tutorial-details, .footer-legal,
+    .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu):where(.lt-snap-body, .lt-snap-body *)::after {
     content: none !important;
     display: none !important;
     opacity: 0 !important;
   }
   @media (prefers-reduced-motion: reduce) {
     .ds-c :where(.card, .tutorial-details, .footer-legal,
-      .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu)::before {
+      .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu)::before,
+    .ds-c :where(.card, .tutorial-details, .footer-legal,
+      .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu)::after {
       content: none !important;
       display: none !important;
       opacity: 0 !important;

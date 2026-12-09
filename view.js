@@ -648,10 +648,12 @@
     }
     function writePosition(card) {
       var rect = cachedRect;
-      // 菜单可以伸出卡片，指针只有在卡片边界内才需要打光。
-      if (pointer.x < rect.left || pointer.x >= rect.right || pointer.y < rect.top || pointer.y >= rect.bottom) return false;
-      card.style.setProperty('--lg-mx', Math.round(pointer.x - rect.left - rect.clientLeft) + 'px');
-      card.style.setProperty('--lg-my', Math.round(pointer.y - rect.top - rect.clientTop) + 'px');
+      // 菜单可以伸出卡片，指针只有在卡片边界内才需要打光；边缘像素容忍 1px 浮点取整误差。
+      if (pointer.x < rect.left - 1 || pointer.x > rect.right + 1 || pointer.y < rect.top - 1 || pointer.y > rect.bottom + 1) return false;
+      var mx = Math.min(Math.max(0, Math.round(pointer.x - rect.left - rect.clientLeft)), Math.max(0, Math.round(rect.right - rect.left)));
+      var my = Math.min(Math.max(0, Math.round(pointer.y - rect.top - rect.clientTop)), Math.max(0, Math.round(rect.bottom - rect.top)));
+      card.style.setProperty('--lg-mx', mx + 'px');
+      card.style.setProperty('--lg-my', my + 'px');
       return true;
     }
     function activate(card) {
@@ -664,6 +666,7 @@
         cutFrames.set(prev, requestAnimationFrame(function () {
           // 在恢复过渡前让浏览器应用熄光样式。
           window.getComputedStyle(prev, '::before').opacity;
+          window.getComputedStyle(prev, '::after').opacity;
           clearCut(prev);
         }));
       }

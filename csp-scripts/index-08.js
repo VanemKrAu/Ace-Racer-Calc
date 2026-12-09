@@ -459,67 +459,15 @@
         _renderCarMetaPreview(car);
     }
 
-    // Flash system for auto-filled sections（持续呼吸闪烁，直到用户选中/修改卡片内任意数值或切车后停止）
-    var _flashTimers = {};
     // 自动填充提示里的警示图标（原先是各条警告内联一长串 svg，统一抽出来）
     var _WARN_ICO = '<svg class="ico pv-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4L12 3.5z"/><path d="M12 10v4.2M12 17v.01"/></svg>';
-    function flashSection(sectionId, inputIds) {
-        var sec = document.getElementById(sectionId);
-        if (!sec) return;
-        var state = _flashTimers[sectionId];
-        if (state && state.stopFlash) state.stopFlash();
-        state = { stopFlash: null, bindings: [] };
-        _flashTimers[sectionId] = state;
-        sec.classList.add('is-flashing');
-        var onSecFocus = function(e) {
-            var tg = e.target;
-            if (!tg || !tg.tagName) return;
-            var tag = tg.tagName.toUpperCase();
-            if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'BUTTON') {
-                state.stopFlash();
-            }
-        };
-        state.stopFlash = function() {
-            if (_flashTimers[sectionId] === state) {
-                delete _flashTimers[sectionId];
-            }
-            sec.classList.remove('is-flashing');
-            for (var bi = 0; bi < state.bindings.length; bi++) {
-                var b = state.bindings[bi];
-                b.el.removeEventListener(b.ev, b.fn);
-            }
-            state.bindings = [];
-        };
-        var bindStop = function(el, ev, fn) {
-            el.addEventListener(ev, fn);
-            state.bindings.push({ el: el, ev: ev, fn: fn });
-        };
-        bindStop(sec, 'focusin', onSecFocus);
-        bindStop(sec, 'input', state.stopFlash);
-        bindStop(sec, 'change', state.stopFlash);
-        for (var fi = 0; fi < inputIds.length; fi++) {
-            var el = document.getElementById(inputIds[fi]);
-            if (el) {
-                bindStop(el, 'focus', state.stopFlash);
-                bindStop(el, 'click', state.stopFlash);
-            }
-        }
-    }
-
-    function _stopAllAutoFlashes() {
-        var ids = ['cardCoreParams', 'cardNitro', 'extraUltSection', 'extraNitroSection', 'extraPerSecSection', 'extraCustomSection', 'cardSupportOut', 'cardTeamIn'];
-        for (var i = 0; i < ids.length; i++) {
-            var st = _flashTimers[ids[i]];
-            if (st && st.stopFlash) st.stopFlash();
-        }
-    }
+    function flashSection() {}
 
     // 切车时彻底清除上一辆车的全部手动改动并恢复各计算区出厂默认值
     function _resetManualCarEdits() {
         var prevRestoring = isRestoringConfig;
         isRestoringConfig = true;
         try {
-            _stopAllAutoFlashes();
 
             // 1. 清除增益装置锁定前快照与装置状态（先清快照防止解锁时还原旧反制/旧赋能）
             if (typeof _devSavedEnv !== 'undefined') _devSavedEnv = null;
@@ -726,29 +674,24 @@
         if (typeof renderChips === 'function') renderChips(true);
         populateCarGrid();
 
-        if (car.ace_charge) flashSection('cardCoreParams', ['baseNitro', 'startCharge', 'ultThreshold']);
-        if (car.nitro_duration) flashSection('cardNitro', ['time_1x6', 'time_1x5', 'time_2x2', 'time_2x3', 'time_2x25', 'time_3x2', 'baseUltDuration', 'r_1x5', 'r_1x6', 'r_2x2', 'r_2x3', 'r_2x25', 'r_3x2']);
         // Auto-fill start bonus / ult self-charge into ult section
         if (car.ult_charge_first || car.ult_charge_loop) {
             document.getElementById('hasExtraUlt').checked = true;
             if (car.ult_charge_first) document.getElementById('valExtraUltFirst').value = car.ult_charge_first;
             if (car.ult_charge_loop) document.getElementById('valExtraUltLoop').value = car.ult_charge_loop;
             if (typeof toggleExtraUI === 'function') toggleExtraUI();
-            flashSection('extraUltSection', ['valExtraUltFirst', 'valExtraUltLoop', 'hasExtraUlt']);
         }
         // Auto-fill nitro self-charge
         if (car.nitro_charge) {
             document.getElementById('hasExtraNitro').checked = true;
             document.getElementById('valExtraNitro').value = car.nitro_charge;
             if (typeof toggleExtraUI === 'function') toggleExtraUI();
-            flashSection('extraNitroSection', ['valExtraNitro', 'hasExtraNitro']);
         }
         // Auto-fill per-sec self-charge
         if (car.per_sec_charge) {
             document.getElementById('hasExtraPerSec').checked = true;
             document.getElementById('valExtraPerSec').value = car.per_sec_charge;
             if (typeof toggleExtraUI === 'function') toggleExtraUI();
-            flashSection('extraPerSecSection', ['valExtraPerSec', 'hasExtraPerSec']);
         }
         // Auto-fill SP charge into custom trigger section
         // SP 技能要先用过大招才会就绪，开局那一发（首发一大）根本按不出来，
@@ -757,7 +700,6 @@
             document.getElementById('valCustomTrig').value = car.sp_charge;
             document.getElementById('customTrigFirstCount').value = 0;
             document.getElementById('customTrigLoopCount').value = 1;
-            flashSection('extraCustomSection', ['valCustomTrig', 'customTrigFirstCount', 'customTrigLoopCount']);
         }
         // Auto-fill custom trigger self-charge（条件触发类，例：布加迪 LVN「每2次进入漂移时自充能6%」）
         // 只填「每次触发附加百分比」，触发次数不预设（留 0），由用户按跑法手填。
@@ -767,7 +709,6 @@
             document.getElementById('valCustomTrig').value = car.custom_charge;
             document.getElementById('customTrigFirstCount').value = 0;
             document.getElementById('customTrigLoopCount').value = 0;
-            flashSection('extraCustomSection', ['valCustomTrig', 'customTrigFirstCount', 'customTrigLoopCount']);
         }
 
         _renderCarMetaPreview(car);
