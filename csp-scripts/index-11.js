@@ -3869,7 +3869,6 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                document.getElementById('supBase').value = car.assist_charge;
                document.getElementById('supCount').value = assistHitsOf(car);
                _supKind = car.assist_kind || 'once';
-               if (getCalcMode() === 'support' && typeof flashSection === 'function') flashSection('cardSupportOut', ['supBase', 'supCount', 'supCore', 'supMateSoul', 'supMateEff']);
            } else {
                _supKind = 'once';
            }
@@ -4120,7 +4119,6 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                document.getElementById('teamInBase').value = car.assist_charge;
                document.getElementById('teamInFirst').value = assistHitsOf(car);
                document.getElementById('teamInLoop').value = 0;
-               if (typeof flashSection === 'function') flashSection('cardTeamIn', ['teamInBase', 'teamInFirst', 'teamInLoop', 'teamInCore', 'mateListBtn']);
            }
            _mateKind = car ? (car.assist_kind || 'once') : 'once';
            labelsForKind(_mateKind, 'teamInBaseLabel', null, true);

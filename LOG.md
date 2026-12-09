@@ -336,3 +336,13 @@
   3. 同步更新 `README.md`（收录数量更新为 200 辆）、`sw.js`（移除 `upcoming_12086.png` 预缓存并递增至 `calc-shell-v122`）。
 - 涉及文件：`car-database.js`、`cdn-icons.js`、`data/bili-url-mapping.json`、`data/car-overrides.json`、`data/26-07-15_29734784_android/full/...`、`scripts/extract-cars.js`、`README.md`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`dump-car-skills.mjs 12086`、`curl -sI` CDN 200 校验、`node --check`、`scripts/test-ace-core.py` 回归及 Playwright 新车选车与双端渲染截图验收全部通过。
+
+## 2026-12-09 移植 agy-monitor 新版边缘高光并关闭填充卡片呼吸灯
+
+- 改动：
+  1. 参照本地新版 `agy-monitor`（v1.3.1）的 `mask-composite: exclude` 镜面边框折射实现，在 `style.css` 保留 `::before` 表面柔光基础上，为 `.card, .tutorial-details, .footer-legal, .bottom-image-wrapper, .cp-modal-dialog, .mode-switch, .dropdown-menu` 的 `::after` 新增 `padding: 1.5px`（浅色模式 `2px`）的指针追踪径向边缘高光（`inset: 0` 以兼容 `.car-hero` 的 `overflow: hidden`），并按未选车冷银/冷蓝与选定车辆品质色 `--acc` / `--acc-ink` 自动联动边线折射晕染；
+  2. 在 `view.js` 容忍边缘 1px 浮点坐标边界并同步在父子切换 `.lg-sheen-cut` 中立即刷新 `::after` 熄光，在 `style.css` 同步覆盖 `performance-mode`、`.pv-export`、`.lt-snap-body` 与 `prefers-reduced-motion` 隐藏隔离；
+  3. 移除选车/选辅助车自动填充数值后的卡片呼吸灯闪烁（`csp-scripts/index-08.js` 将 `flashSection` 置空并清除填充触发，`csp-scripts/index-11.js` 移除调用，`style.css` 移除 `pvCardFlash` / `.is-flashing` 样式）；
+  4. `sw.js` 缓存递增至 `calc-shell-v123`。
+- 涉及文件：`style.css`、`view.js`、`csp-scripts/index-08.js`、`csp-scripts/index-11.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check view.js`/`sw.js`/`csp-scripts/index-08.js`/`csp-scripts/index-11.js` 通过，`scripts/test-ace-core.py` 回归通过；Playwright 桌面端（1440×900 深/浅色未选车与传说车 `.car-hero`、`#resultCardFirst`、`#cardCoreParams`、`.mode-switch` 边缘截图与零 `.is-flashing` 断言，及性能模式/导出隔离）与移动端（375×812 触屏零打光）全量通过。
