@@ -402,7 +402,7 @@
             msgHtml += _('<br><span style="color:var(--warning);font-weight:bold;">' + _WARN_ICO + '该车大招连发：大招时长已按两段累计填入</span>',
                 '<br><span style="color:var(--warning);font-weight:bold;">' + _WARN_ICO + 'Ult chain: ult duration filled as two stacked ults.</span>');
         }
-        msgHtml += _('<br>\u8BE6\u7EC6\u8F66\u8F86\u6280\u80FD\u8BF7\u53C2\u8003 \u2192', '<br>Details \u2192') + ' <a href=\"https://reca.seimu.cn/ace-racer/vehicles/' + car.id + '\" target=\"_blank\" style=\"color:var(--primary);text-decoration:underline;font-weight:bold;\">' + _('瑞卡情报站-', 'Racer Wiki-') + _n(car) + '</a>';
+        msgHtml += _('<br>\u8BE6\u7EC6\u8F66\u8F86\u6280\u80FD\u8BF7\u53C2\u8003 \u2192', '<br>Details \u2192') + ' <a href=\"https://www.taptap.cn/tools/36615\" target=\"_blank\" style=\"color:var(--primary);text-decoration:underline;font-weight:bold;\">' + _('瑞卡情报站（TapTap）', 'Racer Wiki (TapTap)') + '</a>';
         if (window._morphInlineBox) window._morphInlineBox(autoEl, '<span class="pv-box-in">' + msgHtml + '</span>'); else autoEl.innerHTML = msgHtml;
         var chipInfo = document.getElementById('carPreviewChips');
         if (car.chip_slots) {
