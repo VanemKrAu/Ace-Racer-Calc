@@ -346,3 +346,12 @@
   4. `sw.js` 缓存递增至 `calc-shell-v123`。
 - 涉及文件：`style.css`、`view.js`、`csp-scripts/index-08.js`、`csp-scripts/index-11.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check view.js`/`sw.js`/`csp-scripts/index-08.js`/`csp-scripts/index-11.js` 通过，`scripts/test-ace-core.py` 回归通过；Playwright 桌面端（1440×900 深/浅色未选车与传说车 `.car-hero`、`#resultCardFirst`、`#cardCoreParams`、`.mode-switch` 边缘截图与零 `.is-flashing` 断言，及性能模式/导出隔离）与移动端（375×812 触屏零打光）全量通过。
+
+## 2026-12-10 核对并修正 AGENTS.md 与 DOCS_INDEX.md 中的过时及误导规范
+
+- 改动：
+  1. 在 `AGENTS.md` 同步站长 `2026-12-09` 授予的「完成校验后直接推送 `main` 无需二次确认」长期授权，保留推送前 `gitleaks`、`git status`/`diff` 与防呆校验要求；
+  2. 清理 `AGENTS.md` 中的误导项：移除过时的 `calc-shell-v103` 硬编码版本说明、补充 `csp-scripts/index-*.js` 业务脚本落点与零 `'unsafe-inline'` CSP 约束、补齐 `channel="chrome"` 验证方式、修正动态 `--acc` 品质强调色描述、补充干扰/天平位缺省 `0%` 反制口径及 `loopCarrySwitch` 默认开启不做本地持久化约束；
+  3. 同步刷新 `DOCS_INDEX.md` 文件更新时间。
+- 涉及文件：`AGENTS.md`、`DOCS_INDEX.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：已通过公开仓库防呆校验与 `gitleaks` 检查。
