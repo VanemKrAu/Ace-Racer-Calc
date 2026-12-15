@@ -397,3 +397,25 @@
   4. `sw.js` 缓存递增至 `calc-shell-v129`。
 - 涉及文件：`csp-scripts/index-11.js`、`csp-scripts/index-08.js`、`vercel.json`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check csp-scripts/index-08.js`、`node --check csp-scripts/index-11.js`、`node --check sw.js` 与 `vercel.json` JSON 校验通过；`scripts/test-ace-core.py` 与 `scripts/test-identity-sync.py` 回归通过，未改动计算逻辑、UI 样式与 PC 双列布局。
+
+## 2026-12-15 全仓文档与更新 Skill 深度审计与实证更新
+
+- 改动：
+  1. 重写 `.agents/skills/ace-racer-update/SKILL.md` 并同步工作区副本 `E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`：修正图片映射已迁移至 `cdn-icons.js`（`_CAR_IMG`/`_ICONS`）、补全 `scripts/update.mjs` Step 4.5 自动执行 `scripts/build-seo-pages.mjs` 与裁决后重跑流程、`UPCOMING_CARS` 以 `extract-cars.js` 为准且不进入静态 SEO 页、`update.mjs` 的 `--from`/`--cdn-only` 与 `update/`、`updata/`、`data/` 候选源及新旧 `single-*` 布局；按当前源码修正脚本规则（`init_ratio` 25 辆、别名 98 条、`assist_charge` 48/48 辅助位、`release_at` 主排序 + `added_at` 次排序、`nitro_charge` 新正则、SP 默认循环 1 次等）；更新 Git 规则与 `AGENTS.md` 2026-12-09 直接推送授权一致并改为显式 `git add` 目标文件；刷新 6.3 缓存（`calc-shell-v129`、不把 `cars/*.html` 放入 `PRECACHE`）与图标双层兜底机制说明；补全第 9 节文件表（`cdn-code.mjs`、`build-seo-pages.mjs`、`cdn-icons.js`、`talents-data.js`、三个 Playwright 脚本、`sw.js`、`vercel.json`、公开守卫）与 `sync-skill.sh` 默认目标说明；澄清 2.1 的 6 辆大招面板「大招充能」与通用模板句 188/200 辆、辅助位 3 辆例外；消除圣骑士裁决示例矛盾；
+  2. 更新 `AGENTS.md`：补充 SEO/GEO 模块（`llms.txt`、`robots.txt`、`sitemap.xml`、`seo-pages.css`、`guide.html`、`cars/`、`build:seo`、首页 `.seo-faq-section` 与 `_syncDynamicSeo` 不改 canonical、分享品牌词）、`sw.js` 递增与不预缓存 `cars/*.html` 规则、三个 Playwright 回归/截图脚本、显式暂存与公开守卫禁用路径清单、目录模块速查，并把双列实测基准更新为 1134px vs 1140px；
+  3. 重写 `UI-SPEC.md` 至 v2.7 (2026-12-15)：补充 `seo-pages.css` 与 `csp-scripts/index-*.js` 范围、当前深浅双套 Token 与 `--acc-ink`/`--surface-drop`/`--surface-glint`/`--surface-shadow`/`--raise` 等、卡片材质与无全局 `backdrop-filter`、Playwright 实测双列高度基准、`__pvMorph` 的 `fromZero`/`kids` 可含自身/240~420ms/减弱动效与视口判断、赋能核心/次要互斥与精确 Toast、实际响应式断点、背景图实现 `.ui-switch`、分段器药丸规范与 `.seo-faq-section` 复用规范；
+  4. 更新 `README.md`：实测 200 辆正式车、48 辆辅助位全部具备 `assist_charge`、10 颗已实装 + 1 颗预告芯片（按核心/车姬/至尊/超频顺序）、24 项赋能、排序口径、导出品牌词、选车动态标题、`guide.html`/`cars/`/`sitemap.xml`/`llms.txt`/`.seo-faq-section` 与 `npm run build:seo` 本地构建说明，并补充文档导航链接；
+  5. 更新 `PRODUCT.md` 补充指南与车型目录核心产品面及同源一致性要求；刷新 `DOCS_INDEX.md` 日期/用途/阅读时机并补充 `llms.txt` 关系说明；刷新 `.agents/INDEX.md`、`.agents/skills/INDEX.md`、`.agents/skills/ace-racer-update/INDEX.md` 状态与路径。
+- 涉及文件：`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`AGENTS.md`、`UI-SPEC.md`、`README.md`、`PRODUCT.md`、`DOCS_INDEX.md`、`.agents/INDEX.md`、`.agents/skills/INDEX.md`、`.agents/skills/ace-racer-update/INDEX.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：只读 Node 实测 `CAR_DATABASE` 200 辆、`init_ratio` 25 辆、`assist_charge` 48 辆（48 辆辅助位全量）、别名 98 条、`talents` 24 项、`CHIP_REGISTRY` 11 项（10 实装 + 1 `comingSoon`）、`cars/` 201 个 HTML（含 `index.html`）、`sitemap.xml` 203 条 URL 且无预告车；Playwright 实测 1440×900 默认左列 1134px vs 右列 1140.1px、850px 双列 / 849px 单列与赋能面板 460/400px；校验全部文档相对链接存在、仓库外 SKILL 副本与仓库内 SHA256 一致、`git status` 仅文档改动，未改业务代码、未执行 commit/push。
+
+## 2026-12-15 恢复固定单一标题、全站 Bug 审计与 SaltUI 通透玻璃胶囊（SW v130）
+
+- 改动：
+  1. 恢复固定单一页面标题：删除 `csp-scripts/index-08.js` 的 `__seoBase` / `_syncDynamicSeo` 动态改写逻辑，改为仅同步 `#carImage` alt 的 `_syncCarImageAlt(car)`；删除 `csp-scripts/index-11.js` 与 `csp-scripts/index-03.js` 中随语言切换改写 `document.title` 的代码；保证选车、切车、清空、`?car=`、切换语言时 `<title>`、`meta[name="description"]`、`meta[property="og:title"]` 与 `canonical` 始终固定为 `index.html` 原值；
+  2. 修复车辆本地兜底图路径：`scripts/extract-cars.js` 生成 `asset_dir` 时将 Windows 非法文件名字符 `<>:"/\|?*` 替换为 `_`，并同步修正 `car-database.js` 中 12068 柯尼塞格 One:1 的 `asset_dir` 为 `assets/柯尼塞格 One_1_12068`，与仓库实际目录一致；同时修复 `csp-scripts/index-11.js` 的 `loadConfigFromUrl` 将 `?s=` 中 `support` 模式回退为 `solo` 的白名单缺项，并移除选车链接分支里与 `initApp` 重复的 `pageshow` 监听；
+  3. `.ds-dock` 重塑为 SaltUI 标准/通透玻璃：暗/浅双模式改用 13%–20% / 17%–30% 高通透微渐变基底，`::after` 改为 1.2px 45° 对角棱镜高光环（`mask-composite: exclude`），新增 `--dock-text-shadow` / `--dock-dot-shadow` 可读性保护与清透选中胶囊；`view.js` 优化 `capsuleMap` 曲线（bezel `Math.min(22, r * .92)`，中心平坦、外缘曲率集中）与单通道 `feDisplacementMap scale="-24"`，`ds-lg-refract .ds-dock::before` 降为 `blur(1.4px) saturate(1.85)`（实测 RGB 色散方案会产生背景彩边拖影故未采用）；保留 performance-mode、reduced-transparency、diag-nodock、`.lt-snap-body` 与隐藏/宽度联动降级；
+  4. 更新 `AGENTS.md`、`README.md`、`UI-SPEC.md`（v2.8 新增 Dock 玻璃规范）、`.agents/skills/ace-racer-update/SKILL.md` 与工作区副本；
+  5. `sw.js` 缓存递增至 `calc-shell-v130`。
+- 涉及文件：`csp-scripts/index-03.js`、`csp-scripts/index-08.js`、`csp-scripts/index-11.js`、`style.css`、`view.js`、`scripts/extract-cars.js`、`car-database.js`、`sw.js`、`AGENTS.md`、`README.md`、`UI-SPEC.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：31 个 JS/MJS `node --check` 全通过；`sw.js` PRECACHE 74 项全部存在，207 个 HTML 本地 href/src/CSS url 与 `_ICONS`/`_CAR_IMG`/`bili-url-mapping.json`/`index-bindings.js` 兜底路径全部可达，`sitemap.xml` 203 条 URL 与 200 个车页一致，`vercel.json`/`robots.txt` 校验通过；`scripts/test-ace-core.py`、`scripts/test-identity-sync.py` 通过；Playwright 本地 HTTP 全交互回归（含标题固定、三模式、多次切车、芯片/赋能、导出品牌词、主题与语言切换、移动端、静态 SEO 页、Dock 隐藏/降级/滤镜尺寸同步）零 pageerror、零 console.error、零 404；未执行 commit/push。

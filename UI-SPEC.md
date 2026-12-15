@@ -1,7 +1,7 @@
 # 王牌竞速芯片计算器 · 网站 UI 设计与工程规范 (UI-SPEC)
 
-> **版本**：v2.6 (2026-11-14)  
-> **适用范围**：本项目所有前端页面（`index.html`）、组件样式（`style.css`、`community-plans.css`）、数据脚本（`car-database.js`、`data/talents-data.js`、`cdn-icons.js`）及动态动效与交互逻辑（`v4.js`、`community-plans.js`、`view.js`、`liquid-theme.js`、`desk.js`）。  
+> **版本**：v2.8 (2026-12-15)
+> **适用范围**：本项目所有前端页面与脚本，包括主页面 `index.html`、样式（`style.css`、`community-plans.css`、`seo-pages.css`）、数据脚本（`car-database.js`、`data/talents-data.js`、`cdn-icons.js`）、动态交互脚本（`csp-scripts/index-bindings.js`、`csp-scripts/index-01.js` ~ `index-14.js`、`v4.js`、`community-plans.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js`）以及静态 SEO 长尾页（`guide.html`、`cars/index.html`、`cars/<id>.html`）。
 > **核心宗旨**：**所有后续开发人员与 Agent 必须 100% 遵守本规范，严禁凭主观臆想自创 UI 或随意打破既有排版平衡**。
 
 ---
@@ -14,7 +14,7 @@
 - [五、 徽章与图标纯净展示规范](#五-徽章与图标纯净展示规范)
 - [六、 赋能系统与状态互斥设计规范](#六-赋能系统与状态互斥设计规范)
 - [七、 移动端与全端响应式适配规范](#七-移动端与全端响应式适配规范)
-- [八、 核心组件设计与交互样板](#八-核心组件设计与交互样板)
+- [八、 核心组件、交互样板与 SEO FAQ 规范](#八-核心组件交互样板与-seo-faq-规范)
 
 ---
 
@@ -26,50 +26,66 @@
    - 严禁擅自引入未在规范中的色彩、圆角、阴影或动画曲线。
 2. **严禁纯色死黑底**：
    - 本站背景为深邃微透多层毛玻璃（Glassmorphism），任何卡片、分段器、条目**绝对禁止写死 `#000` / `#111` 等纯色无层次死黑背景**；
-   - 必须使用系统变量 `--surface`、`--fill`，配合 180° 顶光微渐变与 `--surface-rim` 内高光描边。
+   - 必须使用系统变量 `--surface`、`--cell`、`--fill`，配合浅色 `--surface-glint` / `--surface-shadow` 与深色顶光微渐变、`--surface-rim` 内高光描边、`--surface-edge` 细边和 `--surface-drop` 投影。
+   - 页面主题默认是深色（`.ds-c:not(.light-mode)` 命中）；切换为浅色时由 `.ds-c.light-mode` 控制；静态 SEO 页使用 `seo-pages.css` 的固定深色 Token 与 `body[data-quality]` 品质色，不参与主站深浅切换。
 3. **视觉语言一致性**：
-   - 状态激活态（Active）必须统一为：**暖金琥珀色描边高光（`var(--acc)`）+ 180° 金黄微光渐变（`linear-gradient(180deg, color-mix(in oklab, var(--acc) 12%, transparent), transparent)`）**；
-   - 字体与排版统一使用系统字体栈（`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto...`），数字展示必须启用 `font-variant-numeric: tabular-nums` 避免抖动。
+   - 状态激活态（Active）统一以当前 `--acc` 为主题色：强调色描边高光（`var(--acc)`）+ 半透明浅底（`var(--acc-soft)` / `var(--raise)`）或垂直微光渐变（如 `.empower-item.active` 使用 `linear-gradient(180deg, color-mix(in oklab, var(--acc) 16%, transparent), transparent)`）；
+   - 字体与排版统一使用 `style.css` 的字体变量：`--sans: "Noto Sans SC", system-ui, -apple-system, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif`、`--round`（圆体标题/数字）、`--mono`（等宽），数字展示必须启用 `font-variant-numeric: tabular-nums` 避免抖动。
 
 ---
 
 ## 二、 色彩系统与材质规范
 
-全站严格依托 CSS 变量构建深色与浅色双套色彩体系：
+全站严格依托 CSS 变量构建深色与浅色双套色彩体系（定义于 `style.css` 的 `.ds-c` / `.ds-c.light-mode` / `.ds-c:not(.light-mode)` 及相关品质选择器）：
 
 ### 1. 全局设计 Token 表
 
-| 变量名 | 深色模式（Dark）典型值 | 用途与语义 |
-| :--- | :--- | :--- |
-| `--bg` | `#000000` / `#05060a` | 页面底层主背景（基础 / 毛玻璃层） |
-| `--surface` | `rgba(22, 23, 29, .62)` | 一级卡片毛玻璃基底（配合 `color-mix` 与 `backdrop-filter`） |
-| `--surface-edge` | `rgba(255, 255, 255, 0.08)` | 一级卡片外边框，柔和微透 |
-| `--surface-rim` | `rgba(255, 255, 255, 0.12)` | 卡片顶部 1px 模拟光照的高光内描边 |
-| `--fill` | `rgba(255, 255, 255, 0.04)` | 二级嵌套条目、选项框底色（微透底） |
-| `--fill-hover` | `rgba(255, 255, 255, 0.08)` | 悬停态背景 |
-| `--raise` | `rgba(255, 255, 255, 0.06)` | 点击激活或浮起层底色 |
-| `--ink` | `#f0f2f5` | 主文字颜色（对比度 > 12:1） |
-| `--ink-2` | `#9ba1ad` | 次要说明文字、辅助标签 |
-| `--ink-3` | `#636b78` | 占位符、禁用态文字 |
-| `--acc` | `#8e8e93`（按车辆品质动态覆盖为 `#ffbf2e` / `#b77bff` / `#4aaeff` / `#3ccf84`） | 品牌强调色、激活边框 |
-| `--r-lg` | `20px` | 大卡片外层圆角 |
-| `--r-md` | `14px` | 内部子卡片、输入框、条目圆角 |
-| `--r-sm` | `10px` | 徽章、小型 Pill 标签圆角 |
+| 变量名 | 浅色模式（.light-mode） | 深色模式（默认） | 用途与语义 |
+| :--- | :--- | :--- | :--- |
+| `--bg` | `#e4e7ef` | `#05060a` | 页面底层主背景 |
+| `--cell` | `#ffffff` | `#1c1c1e` | 不透明控件/次级底色（如旧版卡片基底兜底） |
+| `--surface` | `rgba(255,255,255,.44)`（支持 `color-mix` 时按 `--acc` 混入 3%） | `rgba(22,23,29,.62)`（支持 `color-mix` 时按 `--acc` 混入 8%） | 一级卡片毛玻璃半透明基底 |
+| `--surface-edge` | `rgba(255,255,255,.72)` | `rgba(255,255,255,.055)` | 一级卡片外边框/内描边细边 |
+| `--surface-rim` | `rgba(255,255,255,.94)` | `rgba(255,255,255,.09)` | 卡片顶部 1px 模拟光照的高光内描边 |
+| `--surface-drop` | `0 12px 32px -12px rgba(24,32,56,.13), 0 2px 6px rgba(24,32,56,.04)` | `0 22px 44px -22px rgba(0,0,0,.7)` | 卡片悬浮投影（柔和深色投影） |
+| `--surface-glint` | `linear-gradient(160deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.04) 54%, rgba(255,255,255,.16) 100%)` | 未单独定义（使用通用顶光渐变） | 浅色玻璃高光面 |
+| `--surface-shadow` | 复合内高光 + `--surface-drop` 组合（浅色模式定义） | 未单独定义 | 浅色卡片完整阴影层 |
+| `--fill` | `rgba(17,24,39,.058)` | `rgba(255,255,255,.065)` | 二级嵌套条目、选项框底色（微透底） |
+| `--fill-2` | `rgba(17,24,39,.145)` | `rgba(255,255,255,.16)` | 滑块轨道/次级强调填充/滚动条 |
+| `--fill-hover` | `rgba(17,24,39,.095)` | `rgba(255,255,255,.1)` | 悬停态背景 |
+| `--sep` | `rgba(17,24,39,.085)` | `rgba(255,255,255,.08)` | 分隔线/边框 |
+| `--raise` | `rgba(255,255,255,.12)` | `rgba(255,255,255,.075)` | 浮起层/滑块药丸底色 |
+| `--ink` | `#111114` | `#f5f5f7` | 主文字颜色 |
+| `--ink-2` | `#5f5f67` | `#a3a3aa` | 次要说明文字、辅助标签 |
+| `--ink-3` | `#6f6f78` | `#6c6c73` | 占位符、禁用态文字、弱提示 |
+| `--acc` | 未选车 `#1d1d1f`；传说 `#f2a900` / 史诗 `#9b5de5` / 稀有 `#1e90e8` / 普通 `#2fb872` | 未选车 `#8e8e93`；传说 `#ffbf2e` / 史诗 `#b77bff` / 稀有 `#4aaeff` / 普通 `#3ccf84` | 品牌/车辆品质强调色、激活边框、焦点圈 |
+| `--acc-ink` | 未选车 `#1d1d1f`；传说 `#9a6400` / 史诗 `#7a3fc4` / 稀有 `#0f6fb8` / 普通 `#15814a` | 未选车 `#f5f5f7`；传说 `#ffc94d` / 史诗 `#c99bff` / 稀有 `#6fbfff` / 普通 `#5edc9b` | 强调色前景文字（保证对比度） |
+| `--acc-soft` / `--acc-glow` / `--flash-rgb` | 按品质动态定义（低透明度底色/辉光/RGB 值） | 按品质动态定义 | 激活底、柔和辉光、动效数值 |
+| `--zone-first` / `--zone-loop` | `#ff8a1f` / `#14c4e3` | `#ff8a1f` / `#14c4e3` | V4 分区光：首发点火橙 / 循环回路青 |
+| `--r-lg` | `20px` | `20px` | 大卡片外层圆角 |
+| `--r-md` | `14px` | `14px` | 内部子卡片、输入框、条目圆角 |
+| `--r-sm` | `10px` | `10px` | 徽章、小型 Pill 标签圆角 |
 
-### 2. 标准卡片材质代码范式
+> 静态 SEO 页（`seo-pages.css`）使用独立固定深色 Token：`--bg:#05060a`、`--surface:rgba(22,23,29,.62)`、`--surface-edge:rgba(255,255,255,.08)`、`--surface-rim:rgba(255,255,255,.12)`、`--fill:rgba(255,255,255,.04)`、`--ink:#f0f2f5`、`--ink-2:#9ba1ad`、`--ink-3:#636b78`、`--acc:#8e8e93`、`--acc-soft:rgba(142,142,147,.15)`、`--acc-ink:#d6d8dd`，品质强调色由 `body[data-quality]` 覆盖为深色品质色，`color-scheme: dark`。
+
+### 2. 标准卡片材质代码范式（当前实现）
 ```css
 .ds-c .card {
-  position: relative;
   background-color: var(--surface);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
-  border: 1px solid var(--surface-edge);
-  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.45),
-              inset 0 1px 0 var(--surface-rim);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, 0) 140px);
   border-radius: var(--r-lg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  padding: 18px;
+  box-shadow: inset 0 1px 0 var(--surface-rim),
+              inset 0 0 0 1px var(--surface-edge),
+              var(--surface-drop);
+}
+/* 浅色模式改用高光面与浅色复合阴影 */
+.ds-c.light-mode .card:where(:not(.result-card, .tm-result)) {
+  background-image: var(--surface-glint);
+  box-shadow: var(--surface-shadow);
 }
 ```
+> 说明：卡片背景本身透出页面已模糊的环境底图，**不再给所有卡片叠加 `backdrop-filter`**（省 GPU）；个别浮层/弹窗（如 `.seo-faq-details`）可按需单独使用 `backdrop-filter: blur(16px)`。
 
 ---
 
@@ -79,24 +95,25 @@
 在桌面端宽屏（`≥850px`），主操作区由两列构成的 Flex 布局（`#topLayout > .desktop-col`）。当其中某一列的内容远长于另一列时，短的那一侧下方会产生一大段空荡荡的死黑空白，被用户称为“瘸腿”。
 
 ### 2. 双列高度平衡法则（硬性约束）
-两列卡片职责分配经过严谨的高度测算，**严禁随意跨列移动卡片**：
-- **左列固定卡片集合**（总高约 `1137px`）：
-  1. `全局核心基准充能参数`（~230px）
-  2. `氮气规格及单发时长同步`（~463px）
-  3. `对手反制干扰设定`（~253px）
-  4. `车辆技能附加充能效率`（~145px）
-- **右列固定卡片集合**（总高约 `1141px`）：
-  1. `全赋能系统矩阵`（限制视口最大高度为 460px + 半透明细滚动条，展开态维持在 ~644px）
-  2. `扩展自充能附加模块`（~236px）
-  3. `自定义触发自充能`（~230px）
+两列卡片职责分配经过严谨测算，**严禁随意跨列移动卡片**：
+- **左列固定卡片集合**（1440×900 默认未选车状态实测总高约 `1134px`）：
+  1. `#cardCoreParams`（全局核心基准充能参数）
+  2. `#cardNitro`（氮气规格及单发时长同步）
+  3. `.counter-card`（对手反制干扰设定）
+  4. `.eff-card-mobile`（车辆技能附加充能效率；窄屏下通过 `order: 10` 沉底）
+- **右列固定卡片集合**（默认状态实测总高约 `1140px`）：
+  1. `.empower-card`（全赋能系统矩阵；面板 `.empower-tab-pane` 桌面限高 `460px` + 半透明细滚动条）
+  2. `.extra-card`（扩展自充能附加模块）
+  3. `#extraCustomSection`（自定义触发自充能）
 - **两列下方全宽独立展示卡片**：
   - `特殊芯片卡片（#cardChips）`：独占全宽放置在 `#topLayout` 容器正下方！**绝对禁止将特殊芯片塞进左列或右列**！
     - *血泪教训*：一旦把特殊芯片塞入左列，左列高度瞬间从 1137px 暴增至 1357px，导致右列下方立刻空出 220px 巨大死黑断层，引发更严重的瘸腿！
+- **动态增长说明**：2026-12-15 在 1440×900 默认状态实测左列约 `1134px`、右列约 `1140.1px`，差值约 6px；选中带自定义自充能等字段的车辆时，右列会按自动填充内容增长（例如选中炎龙驹时实测右列约 1261px），因此更必须保持 `.empower-tab-pane` 的最大高度与内部滚动，绝不能靠搬移左列卡片来“填坑”。
 
 ### 3. 动态展开卡片的“最大高度视口化”铁律
 右列的卡片如果带有丰富子项（如全赋能的 12 项矩阵）：
 - **禁止让卡片无限向下自由撑开**；
-- 必须为滚动子容器（如 `.empower-tab-pane`）设置固定的 `max-height: 460px`，并配置优雅的半透明细滚动条：
+- 必须为滚动子容器（如 `.empower-tab-pane`）设置固定的 `max-height: 460px`（窄屏 `400px`），并配置优雅的半透明细滚动条：
   ```css
   @media (min-width: 850px) {
     .ds-c .empower-tab-pane {
@@ -109,13 +126,13 @@
     }
   }
   ```
-- 这样无论右侧赋能内容如何切换展开，右列高度始终锚定在 ~1141px，与左列的 1137px 保持 **±4px 内的完美对称平齐**。
+- 这样无论右侧赋能内容如何切换展开，右列高度始终被锚定在可控范围，与左列保持对称平衡。
 
 ---
 
 ## 四、 全站统一高度变形与展开动画规范（__pvMorph 铁律）
 
-网站所有可折叠卡片（方案库、赋能、特殊芯片、自充能模块等）**全部由 `window.__pvMorph` 统一驱动 Web Animations API**，严禁使用粗糙的 CSS `max-height` 猜测动画或瞬间切 display。
+网站所有可折叠卡片（方案库、赋能、特殊芯片、自充能模块、教程、FAQ 等）**全部由 `window.__pvMorph` 统一驱动 Web Animations API**（实现位于 `v4.js`），严禁使用粗糙的 CSS `max-height` 猜测动画或瞬间切 display。
 
 ### 1. `window.__pvMorph` 参数签名与运行机制
 ```javascript
@@ -123,10 +140,12 @@ window.__pvMorph(el, opening, keys, kids, prepare, finish, fromZero);
 ```
 - `el`：执行高度变形的目标元素容器（卡片根节点）；
 - `opening`：是否为展开（`true` 为展开，`false` 为收起）；
-- `keys`：变形的属性键名（通常为 `['height']`）；
-- `kids`：参与透明度淡入/平移渐变的**直接子元素数组**（不能传 `el` 自身）；
-- `prepare`：**核心回调**。必须在回调内部改变 DOM/类名，并返回目标终点尺寸 `{ height: h }`；
-- `finish`：动画彻底完成后的清理回调。
+- `keys`：变形的尺寸属性键名数组（如 `['height']`，教程折叠也可传 `['height', 'marginBottom']`）；
+- `kids`：参与透明度淡入/平移渐变的子元素数组（**可包含 `el` 自身**，也可传直接子元素集合；不能传父级/无关节点）；
+- `prepare`：**核心回调**。必须在回调内部改变 DOM/类名，并返回目标终点尺寸对象；未返回的键按 `0` 处理；
+- `finish`：动画彻底完成（或不做动画直接落态）后的清理回调；
+- `fromZero`：可选布尔值，`true` 时起点所有键按 0 计算（用于 `<details>` 关闭时内容仍有布局尺寸的场景）。
+- 实际运行约束：`prefers-reduced-motion` 或 `body.performance-mode` 下不播放动画；目标父/元素不在视口附近（`inView`）不播放动画；终点与起点高度差 `< 2px` 时直接 `finish()`；动画时长 `min(420, max(240, 180 + dist * 0.4))` ms，缓动 `cubic-bezier(.2,.8,.2,1)`；中途打断时从当前动画帧反向衔接。
 
 ### 2. 展开与收起的标准时序（绝不可颠倒！）
 ```javascript
@@ -139,20 +158,20 @@ if (shouldShut) {
     return { height: h };
   }, function () {
     card.classList.add('pv-collapsed');
-    container.classList.add('pv-collapsed');
+    if (container !== card) container.classList.add('pv-collapsed');
   });
 } else {
   // ⚠️ 严禁在此处提前调用 card.classList.remove('pv-collapsed')！
   window.__pvMorph(card, true, ['height'], kids, function () {
     card.classList.remove('pv-collapsed');
-    container.classList.remove('pv-collapsed');
+    if (container !== card) container.classList.remove('pv-collapsed');
     return { height: card.getBoundingClientRect().height };
   }, function () {
-    card.classList.remove('pv-collapsed');
-    container.classList.remove('pv-collapsed');
+    // 可做布局刷新等收尾
   });
 }
 ```
+> `.pv-shut` 管箭头朝向（立即生效）；`.pv-collapsed` 管内容隐藏（展开时立即去掉、收起时等动画走完再加）。
 
 ### 3. 展开动画避坑红线
 1. **绝不提前破坏起点高度**：
@@ -166,8 +185,8 @@ if (shouldShut) {
 
 ### 1. 标志独立悬浮原则（图 0 规范）
 - 官方徽标、国服车神黑面罩冰晶头盔、赋能图标等视觉符号，**直接输出为无外框的 `<img>` 标签**；
-- **严禁**在其外部强行套用带背景底色、圆角矩形边框的容器框（如旧版的 `.cp-sec-icon-box`）；
-- 必须保持悬浮透明、直接衬于卡片背景之上，与标题文本自然垂直对齐：
+- **严禁**在其外部强行套用带背景底色、圆角矩形边框的容器框（`.cp-sec-pro-icon` 禁止套 `.cp-sec-icon-box`）；`.cp-sec-icon-box` 仅保留给方案库其他分区的通用线性图标容器（AI 图标 / 玩家 / 友站 / 热门等）；
+- 必须保持悬浮透明、直接衬于卡片背景之上，与标题文本自然垂直对齐（样式位于 `community-plans.css`）：
   ```css
   .ds-c .cp-sec-pro-icon {
     width: 28px;
@@ -175,6 +194,8 @@ if (shouldShut) {
     object-fit: contain;
     flex: none;
     display: inline-block;
+    position: relative;
+    z-index: 2;
     filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
   }
   ```
@@ -190,31 +211,41 @@ if (shouldShut) {
 
 ## 六、 赋能系统与状态互斥设计规范
 
-赋能矩阵分为 **核心赋能 (12)** 与 **次要赋能 (12)**，涵盖创造、防御、战斗、能量四大系：
+赋能矩阵分为 **核心赋能 (12)** 与 **次要赋能 (12)**，数据源为 `data/talents-data.js`（`window.TALENTS_DATA` 共 24 项，涵盖创造、防御、战斗、能量四大派系，每系 6 项）；`index.html` 中通过 `data-role="core" | "sub"` 与 `data-series="1~4"` 标记角色与派系。
 
 ### 1. 互斥变灰显示规范
-- 当选中任意一个核心赋能或次要赋能后，同系其他未选赋能**立即变为禁用/变灰态**（`.is-muted-exclusive`）；
+- **核心分类**：一旦选中任意一个核心赋能，核心分类下其余 11 个赋能的复选框 `disabled` 并加 `.is-muted-exclusive`；
+- **次要分类**：一旦选中任意一个次要赋能，次要分类下其余 11 个赋能的复选框 `disabled` 并加 `.is-muted-exclusive`；
+- **同系冲突**：若已选核心赋能，次要分类中同系（`data-series` 相同）的全部赋能额外加 `.is-conflict` + `.is-muted-exclusive`，若原本被勾选会被自动取消，并在 `.empower-conflict-tip` 显示「同系互斥 (核心已装配X系)」；
 - 变灰态样式规则：
-  - `opacity: 0.38;`
-  - `filter: grayscale(85%);`
-  - `cursor: not-allowed;`
-  - 严禁保留点击 hover 浮起效果；
+  - `opacity: .32 !important;`
+  - `filter: grayscale(.85) !important;`
+  - `border-color: transparent !important; box-shadow: none !important;`
+  - `cursor: not-allowed;`（`.is-conflict` 额外 `pointer-events: none;`）
+  - 悬停高亮选择器必须排除 `.is-muted-exclusive` 与 `.is-conflict`，严禁保留点击 hover 浮起效果；
 - 严禁在点其他项时擅自取消前一项后重新激活，必须明确给用户视觉锁定信号。
 
 ### 2. 冲突解决逻辑（核心赋能优先）
 - 若次要赋能先选择，随后选择核心赋能时若两者冲突：
   - 核心赋能具有最高优先级，照常选中；
-  - 自动清空先前选择的冲突次要赋能；
-  - 弹出系统级 Toast 气泡明确提示用户：“已自动清空冲突的次要赋能，请重新选择”。
+  - 自动取消先前选择的冲突次要赋能；
+  - 弹出系统级 Toast 气泡明确提示用户：「核心赋能已装配【X系】，已自动取消冲突的次要赋能【Y】，请重新选择次要赋能」（英文同步）。
+- 核心赋能候选池永不受次要赋能锁定限制（选择核心不需要先处理次要）。
 
 ---
 
 ## 七、 移动端与全端响应式适配规范
 
-### 1. 响应式断点定义
-- **移动端 (Mobile)**：`max-width: 640px`
-- **平板端 (Tablet)**：`641px ~ 849px`
-- **桌面宽屏 (Desktop)**：`min-width: 850px`
+### 1. 响应式断点定义（以当前 CSS 实际值为准）
+- **桌面宽屏 (Desktop)**：`min-width: 850px`（`#topLayout` 左右双列；`.empower-tab-pane` 最大高度 `460px`）
+- **窄屏 / 平板与手机共用主断点**：`max-width: 849px`（`#topLayout` 纵向排列、`#topLayout > .desktop-col { display: contents }`、`.eff-card-mobile { order: 10 }`、`.empower-tab-pane` 最大高度 `400px`；卡片渐进折叠仅在此断点挂载）
+- **次级断点**：
+  - `min-width: 1100px`：`.cp-calc` 中缝列宽 `60px`（850~1099px 为 `44px`）
+  - `max-width: 640px`：方案库手机端标题栏/徽章/按钮等（`community-plans.css` 多数移动适配块）
+  - `max-width: 599px`：开局连发三格纵向排布（`style.css`）
+  - `max-width: 480px` / `400px` / `374px` / `600px` / `760px`：小屏与方案库局部微调
+  - `seo-pages.css`：`max-width: 980px` 与 `max-width: 720px` 两级静态页响应式
+- 断点变更须同时检查 `v4.js` 中 `isMobile()` / 850px 媒体查询监听（横竖屏切换时自动装/卸折叠机制）。
 
 ### 2. 移动端头部单行排布铁律
 - 移动端卡片标题栏（如芯片方案库卡片头部）：
@@ -223,20 +254,38 @@ if (shouldShut) {
 
 ### 3. 移动端单列流与卡片折叠
 - 平板与手机端下，`#topLayout > .desktop-col` 采用 `display: contents;`，让卡片按自然流单列垂直排布；
-- 默认加载时所有非核心次级卡片折叠（`.pv-collapsed`），标题栏右侧展示轻量摘要（`.pv-sum`），用户主动点击标题展开。
+- 折叠只在手机端（窄屏，`isMobile()`）启用：`v4.js` 为 `.empower-card`、`.chips-card`、`.extra-card`、`#extraCustomSection`、`.eff-card-mobile` 挂载 `.pv-collapsible` 并在标题栏插入摘要 `.pv-sum`；有值自动展开，空卡片在首次加载/换车时自动收起（`.pv-collapsed`），用户手动开合后尊重用户操作；宽屏恢复时自动卸载折叠类与摘要节点。
 
 ---
 
-## 八、 核心组件设计与交互样板
+## 八、 核心组件、交互样板与 SEO FAQ 规范
 
 ### 1. 开关组件 (Switch)
 ```html
 <input type="checkbox" id="mySwitch" class="ui-switch">
 ```
-- 直接使用 `<input type="checkbox" class="ui-switch">`（配合 `style.css` 内 `::before` 轨道与 `::after` 滑块伪元素实现），激活态背景为强调色渐变，支持触控与键盘无障碍访问。
+- 直接使用 `<input type="checkbox" class="ui-switch">`，在 `style.css` 中通过 **背景图 `var(--knob)` + `background-position` 位移**实现轨道与滑块（`width: 44px; height: 26px`，未选中 `background-color: var(--fill-2)`，选中 `background-color: var(--acc)` 且 `background-position: 20px 50%`），**不要改用 `input::after` 绘制滑块**（html2canvas 导出会失败）。
+- 例外：`.ui-switch.loop-carry-switch:checked` 使用站点绿色 `var(--pass-fill)` 表示“带入首发溢出能量”语义。
 
 ### 2. 分段选择器 (Segmented Control)
-- 滑块底层采用深色半透明基底，当前选中的滑块药丸（Active Pill）带有 1px 细微内描边与暖金光泽，切换时带有 `transform` 平滑位移过渡。
+- 顶部模式切换 `.mode-switch` / `.mode-seg` 与赋能分类分段器 `.empower-seg` 共用同一套滑动药丸机制：
+  - 底层为毛玻璃/微透基底（`var(--surface)` 或 `var(--fill)`），带 `var(--sep)` 边框；
+  - 选中滑块（`.mode-thumb` / `.empower-seg-thumb`）使用 `background: var(--raise)` + `inset 0 0 0 1.5px var(--acc)` 内描边，浅色模式叠加 `--raise-glint` 高光；
+  - 切换时通过 `transform` / `width` / `height` 过渡（`.46s cubic-bezier(.3, .8, .2, 1)`）平滑移动；支持触控拖拽 `.is-dragging`（顶部模式切换）。
+
+### 3. 首页 SEO FAQ 折叠区（`.seo-faq-section`）
+- 位于 `index.html` 分享卡之后、页脚之前，**默认折叠**（使用 `<details class="tutorial-details seo-faq-details">`，不默认加 `open`），外层必须声明 `data-html2canvas-ignore="true"`，避免进入长截图导出；
+- 复用 `.section-divider`（眉标通过 CSS `::before` 注入 `GUIDE · 百科` / `GUIDE · WIKI`）、`.tutorial-details` 折叠视觉与 `.card` 玻璃 Token（`--surface`、`--surface-edge`、`--surface-rim`、`--surface-drop`），中英双语使用 `.zh` / `.lang-en`，样式统一落在 `style.css` 末尾；
+- 内容包含 6 条高频 FAQ 与 `guide.html` / `cars/` 百科入口链接；修改其文案或数字（如车辆数、赋能数、芯片数）时，必须同步核对首页 JSON-LD `FAQPage`、`llms.txt` 与 `README.md`，保持零虚构一致；
+- 静态 SEO 页（`guide.html`、`cars/`）使用独立样式 `seo-pages.css`，不得把主站 `style.css` 的复杂布局规则复制进静态页，也不得在静态页写内联脚本（CSP `script-src` 无 `'unsafe-inline'`）。
+
+### 4. 底部结果胶囊（`.ds-dock` · SaltUI 标准/通透玻璃）
+- **高通透基底**：暗色模式使用 13%–20% 透明度的冷灰微渐变（`rgba(22,24,32,.20)` → `rgba(18,20,26,.16)` → `rgba(15,17,23,.13)`），浅色模式使用 17%–30% 白色的通透基底；严禁回退到高不透明度浓灰底。
+- **45° 棱镜高光环**：`::after` 使用 `padding: 1.2px` + `mask-composite: exclude` / `-webkit-mask-composite: xor` 镂空出 1.2px 对角线渐变内发光环；暗色浅色分别通过 `--glass-ring` 调校，浅色模式加深 `--glass-edge` 外缘对比。
+- **可读性保护**：`.ds-dock-k` / `.ds-dock-v` 继承 `--dock-text-shadow`（暗色 `0 1px 3px rgba(0,0,0,.62)`，浅色高对比深字 `#111114` + 极柔浅晕），状态灯圆点使用 `--dock-dot-shadow` 并保留 pass/fail/info 光环。
+- **Chromium 折射层**：`view.js` 的 `capsuleMap` 边缘 bezel 为 `Math.min(22, r * .92)`，透镜曲线中心完全平坦、曲率集中在外缘；SVG `feDisplacementMap` 单通道 `scale="-24"`（验证后淘汰 RGB 分离方案的彩色拖影）；`body.ds-lg-refract .ds-dock::before` 使用 `url(#ds-lg-filter) blur(1.4px) saturate(1.85)`。
+- **选中胶囊**：`.ds-dock-item.is-active` 使用清透亮底渐变 + 上缘高光与细描边（`--dock-2` / `--dock-2-rim` / `--dock-2-shadow`）。
+- **降级红线**：`body.ds-c.performance-mode`、`body.diag-nodock`、`@media (prefers-reduced-transparency: reduce)` 均回退 `var(--cell)` 纯色底并关闭 `backdrop-filter`；`.lt-snap-body` 快照使用固定纯色底并全局禁用滤镜；不得破坏 `ds-results-visible` / `pv-sheet-open` / 输入聚焦隐藏与 `ResizeObserver` 宽度联动。
 
 ---
 **遵循本规范是一切前端修改的最高前提。未经评审严禁违背上述任何一项规则。**
