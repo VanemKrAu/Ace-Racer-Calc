@@ -382,3 +382,8 @@
 
 - 改动：在 `index.html` `<head>` 添加 Bing Webmaster Tools 验证标签 `<meta name="msvalidate.01" content="59F7DFC5449ED47D08903126A0E878D2" />`，并递增 `sw.js` 缓存至 `calc-shell-v127`。
 - 涉及文件：`index.html`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+
+## 2026-12-15 补充百度根域名站长验证标签
+
+- 改动：在 `index.html` `<head>` 保留原 `www` 验证串的同时，追加不带 `www` 主域名 `https://aceracercalc.top` 的百度验证标签 `<meta name="baidu-site-verification" content="codeva-dRHLDQYazh" />`，并递增 `sw.js` 缓存至 `calc-shell-v128`。
+- 涉及文件：`index.html`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
