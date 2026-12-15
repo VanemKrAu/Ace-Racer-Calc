@@ -387,3 +387,13 @@
 
 - 改动：在 `index.html` `<head>` 保留原 `www` 验证串的同时，追加不带 `www` 主域名 `https://aceracercalc.top` 的百度验证标签 `<meta name="baidu-site-verification" content="codeva-dRHLDQYazh" />`，并递增 `sw.js` 缓存至 `calc-shell-v128`。
 - 涉及文件：`index.html`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+
+## 2026-12-15 分享品牌词统一、选车动态 SEO 与爬虫入口零缓存
+
+- 改动：
+  1. `csp-scripts/index-11.js` 纯文本分享导出（先机汇能 / 辅助供能）末尾品牌词统一为「🔗 by Vanem - 王牌竞速芯片计算器 · aceracercalc.top」/「🔗 by Vanem - Ace Racer Chip Calculator · aceracercalc.top」，保持长截图导出画布逻辑不变；
+  2. `csp-scripts/index-08.js` 新增 `_syncDynamicSeo(car)`，在选车、带配置分享链接载入、取消选车与 `csp-scripts/index-11.js` 切语言时动态同步 / 恢复 `document.title`、`meta[name="description"]`、`meta[property="og:title"]` 与 `#carImage` alt（不修改 canonical）；
+  3. `vercel.json` 在 `/(.*)` 规则之前新增 `/(robots\\.txt|sitemap\\.xml|llms\\.txt)` 的 `Cache-Control: public, max-age=0, must-revalidate` 响应头，保留原有 rewrites、CSP 与安全头；
+  4. `sw.js` 缓存递增至 `calc-shell-v129`。
+- 涉及文件：`csp-scripts/index-11.js`、`csp-scripts/index-08.js`、`vercel.json`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check csp-scripts/index-08.js`、`node --check csp-scripts/index-11.js`、`node --check sw.js` 与 `vercel.json` JSON 校验通过；`scripts/test-ace-core.py` 与 `scripts/test-identity-sync.py` 回归通过，未改动计算逻辑、UI 样式与 PC 双列布局。

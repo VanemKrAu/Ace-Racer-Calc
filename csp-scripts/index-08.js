@@ -453,10 +453,50 @@
             + (car.has_sp ? ' &nbsp;|&nbsp; <span class="car-badge">SP</span>' : '');
     }
 
+    var __seoBase = {
+        title: document.title,
+        description: (function() {
+            var m = document.querySelector('meta[name="description"]');
+            return m ? m.getAttribute('content') : null;
+        })(),
+        ogTitle: (function() {
+            var m = document.querySelector('meta[property="og:title"]');
+            return m ? m.getAttribute('content') : null;
+        })()
+    };
+
+    function _syncDynamicSeo(car) {
+        var isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+        var descMeta = document.querySelector('meta[name="description"]');
+        var ogTitleMeta = document.querySelector('meta[property="og:title"]');
+        var img = document.getElementById('carImage');
+        if (car) {
+            var name = _n(car);
+            var title = name + (isEn ? ' - Ace Racer Chip Calculator' : ' - 王牌竞速芯片计算器');
+            document.title = title;
+            if (descMeta) {
+                if (isEn) {
+                    var qEn = ({'普通':'Common','稀有':'Rare','史诗':'Epic','传说':'Legendary'})[car.quality] || car.quality;
+                    descMeta.setAttribute('content', name + ' (' + qEn + ' · ' + _pos(car.position) + ' · ' + _spec(car.specialization) + ', Chip Slots ' + car.chip_slots + ') Ult Energy & Chip Calculator - Ace Racer Chip Calculator');
+                } else {
+                    descMeta.setAttribute('content', name + '（' + car.quality + '·' + car.position + '·' + car.specialization + '，芯片槽 ' + car.chip_slots + '）大招能量与芯片测算 - 王牌竞速芯片计算器');
+                }
+            }
+            if (ogTitleMeta) ogTitleMeta.setAttribute('content', title);
+            if (img) img.alt = isEn ? (name + ' Ace Racer') : (name + ' 王牌竞速赛车');
+        } else {
+            if (__seoBase.title != null) document.title = __seoBase.title;
+            if (descMeta && __seoBase.description != null) descMeta.setAttribute('content', __seoBase.description);
+            if (ogTitleMeta && __seoBase.ogTitle != null) ogTitleMeta.setAttribute('content', __seoBase.ogTitle);
+            if (img) img.alt = '';
+        }
+    }
+
     function updateCarPreview(car) {
         // 打开带配置的分享链接走的是这条分支（不经过 pickCar），上限与夹取也得跟着刷新
         if (typeof applyChipLimits === 'function') applyChipLimits(car);
         _renderCarMetaPreview(car);
+        _syncDynamicSeo(car || null);
     }
 
     // 自动填充提示里的警示图标（原先是各条警告内联一长串 svg，统一抽出来）
@@ -631,6 +671,7 @@
             img.style.display = '';
             img.loading = 'lazy';
             _playCarEnter();
+            _syncDynamicSeo(null);
             document.getElementById('carSelectInfo').style.display = 'none';
             if (typeof renderChips === 'function') renderChips(true);
             populateCarGrid();
@@ -712,6 +753,7 @@
         }
 
         _renderCarMetaPreview(car);
+        _syncDynamicSeo(car);
         if (typeof fillSupportFromCar === 'function') fillSupportFromCar(car);   // 辅助充能：读取这辆车给队友的辅助充能
         calculate();   // 自动填充全部写完之后再算一次
         if (typeof window.__pvRefreshCollapse === 'function') window.__pvRefreshCollapse(false);
