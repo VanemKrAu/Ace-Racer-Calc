@@ -50,3 +50,4 @@
 2026-12-11 | 选车外链切换到 TapTap | LOG.md:359 | 选车链接
 2026-12-11 | 精简选车外链文字 | LOG.md:365 | 选车文案
 2026-12-15 | SEO + GEO 全量改造（爬虫策略、长尾静态页、llms.txt 与 sitemap） | LOG.md:370 | SEO与GEO改造
+2026-12-15 | 补充 Bing 站长验证 meta 标签并升级 SW 至 v127 | LOG.md:381 | Bing站长验证
