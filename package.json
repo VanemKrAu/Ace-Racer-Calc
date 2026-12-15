@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "description": "Ace Racer Ultimate Energy Calculator - update tools",
+  "scripts": {
+    "build:seo": "node scripts/build-seo-pages.mjs"
+  },
   "dependencies": {
     "pinyin": "^4.0.0"
   }

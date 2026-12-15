@@ -1,19 +1,207 @@
 User-agent: *
 Allow: /
 Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: Googlebot
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
 
 User-agent: Baiduspider
 Allow: /
 Crawl-delay: 1
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
 
 User-agent: Bytespider
 Allow: /
 Crawl-delay: 1
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: Sogou web spider
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: YisouSpider
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: 360Spider
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: Applebot
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /node_modules/
+Disallow: /legacy-csp/
+Disallow: /scripts/
+Disallow: /update/
+Disallow: /video/
+Disallow: /video-community/
+Disallow: /v1
+Disallow: /v2
+Disallow: /crawler.html
 
 Sitemap: https://aceracercalc.top/sitemap.xml

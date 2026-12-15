@@ -1,16 +1,5 @@
 {
   "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "user-agent",
-          "value": "(?i).*bytespider.*"
-        }
-      ],
-      "destination": "/crawler.html"
-    },
     { "source": "/v1", "destination": "/v1.html" },
     { "source": "/V1", "destination": "/v1.html" },
     { "source": "/v2", "destination": "/v2.html" },
@@ -29,6 +18,12 @@
       "source": "/sw.js",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/crawler.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     },
     {

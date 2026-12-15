@@ -49,3 +49,4 @@
 2026-12-10 | 核对并修正 AGENTS.md 与 DOCS_INDEX.md 中的过时及误导规范 | LOG.md:350 | 修正AGENTS与索引过时规范
 2026-12-11 | 选车外链切换到 TapTap | LOG.md:359 | 选车链接
 2026-12-11 | 精简选车外链文字 | LOG.md:365 | 选车文案
+2026-12-15 | SEO + GEO 全量改造（爬虫策略、长尾静态页、llms.txt 与 sitemap） | LOG.md:370 | SEO与GEO改造
