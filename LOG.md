@@ -366,3 +366,14 @@
 
 - 仅将选车链接的可见文字保留为「瑞卡情报站」；链接仍打开同一 TapTap 入口。同步递增 Service Worker 缓存至 v125。
 - 验证：桌面和移动视口核对链接文字和实际点击目标；不修改后端或凭据。
+
+## 2026-12-15 SEO + GEO 全量改造
+
+- 改动：
+  1. `vercel.json` 删除 `/` 下针对 Bytespider 重写到 `/crawler.html` 的规则，新增 `/crawler.html` 的 `X-Robots-Tag: noindex, nofollow` 响应头，保留其余 rewrites 与全部安全响应头/CSP；`crawler.html` 增加 `<meta name="robots" content="noindex, nofollow">`；
+  2. 重写 `robots.txt` 显式允许 Googlebot、Bingbot、Baiduspider、Bytespider、Sogou web spider、YisouSpider、360Spider、OAI-SearchBot、GPTBot、ChatGPT-User、ClaudeBot、Claude-SearchBot、PerplexityBot、Google-Extended、Applebot、Applebot-Extended 与通用爬虫，保留 `Sitemap`；新增根目录 `llms.txt` 与 IndexNow 公钥验证文件 `ac4f8d2e9b174c31a5e6d8092f7b14a2.txt`；
+  3. 优化 `index.html` 的 title/description/keywords/robots、OG/Twitter 与 `@graph`（WebSite + WebApplication + FAQPage），修正 noscript 唯一 H1 与 `.brand-mark` alt，新增默认折叠、`data-html2canvas-ignore` 的「常见问题与百科入口」双语区块，并在 `style.css` 末尾补充样式；
+  4. 新增 `seo-pages.css` 与 `scripts/build-seo-pages.mjs`，从 `car-database.js` 正式车数据与 `data/talents-data.js` 生成 `guide.html`、`cars/index.html`、200 个 `cars/<id>.html` 与全量 `sitemap.xml`；`package.json` 增加 `build:seo`，`scripts/update.mjs` 在 Step 4 后自动重建 SEO 页面；
+  5. `sw.js` 缓存递增至 `calc-shell-v126`（不预缓存车型页）；`README.md` 补充在线攻略、车型目录与直达车型参数链接。
+- 涉及文件：`vercel.json`、`crawler.html`、`robots.txt`、`llms.txt`、`ac4f8d2e9b174c31a5e6d8092f7b14a2.txt`、`index.html`、`style.css`、`seo-pages.css`、`scripts/build-seo-pages.mjs`、`package.json`、`scripts/update.mjs`、`sw.js`、`README.md`、`guide.html`、`cars/**`、`sitemap.xml`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check`（`sw.js`、`scripts/update.mjs`、`scripts/build-seo-pages.mjs`）通过；静态校验脚本核验 203 个 HTML 的 title/description/canonical/OG、唯一 H1、JSON-LD 解析、零内联 JS/事件属性、零 `<select>`、首页 6 条 FAQ 与 JSON-LD 逐条一致、200 个车型页与 203 条 sitemap URL 完整；`vercel.json`/`package.json` 合法，`robots.txt`、`llms.txt` 与 IndexNow key 校验通过；未改动计算/交互逻辑与 PC 双列结构。

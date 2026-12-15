@@ -99,6 +99,12 @@
 直接访问官方网站：👉 **[https://aceracercalc.top/](https://aceracercalc.top/)**  
 *(建议收藏到手机桌面或浏览器书签，支持 PWA 离线运行)*
 
+### 📚 在线攻略与车型目录
+- [王牌竞速计算器使用指南、大招能量公式与全芯片/赋能百科](https://aceracercalc.top/guide.html)
+- [王牌竞速全赛车芯片槽位与出厂充能参数目录（200 辆）](https://aceracercalc.top/cars/)
+- 直达任意车型参数：`https://aceracercalc.top/?car=<车辆ID>`（将 `<车辆ID>` 替换为车辆数字 ID，例如 `https://aceracercalc.top/?car=12104`）
+- 面向搜索引擎与 AI 助手的站点概览：[llms.txt](https://aceracercalc.top/llms.txt)
+
 ### 💻 本地运行
 1. 克隆或下载本仓库代码到本地；
 2. 使用本地任意静态 HTTP 服务器（例如 `npx serve .`）或现代浏览器打开 `index.html` 即可运行核心计算器与本地方案管理（无外部依赖即可离线计算；在线社区方案库需部署配套同源 `/api` 接口后启用）。

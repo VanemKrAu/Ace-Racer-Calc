@@ -3268,3 +3268,115 @@ html.lt-no-trans *::after {
     }
   }
 }
+
+/* =====================================================================
+   SEO / GEO：首页静态常见问题与百科入口（默认折叠，不进长截图）
+   复用站点色彩 token 与 details 折叠动效，不影响既有布局与页脚
+   ===================================================================== */
+.ds-c .seo-faq-section { margin-top: 30px; }
+.ds-c .seo-faq-section .section-divider { padding-top: 0; }
+.ds-c .seo-faq-section .section-divider > span::before { content: "GUIDE · 百科"; color: var(--ink-3); }
+body.en-mode.ds-c .seo-faq-section .section-divider > span::before { content: "GUIDE · WIKI"; }
+.ds-c .seo-faq-details {
+  margin-top: 12px;
+  background-color: var(--surface);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .03) 0%, transparent 100%);
+  border: 1px solid var(--surface-edge);
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 1px 0 var(--surface-rim), inset 0 0 0 1px var(--surface-edge), var(--surface-drop);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.ds-c.light-mode .seo-faq-details {
+  background-color: var(--surface);
+  background-image: var(--surface-glint);
+  box-shadow: var(--surface-shadow);
+}
+.ds-c .seo-faq-details > summary { padding: 14px 16px; align-items: center; }
+.ds-c .seo-faq-details .tut-head { gap: 10px; font-size: 15px; font-weight: 700; min-width: 0; }
+.ds-c .seo-faq-details .tut-head .ico {
+  width: 30px; height: 30px; padding: 6px; border-radius: 50%; flex: none;
+  background: color-mix(in oklab, var(--acc) 14%, transparent);
+  color: var(--acc-ink);
+}
+.ds-c .seo-faq-details .tut-title { min-width: 0; }
+.ds-c .seo-faq-details .tut-actions { gap: 4px; color: var(--ink-3); flex: none; }
+.ds-c .seo-faq-details .dropdown-icon .ico { width: 18px; height: 18px; }
+.ds-c .seo-faq-details > .seo-faq-body {
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ds-c .seo-faq-details[open]:not(.closing) > .seo-faq-body {
+  animation: seoFaqOpen .32s cubic-bezier(.4, 0, .2, 1) forwards;
+}
+@keyframes seoFaqOpen { from { max-height: 0; opacity: 0; } to { max-height: 2600px; opacity: 1; } }
+.ds-c .seo-faq-item {
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--fill);
+  border: 1px solid var(--surface-edge);
+  box-shadow: inset 0 1px 0 var(--surface-rim);
+}
+.ds-c .seo-faq-q {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.ds-c .seo-faq-a {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.ds-c .seo-faq-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 2px;
+}
+.ds-c .seo-faq-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background-color: color-mix(in oklab, var(--acc) 8%, var(--surface));
+  background-image: linear-gradient(180deg, color-mix(in oklab, var(--acc) 10%, transparent), transparent);
+  border: 1px solid color-mix(in oklab, var(--acc) 36%, var(--surface-edge));
+  box-shadow: inset 0 1px 0 var(--surface-rim);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.ds-c .seo-faq-link .ico { width: 20px; height: 20px; color: var(--acc-ink); flex: none; }
+.ds-c .seo-faq-link > span { min-width: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .ds-c .seo-faq-link:hover {
+    border-color: var(--acc);
+    box-shadow: inset 0 1px 0 var(--surface-rim), 0 6px 18px -8px color-mix(in oklab, var(--acc) 35%, transparent);
+    transform: translateY(-1px);
+  }
+}
+.ds-c .seo-faq-link:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.ds-c.light-mode .seo-faq-link {
+  background-color: color-mix(in oklab, var(--acc) 8%, rgba(255, 255, 255, .42));
+  background-image: var(--surface-glint);
+}
+@media (max-width: 849px) {
+  .ds-c .seo-faq-section { margin-top: 24px; }
+  .ds-c .seo-faq-links { grid-template-columns: 1fr; }
+  .ds-c .seo-faq-details > summary { padding: 12px 14px; }
+  .ds-c .seo-faq-details > .seo-faq-body { padding: 0 12px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-c .seo-faq-details[open]:not(.closing) > .seo-faq-body { animation: none; }
+  .ds-c .seo-faq-link { transition: none; }
+}

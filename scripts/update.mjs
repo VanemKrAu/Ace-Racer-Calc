@@ -193,6 +193,10 @@ if (!existsSync(CDN_ICONS)) throw new Error('cdn-icons.js 不存在，拒绝创�
 writeFileSync(CDN_ICONS, generateCDNBlock(iconKeys, carUrls), 'utf-8');
 log('DONE', 'cdn-icons.js CDN references updated');
 
+// ── Step 4.5: Rebuild static SEO pages & sitemap ──
+step('4.5 Rebuild static SEO pages');
+execSync('node scripts/build-seo-pages.mjs', { cwd: ROOT, stdio: 'inherit' });
+
 // ── Step 5: Summary ──
 step('5. Summary');
 // 读不到就如实说，不要因为最后一步读文件失败把整条命令弄成失败退出
