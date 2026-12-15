@@ -377,3 +377,8 @@
   5. `sw.js` 缓存递增至 `calc-shell-v126`（不预缓存车型页）；`README.md` 补充在线攻略、车型目录与直达车型参数链接。
 - 涉及文件：`vercel.json`、`crawler.html`、`robots.txt`、`llms.txt`、`ac4f8d2e9b174c31a5e6d8092f7b14a2.txt`、`index.html`、`style.css`、`seo-pages.css`、`scripts/build-seo-pages.mjs`、`package.json`、`scripts/update.mjs`、`sw.js`、`README.md`、`guide.html`、`cars/**`、`sitemap.xml`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check`（`sw.js`、`scripts/update.mjs`、`scripts/build-seo-pages.mjs`）通过；静态校验脚本核验 203 个 HTML 的 title/description/canonical/OG、唯一 H1、JSON-LD 解析、零内联 JS/事件属性、零 `<select>`、首页 6 条 FAQ 与 JSON-LD 逐条一致、200 个车型页与 203 条 sitemap URL 完整；`vercel.json`/`package.json` 合法，`robots.txt`、`llms.txt` 与 IndexNow key 校验通过；未改动计算/交互逻辑与 PC 双列结构。
+
+## 2026-12-15 补充 Bing 站长验证标签
+
+- 改动：在 `index.html` `<head>` 添加 Bing Webmaster Tools 验证标签 `<meta name="msvalidate.01" content="59F7DFC5449ED47D08903126A0E878D2" />`，并递增 `sw.js` 缓存至 `calc-shell-v127`。
+- 涉及文件：`index.html`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
