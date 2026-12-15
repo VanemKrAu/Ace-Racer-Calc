@@ -1122,7 +1122,7 @@ input, select, textarea, button { touch-action: manipulation; }
 }
 .ds-c .ds-dock { display: flex; position: fixed; z-index: 1500; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 0); gap: 4px; padding: 5px; border-radius: 999px; isolation: isolate;
   background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(16px) saturate(1.9); backdrop-filter: blur(16px) saturate(1.9);
+  -webkit-backdrop-filter: blur(12px) saturate(1.9); backdrop-filter: blur(12px) saturate(1.9);
   box-shadow: var(--glass-body-shadow);
   transition: transform .3s cubic-bezier(.3,.7,.4,1), opacity .2s; }
 /* 45° 对角线棱镜高光环：用 mask 镂空只保留 1px 柔和内发光渐变环 */
@@ -1135,8 +1135,8 @@ input, select, textarea, button { touch-action: manipulation; }
 /* Chromium 折射层 */
 body.ds-c.ds-lg-refract .ds-dock { -webkit-backdrop-filter: none; backdrop-filter: none; }
 body.ds-c.ds-lg-refract .ds-dock::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
-  -webkit-backdrop-filter: url(#ds-lg-filter) blur(5.5px) saturate(1.9);
-  backdrop-filter: url(#ds-lg-filter) blur(5.5px) saturate(1.9); }
+  -webkit-backdrop-filter: url(#ds-lg-filter) blur(2.8px) saturate(1.9);
+  backdrop-filter: url(#ds-lg-filter) blur(2.8px) saturate(1.9); }
 /* 注：这里原来有一条「滚动期按帧率自动摘掉边缘位移折射」的规则，已移除。
    那类帧率判据在真机上不可靠（后台切回、惯性滚动、省电降频都会让读数失真），
    所以折射改为任何时候都完整保留；用户若不想要动画，可在左上角菜单里整体关掉「动画效果」。 */
