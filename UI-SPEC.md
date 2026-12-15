@@ -279,11 +279,12 @@ if (shouldShut) {
 - 内容包含 6 条高频 FAQ 与 `guide.html` / `cars/` 百科入口链接；修改其文案或数字（如车辆数、赋能数、芯片数）时，必须同步核对首页 JSON-LD `FAQPage`、`llms.txt` 与 `README.md`，保持零虚构一致；
 - 静态 SEO 页（`guide.html`、`cars/`）使用独立样式 `seo-pages.css`，不得把主站 `style.css` 的复杂布局规则复制进静态页，也不得在静态页写内联脚本（CSP `script-src` 无 `'unsafe-inline'`）。
 
-### 4. 底部结果胶囊（`.ds-dock` · SaltUI 标准/通透玻璃）
-- **高通透基底**：暗色模式使用 13%–20% 透明度的冷灰微渐变（`rgba(22,24,32,.20)` → `rgba(18,20,26,.16)` → `rgba(15,17,23,.13)`），浅色模式使用 17%–30% 白色的通透基底；严禁回退到高不透明度浓灰底。
-- **45° 棱镜高光环**：`::after` 使用 `padding: 1.2px` + `mask-composite: exclude` / `-webkit-mask-composite: xor` 镂空出 1.2px 对角线渐变内发光环；暗色浅色分别通过 `--glass-ring` 调校，浅色模式加深 `--glass-edge` 外缘对比。
+### 4. 底部结果胶囊（`.ds-dock` · SaltUI 通透玻璃 + 饱满胶囊体块）
+- **柱面受光基底**：暗色模式 `--glass-tint` 为 `linear-gradient(180deg, rgba(255,255,255,.11) 0%, rgba(28,31,40,.22) 34%, rgba(16,18,24,.30) 100%)`，浅色模式为 `linear-gradient(180deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.26) 46%, rgba(232,238,248,.32) 100%)`；顶部圆润受光亮带、底部沉稳厚度暗槽，既保留通透又聚拢胶囊体块；严禁回退到高不透明度浓灰底。
+- **立体体块阴影**：`.ds-dock` 使用 `--glass-body-shadow` —— 暗色 `inset 0 2px 6px rgba(255,255,255,.28), inset 0 -4px 10px rgba(0,0,0,.42), inset 0 0 14px rgba(255,255,255,.06), 0 18px 44px rgba(0,0,0,.52), 0 3px 10px rgba(0,0,0,.34)`，浅色 `inset 0 2px 6px rgba(255,255,255,.88), inset 0 -4px 10px rgba(15,23,42,.12), inset 0 0 12px rgba(255,255,255,.24), var(--glass-shadow)`。
+- **1px 柔和高光环**：`::after` 使用 `padding: 1px` + `mask-composite: exclude` / `-webkit-mask-composite: xor` 镂空出 1px 柔和渐变内发光环；暗色 `--glass-ring` 峰值 `.48`、浅色 `.78`，像玻璃自身弧面边缘反光而非生硬白线；浅色模式加深 `--glass-edge` 外缘对比。
 - **可读性保护**：`.ds-dock-k` / `.ds-dock-v` 继承 `--dock-text-shadow`（暗色 `0 1px 3px rgba(0,0,0,.62)`，浅色高对比深字 `#111114` + 极柔浅晕），状态灯圆点使用 `--dock-dot-shadow` 并保留 pass/fail/info 光环。
-- **Chromium 折射层**：`view.js` 的 `capsuleMap` 边缘 bezel 为 `Math.min(22, r * .92)`，透镜曲线中心完全平坦、曲率集中在外缘；SVG `feDisplacementMap` 单通道 `scale="-24"`（验证后淘汰 RGB 分离方案的彩色拖影）；`body.ds-lg-refract .ds-dock::before` 使用 `url(#ds-lg-filter) blur(1.4px) saturate(1.85)`。
+- **Chromium 折射层**：`view.js` 的 `capsuleMap` 边缘 bezel 为 `Math.min(24, r * 0.96)`，透镜曲线为 `0.72 * (tt * tt * (3 - 2 * tt)) + 0.28 * tt`（平滑延伸进边缘 20px+，端帽饱满鼓起，中心 0 畸变）；SVG `feDisplacementMap` 单通道 `scale="-28"`（验证后淘汰 RGB 分离方案的彩色拖影）；`body.ds-lg-refract .ds-dock::before` 使用 `url(#ds-lg-filter) blur(5.5px) saturate(1.9)`，通用回退层 `.ds-dock` 使用 `blur(16px) saturate(1.9)`。
 - **选中胶囊**：`.ds-dock-item.is-active` 使用清透亮底渐变 + 上缘高光与细描边（`--dock-2` / `--dock-2-rim` / `--dock-2-shadow`）。
 - **降级红线**：`body.ds-c.performance-mode`、`body.diag-nodock`、`@media (prefers-reduced-transparency: reduce)` 均回退 `var(--cell)` 纯色底并关闭 `backdrop-filter`；`.lt-snap-body` 快照使用固定纯色底并全局禁用滤镜；不得破坏 `ds-results-visible` / `pv-sheet-open` / 输入聚焦隐藏与 `ResizeObserver` 宽度联动。
 

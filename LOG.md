@@ -419,3 +419,12 @@
   5. `sw.js` 缓存递增至 `calc-shell-v130`。
 - 涉及文件：`csp-scripts/index-03.js`、`csp-scripts/index-08.js`、`csp-scripts/index-11.js`、`style.css`、`view.js`、`scripts/extract-cars.js`、`car-database.js`、`sw.js`、`AGENTS.md`、`README.md`、`UI-SPEC.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：31 个 JS/MJS `node --check` 全通过；`sw.js` PRECACHE 74 项全部存在，207 个 HTML 本地 href/src/CSS url 与 `_ICONS`/`_CAR_IMG`/`bili-url-mapping.json`/`index-bindings.js` 兜底路径全部可达，`sitemap.xml` 203 条 URL 与 200 个车页一致，`vercel.json`/`robots.txt` 校验通过；`scripts/test-ace-core.py`、`scripts/test-identity-sync.py` 通过；Playwright 本地 HTTP 全交互回归（含标题固定、三模式、多次切车、芯片/赋能、导出品牌词、主题与语言切换、移动端、静态 SEO 页、Dock 隐藏/降级/滤镜尺寸同步）零 pageerror、零 console.error、零 404；未执行 commit/push。
+
+## 2026-12-15 恢复饱满胶囊立体感：曲面透镜折射与柱面玻璃阴影（SW v131）
+
+- 改动：
+  1. `view.js` 的 `capsuleMap` 恢复饱满水滴透镜弧面：bezel 改为 `Math.min(24, r * 0.96)`，折射曲线改为 `0.72 * (tt * tt * (3 - 2 * tt)) + 0.28 * tt`（平滑延伸进边缘 20px+，中心仍 0 畸变），SVG `feDisplacementMap scale` 调整为 `"-28"`；
+  2. `style.css` 重塑 `.ds-dock` 立体体块：暗/浅模式 `--glass-tint` 改为纵向柱面受光渐变（暗色顶亮底沉、浅色清润亮面），`--glass-body-shadow` 增加多层内阴影（顶部受光 + 底部厚度暗槽 + 内部柔光）与外投影；`::after` 高光环改为 `padding: 1px`，暗色峰值 `.48` / 浅色 `.78` 柔化去白线感；通用回退层 `backdrop-filter` 调至 `blur(16px) saturate(1.9)`，Chromium 折射层 `::before` 调至 `url(#ds-lg-filter) blur(5.5px) saturate(1.9)`；
+  3. `sw.js` `CACHE_NAME` 递增至 `calc-shell-v131`，同步更新 `AGENTS.md`、`UI-SPEC.md`、`.agents/skills/ace-racer-update/SKILL.md` 与工作区外副本。
+- 涉及文件：`style.css`、`view.js`、`sw.js`、`AGENTS.md`、`UI-SPEC.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check`（`view.js`、`sw.js`、`v4.js`、`community-plans.js`）通过；`scripts/test-ace-core.py`、`scripts/test-identity-sync.py` 通过；无头 Chrome 实测 `body.ds-lg-refract` 生效、`#ds-lg-filter` 挂载，暗/浅双模式与 `.is-active` 截图输出至 `.agent_tmp/capsule-dark.png`、`capsule-light.png`、`capsule-page.png`、`capsule-active.png`，零 pageerror；未执行 commit/push。
