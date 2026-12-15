@@ -272,7 +272,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                text += "┈┈┈┈┈┈┈┈┈┈┈┈┈┈\n";
                text += _("▶ 开局连发：", "▶ Opening chain: ") + _chainRes.line + "\n";
            }
-           text += _("🔗 by Vanem - 王牌芯片计算器 - aceracercalc.top", "🔗 by Vanem - Ace Racer Calculator - aceracercalc.top");
+           text += _("🔗 by Vanem - 王牌竞速芯片计算器 · aceracercalc.top", "🔗 by Vanem - Ace Racer Chip Calculator · aceracercalc.top");
 
            copyToClipboard(text, _("✅ 文本已复制，快去分享吧！", "✅ Text copied, ready to share!"), btn);
        }
@@ -293,7 +293,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            text += "┈┈┈┈┈┈┈┈┈┈┈┈┈┈\n";
            text += _("▶ 队友合计实收：", "▶ Ally receives in total: ") + (document.getElementById('supportHitValue').textContent || '--').trim() + "\n";
            text += _("▶ ", "▶ ") + (document.getElementById('supportTotalLabel').textContent || '') + _("：", ": ") + (document.getElementById('supportTotalValue').textContent || '--').trim() + "\n";
-           text += _("🔗 by Vanem - 王牌芯片计算器 - aceracercalc.top", "🔗 by Vanem - Ace Racer Calculator - aceracercalc.top");
+           text += _("🔗 by Vanem - 王牌竞速芯片计算器 · aceracercalc.top", "🔗 by Vanem - Ace Racer Chip Calculator · aceracercalc.top");
            copyToClipboard(text, _("✅ 文本已复制，快去分享吧！", "✅ Text copied, ready to share!"), btn);
        }
 
@@ -4808,6 +4808,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             if (typeof populateCarGrid === 'function') populateCarGrid();
             if (typeof filterCarList === 'function') filterCarList();
             if (_selectedCar && typeof updateCarPreview === 'function') updateCarPreview(_selectedCar);
+            if (typeof _syncDynamicSeo === 'function') _syncDynamicSeo(_selectedCar || null);
             if (typeof updateEmpowerStateUI === 'function') updateEmpowerStateUI();
             if (typeof renderChips === 'function') renderChips(true);
             if (window.CommunityPlans && typeof window.CommunityPlans.onLanguageChanged === 'function') {
