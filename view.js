@@ -494,7 +494,7 @@
   })();
   // 胶囊位移贴图：中心平坦不动，靠近边缘的一圈（bezel）按水滴/曲面水晶透镜把采样点沿外法线推弯。
   function capsuleMap(w, h) {
-    var r = h / 2, bezel = Math.min(22, r * .92), c = document.createElement('canvas');
+    var r = h / 2, bezel = Math.min(24, r * 0.96), c = document.createElement('canvas');
     c.width = w; c.height = h;
     var ctx = c.getContext('2d'), img = ctx.createImageData(w, h), px = img.data;
     for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
@@ -504,8 +504,7 @@
       var inset = r - len, k = 0;
       if (inset >= 0 && inset < bezel) {
         var tt = 1 - inset / bezel;
-        var ts = tt * tt * (3 - 2 * tt);
-        k = ts * tt * tt;   // 内缘平滑起步、曲率集中在外缘，中心保持完全平坦
+        k = 0.72 * (tt * tt * (3 - 2 * tt)) + 0.28 * tt;   // 饱满圆润曲面：平滑延伸进边缘 20px+，中心保持 0 畸变
       }
       var i = (y * w + x) * 4;
       px[i] = 128 + Math.round(dx / len * k * 127);
@@ -556,7 +555,7 @@
         '<feImage href="' + urls[0] + '" x="0" y="0" width="' + (w0 - rc) + '" height="' + h + '" preserveAspectRatio="xMinYMin slice" result="a"/>' +
         '<feImage href="' + urls[1] + '" x="' + (w0 - rc) + '" y="0" width="' + rc + '" height="' + h + '" preserveAspectRatio="none" result="b"/>' +
         '<feMerge result="map"><feMergeNode in="a"/><feMergeNode in="b"/></feMerge>' +
-        '<feDisplacementMap in="SourceGraphic" in2="map" scale="-24" xChannelSelector="R" yChannelSelector="G"/></filter>';
+        '<feDisplacementMap in="SourceGraphic" in2="map" scale="-28" xChannelSelector="R" yChannelSelector="G"/></filter>';
       var f = svg.querySelector('filter'), im = f.querySelectorAll('feImage');
       glassFx = { f: f, a: im[0], b: im[1] }; glassRc = rc; glassW = 0;
       buildGlass();
