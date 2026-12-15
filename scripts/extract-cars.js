@@ -847,7 +847,7 @@ for (const file of files) {
         if (aliases[v.name]) result += ' ' + aliases[v.name];
         return result;
       })(),
-      asset_dir: 'assets/' + v.name + '_' + carId,
+      asset_dir: 'assets/' + v.name.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_') + '_' + carId,
       added_at: ADDED_AT[carId] || null,
       release_at: (function () {
         // 游戏排期时间（秒）→ 毫秒；无排期数据时用补丁表，再没有则为 null

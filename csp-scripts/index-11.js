@@ -671,21 +671,6 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                        if (radio) {
                            radio.checked = true;
                            handleNitroRadioChange(true);
-
-           // 后续循环携带首发溢出开关：默认始终开启且不做记忆（刷新 / bfcache 重进一律回开）
-           var resetLoopCarrySwitch = function () {
-               var chk = document.getElementById('chkLoopCarryFirst');
-               var row = document.getElementById('loopCarryRow');
-               if (chk) chk.checked = true;
-               if (row) row.classList.add('on');
-           };
-           resetLoopCarrySwitch();
-           window.addEventListener('pageshow', function (ev) {
-               if (ev && ev.persisted) {
-                   resetLoopCarrySwitch();
-                   calculate();
-               }
-           });
                        }
 
                        document.getElementById('baseUltDuration').value = arr[5 + offset];
@@ -769,7 +754,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                            // 旧版链接诞生时只有先机汇能：按先机汇能打开（除非地址里另带 ?mode=）
                            if (!urlParams.has('mode')) setCalcMode('solo', true, true);
                        } else {
-                           setCalcMode(_enumOr(arr[38], ['solo', 'team'], 'solo'), true, true);
+                           setCalcMode(_enumOr(arr[38], ['solo', 'team', 'support'], 'solo'), true, true);
                            document.getElementById('dev_sub_first').value = arr[40];
                            document.getElementById('dev_sub_loop').value = arr[41];
                            document.getElementById('teamMateCar').value = _carById(parseInt(arr[42], 10) || 0) ? String(parseInt(arr[42], 10)) : '0';
@@ -4787,7 +4772,6 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             currentLang = currentLang === 'zh' ? 'en' : 'zh';
             document.body.classList.toggle('en-mode', currentLang === 'en');
             document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
-            document.title = currentLang === 'en' ? 'Ace Racer Chip Calculator' : '王牌竞速芯片计算器';
             let metaAppTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
             if (metaAppTitle) {
                 metaAppTitle.content = currentLang === 'en' ? 'Ace Calc' : '王牌计算器';
@@ -4808,7 +4792,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             if (typeof populateCarGrid === 'function') populateCarGrid();
             if (typeof filterCarList === 'function') filterCarList();
             if (_selectedCar && typeof updateCarPreview === 'function') updateCarPreview(_selectedCar);
-            if (typeof _syncDynamicSeo === 'function') _syncDynamicSeo(_selectedCar || null);
+            if (typeof _syncCarImageAlt === 'function') _syncCarImageAlt(_selectedCar || null);
             if (typeof updateEmpowerStateUI === 'function') updateEmpowerStateUI();
             if (typeof renderChips === 'function') renderChips(true);
             if (window.CommunityPlans && typeof window.CommunityPlans.onLanguageChanged === 'function') {

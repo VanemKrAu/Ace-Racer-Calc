@@ -18,7 +18,6 @@
         
         if (currentLang === 'en') {
            document.documentElement.lang = 'en';
-           document.title = 'Ace Racer Chip Calculator';
            let metaAppTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
            if (metaAppTitle) metaAppTitle.content = 'Ace Calc';
        }

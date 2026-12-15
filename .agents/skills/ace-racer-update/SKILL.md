@@ -10,7 +10,7 @@ user-invocable: true
 项目路径: 仓库根目录 (clone 后进入项目目录)
 
 > ⚠ **改了这个文件本身，记得保持双端同步。**
-> 主工作区实际加载目录为 `E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`，仓库内同步存档为 `Ace-Racer-Calc\.agents\skills\ace-racer-update\SKILL.md`；修改任一份时必须同步更新另一份。
+> 仓库内存档为 `Ace-Racer-Calc/.agents/skills/ace-racer-update/SKILL.md`；当前 Windows 工作区另有一份工作区级副本 `E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`（两份必须保持完全一致）。`scripts/sync-skill.sh` 默认同步到 `${SKILLS_DIR:-/skills}/ace-racer-update`，在本机可显式设置 `SKILLS_DIR` 指向实际目录，或手动复制后校验两份哈希一致。
 
 ---
 
@@ -44,13 +44,28 @@ user-invocable: true
 ### 第 1 步 · 拉数据
 
 ```bash
-node scripts/update.mjs [车ID...]
+node scripts/update.mjs [--from <导出根目录>] [车ID...]
 ```
 
-不加 ID 就扫所有 `single-*` 目录。这一步会自动完成：复制车辆 JSON → 复制图片 →
-重建 car-database.js → 上传图片到 B站 CDN → 刷新 index.html 里的图片映射。
+不加 ID 就扫所有可见的 `single-*` 目录。这一步会自动完成：
+复制车辆 JSON 与资源图 → 重建 `car-database.js` → 上传新图片到 B 站 CDN
+（`scripts/upload-bili.mjs`，更新 `data/bili-url-mapping.json`）→
+用 `scripts/cdn-code.mjs` 重新生成 `cdn-icons.js` 的 `_ICONS` / `_CAR_IMG` →
+执行 **Step 4.5**：运行 `node scripts/build-seo-pages.mjs`，自动生成/更新
+`guide.html`、`cars/index.html`、全部正式车的 `cars/<id>.html` 和 `sitemap.xml`。
 
-⚠ 这一步重建出来的值是**脚本提取值**，还没有经过裁决，先别当成最终结果。
+- 候选源目录顺序：`--from <指定目录>` → 仓库根 `update/` → 仓库根 `updata/` → 仓库内
+  `data/26-07-15_29734784_android/`；每处都支持再套一层批次子目录（如
+  `updata/26-09-18_delta/single-10019`），名字含 `packages` 的目录会跳过。
+- 车辆 JSON 兼容两种布局：`single-{id}/vehicles/{id}.json` 与
+  `single-{id}/vehicles/vehicles/{id}.json`（新导出 schemaVersion 2）。
+- 资源图兼容 `single-{id}/assets/` 与 `single-{id}/vehicles/images/`；只复制
+  `body/*_m.png`（排除 `tz_` 前缀），其余子目录递归补齐且不覆盖已存在文件。
+- `scripts/update.mjs --cdn-only` 会跳过第 1~3 步，仅执行第 4 步（重建 `cdn-icons.js`）、
+  第 4.5 步（重建静态 SEO 页）与摘要输出。
+
+⚠ 这一步重建出来的值是**脚本提取值**，还没有经过裁决，先别当成最终结果；
+生成的静态 SEO 页此时也还是未裁决前的旧值。
 
 ### 第 2 步 · 摊开原文（必做，不许跳）
 
@@ -58,10 +73,12 @@ node scripts/update.mjs [车ID...]
 node scripts/dump-car-skills.mjs <车ID>
 # 还没裁决过的车一次全看：
 node scripts/dump-car-skills.mjs --unaudited
+# ADDED_AT 里登记过的车一次全看：
+node scripts/dump-car-skills.mjs --added
 ```
 
 输出里包含：底子（品质/定位/专精/芯片槽）、面板数值（**灰色条件小字会单独标
-`✱` 挑出来**）、大招一句话效果、指令表的时长与消耗、被动描述、特性简介，以及
+`✱` 挑出来**）、大招一句话效果、指令表的时长与消耗、被动描述、SP 技能、特性简介，以及
 **当前数据库里的值**和一份**归属自检**。
 
 自检会把「`ult_charge_loop` 有值，但原文出现条件触发词」这类矛盾直接点名。
@@ -94,13 +111,20 @@ node scripts/dump-car-skills.mjs --unaudited
 
 ```bash
 node scripts/extract-cars.js
+node scripts/build-seo-pages.mjs   # 或 npm run build:seo；让裁决结果同步进静态 SEO 页
 ```
 
-- 生成时会打印 `Applied N human rulings`，确认条数对不对。
+- `extract-cars.js` 生成时会打印 `Applied N human rulings`，确认条数对不对。
+- 重建只更新 `car-database.js`，**不会自动重建静态 SEO 页**；裁决完成后必须再跑一次
+  `build-seo-pages.mjs`（或 `npm run build:seo`），否则 `guide.html` / `cars/<id>.html` / `sitemap.xml`
+  还会停留在第 1 步的未裁决版本。
 - **如果打印出 `⚠ 有 N 辆已入库的新车还没有人工裁决记录`，说明第 3、4 步没做完，
   回去补。**这条关卡就是为了不让没审过的车悄悄混进数据库。
-- **如果打印出 `⚠ 读不到 JSONL 原始数据包`**，说明当前机器没有 `E:` 盘那份数据包，
+- **如果打印出 `⚠ 读不到 JSONL 原始数据包`**，说明当前机器没有
+  `E:\AceRacer\AceRacing-Workbench\data\26-12-03_29938408_android`（或未设置 `ACE_RAWDATA_DIR`），
   `nitro_duration` 等字段会失真 —— **这种产物不要提交**，回开发机重跑。
+- 如果前面动过 CDN 映射但还没写入 `cdn-icons.js`，先跑 `node scripts/update.mjs --cdn-only`
+  （它会同时重建静态 SEO 页）。
 
 ### 第 6 步 · 验收
 
@@ -112,7 +136,15 @@ console.log(JSON.stringify(car, null, 2));
 "
 ```
 
-再跑一次 `node scripts/dump-car-skills.mjs <车ID>`，确认**归属自检**不再报矛盾。
+逐项核对：
+
+1. 再跑一次 `node scripts/dump-car-skills.mjs <车ID>`，确认**归属自检**不再报矛盾；
+2. 确认该车 `id` 已出现在 `cdn-icons.js` 的 `_CAR_IMG` 中（值为 `https://i0.hdslb.com/...`），
+   且 `index.html` 确实加载了 `<script src="cdn-icons.js"></script>`；
+3. 确认正式车已生成 `cars/<车ID>.html`，并检查 `cars/index.html`、`guide.html`、`sitemap.xml`
+   已包含该车；
+4. 确认 `UPCOMING_CARS` 预告车**没有**生成 `cars/<id>.html`，也没有进入 `sitemap.xml`；
+5. `git status` / `git diff` 确认只改动了预期文件；如改了前端核心资产，按第 6.3 节递增 `sw.js` 缓存版本。
 
 ---
 
@@ -131,7 +163,8 @@ console.log(JSON.stringify(car, null, 2));
 「加速时长」   8秒         → ult_duration = 8
 ```
 
-面板上叫「大招充能」的条目全库只有 6 辆车有，**每一辆都带条件，没有一辆是「每次放大招必给」**：
+截至 2026-12-15 实测：大招面板（`skillPanelGroups.ultimate`）里条目名**恰好**为「大招充能」
+的共有 6 辆车，**每一辆都带条件，没有一辆是「每次放大招必给」**：
 
 | 车 | 面板值 | 真实条件（去原文里找） | 归属 |
 |---|---|---|---|
@@ -141,6 +174,10 @@ console.log(JSON.stringify(car, null, 2));
 | 大买特买号 | 100% | 大招结束时要已集齐鸡蛋鸡腿蛋糕 | `custom_charge` |
 | 魔王 | 50% | 开局随机装备到狂魔镰才给 | `custom_charge` |
 | 布加迪 Veyron | 5% | 敌方车辆每次使用大招才给 | `custom_charge` |
+
+注意：被动 / SP / 其他面板里还有带前缀或后缀的充能条目（例如「自身大招充能」「圣印大招充能」
+「游龙大招充能」「大招充能 1.5%每秒」「大招充能 10%」等），以及「大招充能次数 +1」这种
+通用存两管措辞。**不要只按名字命中就下结论，必须逐车通读原文。**
 
 看到这个名字，默认它要进 `custom_charge`，再去原文里把条件找出来写进 evidence。
 **永远不要把它当「每次放大招 100%」填进 `ult_charge_loop`** —— 那等于无限连发。
@@ -152,14 +189,14 @@ console.log(JSON.stringify(car, null, 2));
 | **条件触发充能** | 面板有灰字条件，或原文带「超越 / 漂移 / 涡轮 / 受到 / 每 N 秒 / 第 N 名 / 合体失败」 | 填 `custom_charge`，**不要填 `ult_charge_loop`** | Revuelto「超越/被超越 10%」 |
 | **每 N 次触发** | 「每 2 次进入漂移时自充能 6%」 | `custom_charge` + `custom_charge_every = N` | 布加迪 LVN（N=2） |
 | **敌方 / 队友依赖** | 要看别人做什么才给 | 分两类：别人**数得清的行为**（放大招、用氮气、撞击）→ `custom_charge`；**站位 / 数量**这类持续条件 → `ult_charge_loop` 置 `null` 不填 | Veyron「敌方车辆每次使用大招为自身提供 5%」→ custom_charge；奥迪 RS 3 的 13% 是给队友的 → null |
-| **通用模板句** | 「XX 可以充能两次」 | **哪个字段都不填**。全库上百辆车都有这句，指能量槽能存两管，不是这辆车的机制 | 911 GT2 RS、EP9、M8 GTE、货拉拉多拉…面板上都没有对应条目 |
+| **通用模板句** | 「XX 可以充能两次」 | **哪个字段都不填**。截至 2026-12-15 实测 200 辆车中有 188 辆的 `ace_time_effect` 都有这句，指能量槽能存两管，不是这辆车的机制 | 911 GT2 RS、EP9、M8 GTE、货拉拉多拉…面板上都没有对应条目 |
 | **「解锁」不等于一次性** | 「第 N 次使用大招时**解锁**，获得 X%」 | 回头看大招本身写的是不是「**触发已解锁的 X 效果**」。是 → 解锁之后每次放大招都会触发 → `ult_charge_loop` | 圣骑士：圣印-充能「第 1 次使用大招时解锁，获得22%」，大招「触发已解锁的圣印效果」→ 每次都给 |
-| **辅助车不会给自己充能** | 面板条目叫「友方充能」 | **辅助位**的大招只发给非辅助位队友，自己（辅助位）不在受益范围，所以**不填**。唯一的例外是描述写成「使**自身和**…非辅助位队友」的，全库只有 3 辆：幻蝶、奥迪 TT RS、爱玛 晴天 —— 看句式里有没有那个「**自身和**」。**竞速位 / 天平位 / 干扰位**不受这条约束，它们写「友方全体」时是含自己的 | 催化剂「给友方**非辅助**车辆提供30%」不含自己；幻蝶「每3秒**为自身和**300米内非辅助位队友充能7.5%」含自己；萌星凯蒂（竞速位）「**友方全体**获得50%」含自己 |
+| **辅助车不会给自己充能** | 面板条目叫「友方充能」 | **辅助位**的大招只发给非辅助位队友，自己（辅助位）不在受益范围，所以**不填**。辅助位中描述写成「使**自身和**…非辅助位队友」或「为**自身和**…」的目前只有 3 辆：幻蝶、奥迪 TT RS、爱玛 晴天 —— 看句式里有没有那个「**自身和**」。**竞速位 / 天平位 / 干扰位**不受这条约束，它们写「友方全体」时是含自己的 | 催化剂「给友方**非辅助**车辆提供30%」不含自己；幻蝶「每3秒**为自身和**300米内非辅助位队友充能7.5%」含自己；萌星凯蒂（竞速位）「**友方全体**获得50%」含自己 |
 | **召唤物 / 投射物往往不作用自己** | 技能描述是「派出 X 跳向范围内的车辆」这类 | 先看它作用的**目标范围**说的是谁，别默认自己也吃 | 月宫圣使「雌仙兔**只以友方为目标**」，用户确认兔子不对自己生效 |
 | **芯片槽可能写错** | 游戏数据包 `report.sections` 的「扩展芯片类型」 | 以实测为准，登记进裁决表（`chip_slots` 也在可裁决字段里）。芯片槽编号 = **形状的边数**：3 三角形、4 菱形、6 六边形；最前面固定三位通常是「两圆形一V形」 | 春风 450SR 实测 446（两菱一六边）→ `○○◇◇◣V`，数据包却写成 `○○△◇◣V`；大众 ID.R 实测 366 → `○○△◣◣V` |
 | **氮气损失充能** | 「氮气损失时获得充能」 | 是负收益，**不填** `nitro_charge` | 丰田 86（脚本提到 7，是错的） |
 | **大招连发两段** | 「大招结束后自动释放一次无消耗的大招」 | `ult_duration` 按**两段累计**，`ult_chain: true` | 柯尼塞格 One:1（6 秒 → 12 秒） |
-| **一次性充能** | 「第 1 次使用大招时解锁获得 22%」 | `custom_charge`，触发次数由用户按跑法填 | 圣骑士（首发 1 次、循环 0 次） |
+| **一次性充能** | 「第 1 次使用大招时解锁获得 X%」 | 先按上一条区分「永久解锁后每次触发」与真正只给一次；确实只给一次才是 `custom_charge`，触发次数由用户按跑法填 | 圣骑士最终按上条归入 `ult_charge_loop`（2026-10-06 已纠正） |
 | **init_ratio 重复计** | 车有 RECU 变体技能 | `init_ratio` **只取基础技能**（`particular_skill` 指向的那个） | — |
 | **跨段误匹配** | 「使用氮气」在被动里、「获得 X%」在大招里 | 逐段独立搜索，**绝不能把多段文本 join 后统一搜索** | — |
 
@@ -191,7 +228,8 @@ agent 的经验只有落进 `data/car-overrides.json` 才不会丢。这张表�
 3. **拦得住** —— 生成脚本会检查「已入库的新车有没有裁决记录」，没审过的车会被点名
 
 > ⚠ `scripts/extract-cars.js` 顶部还有一张内建的 `FIELD_OVERRIDE`，那是早期条目的存档。
-> **不要再往那里加新条目**，新裁决一律写 JSON。
+> **不要再往那里加新条目**，新裁决一律写 JSON。`ASSIST_OVERRIDE` 是辅助充能补充表，
+> 只在面板读不到/需要补充说明时登记。
 
 ---
 
@@ -211,18 +249,18 @@ agent 的经验只有落进 `data/car-overrides.json` 才不会丢。这张表�
 `init_ratio` 只取 **基础技能**（`particular_skill` 指向的技能）的值。RECU 变体技能的 `init_ratio`
 与 `ult_charge_first` 中的加成是同一份，不加重复。
 
-当前实现：`v.skills?.ultimate?.init_ratio` (22 辆车有值)。未来需改为从 `vehicle_data.jsonl`
-中查 `particular_skill` 再取 `init_ratio`。
+当前实现：`v.skills?.ultimate?.init_ratio`（截至 2026-12-15，`car-database.js` 中 `init_ratio` 非空的车辆共 **25** 辆，含裁决表补值）。未来需改为从 `vehicle_data.jsonl`
+中按 `particular_skill` 再取 `init_ratio`。
 
 ### ult_charge_first (起步额外充能) 的 5 数据源
 
 | 优先级 | 来源 | 提取方式 | 备注 |
 |--------|------|----------|------|
-| 1 | `skillPanelGroups.ultimate` | 查找 `name` 包含"额外起步充能" | |
-| 2 | `skill_value_details_data.jsonl` | `skill_value_name` 包含"额外起步充能" + `vehicle_id` 匹配 | |
+| 1 | `skillPanelGroups.ultimate` | 查找 `name_rich.raw` 包含"额外起步充能" | 需通过自身充能有效性过滤（排除损失/消耗等词、数值 ≤100） |
+| 2 | `skill_value_details_data.jsonl` | `vehicle_id === carId`，`skill_value_name` 包含"额外起步充能"，且 `skill_value_text` 精确匹配 `^(\d+(?:\.\d+)?)\s*%$` | |
 | 3 | `ace_time_effect` 文本 | 正则 `/开局(?:时)?获得\s*(\d+(?:\.\d+)?)\s*%\s*(?:大招能量\|能量)/` | 纯文本兜底 |
-| 4 | `special_passive_skill_desc` 文本 | 查找含"起步"+"%"的行，正则 `/获得[^%]*?(\d+(?:\.\d+)?)\s*%/` | 仅接受 1-200% 合理范围 |
-| 5 | `levels[最高级].rich_text.passive_skill_effect` | 查找含"开局"+"能量"/"充能"的标签，取对应 value | 覆盖 10 级才有的起步充能 |
+| 4 | `special_passive_skill_desc` 文本 | 按行搜索：含"起步"+"%"，排除含 队友/全体/km/h 的行，正则 `/获得[^%]*?(\d+(?:\.\d+)?)\s*%/` | 仅接受 1-200% 合理范围 |
+| 5 | `levels[最高级→最低级].rich_text.passive_skill_effect` | 标签同时含"开局"与"能量"/"充能"，取对应 value 中的百分比（>0） | 覆盖 10 级才有的起步充能 |
 
 ---
 
@@ -235,50 +273,56 @@ agent 的经验只有落进 `data/car-overrides.json` 才不会丢。这张表�
 
 | 来源 | 路径 | 用途 |
 |------|------|------|
-| 车辆 JSON | `data/.../full/vehicles/{id}.json` | 主数据源，每辆车一个文件 |
-| JSONL 原始数据 (可选) | `E:/AceRacer/AceRacing-Workbench/data/.../` | 补充技能时长/阈值等（**仅开发机上有**，缺了 nitro_duration 会失真） |
+| 车辆 JSON | `data/26-07-15_29734784_android/full/vehicles/{id}.json` | 主数据源，每辆车一个文件 |
+| JSONL 原始数据 (可选) | 默认按脚本位置推算 `<仓库>/../../../AceRacer/AceRacing-Workbench/data/<RAW_PACKAGE>`（当前 `RAW_PACKAGE = '26-12-03_29938408_android'`，本机即 `E:\AceRacer\AceRacing-Workbench\data\26-12-03_29938408_android`）；可用环境变量 `ACE_RAWDATA_DIR` 覆盖 | 补充 `nitro_duration`、`额外起步充能` 等（**仅开发机上有**，缺了会在生成时告警且相关字段失真） |
 | 百度 pinyin 包 | `npm install` 后位于 `node_modules/` | 中文→拼音，用于搜索 |
 
 ### 字段解析规则
 
 ```
-vehicle JSON → data.item
-  ├── id           → 文件名去掉 .json
+vehicle JSON → data.item（v）
+  ├── id           → v.id（回退文件名去掉 .json）
   ├── name         → v.name
-  ├── name_en      → 品牌翻译 + 保留型号 / 中文名拼音 / 手动覆盖
-  ├── position     → v.positionLabel (天平位同时合并非干扰/竞速)
+  ├── name_en      → 品牌翻译 + 保留型号 / 手动覆盖 / 中文名拼音首字
+  ├── position     → v.positionLabel（把「天平位（干扰）」「天平位（竞速）」归一为「天平位」）
   ├── specialization → v.specialization
+  ├── quality      → v.quality
   ├── ace_charge   → v.levels[0].stats.charge.ace_charge (万分比)
   │                  → 前端 baseNitro = ace_charge / 100
   ├── init_ratio   → v.skills.ultimate.init_ratio (万分比)
-  │                  → 前端 startCharge = (ace_charge + init_ratio)/100, 上限 100%
+  │                  → 前端 startCharge = min(100, (ace_charge + init_ratio)/100)
   │                  ★ 没有 init_ratio 的车 → startCharge = ace_charge/100
   ├── ult_duration →
-  │     Source 1: v.levels[最高级].rich_text.passive_skill_effect 含"持续时间"/"时长" → 对应 value
+  │     Source 1: v.levels[最高级→最低级].rich_text.passive_skill_effect 标签含"持续时间"/"时长" → 对应 value 首个数字
   │     Source 2: v.skills.ultimate.instructions 中最先找到的 1-30s 合理 duration
   │     (前端填入 baseUltDuration, 无值填 0)
   │     ★ 大招连发（技能描述含「大招结束后自动释放一次无大招」这类，一管能量实得两段）
   │       面板只给单段值 → 在裁决表里按两段登记，并标 ult_chain: true
   │       例：柯尼塞格 One:1 面板 6 秒 → 登记 12 秒（改前它被填成 6 秒，少算一段）
   ├── ult_type     → v.skills.ultimate.type
-  ├── ult_threshold→ ace_time_effect 文本 /达到(\d+)%/ 提取
-  │                  → 失败时从 ultimate.value_texts 取 min_charge/100
-  ├── cost_ratio   → ultimate.instructions 中 cost_ratio 字段
+  ├── ult_threshold→ v.richText.ace_time_effect 文本 /达到(\d+)%/ 提取
+  │                  → 失败时从 ultimate.value_texts 取 key === 'min_charge'，按 /100 四舍五入（1-10000 范围内）
+  ├── cost_ratio   → v.skills.ultimate.instructions 中 cost_ratio 字段
   ├── has_sp       → v.skills.sp 是否存在
-  ├── chip_slots   → v.report.sections 中 "扩展芯片类型" 的值 (如 "○○△◇◇V")
-  ├── nitro_duration→ JSONL: vehicle_data → n2o_skill → skill_instruction → duration*2
+  ├── chip_slots   → v.report.sections 中 title === '芯片模块' 的 items 里 label === '扩展芯片类型' 的 value (如 "○○△◇◇V")
+  ├── nitro_duration→ JSONL vehicle_data.jsonl → v.n2o_skill → vehicle_skill_v2_data.jsonl 的 insts
+  │                  → vehicle_skill_instruction_data.jsonl 中首个 0 < duration < 100 的 instruction → duration * 2
   │                  (前端填入 time_1x6)
   ├── nitro_charge (氮气自充能) →
-  │     skillPanelGroups.ultimate/passive 中 "氮气"+"充能" 数值
-  │     → 失败时逐段搜索文本 /使用氮气[\w\W]*?获得(\d+(?:\.\d+)?)%/
+  │     skillPanelGroups.ultimate / passive 中 name 含 "氮气"+"充能"
+  │     （排除含 损失/消耗/扣除/降低/减少/削减/上限/范围 等 BAD_CHARGE 词、每秒项、数值 >100）
+  │     → 失败时逐段搜索文本（special_passive / feature_desc / sp_skill_desc / ace_time_effect 分块）
+  │       正则 /使用氮气[^。；;]{0,30}?获得(\d+(?:\.\d+)?)\s*%/，
+  │       若命中片段含 每次修复|修复完成|超越|漂移|命中|开局|受到|被干扰|撞击|碰撞|集气|损失|消耗 或数值越界则丢弃
   │     (前端填入 valExtraNitro)
   │     ★ 提到「氮气损失」的是负收益，不要填
   ├── ult_charge_first (起步额外充能) → 见上方 5 数据源
   │     (前端填入 valExtraUltFirst)
   ├── ult_charge_loop (大招自充能) →
-  │     skillPanelGroups.ultimate/passive 中 "大招"/"自身"+"充能"
-  │     (排除友方、敌方、范围、降低、损失、扣能、上限、每秒)
-  │     → 失败时逐段搜索文本 /自充能(\d+(?:\.\d+)?)%/
+  │     skillPanelGroups.ultimate / passive 中 (name 含 "大招" 或 "自身") + "充能"
+  │     （排除 友方、敌方、每秒、BAD_CHARGE 词、>100、每 N 次触发；且 chargeSentences 不含「敌方」）
+  │     → 失败时逐段搜索文本 /自充能(\d+(?:\.\d+)?)%/，
+  │       跳过「每秒」前缀与「每 N 次…」片段，数值 0<X≤100
   │     (前端填入 valExtraUltLoop)
   │     ★ 敌方依赖：只看「含充能 / 大招能量」的那些句子（2026-10-05 收窄）。
   │         原先只要全车文本出现「敌方」二字就把整条丢弃，结果把狻猊的 100%
@@ -287,23 +331,33 @@ vehicle JSON → data.item
   │     ★★ 但脚本这套排除词还是不够用 —— 面板上的灰色条件小字它读不懂，
   │         所以「条件触发 vs 每次必给」必须由裁决表拍板（见第 2.2 节）
   ├── per_sec_charge (每秒自充能) →
-  │     skillPanelGroups.ultimate/passive 中 "每秒"+"充能"
+  │     skillPanelGroups.ultimate / passive 中 name 或 value 含 "每秒" + "充能"
+  │     （排除 友方、敌方、BAD_CHARGE 词、>100）
   │     (前端填入 valExtraPerSec)
   ├── sp_charge (SP自充能) →
-  │     skillPanelGroups.sp 中 "充能" (排除友方、冷却、集气、自动、压缩)
-  │     → 失败时从 sp_skill_desc 取 "获得XXX集气量和X%大招能量"
-  │     (前端填入 valCustomTrig；**首发不计、循环计 1 次** —— SP 技能要先用过大招
-  │      才就绪，开局那一发按不出来)
+  │     skillPanelGroups.sp 中 name 含 "充能"（排除 友方、冷却、集气、自动、压缩；且 sp_skill_desc 不含「效率」）
+  │     → 失败时从 sp_skill_desc（且不含「每次」）取
+  │       /获得(\d+)集气量[和同]*(\d+(?:\.\d+)?)\s*%/，数值 0<X≤100
+  │     (前端填入 valCustomTrig 并写 customTrigFirstCount=0、customTrigLoopCount=1；
+  │      **首发不计、循环计 1 次** —— SP 技能要先用过大招才就绪，开局那一发按不出来)
   ├── custom_charge (条件触发自充能) →
-  │     文本 /每N次[^。；\n]{0,24}?自充能X%/ → custom_charge = X, custom_charge_every = N
+  │     逐段文本搜索 /每\s*(\d+(?:\.\d+)?)\s*次[^。；\n]{0,24}?自充能\s*(\d+(?:\.\d+)?)\s*%/
+  │     → custom_charge = X, custom_charge_every = N（0<X≤100）
   │     ★ 「每 N 次触发一次」的条件充能**不是**大招自充能，绝不能让 ult_charge_loop 收走
-  │     (前端填入 valCustomTrig；触发次数不预设，留 0 由用户按跑法手填)
+  │     (前端填入 valCustomTrig；两个触发次数写 0，留用户按跑法手填)
   │     例：布加迪 LVN 大招「加速期间每 2 次进入漂移时自充能 6%」
-  ├── search_text  → 中文转拼音 + 常用别名 (aliases 字典, 99 辆车有)
-  ├── added_at     → ADDED_AT 登记表 (extract-cars.js 顶部)
+  ├── assist_*     → 辅助位 ultimate 面板「友方充能」由 extractAssist(v) 读取：
+  │                   「X%」→ once、「X%每秒」→ per_sec、「充满一管」→ full(100)；
+  │                   旗舰支援类按 feature_desc 含「每次使用氮气」→ per_nitro；
+  │                   读不到或有补充说明时用顶部 ASSIST_OVERRIDE 覆盖（含 assist_note/assist_note_en）
+  │                   （截至 2026-12-15：48 辆辅助位全部有 assist_charge；非辅助位 0 辆）
+  ├── search_text  → 中文转拼音 + 拼音首字母 + 常用别名（aliases 字典；截至 2026-12-15 共 98 条，均命中当前数据库车名）
+  ├── added_at     → ADDED_AT 登记表 (extract-cars.js 顶部，当前 10 条)
   │                  → 无登记的车为 null
-  │                  → 前端列表按 added_at 降序，新车在上；同批按 ID 降序
-  └── asset_dir    → 'assets/' + name + '_' + id
+  │                  → 前端 sortCarsByAdded() 排序主键是 release_at，次键 added_at，最后 ID 降序
+  ├── release_at   → publication.releaseTimestamp / releaseTimestamp（秒）→ ×1000 毫秒；
+  │                  都没有时用 RELEASE_PATCH 补丁表，仍无则为 null
+  └── asset_dir    → 'assets/' + name（替换 Windows 非法文件名字符 `<>:"/\|?*` 为 `_`，如 `柯尼塞格 One:1` → `柯尼塞格 One_1`）+ '_' + id
 ```
 
 ### 文本提取的跨段误匹配防护
@@ -317,62 +371,79 @@ vehicle JSON → data.item
 
 ### 手动复制数据
 
+`scripts/update.mjs` 已兼容以下新旧导出布局（手工投放时保持一致即可）：
+
 ```
-single-{ID}/vehicles/{ID}.json → data/.../full/vehicles/{ID}.json
-single-{ID}/assets/*           → data/.../full/assets/
+旧布局：single-{ID}/vehicles/{ID}.json   → data/26-07-15_29734784_android/full/vehicles/{ID}.json
+        single-{ID}/assets/*             → data/26-07-15_29734784_android/full/assets/
+新布局：single-{ID}/vehicles/vehicles/{ID}.json
+        single-{ID}/vehicles/images/*
 ```
+
+`single-{ID}` 可放在 `--from <导出根目录>`、仓库根 `update/`、仓库根 `updata/` 或
+`data/26-07-15_29734784_android/` 下（支持再套一层批次目录，如
+`updata/26-09-18_delta/single-10019`）。`update/`、`updata/`、`data/*/single-*/` 已在 `.gitignore` 中忽略。
 
 ### 一键更新
 
 ```bash
-node scripts/update.mjs [车ID...]
+node scripts/update.mjs [--from <导出根目录>] [车ID...]
 ```
 
 - 不加 ID: 自动扫描所有 `single-*` 目录
 - 加 ID: 只处理指定车辆 (如 `node scripts/update.mjs 10037 12099`)
-- 自动完成: 复制数据 → 重建 car-database.js → 上传图片到 B站 CDN → 刷新 index.html 中的 CDN URL 映射
+- 自动完成: 复制数据 → 重建 `car-database.js` → 上传新图到 B站 CDN →
+  重建 `cdn-icons.js`（`_ICONS` / `_CAR_IMG`）→ 运行 `scripts/build-seo-pages.mjs`
+  重建 `guide.html`、`cars/index.html`、正式车 `cars/<id>.html`、`sitemap.xml`
 
-⚠ 注意顺序：`update.mjs` 会先重建一次数据库。**裁决流程（第 1~5 步）要在它之后做**，
-最后再单独跑一次 `node scripts/extract-cars.js` 把裁决应用上去。
+⚠ 注意顺序：`update.mjs` 会先重建一次数据库并生成静态 SEO 页。**裁决流程（第 1~5 步）要在它之后做**，
+最后再单独跑一次 `node scripts/extract-cars.js` 和 `node scripts/build-seo-pages.mjs`
+把裁决结果同时应用到 `car-database.js` 与静态 SEO 页。
 
 ### ⚠️ 图片必须上传 B站 CDN (硬性要求)
 
 新车的车身图（`full/assets/{车名}_{ID}/body/{ID}_m.png`）**必须上传 B站图床**：
 
 1. 图片文件**同时必须提交进仓库**（前端兜底路径，`update.mjs` 已自动复制）
-2. **必须**执行 `node scripts/upload-bili.mjs` 上传到 B站 CDN（需要 cookie）
-3. 上传成功后 `bili-url-mapping.json` 自动更新，`index.html` 的 `_CAR_IMG` 指向 CDN URL
+2. **必须**执行 `node scripts/upload-bili.mjs` 上传到 B站 CDN（需要 cookie），
+   映射写入 `data/bili-url-mapping.json`
+3. 上传成功后运行 `node scripts/update.mjs` 或 `node scripts/update.mjs --cdn-only`，
+   由 `scripts/cdn-code.mjs` 生成 `cdn-icons.js`，把 `_CAR_IMG` / `_ICONS` 指向 CDN URL
+   （`update.mjs` 会先校验 `index.html` 是否加载了 `cdn-icons.js`）
 4. **无 cookie 时流程会中断**（`upload-bili.mjs` 直接 `exit(1)`），此时必须向用户索要 cookie
    （`SESSDATA` + `bili_jct`，见下方 Cookie 维护），**不允许跳过上传直接结束**
-5. 上传完成后用 `curl -sI <CDN_URL>` 验证返回 200 且 `content-type: image/png`
+5. 上传完成后再用 `curl -sI <CDN_URL>` 验证返回 200 且 `content-type: image/png`
 
-**判定标准**：新车在 `index.html` 的 `_CAR_IMG` 中必须能查到对应的 `i0.hdslb.com` URL，
-查不到 = 流程未完成。
+**判定标准**：新车在 `cdn-icons.js` 的 `_CAR_IMG` 中必须能查到对应的 `i0.hdslb.com` URL
+（同时 `index.html` 确实加载 `cdn-icons.js`），查不到 = 流程未完成。
 
-### ⚠️ 新车登记 ADDED_AT (必须，否则不排最前)
+### ⚠️ 新车登记 ADDED_AT (必须，否则同排期时不能靠最前)
 
-车辆列表按**添加时间排序**（新车在上，同批按 ID 降序），前端读取每辆车的 `added_at` 字段排序。
+前端 `sortCarsByAdded()` 按**游戏排期 `release_at` 降序**为主键（缺失为 0），
+**加入网站时间 `added_at` 降序**为次键，最后按 ID 降序。`release_at` 来自游戏数据包
+（缺失才用 `RELEASE_PATCH`），`added_at` 来自 `ADDED_AT`。
 
 每加一批新车，必须在 `scripts/extract-cars.js` 顶部的 `ADDED_AT` 表中登记：
 
 ```js
 const ADDED_AT = {
-  12094: 1787240818462, // 罗刹 (2026-08-20)
-  12102: 1787240818462, // 货拉拉多拉 (2026-08-20)
+  12086: 1796732535419, // 奥迪 RS e-tron GT (2026-12-08)
+  12101: 1792515865886, // 丰田 GR SUPRA
 };
 ```
 
 时间戳获取：`node -e "console.log(Date.now())"`
-同批车用同一时间戳即可（同批按 ID 降序由前端自动处理）。
-**漏登记后果**：新车数据正常但会排在列表最底（视为旧车）。
+同批车用同一时间戳即可（同批先按排期，再按 `added_at`，仍相同按 ID 降序）。
+**漏登记后果**：新车数据正常，但 `added_at` 为 null，在排期缺失或同排期时可能排不到列表最前。
 
 ★ `ADDED_AT` 还有第二个作用：**它是「哪些车属于新入库、必须审过」的名单**。
 生成脚本会拿它跟 `data/car-overrides.json` 对账，没裁决记录的新车会被点名警告。
 
-### 单独重建数据库
+### 单独重建数据库与静态页
 
 ```bash
 node scripts/extract-cars.js
+node scripts/build-seo-pages.mjs   # 或 npm run build:seo
 ```
 
 ### 验证数据是否提取正确
@@ -400,7 +471,7 @@ console.log(JSON.stringify(car, null, 2));
 ### 6.1 即将上线车辆
 
 1. **展示图片**：仅提取车身 `_m.png` 放至 `data/icon/upcoming_<id>.png`（同步上传 B 站图床进 `_CAR_IMG[<id>]`，保留本地文件作兜底），严禁放进 `full/vehicles/`。
-2. **脱敏数据**：在 `car-database.js` 末尾与 `scripts/extract-cars.js` 输出块同步维护独立的 `UPCOMING_CARS` 数组，只放 `id`、`name`、`name_en`、`search_text`、`img`、`comingSoon: true`（`CAR_DATABASE` 保持不变）。
+2. **脱敏数据**：以 `scripts/extract-cars.js` 中的 `const UPCOMING_CARS = []` 为准维护（重建时会写入 `car-database.js` 末尾的 `UPCOMING_CARS`；当前为空数组），只放 `id`、`name`、`name_en`、`search_text`、`img`、`comingSoon: true`（`CAR_DATABASE` 保持不变）。不要只手改 `car-database.js` —— 下次重建会被覆盖。`scripts/build-seo-pages.mjs` 明确在 `const UPCOMING_CARS` 前截断，只读 `CAR_DATABASE`，**预告车绝不会生成 `cars/<id>.html` 或进入 `sitemap.xml`**。
 3. **列表渲染与拦截**：
    - `csp-scripts/index-08.js` 在 `populateCarGrid()` 的「未上线车辆（手动填写）」正下方渲染 `UPCOMING_CARS`，使用 `data-upcoming-id="<id>"`（**不设 `data-id`**）与 `.is-coming-soon`、`aria-disabled="true"`，右侧展示 `.pv-soon-badge`（`即将上线 / Coming Soon`），不渲染定位/专精图标和右侧数值。
    - 点击监听与 `pickCar()` 均拦截不可选；且**不得加入 `#mateDropdown` 队友辅助车列表**。
@@ -408,18 +479,23 @@ console.log(JSON.stringify(car, null, 2));
 
 ### 6.2 即将上线芯片（或其他扩展项）
 
-1. **展示图标**：仅提取芯片小图标放至 `data/icon/chip_<key>.png`（并执行 `upload-bili.mjs` 与 `update.mjs --cdn-only` 写入 `_ICONS`，保留本地文件作兜底）。
-2. **注册表占位**：在 `csp-scripts/index-11.js` 的 `CHIP_REGISTRY` 对应分类下新增 `comingSoon: true` 条目，仅保留 `id`、`category`、`icon`、`name` 与占位 `desc`（`该芯片即将上线，敬请期待。` / `This chip is coming soon. Stay tuned.`），不写 `allowLabel`、`canEquip`、`stats` 或任何能量/阈值字段。
+1. **展示图标**：仅提取芯片小图标放至 `data/icon/chip_<key>.png`（并执行 `upload-bili.mjs` 与 `update.mjs --cdn-only` 写入 `cdn-icons.js` 的 `_ICONS`；注意 `--cdn-only` 也会重跑 `build-seo-pages.mjs`；保留本地文件作兜底）。
+2. **注册表占位**：在 `csp-scripts/index-11.js` 的 `CHIP_REGISTRY` 对应分类下新增 `comingSoon: true` 条目（分类 id：`core` / `heroine` / `supreme` / `overclock`），仅保留 `id`、`category`、`icon`、`name` 与占位 `desc`（`该芯片即将上线，敬请期待。` / `This chip is coming soon. Stay tuned.`），不写 `allowLabel`、`canEquip`、`stats` 或任何能量/阈值字段。现有占位示例：`id: 'zhulong'`（烛龙之芯）。
 3. **禁用与拦截**：
    - 卡片带有 `.is-coming-soon` 与原生 `disabled`，头部标注 `.chip-tile-lock.is-soon`（`即将上线 / Coming Soon`），副标题仅显示 `敬请期待 / Stay tuned`。
    - `_chipCanEquip`、`chipEquip`、`chipRestore` 全链路拦截（含 `?chips=` 分享参数）。
 
 ### 6.3 缓存更新与上线转正
 
-- 每次改动需递增 `sw.js` 的 `CACHE_NAME`，并将新图标加入 `PRECACHE`；如新增了 `data/` 下非 `vehicles/` 静态图片，同步确认 `.vercelignore` 未意外排除该路径；
-- 全站所有图片遵循「优先 B 站 CDN，CDN 失效自动回退仓库本地」两层防范（由 `index-bindings.js` 全局捕获 + `index-08.js`/`index-11.js`/`v4.js`/`community-plans.js` 局部 `data-local-src` 协同保障）；
-- 只刷新 CDN 映射（不重建数据库）时，可运行 `node scripts/upload-bili.mjs` 后执行 `node scripts/update.mjs --cdn-only`；
-- 正式上线转正时：从 `UPCOMING_CARS` / `comingSoon` 移除，再按本 skill 第 1~5 节正式入库并完成人工裁决。
+- 当前 `sw.js` 的 `CACHE_NAME = 'calc-shell-v130'`。每次改动前端核心资产（`index.html`、`style.css`、`community-plans.*`、`csp-scripts/*`、`v4.js`、`view.js`、`community-plans.js`、`liquid-theme.js`、`desk.js`、预缓存清单等）需读取实际值并递增 `CACHE_NAME`；新图标如属于离线首屏核心资源则加入 `PRECACHE`。
+- **不要把 200+ 个 `cars/*.html`（以及 `guide.html`、`cars/index.html`）塞进 `sw.js` 的 `PRECACHE`**：它们不是核心计算器壳；`sw.js` 对同源 GET 采用网络优先 + 成功回写策略，导航离线时才回退 `/index.html` 或 `OFFLINE_HTML`，静态 SEO 页在访问后按需运行时缓存即可。
+- `vercel.json` 已为 `/sw.js` 设置 `no-cache, must-revalidate`，为 `/(robots\.txt|sitemap\.xml|llms\.txt)` 设置 `public, max-age=0, must-revalidate`；如新增 `data/` 下非 `vehicles/` 静态图片，确认 `.vercelignore` 未意外排除该路径（`data/icon/` 未被排除；`data/*/full/vehicles/`、`full/assets` 下 skins/skill-icons/small body、`data/*/full/*.json` 等被排除）。
+- 全站所有图片遵循「优先 B 站 CDN，CDN 失效自动回退仓库本地」两层防范：
+  - `cdn-icons.js` 提供 `_ICONS`（`data/icon/<key>` → CDN URL）与 `_CAR_IMG`（车辆 ID → CDN URL），`index.html` 引入；
+  - `csp-scripts/index-bindings.js` 在 `<head>` 阶段挂全局捕获 `error` 监听：按 `img.dataset.localSrc` → 增益装置/品牌静态兜底表 → `_ICONS` URL 反查 `data/icon/<key>` 解析本地路径并切回，随后 `stopPropagation` 阻止同轮失败事件继续传播导致容器私有处理器误删；`#carImage` 自带的 `onerror` 在 `index-08.js` 按 CDN → 本地 → 占位图逐级回退；
+  - `index-11.js` 的芯片/队友下拉、`community-plans.js` 的卡片图标等局部动态节点写 `data-local-src` 并配合自身 error 处理兜底。
+- 只刷新 CDN 映射（不重建数据库）时，可运行 `node scripts/upload-bili.mjs` 后执行 `node scripts/update.mjs --cdn-only`（会同时重写 `cdn-icons.js` 并重建静态 SEO 页）。
+- 正式上线转正时：从 `UPCOMING_CARS`（在 `scripts/extract-cars.js` 中）与 `CHIP_REGISTRY` 的 `comingSoon` 条目移除，再按本 skill 第 1~5 节正式入库、完成人工裁决、重建 `car-database.js` 与静态 SEO 页，并一并提交生成的 `cars/*.html`、`cars/index.html`、`guide.html`、`sitemap.xml`。
 
 ---
 
@@ -439,13 +515,23 @@ console.log(JSON.stringify(car, null, 2));
 ## 8 · Git 检查与提交
 
 ```powershell
-# 运行仓库安全检查（如工作区已挂载 gitleaks 与公开仓库 pre-commit 守卫）
+# 1) 按 git status 显式暂存本次目标文件（不要盲目 git add -A）
+git status --short
+git add <本次改动的具体文件...>
+
+# 2) 推送前必须完成 3 项安全与完整性核查
 gitleaks detect --source . --verbose
-git add -A
+git status
+git diff --cached --stat
+
+# 3) 提交并推送（站长 2026-12-09 已授予长期直接推送 main 授权，完成校验后无需二次确认）
 git commit -m "feat: ..."
+git push origin main
 ```
 
-- 遵守 `Ace-Racer-Calc/AGENTS.md` 红线：**默认只做本地 `git commit`，未经用户明确允许严禁执行 `git push`**；
+- 与 `Ace-Racer-Calc/AGENTS.md` 保持一致：站长已在 `2026-12-09` 授予长期直接推送授权，**改动完成并通过本地校验后可直接 `git commit` 并 `git push origin main`**；推送前必须完成 3 项核查：`gitleaks` 扫描、`git status` / `git diff` 检查无私有或多余未跟踪文件误入、通过公开仓库防呆校验（`.github/workflows/public-safety-guard.yml`）。
+- **不要盲目执行 `git add -A`**（`scripts/update.mjs` 末尾的示例命令也仅是旧提示）：工作区可能含本地未跟踪文件（如 `.local/` 备份、`video/`、`video-community/`、`Claude outputs/`、`.agent_tmp/` 等），一律按 `git status` 显式暂存目标文件（含生成的 `cars/*.html`、`cars/index.html`、`guide.html`、`sitemap.xml`）。
+- 公开仓库防呆校验禁止提交后端源码目录、内部交接/管理文档、环境配置、密钥证书以及任何令牌/cookie 数据（具体规则见 `.github/workflows/public-safety-guard.yml`）。
 - 推送前核对暂存区清单，确认没有 `.env` / `.pem` / `.key` / `credentials.json` / 后端私有路径或敏感信息。
 - ★ 如本次修改了 `SKILL.md` 本身，务必确保 `E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md` 与 `Ace-Racer-Calc\.agents\skills\ace-racer-update\SKILL.md` 两份内容保持同步一致。
 
@@ -455,14 +541,24 @@ git commit -m "feat: ..."
 
 | 文件 | 作用 |
 |------|------|
-| `scripts/update.mjs` | 主工作流脚本，一键完成复制数据、重建、传图 |
-| `scripts/extract-cars.js` | 从 `full/vehicles/*.json` 提取数据生成 `car-database.js`；顶部 `ADDED_AT` 表登记入库时间（列表排序 + 审核名单）；顶部 `FIELD_OVERRIDE` 是早期覆盖存档，**不要再往里加条目** |
+| `scripts/update.mjs` | 主工作流脚本：扫描/复制 `single-*` 数据（`--from` 指定源目录、`--cdn-only` 仅重建 CDN 与 SEO 映射与静态页）→ 重建数据库 → 上传图片 → 生成 `cdn-icons.js` → Step 4.5 运行 `build-seo-pages.mjs` |
+| `scripts/extract-cars.js` | 从 `full/vehicles/*.json`（+ 可选 JSONL）提取数据生成 `car-database.js`；顶部 `ADDED_AT` 登记入库时间、`RELEASE_PATCH` 补排期、`FIELD_OVERRIDE` 为早期覆盖存档（**不要再往里加条目**）、`ASSIST_OVERRIDE` 辅助充能补充表；输出块维护 `UPCOMING_CARS` |
+| `scripts/cdn-code.mjs` | `generateCDNBlock(icons, carImages)`：根据 `data/bili-url-mapping.json` 生成 `cdn-icons.js`（`_ICONS` / `_CAR_IMG`，车辆 ID 按数字降序），由 `update.mjs` 调用 |
+| `scripts/build-seo-pages.mjs` | SEO / GEO 静态页生成器：只读 `CAR_DATABASE` 正式车与 `data/talents-data.js`，生成 `guide.html`、`cars/index.html`、`cars/<id>.html`、`sitemap.xml`；含数据合法性校验，明确不读取 `UPCOMING_CARS`（`npm run build:seo` 可单独运行） |
+| `cdn-icons.js` | 自动生成的 CDN 映射脚本（`var _BILI_CDN = true; var _ICONS = {...}; var _CAR_IMG = {...};`），由 `index.html` 引入；不要手改，由 `update.mjs` 重建 |
 | `scripts/dump-car-skills.mjs` | **证据包生成器** —— 把一辆车的技能原文摊开（含灰色条件小字）+ 打印当前库值 + 归属自检。`--added` / `--unaudited` 可批量 |
-| `scripts/sync-skill.sh` | 旧容器环境同步脚本（本机请直接保持主工作区 `.agents/skills/ace-racer-update/SKILL.md` 与仓库内副本同步） |
-| `scripts/upload-bili.mjs` | 上传新图片到 B站 CDN，保存 URL 映射 |
+| `scripts/upload-bili.mjs` | 上传新图片到 B站 CDN，保存 `data/bili-url-mapping.json`（已存在映射会 SKIP） |
+| `scripts/sync-skill.sh` | 把仓库 `.agents/skills/ace-racer-update/` 复制到 `${SKILLS_DIR:-/skills}/ace-racer-update` 并校验字节一致；默认目标为旧容器 `/skills`，本机工作区请显式设 `SKILLS_DIR`（如 `E:/WorkSpace/.agents/skills`）或手动同步至 `E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md` |
+| `scripts/test-ace-core.py` | 离线 Playwright 核心回归（王牌核心固定满级、旧配装兼容、倍率、独立槽位、分享链接、开局连发；使用本机 Chrome，不访问线上服务） |
+| `scripts/test-identity-sync.py` | 离线 Playwright 回归（本人方案同步、通知隔离、并发与旧身份回落、离线身份隔离、昵称提示频率、配置链接解析） |
+| `scripts/render-screenshots.py` | Playwright 渲染 PWA 截图（默认截线上站点，支持 `--url` / `--out` / `--chrome`；输出 PNG，尺寸与 `manifest.json` 声明对应） |
 | `data/car-overrides.json` | **人工裁决表** —— agent 读原文后的结论与依据，生成时优先级最高 |
-| `data/bili-url-mapping.json` | CDN URL → 本地路径映射表 |
-| `car-database.js` | 全部车辆数据（生成物，勿手改） |
-| `data/.../full/vehicles/` | 车辆 JSON 源文件 |
-| `data/.../full/assets/` | 车辆图片源文件 |
-| `package.json` | 依赖: pinyin (用于中文→拼音转换) |
+| `data/bili-url-mapping.json` | 本地路径 → CDN URL 映射表（`data/icon/...` 与 `full/...` 两类键） |
+| `data/talents-data.js` | 全量 24 项赋能数据字典（`window.TALENTS_DATA`，4 派系各 6 项，含 `is_sp` / `is_calc`），供首页与 `build-seo-pages.mjs` 读取 |
+| `car-database.js` | 全部车辆数据（生成物，勿手改）；含 `CAR_DATABASE` 与末尾 `UPCOMING_CARS` |
+| `data/26-07-15_29734784_android/full/vehicles/` | 车辆 JSON 源文件（主数据源） |
+| `data/26-07-15_29734784_android/full/assets/` | 车辆图片源文件（站点只用 `body/*_m.png`） |
+| `sw.js` | Service Worker（当前 `CACHE_NAME = 'calc-shell-v130'`），预缓存核心壳与首屏图标；不预缓存 `cars/*.html` |
+| `vercel.json` | 重写 `/api/plans`、`/api/vote`、`/v1`、`/v2`；配置 CSP/安全头与静态资源缓存策略（`scripts/` 与 `*.md` 由 `.vercelignore` 排除） |
+| `.github/workflows/public-safety-guard.yml` | 公开前端仓库安全守卫：拒绝非前端/凭据路径并执行 gitleaks 扫描 |
+| `package.json` | 依赖 `pinyin`；脚本 `build:seo` → `node scripts/build-seo-pages.mjs` |

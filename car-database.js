@@ -1415,7 +1415,7 @@ const CAR_DATABASE = [
     "per_sec_charge": null,
     "sp_charge": null,
     "search_text": "kenisaige one:1 knsg one1",
-    "asset_dir": "assets/柯尼塞格 One:1_12068",
+    "asset_dir": "assets/柯尼塞格 One_1_12068",
     "added_at": null,
     "release_at": 1752163200000,
     "ult_chain": true
