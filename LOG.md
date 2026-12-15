@@ -428,3 +428,8 @@
   3. `sw.js` `CACHE_NAME` 递增至 `calc-shell-v131`，同步更新 `AGENTS.md`、`UI-SPEC.md`、`.agents/skills/ace-racer-update/SKILL.md` 与工作区外副本。
 - 涉及文件：`style.css`、`view.js`、`sw.js`、`AGENTS.md`、`UI-SPEC.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check`（`view.js`、`sw.js`、`v4.js`、`community-plans.js`）通过；`scripts/test-ace-core.py`、`scripts/test-identity-sync.py` 通过；无头 Chrome 实测 `body.ds-lg-refract` 生效、`#ds-lg-filter` 挂载，暗/浅双模式与 `.is-active` 截图输出至 `.agent_tmp/capsule-dark.png`、`capsule-light.png`、`capsule-page.png`、`capsule-active.png`，零 pageerror；未执行 commit/push。
+
+## 2026-12-15 校准 Dock 液态玻璃折射模糊度至黄金平衡（SW v132）
+
+- 改动：在保留饱满端帽折射曲率与柱面立体阴影的基础上，将 `style.css` 中 `body.ds-c.ds-lg-refract .ds-dock::before` 的 `backdrop-filter` 从 `blur(5.5px)` 校准为 `blur(2.8px) saturate(1.9)`（通用回退层同步调至 `blur(12px) saturate(1.9)`），兼顾折射纹理可见度与玻璃柔焦厚度；同步更新 `sw.js`（`calc-shell-v132`）、`AGENTS.md`、`UI-SPEC.md`、双端 `SKILL.md`、`LOG.md` 与 `LOG-INDEX.md`。
+- 涉及文件：`style.css`、`sw.js`、`AGENTS.md`、`UI-SPEC.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
