@@ -6,14 +6,18 @@
  * 严格在 const UPCOMING_CARS 之前截断源码，绝不读取或写入任何预告车 / 未公开 ID。
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_PRIMARY_DIR = 'E:\\AceRacer\\RECA-private\\deploy\\community-export\\26-12-11_29949296_android\\full\\vehicles\\vehicles';
+const DEFAULT_IMAGES_DIR = 'E:\\AceRacer\\RECA-private\\deploy\\community-export\\26-12-11_29949296_android\\full\\vehicles\\images';
 const FALLBACK_DIR = join(ROOT, 'data', '26-07-15_29734784_android', 'full', 'vehicles');
+const FALLBACK_ASSETS_DIR = join(ROOT, 'data', '26-07-15_29734784_android', 'full');
+const ICON_ROOT = join(ROOT, 'data', 'icon');
+const SKILL_ICON_OUT = join(ICON_ROOT, 'skills');
 const OUT_FILE = join(ROOT, 'data', 'car-wiki.json');
 const PANEL_KEYS = ['ultimate', 'sp', 'passive', 'other'];
 const REPORT_SKIP_LABELS = new Set(['检测车辆', '定位', '赛道专精', '扩展芯片类型']);
@@ -223,9 +227,49 @@ function computeLvGrowth(lvFirst, lvLast) {
   return { labels, lv1Values, lv10Values };
 }
 
-function extractUlt(item, car, lvFirst, lvLast, panelMap) {
+function buildImageDirMap(imagesRoot) {
+  const map = new Map();
+  if (!existsSync(imagesRoot)) return map;
+  for (const name of readdirSync(imagesRoot)) {
+    const m = name.match(/_(\d+)$/);
+    if (!m) continue;
+    const skillDir = join(imagesRoot, name, 'skill-icons');
+    if (existsSync(skillDir)) map.set(Number(m[1]), skillDir);
+  }
+  return map;
+}
+
+function resolveSkillIcon(rawName, car, imageDirMap, stats) {
+  const clean = toText(rawName).trim();
+  if (!clean) return null;
+  const fn = clean.endsWith('.png') ? clean : `${clean}.png`;
+  if (existsSync(join(ICON_ROOT, fn))) {
+    stats.seen.add(fn);
+    return fn;
+  }
+  const primarySkillDir = imageDirMap.get(car.id);
+  const fallbackSkillDir = car.asset_dir ? join(FALLBACK_ASSETS_DIR, car.asset_dir, 'skill-icons') : '';
+  const srcPath = (primarySkillDir && existsSync(join(primarySkillDir, fn)))
+    ? join(primarySkillDir, fn)
+    : (fallbackSkillDir && existsSync(join(fallbackSkillDir, fn)) ? join(fallbackSkillDir, fn) : '');
+  const relKey = `skills/${fn}`;
+  if (!srcPath) {
+    return existsSync(join(SKILL_ICON_OUT, fn)) ? relKey : null;
+  }
+  mkdirSync(SKILL_ICON_OUT, { recursive: true });
+  const destPath = join(SKILL_ICON_OUT, fn);
+  if (!existsSync(destPath) || statSync(destPath).size !== statSync(srcPath).size) {
+    copyFileSync(srcPath, destPath);
+    stats.copied += 1;
+  }
+  stats.seen.add(relKey);
+  return relKey;
+}
+
+function extractUlt(item, car, lvFirst, lvLast, panelMap, iconResolver) {
   const ultimate = item.skills?.ultimate || {};
   const minChargePct = round1(car.ult_threshold);
+  const ultIconRaw = ultimate.icon_static || ultimate.icons?.static || ultimate.icons?.normal || ultimate.icon;
 
   const descRaw = firstRealText(
     item.richText?.feature_desc,
@@ -237,33 +281,42 @@ function extractUlt(item, car, lvFirst, lvLast, panelMap) {
 
   return {
     name: cleanPlain(ultimate.name),
+    icon: iconResolver(ultIconRaw),
     minChargePct,
     desc: cleanRich(descRaw, panelMap),
     lvTitle: cleanPlain(lvLast?.level_title),
     lvGrowth: computeLvGrowth(lvFirst, lvLast),
     slipstream: cleanRich(firstRealText(lvLast?.slipstream), panelMap),
+    slipstreamIcon: iconResolver(lvLast?.icon_slipstream),
     trackSpec: cleanRich(firstRealText(lvLast?.ace_time_charge_condition), panelMap),
+    trackSpecIcon: iconResolver(lvLast?.icon_ace_time_charge_condition),
     unlockNitro: cleanRich(firstRealText(lvLast?.unlock_nitro_3), panelMap),
-    recuUnlock: cleanRich(firstRealText(lvLast?.ace_time_effect_rich_desc, lvLast?.ace_time_effect), panelMap)
+    unlockNitroIcon: iconResolver(lvLast?.icon_unlock_nitro_3),
+    recuUnlock: cleanRich(firstRealText(lvLast?.ace_time_effect_rich_desc, lvLast?.ace_time_effect), panelMap),
+    recuUnlockIcon: iconResolver(lvLast?.icon_ace_time_effect)
   };
 }
 
-function extractSp(item, panelMap) {
+function extractSp(item, panelMap, iconResolver) {
   if (!item.skills?.sp) return null;
+  const sp = item.skills.sp;
   const descRaw = toText(item.richText?.sp_skill_desc);
+  const spIconRaw = sp.icon_static || sp.icons?.static || sp.icons?.normal || sp.icon;
   return {
-    name: cleanPlain(item.skills.sp.name),
+    name: cleanPlain(sp.name),
+    icon: iconResolver(spIconRaw),
     desc: cleanRich(descRaw, panelMap)
   };
 }
 
-function extractPassive(item, lvLast, panelMap) {
+function extractPassive(item, lvLast, panelMap, iconResolver) {
   const descSource = firstRealText(
     item.richText?.special_passive_skill_desc,
     lvLast?.special_passive_skill_desc,
     lvLast?.passive_skill_rich_desc
   );
   const title = cleanPlain(lvLast?.special_passive_skill_title || item.richText?.special_passive_skill_title);
+  const passiveIconRaw = lvLast?.special_passive_skill_icon || item.richText?.special_passive_skill_icon;
   const extraNames = [];
   const seen = new Set();
   for (const entry of item.skills?.passive || []) {
@@ -274,6 +327,7 @@ function extractPassive(item, lvLast, panelMap) {
   }
   return {
     title,
+    icon: iconResolver(passiveIconRaw),
     desc: cleanRich(descSource, panelMap),
     extraNames
   };
@@ -290,12 +344,13 @@ function extractStory(item, panelMap) {
   };
 }
 
-function buildWikiEntry(car, item, officialIds) {
+function buildWikiEntry(car, item, officialIds, imageDirMap, iconStats) {
   const panelMap = buildPanelResolver(item);
   const levels = Array.isArray(item.levels) ? item.levels : [];
   const lvFirst = levels[0]?.rich_text || {};
   const lvLast = levels[levels.length - 1]?.rich_text || {};
   const restraints = item.restraints || {};
+  const iconResolver = (raw) => resolveSkillIcon(raw, car, imageDirMap, iconStats);
   return {
     id: car.id,
     manufacturer: cleanPlain(item.manufacturer),
@@ -305,9 +360,9 @@ function buildWikiEntry(car, item, officialIds) {
     speedLimit: round1(item.stats?.speed_limit),
     speedupRatio: item.stats?.speedup_ratio ?? null,
     tags: extractTags(item),
-    ult: extractUlt(item, car, lvFirst, lvLast, panelMap),
-    sp: extractSp(item, panelMap),
-    passive: extractPassive(item, lvLast, panelMap),
+    ult: extractUlt(item, car, lvFirst, lvLast, panelMap, iconResolver),
+    sp: extractSp(item, panelMap, iconResolver),
+    passive: extractPassive(item, lvLast, panelMap, iconResolver),
     panels: extractPanels(item, panelMap),
     report: extractReport(item),
     obtain: extractObtain(item),
@@ -323,6 +378,8 @@ function main() {
   const { from } = parseArgs(process.argv.slice(2));
   const cars = loadOfficialCars();
   const officialIds = new Set(cars.map((car) => car.id));
+  const imageDirMap = buildImageDirMap(DEFAULT_IMAGES_DIR);
+  const iconStats = { copied: 0, seen: new Set() };
   const wiki = {};
   const fallbackUsed = [];
   let spCount = 0;
@@ -335,7 +392,7 @@ function main() {
     if (!item || Number(item.id) !== car.id) {
       throw new Error(`数据源车辆记录异常：期望 ${car.id}，实际 ${item?.id}`);
     }
-    const entry = buildWikiEntry(car, item, officialIds);
+    const entry = buildWikiEntry(car, item, officialIds, imageDirMap, iconStats);
     if (entry.sp) spCount += 1;
     wiki[String(car.id)] = entry;
   }
@@ -350,6 +407,7 @@ function main() {
 
   console.log(`[sync-car-wiki] wrote ${Object.keys(sorted).length} official cars -> data/car-wiki.json`);
   console.log(`[sync-car-wiki] primary: ${from}`);
+  console.log(`[sync-car-wiki] icons referenced: ${iconStats.seen.size}, newly copied to data/icon/skills/: ${iconStats.copied}`);
   console.log(`[sync-car-wiki] fallback used (${fallbackUsed.length}): ${fallbackUsed.join(', ') || 'none'}`);
   console.log(`[sync-car-wiki] SP cars: ${spCount}`);
 }

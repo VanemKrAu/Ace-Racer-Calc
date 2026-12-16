@@ -5,15 +5,22 @@
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var BOX = ['height', 'paddingTop', 'paddingBottom'];
 
-  // 1. B站 CDN 图片失效时自动回退到本地 data/* 资源
-  document.addEventListener('error', function (e) {
-    var img = e.target;
+  // 1. B站 CDN 图片失效时自动回退到本地 data/* 资源（含 defer 脚本加载前已失败的首屏图）
+  function applyImageFallback(img) {
     if (!img || img.tagName !== 'IMG') return;
     var localSrc = img.getAttribute('data-local-src');
     if (!localSrc || img.getAttribute('data-fallback-applied') === '1') return;
     img.setAttribute('data-fallback-applied', '1');
     img.src = localSrc;
+  }
+
+  document.addEventListener('error', function (e) {
+    applyImageFallback(e.target);
   }, true);
+
+  [].forEach.call(document.querySelectorAll('img[data-local-src]'), function (img) {
+    if (img.complete && img.naturalWidth === 0) applyImageFallback(img);
+  });
 
   // 2. 首屏进场与滚动单次揭露动画
   function initReveals() {

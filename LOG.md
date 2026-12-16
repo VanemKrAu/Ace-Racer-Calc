@@ -459,3 +459,12 @@
   2. 更新 `scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`：在 `cars/<id>.html` 渲染完整技能/SP/被动/面板/档案/故事结构，并补充 PC 端玻璃卡片指针「手电筒打光 + 1.5px 镜面边框高光」；目录与详情页芯片槽位改用 `v4.js` `CHIP_IMG['1d'~'5d']` 纯形状透明抠图；赛车目录筛选条默认收起并新增平滑展开/计数角标；
   3. 修改 `csp-scripts/index-08.js` 选车绿色提示框内的「详细车辆技能参考」超链接指向本站 `cars/<id>.html`（未上线预告车回落 `cars/`），同步递增 `sw.js` 至 `calc-shell-v135` 并更新文档。
 - 涉及文件：`scripts/sync-car-wiki.mjs`、`data/car-wiki.json`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`csp-scripts/index-08.js`、`cars/*.html`、`.vercelignore`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+
+## 2026-12-16 详情页原技能置顶、接入游戏技能透明图标与图床双层兜底、桌面展台放大及去噪精简（SW v136）
+
+- 改动：
+  1. 接入全量官方游戏技能图标与双层兜底：`scripts/sync-car-wiki.mjs` 从导出包抽取全部 200 辆正式车大招/SP/被动及 Lv.2/3/6/8 套件图标（去重拷贝 583 张 PNG 至 `data/icon/skills/`），运行 `upload-bili.mjs` 全量上传至 B 站图床（累计 879 条映射 / 679 个 Icons）并通过 `scripts/update.mjs --cdn-only` 重建 `cdn-icons.js` 与静态页面；同时增强 `seo-pages.js` 在初始化时补扫已提前失败的 `img[data-local-src]`，确保即便首屏 `loading="eager"` 大图在 `defer` 脚本加载前失败也能 100% 自动切回仓库本地路径；
+  2. 重排详情页信息优先级与去噪设计：`scripts/build-seo-pages.mjs` 参考 RECA 情报站优先级与 `impeccable` `distill/clarify` 精简准则重构，将「车辆原技能与内嵌面板」提至详情页首块，随后依次排列核心充能、底盘规格与相克、车厂故事、FAQ 与同定位对比；移除技能卡彩色胶囊、假编号及各区块冗余解释段落，修复 `ICONS.zap` 未定义导致的 `undefined` 缺陷并清除无额外自充车辆的空字段废话；
+  3. 放大桌面端车身舞台：`seo-pages.css` 将 `.car-detail-hero` 调整为 `1.24fr : 0.92fr`、`.seo-car-stage` 最低高 `360px`、`.seo-car-render` 放宽至 `min(98%, 590px)` / `max-height: 315px`，递增 `sw.js` 至 `calc-shell-v136` 并同步更新文档。
+- 涉及文件：`scripts/sync-car-wiki.mjs`、`data/car-wiki.json`、`data/icon/skills/*`、`data/bili-url-mapping.json`、`cdn-icons.js`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`guide.html`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：全 202 页静态 HTML 审计（含 1,220 处技能/套件图 CDN + 本地回退校验）0 错误；`test-ace-core.py`、`test-identity-sync.py` 通过；Playwright 桌面 1440×900 与手机 375×812 实测 `cars/12095.html`（70 图）、`cars/10022.html`（69 图）、`cars/index.html`（1,808 图）、`guide.html`（34 图）及拦截 `hdslb.com` 回退测试全部 0 裂图、0 横向溢出，并完成截图目视确认。
