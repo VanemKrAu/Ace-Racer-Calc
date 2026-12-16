@@ -477,3 +477,12 @@
   3. 取消车厂故事嵌套卡片与左侧竖线：移除 `.story-quote` 内套底框与左边框，改为直铺卡片内部的通透 `.story-text` 排版；递增 `sw.js` 至 `calc-shell-v137` 并更新相关文档。
 - 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check sw.js`、`node --check seo-pages.js`、`test-ace-core.py`、`test-identity-sync.py` 全部通过；Playwright 桌面 1440×900 与手机 375×812 实测 `12095` 词条与标签气泡正常开启/关闭且全在视口内、`#sec-specs` 左右卡等高 `570px / 570px`、`10039`（25 辆相克）内部平滑滚动且无破损图、`story-text` 零左边框，截图复核通过。
+
+## 2026-12-16 拆除详情页车模展示外框卡片、手机全幅放大并接入 51 家自适应色调厂商车标（SW v138）
+
+- 改动：
+  1. 拆除车模展示外框卡片与手机端全幅放大：`seo-pages.css` 移除 `.car-detail-hero` 的底色/边框/阴影，使其直接悬浮于全页 `#seoAmbientCanvas` 环境光与地面聚光上，并从 `seo-pages.css` 与 `seo-pages.js` 鼠标手电筒边框列表中剔除 `.car-detail-hero`；手机端（`<= 980px` / `<= 760px`）采用负边距全幅出血舞台与 `1.15×` 缩放，桌面端放宽至 `1.28fr : 0.92fr`；
+  2. 全量接入 51 家厂商车标与双层兜底：收集 49 个车标源并补充 `simple-icons` 的「宾利」「本田」透明矢量 PNG 至 `data/icon/brands/`，采用严格透明度边界阈值裁切对齐（修复 `brand_48.png` 腾势右侧低透明噪点导致偏斜的问题），全量上传至 B 站 CDN（累计 930 条映射 / 730 个 Icons）并重建 `cdn-icons.js` 与静态页；在 `scripts/build-seo-pages.mjs` 与 `seo-pages.css` 按色度与亮度区分 20 个纯单色暗标（`.is-brand-mono` 银白质感）与 31 个彩色金属徽章（`.is-brand-color` 微光护边），同时挂载于 Hero 厂商胶囊与 `#sec-story` 车厂详情抬头；
+  3. 递增 `sw.js` 至 `calc-shell-v138`，同步更新 `UI-SPEC.md`、`AGENTS.md`、双端 `SKILL.md`、`LOG.md` 与 `LOG-INDEX.md`。
+- 涉及文件：`data/icon/brands/*`、`data/bili-url-mapping.json`、`cdn-icons.js`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：全 200 辆车页品牌标签审计（`400` 个标签，含 CDN 与本地兜底路径）0 错误；Playwright 校验 `12095` 无外框渲染（桌面 `633×286`、手机全幅 `431×195`，0 横向溢出）、`12086`/`12075`/`12096` 车标 0 破损并完成截图复核；`node --check` 与 `test-ace-core.py`、`test-identity-sync.py` 全部通过。

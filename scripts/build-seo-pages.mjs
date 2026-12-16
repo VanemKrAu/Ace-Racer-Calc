@@ -339,6 +339,10 @@ function buildStorySection(car, wiki, tagMap) {
     <h2>${esc(story.title || `${car.name} 车厂背景故事`)}</h2>
   </div>
   <article class="card">
+    ${wiki.manufacturer ? `<div class="story-brand-bar">
+      ${brandImgHtml(wiki.manufacturer, { root: '../', cls: 'story-brand-logo', decorative: true })}
+      <span class="story-brand-name">${esc(wiki.manufacturer)}</span>
+    </div>` : ''}
     <div class="story-text">${wikiRichHtml(story.content, tagMap)}</div>
   </article>
 </section>`;
@@ -411,6 +415,72 @@ const FACTION_SLUG = {
   '战斗': 'combat',
   '能量': 'energy'
 };
+
+const BRAND_ICON_MAP = {
+  '保时捷': { key: 'brands/brand_02.png', mode: 'color' },
+  '福特': { key: 'brands/brand_18.png', mode: 'color' },
+  '宝马': { key: 'brands/brand_19.png', mode: 'color' },
+  'MINI': { key: 'brands/brand_24.png', mode: 'mono-dark' },
+  '布加迪': { key: 'brands/brand_22.png', mode: 'color' },
+  '蔚来': { key: 'brands/brand_46.png', mode: 'mono-dark' },
+  '领克': { key: 'brands/brand_17.png', mode: 'mono-dark' },
+  'MG': { key: 'brands/brand_10.png', mode: 'mono-dark' },
+  '大众': { key: 'brands/brand_12.png', mode: 'color' },
+  '比亚迪': { key: 'brands/brand_28.png', mode: 'mono-dark' },
+  '丰田': { key: 'brands/brand_34.png', mode: 'mono-dark' },
+  '混沌': { key: 'brands/brand_44.png', mode: 'color' },
+  '平行世界': { key: 'brands/brand_38.png', mode: 'color' },
+  '元素': { key: 'brands/brand_40.png', mode: 'color' },
+  '创世纪': { key: 'brands/brand_41.png', mode: 'color' },
+  '阿斯顿·马丁': { key: 'brands/brand_01.png', mode: 'mono-dark' },
+  '迈凯伦': { key: 'brands/brand_07.png', mode: 'mono-dark' },
+  '日产': { key: 'brands/brand_33.png', mode: 'mono-dark' },
+  '莲花': { key: 'brands/brand_15.png', mode: 'color' },
+  '路虎': { key: 'brands/brand_29.png', mode: 'color' },
+  '帕加尼': { key: 'brands/brand_04.png', mode: 'color' },
+  '玛莎拉蒂': { key: 'brands/brand_03.png', mode: 'mono-dark' },
+  '进化': { key: 'brands/brand_37.png', mode: 'color' },
+  '英菲尼迪': { key: 'brands/brand_36.png', mode: 'mono-dark' },
+  '柯尼塞格': { key: 'brands/brand_25.png', mode: 'mono-dark' },
+  '深渊': { key: 'brands/brand_39.png', mode: 'color' },
+  '小鹏': { key: 'brands/brand_13.png', mode: 'mono-dark' },
+  '五菱': { key: 'brands/brand_20.png', mode: 'color' },
+  '坦克': { key: 'brands/brand_14.png', mode: 'color' },
+  '开拓者': { key: 'brands/brand_43.png', mode: 'color' },
+  '道奇': { key: 'brands/brand_30.png', mode: 'color' },
+  '奥迪': { key: 'brands/brand_32.png', mode: 'mono-dark' },
+  '曙光': { key: 'brands/brand_42.png', mode: 'color' },
+  '未知空间': { key: 'brands/brand_45.png', mode: 'color' },
+  '雪佛兰': { key: 'brands/brand_27.png', mode: 'color' },
+  '梅赛德斯-奔驰': { key: 'brands/brand_06.png', mode: 'color' },
+  'AITO': { key: 'brands/brand_23.png', mode: 'mono-dark' },
+  '极狐': { key: 'brands/brand_11.png', mode: 'color' },
+  '春风': { key: 'brands/brand_31.png', mode: 'mono-dark' },
+  '爱玛': { key: 'brands/brand_26.png', mode: 'color' },
+  '兰博基尼': { key: 'brands/brand_08.png', mode: 'color' },
+  '捷豹': { key: 'brands/brand_35.png', mode: 'color' },
+  'W Motors': { key: 'brands/brand_05.png', mode: 'color' },
+  '广汽传祺': { key: 'brands/brand_16.png', mode: 'color' },
+  '法拉利': { key: 'brands/brand_09.png', mode: 'color' },
+  '腾势': { key: 'brands/brand_48.png', mode: 'color' },
+  '乐道': { key: 'brands/brand_50.png', mode: 'color' },
+  '极氪': { key: 'brands/brand_49.png', mode: 'mono-dark' },
+  '讴歌': { key: 'brands/brand_51.png', mode: 'mono-dark' },
+  '宾利': { key: 'brands/brand_bentley.png', mode: 'mono-dark' },
+  '本田': { key: 'brands/brand_honda.png', mode: 'mono-dark' }
+};
+
+function brandImgHtml(maker, { root = '', cls = '', decorative = true } = {}) {
+  const info = BRAND_ICON_MAP[maker];
+  if (!info) return '';
+  const modeCls = info.mode === 'mono-dark' ? 'is-brand-mono' : 'is-brand-color';
+  return iconImgHtml(info.key, {
+    root,
+    cls: [cls, modeCls].filter(Boolean).join(' '),
+    alt: decorative ? '' : `${maker} 标志`,
+    decorative
+  });
+}
 
 function iconImgHtml(key, { root = '', cls = '', alt = '', decorative = true } = {}) {
   const localRel = `${root}data/icon/${key}`;
@@ -1425,7 +1495,7 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
       <span class="pill is-acc">${esc(car.quality)}</span>
       <span class="pill">${posKey ? iconImgHtml(posKey, { root: '../', cls: 'pill-icon-img' }) : ''}${esc(car.position)}</span>
       <span class="pill">${specKey ? iconImgHtml(specKey, { root: '../', cls: 'pill-icon-img' }) : ''}${esc(car.specialization)}</span>
-      ${wiki.manufacturer ? `<span class="pill">${esc(wiki.manufacturer)}</span>` : ''}
+      ${wiki.manufacturer ? `<span class="pill">${brandImgHtml(wiki.manufacturer, { root: '../', cls: 'pill-brand-img' })}${esc(wiki.manufacturer)}</span>` : ''}
       ${wiki.season ? `<span class="pill">${esc(wiki.season)}</span>` : ''}
     </div>
     <h1>${esc(car.name)}</h1>
