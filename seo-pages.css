@@ -486,7 +486,7 @@ img {
   justify-content: center;
   height: 38px;
   min-width: 38px;
-  padding: 0 10px;
+  padding: 0 9px;
   border-radius: 999px;
   gap: 0;
   font-size: 13px;
@@ -3374,7 +3374,7 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .seo-brand { gap: 6px; font-size: 13px; }
   .seo-brand-logo { width: 24px; height: 24px; border-radius: 7px; }
   .seo-nav { gap: 6px; }
-  .seo-nav a { height: 34px; min-width: 34px; padding: 0 9px; font-size: 12px; }
+  .seo-nav a { height: 34px; min-width: 34px; padding: 0 8px; font-size: 12px; }
   .seo-nav a .ico { width: 16px; height: 16px; }
   .seo-topbar.is-scrolled .seo-topbar-inner { padding: 5px; gap: 6px; }
   .seo-topbar.is-scrolled .seo-drawer-btn { width: 34px; height: 34px; }
@@ -3382,11 +3382,7 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .seo-topbar.is-scrolled .seo-brand-clip { gap: 5px; }
   .seo-topbar.is-scrolled .seo-brand-logo { width: 24px; height: 24px; border-radius: 7px; }
   .seo-topbar.is-scrolled .seo-nav { gap: 5px; }
-  .seo-topbar.is-scrolled .seo-nav {
-  gap: 6px;
-}
-
-.seo-topbar.is-scrolled .seo-nav a { height: 34px; min-width: 34px; padding: 0 7px; font-size: 11.5px; }
+  .seo-topbar.is-scrolled .seo-nav a { height: 34px; min-width: 34px; padding: 0 9px; font-size: 11.5px; }
   .seo-topbar.is-scrolled .seo-nav a .ico { width: 15px; height: 15px; }
   .seo-topbar.is-scrolled .seo-nav-label-wrap { margin-left: 4px; }
   .hero { padding: 20px 18px; }
@@ -3448,12 +3444,8 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .seo-topbar.is-scrolled .seo-brand-clip { gap: 5px; }
   .seo-nav,
   .seo-topbar.is-scrolled .seo-nav { gap: 5px; }
-  .seo-nav a,
-  .seo-topbar.is-scrolled .seo-nav {
-  gap: 6px;
-}
-
-.seo-topbar.is-scrolled .seo-nav a { height: 34px; min-width: 34px; padding: 0 7px; font-size: 11.5px; transition: background-color .2s var(--ease-out), color .2s var(--ease-out), border-color .2s var(--ease-out), transform .14s var(--ease-out); }
+  .seo-nav a { height: 34px; min-width: 34px; padding: 0 9px; font-size: 11.5px; transition: background-color .2s var(--ease-out), color .2s var(--ease-out), border-color .2s var(--ease-out), transform .14s var(--ease-out); }
+  .seo-topbar.is-scrolled .seo-nav a { height: 34px; min-width: 34px; padding: 0 7px; font-size: 11.5px; transition: background-color .2s var(--ease-out), color .2s var(--ease-out), border-color .2s var(--ease-out), transform .14s var(--ease-out); }
   .seo-nav a .ico,
   .seo-topbar.is-scrolled .seo-nav a .ico { width: 14px; height: 14px; }
   .seo-topbar.is-scrolled .seo-nav-label-wrap { max-width: 2.3em; margin-left: 4px; }

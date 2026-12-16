@@ -10,7 +10,7 @@
   pointer-events: none;
   touch-action: none;
   will-change: opacity;
-  transition: opacity .28s ease, visibility 0s linear .3s;
+  transition: opacity .18s ease, visibility 0s linear .22s;
 }
 
 body.site-drawer-open {
@@ -21,7 +21,7 @@ body.site-drawer-open .site-drawer-backdrop {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity .28s ease, visibility 0s;
+  transition: opacity .24s ease, visibility 0s;
 }
 
 .site-drawer {
@@ -67,7 +67,7 @@ body.site-drawer-open .site-drawer-backdrop {
   transform: translate3d(-100%, 0, 0);
   visibility: hidden;
   pointer-events: none;
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .3s;
+  transition: transform .2s cubic-bezier(.32, .72, 0, 1), visibility 0s linear .2s;
   will-change: transform;
   outline: none;
   overscroll-behavior: contain;
@@ -83,7 +83,7 @@ body.site-drawer-open .site-drawer {
   transform: translate3d(0, 0, 0);
   visibility: visible;
   pointer-events: auto;
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1), visibility 0s;
 }
 
 .site-drawer [hidden] {
