@@ -49,9 +49,28 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
        }
 
        function toggleAuthorMenu() {
+           if (window.__siteDrawer && typeof window.__siteDrawer.toggle === 'function') {
+               window.__siteDrawer.toggle(document.getElementById('authorBtn'));
+               return;
+           }
            var menu = document.getElementById('authorMenu');
            _toggleDropdown(menu);
        }
+
+       (function () {
+           if (typeof _closeDropdown !== 'function' || window.__sdCloseDropdownPatched) return;
+           var origCloseDropdown = _closeDropdown;
+           window.__sdCloseDropdownPatched = true;
+           _closeDropdown = function (menu) {
+               var ret = origCloseDropdown.apply(this, arguments);
+               try {
+                   if (menu && menu.id === 'authorMenu' && window.__siteDrawer && typeof window.__siteDrawer.isOpen === 'function' && window.__siteDrawer.isOpen()) {
+                       window.__siteDrawer.close();
+                   }
+               } catch (e) {}
+               return ret;
+           };
+       })();
 
        window.onclick = function(event) {
            if (!event.target.closest('#authorBtn') && !event.target.closest('#authorMenu')) {
@@ -631,11 +650,20 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
 
        function loadConfigFromUrl() {
            var urlParams = new URLSearchParams(window.location.search);
-           if (!urlParams.has('s') && !urlParams.has('cfg') && !urlParams.has('car')) return false;
+           var _urlMode = _enumOr(urlParams.get('mode') || '', ['solo', 'team', 'support'], '');
+           var _hasShareCfg = urlParams.has('s') || urlParams.has('cfg');
+           if (!_hasShareCfg && !urlParams.has('car')) {
+               if (_urlMode) {
+                   isRestoringConfig = true;
+                   try { setCalcMode(_urlMode, true, true); } finally { isRestoringConfig = false; }
+               }
+               return false;
+           }
            // 配装分享参数来自 URL，限制解码体积，避免恶意链接占满主线程。
            if ((urlParams.get('s') || '').length > 16384 || (urlParams.get('cfg') || '').length > 16384) return false;
 
            isRestoringConfig = true;
+           if (_urlMode && !_hasShareCfg) setCalcMode(_urlMode, true, true);
            var result = false;
            _chipStash = {};   // 链接里的先机 / 汇能就是要打开的那一套，别被模式切换换掉
 
@@ -890,7 +918,16 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                              labelsForKind(_supKind, 'supBaseLabel', 'supCountLabel', false);
                          } else {
                             // No config: auto-fill everything
-                            setTimeout(function() { if (typeof pickCar === 'function') pickCar(carId); }, 300);
+                            var applyUrlCar = function() {
+                                if (typeof window.pickCar === 'function') window.pickCar(carId);
+                            };
+                            if (document.readyState === 'loading') {
+                                document.addEventListener('DOMContentLoaded', function() {
+                                    setTimeout(applyUrlCar, 0);
+                                }, { once: true });
+                            } else {
+                                setTimeout(applyUrlCar, 0);
+                            }
                         }
                     }
                 }

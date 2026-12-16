@@ -195,6 +195,7 @@
   <link rel="stylesheet" href="style.css">
    <base target="_blank">
    <link rel="stylesheet" href="community-plans.css">
+   <link rel="stylesheet" href="site-drawer.css">
 </head>
 <body class="ds-c calc-boot" data-calc-mode="solo">
 <script src="csp-scripts/index-05.js"></script>
@@ -216,7 +217,7 @@
   <div class="top-bar" data-html2canvas-ignore="true">
     <div class="top-left">
 <div class="dropdown-container">
-  <button id="authorBtn" class="nav-btn" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span class="nav-btn-text"><span class="zh">菜单</span><span class="lang-en">Menu</span></span></button>
+  <button id="authorBtn" class="nav-btn" type="button" aria-haspopup="dialog" aria-controls="siteDrawer" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span class="nav-btn-text"><span class="zh">菜单</span><span class="lang-en">Menu</span></span></button>
   <div id="authorMenu" class="dropdown-menu left">
     <a href="https://github.com/VanemKrAu/Ace-Racer-Calc" target="_blank" class="dropdown-option"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15Z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></svg><span class="zh">项目地址</span><span class="lang-en">GitHub Repo</span></a>
     <a href="https://i0.hdslb.com/bfs/openplatform/07d46fa9619f7ae4fa275da96d3c34d78e552624.png" target="_blank" class="dropdown-option"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span class="zh">支持作者</span><span class="lang-en">Support Author</span></a>
@@ -1504,7 +1505,7 @@ CD：45秒
       </div>
       <div class="seo-faq-links">
         <a class="seo-faq-link" href="guide.html" target="_self"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span><span class="zh">查看《大招能量公式与全芯片/赋能百科》</span><span class="lang-en">Read the Ult Energy Formula &amp; Chip/Empowerment Wiki</span></span></a>
-        <a class="seo-faq-link" href="cars/" target="_self"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg><span><span class="zh">浏览《200 辆正式赛车参数与芯片槽目录》</span><span class="lang-en">Browse the 200-Car Stats &amp; Chip Slots Directory</span></span></a>
+        <a class="seo-faq-link" href="cars/index.html" target="_self"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg><span><span class="zh">浏览《200 辆正式赛车参数与芯片槽目录》</span><span class="lang-en">Browse the 200-Car Stats &amp; Chip Slots Directory</span></span></a>
       </div>
     </div>
   </details>
@@ -1561,5 +1562,6 @@ CD：45秒
 <script src="desk.js"></script>
 <script src="profile.js"></script>
 <script src="community-plans.js"></script>
+<script src="site-drawer.js"></script>
 </body>
 </html>

@@ -108,32 +108,35 @@ function htmlText(value) {
   return esc(value).replace(/\r?\n/g, '<br>');
 }
 
-function normalizeAttrText(value) {
-  return String(value ?? '').replace(/\s+/g, ' ').trim();
-}
-
 function formatTipAttr(value) {
   return esc(String(value ?? '').replace(/\r\n?/g, '\n').trim()).replace(/\n/g, '&#10;');
 }
 
-function wikiRichHtml(raw, tagMap) {
+function wikiRichHtml(raw, tagMap, globalTagMap) {
   const source = String(raw ?? '').replace(/\r\n?/g, '\n');
   if (!source) return '';
   let html = esc(source);
   const lookup = Object.create(null);
-  if (tagMap) {
-    for (const key of Object.keys(tagMap)) lookup[esc(key)] = tagMap[key];
+  function fillLookup(map) {
+    if (!map) return;
+    for (const key of Object.keys(map)) {
+      if (!map[key]) continue;
+      const escapedKey = esc(key);
+      if (!lookup[escapedKey]) lookup[escapedKey] = map[key];
+    }
   }
+  fillLookup(tagMap);
+  fillLookup(globalTagMap);
   html = html.replace(/#tips(?:noicon)?\[([^\]]+)\]/g, (_, word) => {
     const desc = lookup[word];
-    if (!desc) return `<span class="wiki-tip">${word}</span>`;
+    if (!desc) return `<span class="wiki-kw">${word}</span>`;
     return `<button type="button" class="wiki-tip" data-tip="${formatTipAttr(desc)}" aria-expanded="false">${word}</button>`;
   });
   function renderLine(line) {
     let out = '';
     let inCond = false;
     let last = 0;
-    const re = /#desc\[\d+\]|#[0-9a-fA-F]{6,8}/g;
+    const re = /#desc\[\d+\]|#[0-9a-fA-F]{6}/g;
     let match;
     while ((match = re.exec(line))) {
       out += line.slice(last, match.index);
@@ -163,12 +166,12 @@ function kvTileHtml(label, valueHtml, cond = '') {
   return `<div class="kv-tile"><div class="kv-k">${esc(label)}</div><div class="kv-v">${valueHtml}</div>${condHtml}</div>`;
 }
 
-function renderSkillPanels(title, items, tagMap) {
+function renderSkillPanels(title, items, tagMap, globalTagMap) {
   if (!Array.isArray(items) || !items.length) return '';
   return `<div class="skill-panels-wrap">
       <h4 class="skill-panels-title">${esc(title)}</h4>
       <div class="panel-kv-grid">
-        ${items.map((item) => kvTileHtml(item.label, wikiRichHtml(item.value, tagMap), item.cond || '')).join('\n        ')}
+        ${items.map((item) => kvTileHtml(item.label, wikiRichHtml(item.value, tagMap, globalTagMap), item.cond || '')).join('\n        ')}
       </div>
     </div>`;
 }
@@ -178,7 +181,7 @@ function skillIconBox(iconKey, alt) {
   return `<div class="skill-icon-wrap">${iconImgHtml(iconKey, { root: '../', cls: 'skill-icon-img', alt, decorative: false })}</div>`;
 }
 
-function buildSkillsSection(car, wiki, tagMap) {
+function buildSkillsSection(car, wiki, tagMap, globalTagMap) {
   const ult = wiki.ult || {};
   const sp = wiki.sp || null;
   const passive = wiki.passive || {};
@@ -206,7 +209,7 @@ function buildSkillsSection(car, wiki, tagMap) {
         ${item.icon ? iconImgHtml(item.icon, { root: '../', cls: 'skill-sub-icon', decorative: true }) : ''}
         <div class="skill-sub-main">
           <div class="skill-sub-head"><span class="skill-sub-lv">${esc(item.lv)}</span><span>${esc(item.name)}</span></div>
-          <p class="skill-sub-desc">${wikiRichHtml(item.desc, tagMap)}</p>
+          <p class="skill-sub-desc">${wikiRichHtml(item.desc, tagMap, globalTagMap)}</p>
         </div>
       </div>`).join('\n      ')}
     </div>` : '';
@@ -221,14 +224,14 @@ function buildSkillsSection(car, wiki, tagMap) {
         </div>
       </div>
     </div>
-    ${sp.desc ? `<p class="skill-desc">${wikiRichHtml(sp.desc, tagMap)}</p>` : ''}
-    ${renderSkillPanels('SP 面板数值', spPanels, tagMap)}
+    ${sp.desc ? `<p class="skill-desc">${wikiRichHtml(sp.desc, tagMap, globalTagMap)}</p>` : ''}
+    ${renderSkillPanels('SP 面板数值', spPanels, tagMap, globalTagMap)}
   </article>` : '';
   const extraNames = Array.isArray(passive.extraNames) ? passive.extraNames : [];
   const extraHtml = extraNames.length ? `<div class="extra-passives-row">${extraNames.map((name) => `<span class="badge">${esc(name)}</span>`).join('')}</div>` : '';
-  const ultPanelsHtml = renderSkillPanels('大招面板数值', panels.ultimate, tagMap);
-  const passivePanelsHtml = renderSkillPanels('被动面板数值', panels.passive, tagMap);
-  const otherPanelsHtml = renderSkillPanels('其他补充参数', panels.other, tagMap);
+  const ultPanelsHtml = renderSkillPanels('大招面板数值', panels.ultimate, tagMap, globalTagMap);
+  const passivePanelsHtml = renderSkillPanels('被动面板数值', panels.passive, tagMap, globalTagMap);
+  const otherPanelsHtml = renderSkillPanels('其他补充参数', panels.other, tagMap, globalTagMap);
   return `<section id="sec-skills" class="section" data-reveal>
   <div class="section-head">
     <h2>${esc(car.name)} 原技能与数值面板</h2>
@@ -245,7 +248,7 @@ function buildSkillsSection(car, wiki, tagMap) {
         </div>
         <span class="skill-meta-note">释出阈值 ${esc(fmt(threshold))}%</span>
       </div>
-      ${ult.desc ? `<p class="skill-desc">${wikiRichHtml(ult.desc, tagMap)}</p>` : ''}
+      ${ult.desc ? `<p class="skill-desc">${wikiRichHtml(ult.desc, tagMap, globalTagMap)}</p>` : ''}
       ${growthHtml}
       ${subHtml}
       ${ultPanelsHtml}
@@ -261,7 +264,7 @@ function buildSkillsSection(car, wiki, tagMap) {
           </div>
         </div>
       </div>
-      ${passive.desc ? `<p class="skill-desc">${wikiRichHtml(passive.desc, tagMap)}</p>` : ''}
+      ${passive.desc ? `<p class="skill-desc">${wikiRichHtml(passive.desc, tagMap, globalTagMap)}</p>` : ''}
       ${extraHtml}
       ${passivePanelsHtml}
       ${otherPanelsHtml}
@@ -295,16 +298,25 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
     kvTileHtml('初始耐久', wiki.maxDurability !== null && wiki.maxDurability !== undefined ? esc(fmt(wiki.maxDurability)) : '—'),
     kvTileHtml('加速倍率', wiki.speedupRatio !== null && wiki.speedupRatio !== undefined ? esc(String(wiki.speedupRatio)) : '—'),
     kvTileHtml('芯片槽位', esc(car.chip_slots || '—')),
+    ...(wiki.obtainTag?.label ? [kvTileHtml('品级限定', esc(wiki.obtainTag.label))] : []),
     ...report.map((item) => `<div class="kv-tile"><div class="kv-k">${esc(item.label)}</div><div class="kv-v">${esc(item.value)}</div></div>`)
   ].join('\n        ');
   const obtainHtml = obtain.length
-    ? `<div class="meta-row" style="margin-top:14px;">
-        ${obtain.map((item) => `<span class="pill" title="${esc(normalizeAttrText(item.desc))}">获取 · ${esc(item.label)}</span>`).join('\n        ')}
+    ? `<div class="car-acquire-row" aria-label="获取方式">
+        ${obtain.map((item) => {
+      const icon = item.icon
+        ? iconImgHtml(`obtain/${item.icon}.png`, { root: '../', cls: 'acquire-pill-ico', alt: '', decorative: true })
+        : '';
+      const inner = `${icon}<span>${esc(item.label)}</span>`;
+      return item.desc
+        ? `<button type="button" class="car-acquire-pill" data-tip="${formatTipAttr(item.desc)}" aria-expanded="false">${inner}</button>`
+        : `<span class="car-acquire-pill">${inner}</span>`;
+    }).join('\n        ')}
       </div>`
     : '';
   return `<section id="sec-specs" class="section" data-reveal>
   <div class="section-head">
-    <h2>底盘规格、检验档案与相克关系</h2>
+    <h2>底盘规格、检验档案与配合克制</h2>
   </div>
   <div class="grid-2 specs-grid">
     <article class="card">
@@ -315,14 +327,14 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
       ${obtainHtml}
     </article>
     <article class="card specs-restraint-card">
-      <div class="card-title-row">${ICONS.shield}<h3>相克与被克制关系</h3></div>
+      <div class="card-title-row">${ICONS.shield}<h3>配合与被克制关系</h3></div>
       <div class="restraint-scroll-body">
         <div class="restraint-block">
-          <div class="restraint-label">本车可克制（${matchIds.length} 辆）</div>
+          <div class="restraint-label">可相互配合（${matchIds.length} 辆）</div>
           ${linksHtml(matchIds)}
         </div>
         <div class="restraint-block">
-          <div class="restraint-label">克制本车（${beIds.length} 辆）</div>
+          <div class="restraint-label">被克制车辆（${beIds.length} 辆）</div>
           ${linksHtml(beIds)}
         </div>
       </div>
@@ -331,7 +343,7 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
 </section>`;
 }
 
-function buildStorySection(car, wiki, tagMap) {
+function buildStorySection(car, wiki, tagMap, globalTagMap) {
   const story = wiki.story || {};
   if (!story.content) return '';
   const rawTitle = String(story.title || '').trim();
@@ -349,8 +361,148 @@ function buildStorySection(car, wiki, tagMap) {
     </div>
   </div>
   <article class="card">
-    <div class="story-text">${wikiRichHtml(story.content, tagMap)}</div>
+    <div class="story-text">${wikiRichHtml(story.content, tagMap, globalTagMap)}</div>
   </article>
+</section>`;
+}
+
+function buildBalanceLineHtml(line) {
+  const text = String(line ?? '');
+  const arrowCount = (text.match(/→/g) || []).length;
+  if (!arrowCount) return esc(text);
+  if (arrowCount > 1) {
+    return esc(text).split('→').join('<span class="bal-arrow" aria-hidden="true">→</span>');
+  }
+  const arrowAt = text.indexOf('→');
+  const left = text.slice(0, arrowAt);
+  const right = text.slice(arrowAt + 1);
+  const colonAt = left.indexOf('：');
+  const prefix = colonAt >= 0 ? left.slice(0, colonAt + 1) : '';
+  const oldText = colonAt >= 0 ? left.slice(colonAt + 1) : left;
+  const parts = [];
+  if (prefix) parts.push(`<span class="bal-prefix">${esc(prefix)}</span>`);
+  if (oldText) parts.push(`<span class="bal-old">${esc(oldText)}</span>`);
+  parts.push('<span class="bal-arrow" aria-hidden="true">→</span>');
+  if (right) parts.push(`<span class="bal-new">${esc(right)}</span>`);
+  return parts.join('');
+}
+
+function shortBalanceTitle(raw) {
+  const title = String(raw ?? '').trim().replace(/[！!。]+$/, '').trim()
+    .replace(/(?:平衡性调整)?公告$/, '').trim();
+  const withoutDate = title.replace(/^\d{4}[.\-/年]\s*\d{1,2}[.\-/月]\s*\d{1,2}日?/, '').trim();
+  if (!withoutDate) return '';
+  if (/^(?:版本|开放)?更新(?:内容|公告|说明)?[:：]?$/.test(withoutDate)) return '';
+  if (/^\d{4}[.\-/年]/.test(title) && /更新/.test(withoutDate)) return '';
+  return title;
+}
+
+function buildBalanceStageHtml(entry, { car, index, isLatest }) {
+  const groups = Array.isArray(entry.groups) ? entry.groups : [];
+  const groupsHtml = groups.length ? `<div class="balance-groups">
+    ${groups.map((group) => `<div class="balance-group">
+      <div class="balance-group-label">${esc(group.label)}</div>
+      <ul class="balance-group-lines">
+        ${(Array.isArray(group.lines) ? group.lines : []).map((line) => `<li>${buildBalanceLineHtml(line)}</li>`).join('\n        ')}
+      </ul>
+    </div>`).join('\n    ')}
+  </div>` : '';
+  const version = String(entry.version || '').trim();
+  const title = shortBalanceTitle(entry.title);
+  const stageNo = String(index + 1).padStart(2, '0');
+  const sideClass = index % 2 === 0 ? 'is-left' : 'is-right';
+  const classes = ['balance-stage', sideClass, isLatest ? 'is-latest' : ''].filter(Boolean).join(' ');
+  const latestTag = isLatest ? '<span class="balance-tag is-latest">最新</span>' : '';
+  return `<article class="${classes}" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 ${stageNo}</span>
+      <span class="balance-date">${esc(entry.date || '')}</span>
+      ${version ? `<span class="balance-version">v${esc(version)}</span>` : ''}
+      ${title ? `<span class="balance-stage-title">${esc(title)}</span>` : ''}
+    </div>
+    ${latestTag}
+  </div>
+  ${groupsHtml}
+</article>`;
+}
+
+function buildBalanceHistorySection(car, wiki) {
+  const rawHistory = Array.isArray(wiki.balanceHistory) ? wiki.balanceHistory : [];
+  const count = rawHistory.length;
+  const releaseDate = typeof wiki.releaseDate === 'string' ? wiki.releaseDate.trim() : '';
+  const isLaunch = releaseDate === '开服首发';
+  const originCarHtml = carRenderImgHtml(car, { root: '../', cls: 'balance-origin-car', eager: false, decorative: false });
+  function originBarHtml(title, span) {
+    return `<div class="balance-origin-bar" data-reveal>
+    <div class="balance-origin-stage">
+      ${originCarHtml}
+    </div>
+    <div class="balance-origin-info">
+      <div class="balance-origin-count">${esc(title)}</div>
+      <div class="balance-origin-span">${esc(span)}</div>
+    </div>
+  </div>`;
+  }
+  if (!count) {
+    const originTitle = isLaunch
+      ? '开服首发至今保持初版参数未调整'
+      : releaseDate
+        ? `${releaseDate} 出厂至今未调整`
+        : '自正式上线至今暂无平衡性调整记录';
+    const originSpan = isLaunch || releaseDate
+      ? '保持初版参数 · 暂无平衡性调整记录'
+      : '出厂时间未登记';
+    return `<section id="sec-balance" class="section" data-reveal>
+  <div class="section-head">
+    <h2>历史平衡性调整</h2>
+  </div>
+  ${originBarHtml(originTitle, originSpan)}
+</section>`;
+  }
+  const history = rawHistory.slice().sort((a, b) => {
+    const seqDiff = (Number(a.seq) || 0) - (Number(b.seq) || 0);
+    if (seqDiff !== 0) return seqDiff;
+    const timeA = Number(a.timestamp) || Date.parse(a.date) || 0;
+    const timeB = Number(b.timestamp) || Date.parse(b.date) || 0;
+    return timeA - timeB;
+  });
+  const oldest = history[0];
+  const newest = history[history.length - 1];
+  const firstDate = oldest.date || '';
+  const lastDate = newest.date || '';
+  const spanText = count === 1
+    ? esc(firstDate)
+    : `${esc(firstDate)} 至 ${esc(lastDate)}`;
+  const originTitle = isLaunch
+    ? `开服首发至今共 ${count} 次平衡调整`
+    : `出厂至今共 ${count} 次平衡调整`;
+  let originSpan;
+  if (isLaunch) {
+    originSpan = count === 1
+      ? `开服首发至今 · ${firstDate} 首次调整`
+      : `开服首发至今 · 调整跨度 ${firstDate} 至 ${lastDate}`;
+  } else if (releaseDate && lastDate) {
+    originSpan = `${releaseDate} 出厂 → ${lastDate} 最新调整`;
+  } else if (releaseDate) {
+    originSpan = `自 ${releaseDate} 出厂起 · 共 ${count} 次平衡调整`;
+  } else {
+    originSpan = count === 1 ? firstDate : `${firstDate} 至 ${lastDate}`;
+  }
+  const stagesHtml = history.map((entry, index) => buildBalanceStageHtml(entry, {
+    car,
+    index,
+    isLatest: index === count - 1
+  })).join('\n  ');
+  return `<section id="sec-balance" class="section" data-reveal>
+  <div class="section-head">
+    <h2>历史平衡性调整</h2>
+  </div>
+  ${originBarHtml(originTitle, originSpan)}
+  <div class="balance-flow">
+    <svg class="balance-flow-svg" aria-hidden="true"></svg>
+  ${stagesHtml}
+  </div>
 </section>`;
 }
 
@@ -488,14 +640,15 @@ function brandImgHtml(maker, { root = '', cls = '', decorative = true } = {}) {
   });
 }
 
-function iconImgHtml(key, { root = '', cls = '', alt = '', decorative = true } = {}) {
+function iconImgHtml(key, { root = '', cls = '', alt = '', decorative = true, eager = false } = {}) {
   const localRel = `${root}data/icon/${key}`;
   const cdnUrl = MEDIA.icons[key];
   const primary = cdnUrl || localRel;
   const fallbackAttr = cdnUrl ? ` data-local-src="${esc(localRel)}"` : '';
   const altAttr = decorative ? ' alt="" aria-hidden="true"' : ` alt="${esc(alt)}"`;
   const classAttr = cls ? ` class="${esc(cls)}"` : '';
-  return `<img${classAttr} src="${esc(primary)}"${fallbackAttr}${altAttr} loading="lazy" decoding="async">`;
+  const loadAttr = eager ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"';
+  return `<img${classAttr} src="${esc(primary)}"${fallbackAttr}${altAttr}${loadAttr} decoding="async">`;
 }
 
 function carRenderImgHtml(car, { root = '', cls = '', eager = false, decorative = false } = {}) {
@@ -614,6 +767,9 @@ function makeCarFaqs(car) {
   const m = carMetrics(car);
   const traits = carTraits(car);
   let third = traits.join('；');
+  if (!third) {
+    third = `${car.name} 主打基础面板与主动大招充能，无额外固定被动自充能词条；可在计算器内按槽位与芯片配比测算大招周期。`;
+  }
   if (!third.endsWith('。')) third += '。';
   const nitroDurText = car.nitro_duration ? `${sec(car.nitro_duration)} 氮气时长` : '氮气时长未登记';
   const ultDurText = car.ult_duration ? `${sec(car.ult_duration)} 大招时长` : '无固定大招时长（需手动填写）';
@@ -643,6 +799,7 @@ const ICONS = {
   shield: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>',
   search: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   filter: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+  menu: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
   chevron: '<svg class="seo-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 };
 
@@ -686,7 +843,7 @@ function renderPage({
 }) {
   const homeHref = `${root}index.html`;
   const guideHref = `${root}guide.html`;
-  const carsHref = `${root}cars/`;
+  const carsHref = `${root}cars/index.html`;
   const navItems = [
     { key: 'home', href: homeHref, label: '计算器' },
     { key: 'guide', href: guideHref, label: '使用指南' },
@@ -695,6 +852,10 @@ function renderPage({
   const bodyAttr = quality ? ` data-quality="${esc(quality)}"` : '';
   const themeColor = quality ? '#000000' : '#05060a';
   const ambientHtml = quality ? '\n  <div class="seo-ambient" aria-hidden="true"><canvas id="seoAmbientCanvas"></canvas></div>' : '';
+  const globalBgHtml = quality
+    ? ''
+    : `\n  <div class="seo-global-bg" aria-hidden="true">${iconImgHtml('ui/rk-stage-bg.webp', { root, cls: 'seo-global-bg-img', eager: true, decorative: true })}</div>`;
+  const cornerHtml = `\n  <div class="seo-global-corner" aria-hidden="true">${iconImgHtml('ui/rk-corner-mark.webp', { root, cls: 'seo-global-corner-img', eager: false, decorative: true })}</div>`;
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -727,13 +888,19 @@ function renderPage({
   <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/500.css">
   <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/700.css">
   <link rel="stylesheet" href="${root}seo-pages.css">
+  <link rel="stylesheet" href="${root}site-drawer.css">
   <script defer src="${root}seo-pages.js"></script>
+  <script defer src="${root}data/drawer-cars.js"></script>
+  <script defer src="${root}site-drawer.js"></script>
 ${body.jsonLd}
 </head>
-<body${bodyAttr}>${ambientHtml}
+<body${bodyAttr}>${ambientHtml}${globalBgHtml}
   <header class="seo-topbar">
     <div class="seo-topbar-inner">
-      <a class="seo-brand" href="${homeHref}">${ICONS.calc}<span>王牌竞速计算器</span></a>
+      <div class="seo-topbar-left">
+        <button id="seoDrawerBtn" class="seo-drawer-btn" type="button" data-drawer-trigger data-root="${esc(root || './')}" data-current-car="${quality && navActive === 'cars' ? '1' : ''}" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteDrawer">${ICONS.menu}</button>
+        <a class="seo-brand" href="${homeHref}">${ICONS.calc}<span>王牌竞速计算器</span></a>
+      </div>
       <nav class="seo-nav" aria-label="站内导航">
         ${navItems.map((item) => `<a href="${item.href}"${item.key === navActive ? ' aria-current="page"' : ''}>${esc(item.label)}</a>`).join('\n        ')}
       </nav>
@@ -753,7 +920,7 @@ ${body.html}
         <a href="${carsHref}">赛车目录</a>
       </div>
     </div>
-  </footer>
+  </footer>${cornerHtml}
 </body>
 </html>
 `.replace(/[ \t]+$/gm, '');
@@ -787,7 +954,7 @@ function sortCars(cars) {
   });
 }
 
-function searchTermsForCar(car) {
+function searchTermsForCar(car, wiki) {
   let pyFull = '';
   let pyInit = '';
   try {
@@ -798,6 +965,8 @@ function searchTermsForCar(car) {
     pyFull = '';
     pyInit = '';
   }
+  const obtainTagLabel = wiki?.obtainTag?.label || '';
+  const obtainLabels = (Array.isArray(wiki?.obtain) ? wiki.obtain : []).map((item) => item?.label).filter(Boolean);
   return [
     car.name,
     car.name_en,
@@ -806,17 +975,42 @@ function searchTermsForCar(car) {
     car.quality,
     car.specialization,
     pyFull,
-    pyInit
+    pyInit,
+    obtainTagLabel,
+    ...obtainLabels
   ].filter(Boolean).join(' ').toLowerCase();
 }
 
-function carCardHtml(car, { root = '../' } = {}) {
+function buildDrawerCarsScript(cars) {
+  const rows = cars.map((car) => {
+    let pyFull = '';
+    let pyInit = '';
+    try {
+      const syllables = pinyin(car.name, { style: pinyin.STYLE_NORMAL }).map((item) => item[0] || '');
+      pyFull = syllables.join('');
+      pyInit = syllables.map((s) => s[0] || '').join('');
+    } catch {
+      pyFull = '';
+      pyInit = '';
+    }
+    return {
+      id: car.id,
+      name: car.name,
+      pos: car.position,
+      q: car.quality,
+      py: [pyInit, pyFull, car.name_en || ''].filter(Boolean).join(' ')
+    };
+  });
+  return `window.__DRAWER_CARS = ${JSON.stringify(rows)};\n`;
+}
+
+function carCardHtml(car, { root = '../', wiki = null } = {}) {
   const m = carMetrics(car);
   const vCount = (String(car.chip_slots || '').match(/V/gi) || []).length;
   const posKey = POS_ICON_KEY[car.position];
   const specKey = SPEC_ICON_KEY[car.specialization];
   const qCls = qualityClass(car.quality);
-  return `<article class="car-card" data-quality="${esc(qCls)}" data-pos="${esc(car.position)}" data-spec="${esc(car.specialization)}" data-vcount="${vCount >= 2 ? '2' : '1'}" data-search="${esc(searchTermsForCar(car))}">
+  return `<article class="car-card" data-quality="${esc(qCls)}" data-pos="${esc(car.position)}" data-spec="${esc(car.specialization)}" data-vcount="${vCount >= 2 ? '2' : '1'}" data-search="${esc(searchTermsForCar(car, wiki))}">
   <div class="car-card-ghost" aria-hidden="true">
     ${carRenderImgHtml(car, { root, cls: 'car-card-ghost-img', decorative: true })}
   </div>
@@ -843,7 +1037,7 @@ function carCardHtml(car, { root = '../' } = {}) {
   </div>
   <div class="car-card-actions">
     <a href="${root}cars/${car.id}.html">车型详情</a>
-    <a class="is-primary" href="${root}?car=${car.id}">直达测算</a>
+    <a class="is-primary" href="${root}index.html?car=${car.id}">直达测算</a>
   </div>
 </article>`;
 }
@@ -1048,18 +1242,24 @@ function buildGuidePage(cars, talents) {
 
   const html = `
 ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南与百科' }])}
-<section class="hero">
-  <div class="eyebrow">${ICONS.book} GUIDE · 使用指南与百科</div>
-  <h1>王牌竞速计算器使用指南与全量百科</h1>
-  <p class="lead">覆盖三轨测算、三种模式、100% 清空口径、氮气换算、${SPECIAL_CHIPS.length} 颗特殊芯片与 ${talents.length} 项赋能矩阵。</p>
-  <div class="meta-row">
-    <span class="pill is-acc">${ICONS.car} ${cars.length} 辆赛车</span>
-    <span class="pill">${ICONS.chip} ${SPECIAL_CHIPS.length} 颗特殊芯片</span>
-    <span class="pill">${ICONS.energy} ${talents.length} 项赋能</span>
+<section class="hero hero-showcase">
+  <div class="hero-bg-layer" aria-hidden="true">
+    ${iconImgHtml('ui/hero-guide-bg.jpg', { root: '', cls: 'hero-bg-photo is-carbon', eager: true, decorative: true })}
+    <span class="hero-bg-scrim"></span>
   </div>
-  <div class="cta-row">
-    <a class="cta-btn is-primary" href="index.html">${ICONS.calc}返回计算器</a>
-    <a class="cta-btn" href="cars/">${ICONS.car}全部赛车目录</a>
+  <div class="hero-inner">
+    <div class="eyebrow">${ICONS.book} GUIDE · 使用指南与百科</div>
+    <h1>王牌竞速计算器使用指南与全量百科</h1>
+    <p class="lead">三轨测算原理 · 芯片槽位 · ${talents.length} 项赋能字典</p>
+    <div class="meta-row">
+      <span class="pill is-acc">${ICONS.car} ${cars.length} 辆赛车</span>
+      <span class="pill">${ICONS.chip} ${SPECIAL_CHIPS.length} 颗特殊芯片</span>
+      <span class="pill">${ICONS.energy} ${talents.length} 项赋能</span>
+    </div>
+    <div class="cta-row">
+      <a class="cta-btn is-primary" href="index.html">${ICONS.calc}返回计算器</a>
+      <a class="cta-btn" href="cars/index.html">${ICONS.car}全部赛车目录</a>
+    </div>
   </div>
 </section>
 
@@ -1216,7 +1416,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
   </div>
   <div class="cta-row">
     <a class="cta-btn is-primary" href="index.html">${ICONS.calc}返回首页开始测算</a>
-    <a class="cta-btn" href="cars/">${ICONS.car}查看全赛车参数目录</a>
+    <a class="cta-btn" href="cars/index.html">${ICONS.car}查看全赛车参数目录</a>
   </div>
 </section>
 `;
@@ -1235,7 +1435,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
   });
 }
 
-function buildCarsIndexPage(cars) {
+function buildCarsIndexPage(cars, carWiki = {}) {
   const title = `王牌竞速全赛车芯片槽位与出厂充能参数目录（${cars.length} 辆） - 王牌竞速芯片计算器`;
   const description = `王牌竞速全部 ${cars.length} 辆正式上线赛车的芯片槽位、品质、定位、专精与出厂充能参数目录：涵盖竞速位、辅助位、干扰位、天平位，可直达每辆车的独立参数页与在线芯片计算器。`;
   const canonical = `${SITE}/cars/`;
@@ -1285,19 +1485,25 @@ function buildCarsIndexPage(cars) {
 
   const html = `
 ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目录' }])}
-<section class="hero">
-  <div class="eyebrow">${ICONS.car} CARS · 赛车目录</div>
-  <h1>王牌竞速全赛车目录（${cars.length} 辆）</h1>
-  <p class="lead">收录全部 ${cars.length} 辆正式上线赛车，汇总原技能、芯片槽位与出厂充能参数，可筛选后直接带入计算器。</p>
-  <div class="meta-row">
-    ${groups.map((group) => {
-      const posKey = POS_ICON_KEY[group.position];
-      return `<span class="pill">${posKey ? iconImgHtml(posKey, { root: '../', cls: 'pill-icon-img' }) : ICONS.car} ${esc(group.position)} ${group.items.length} 辆</span>`;
-    }).join('\n    ')}
+<section class="hero hero-showcase">
+  <div class="hero-bg-layer" aria-hidden="true">
+    ${iconImgHtml('ui/hero-cars-bg.jpg', { root: '../', cls: 'hero-bg-photo is-garage', eager: true, decorative: true })}
+    <span class="hero-bg-scrim"></span>
   </div>
-  <div class="cta-row">
-    <a class="cta-btn is-primary" href="../index.html">${ICONS.calc}前往王牌竞速计算器</a>
-    <a class="cta-btn" href="../guide.html">${ICONS.book}查看使用指南与百科</a>
+  <div class="hero-inner">
+    <div class="eyebrow">${ICONS.car} CARS · 赛车目录</div>
+    <h1>王牌竞速全赛车目录（${cars.length} 辆）</h1>
+    <p class="lead">${cars.length} 辆正式赛车原技能与充能档案</p>
+    <div class="meta-row">
+      ${groups.map((group) => {
+        const posKey = POS_ICON_KEY[group.position];
+        return `<span class="pill">${posKey ? iconImgHtml(posKey, { root: '../', cls: 'pill-icon-img' }) : ICONS.car} ${esc(group.position)} ${group.items.length} 辆</span>`;
+      }).join('\n      ')}
+    </div>
+    <div class="cta-row">
+      <a class="cta-btn is-primary" href="../index.html">${ICONS.calc}前往王牌竞速计算器</a>
+      <a class="cta-btn" href="../guide.html">${ICONS.book}查看使用指南与百科</a>
+    </div>
   </div>
 </section>
 
@@ -1305,7 +1511,7 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
   <div class="dir-search-row">
     <div class="dir-search-wrap">
       ${ICONS.search}
-      <input id="dirSearch" class="dir-search-input" type="search" placeholder="搜索车名、英文名、拼音简写或车辆 ID（例如：神剑 / sjh / 10022）" aria-label="搜索赛车">
+      <input id="dirSearch" class="dir-search-input" type="search" placeholder="搜索车名、英文名、拼音、ID、品级或获取方式（例如：神剑 / sjh / 10022 / 盲盒）" aria-label="搜索赛车">
     </div>
     <div class="dir-status-group">
       <button id="dirFilterToggle" class="dir-filter-toggle" type="button" aria-expanded="false" aria-controls="dirFilterPanel">
@@ -1365,10 +1571,9 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
         ${posKey ? iconImgHtml(posKey, { root: '../', cls: 'group-pos-icon' }) : ''}
         <h2>${esc(group.position)} <span class="pill car-group-count">${group.items.length} 辆</span></h2>
       </div>
-      <span class="pill">按品质与最近入库排序</span>
     </div>
     <div class="car-grid">
-      ${group.items.map((car) => carCardHtml(car, { root: '../' })).join('\n      ')}
+      ${group.items.map((car) => carCardHtml(car, { root: '../', wiki: carWiki?.[String(car.id)] })).join('\n      ')}
     </div>
   </section>`;
   }).join('\n  ')}
@@ -1397,13 +1602,17 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
   });
 }
 
-function buildCarPage(car, allCars, wikiData, carById) {
+function buildCarPage(car, allCars, wikiData, carById, globalTagMap, carWiki = {}) {
   const wiki = wikiData || {};
   const tags = Array.isArray(wiki.tags) ? wiki.tags : [];
   const tagMap = Object.create(null);
   for (const tag of tags) {
     if (tag && tag.text && !(tag.text in tagMap)) tagMap[tag.text] = tag.desc || '';
   }
+  const releaseDate = typeof wiki.releaseDate === 'string' ? wiki.releaseDate.trim() : '';
+  const releaseBadgeText = releaseDate
+    ? (releaseDate === '开服首发' ? '开服上线' : `${releaseDate} 出厂`)
+    : '';
   const obtain = Array.isArray(wiki.obtain) ? wiki.obtain : [];
   const m = carMetrics(car);
   const title = `王牌竞速${car.name}芯片计算与大招能量参数 - 王牌竞速芯片计算器`;
@@ -1491,9 +1700,10 @@ function buildCarPage(car, allCars, wikiData, carById) {
   const specKey = SPEC_ICON_KEY[car.specialization];
 
   const html = `
-${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目录', href: './' }, { name: `王牌竞速${car.name}` }])}
+${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目录', href: 'index.html' }, { name: `王牌竞速${car.name}` }])}
 <section class="car-detail-hero">
   <div class="seo-car-stage">
+    ${wiki.obtainTag?.img ? `<span class="car-grade-emblem" title="${esc(wiki.obtainTag.label)}">${iconImgHtml(`obtain/${wiki.obtainTag.img}.png`, { root: '../', cls: 'car-grade-img', alt: wiki.obtainTag.label, eager: true, decorative: false })}</span>` : ''}
     ${carRenderImgHtml(car, { root: '../', cls: 'seo-car-render', eager: true, decorative: false })}
   </div>
   <div class="car-detail-info">
@@ -1503,6 +1713,7 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
       <span class="pill">${specKey ? iconImgHtml(specKey, { root: '../', cls: 'pill-icon-img' }) : ''}${esc(car.specialization)}</span>
       ${wiki.manufacturer ? `<span class="pill">${brandImgHtml(wiki.manufacturer, { root: '../', cls: 'pill-brand-img' })}${esc(wiki.manufacturer)}</span>` : ''}
       ${wiki.season ? `<span class="pill">${esc(wiki.season)}</span>` : ''}
+      ${releaseBadgeText ? `<span class="pill">${esc(releaseBadgeText)}</span>` : ''}
     </div>
     <h1>${esc(car.name)}</h1>
     ${car.name_en ? `<p class="car-detail-en">${esc(car.name_en)}</p>` : ''}
@@ -1522,8 +1733,8 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
       ${exclusiveChips.length ? `<div class="slot-visual-note">专属推荐：<strong>${exclusiveChips.map((c) => esc(c.name)).join('、')}</strong></div>` : ''}
     </div>
     <div class="cta-row">
-      <a class="cta-btn is-primary" href="../?car=${car.id}">${ICONS.calc}前往计算器测算 →</a>
-      <a class="cta-btn" href="./">${ICONS.car}全部赛车</a>
+      <a class="cta-btn is-primary" href="../index.html?car=${car.id}">${ICONS.calc}前往计算器测算 →</a>
+      <a class="cta-btn" href="index.html">${ICONS.car}全部赛车</a>
       <a class="cta-btn" href="../guide.html">${ICONS.book}能量百科</a>
     </div>
   </div>
@@ -1532,11 +1743,12 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
 <nav id="carQuickNav" class="car-quick-nav" aria-label="本车章节导航">
   <a class="guide-toc-link is-active" href="#sec-skills"><span>车辆原技能</span></a>
   <a class="guide-toc-link" href="#sec-charge"><span>充能参数</span></a>
-  <a class="guide-toc-link" href="#sec-specs"><span>规格与相克</span></a>
+  <a class="guide-toc-link" href="#sec-specs"><span>规格与配合克制</span></a>
+  <a class="guide-toc-link" href="#sec-balance"><span>历史调整</span></a>
   <a class="guide-toc-link" href="#sec-faq"><span>常见问题</span></a>
 </nav>
 
-${buildSkillsSection(car, wiki, tagMap)}
+${buildSkillsSection(car, wiki, tagMap, globalTagMap)}
 
 <section id="sec-charge" class="section" data-reveal>
   <div class="section-head">
@@ -1565,7 +1777,9 @@ ${buildSkillsSection(car, wiki, tagMap)}
 
 ${buildSpecsSection(car, wiki, tagMap, carById)}
 
-${buildStorySection(car, wiki, tagMap)}
+${buildStorySection(car, wiki, tagMap, globalTagMap)}
+
+${buildBalanceHistorySection(car, wiki)}
 
 <section id="sec-faq" class="section" data-reveal>
   <div class="section-head">
@@ -1581,15 +1795,15 @@ ${samePos.length ? `<section class="section" data-reveal>
     <h2>同定位赛车（${esc(car.position)}）</h2>
   </div>
   <div class="car-grid">
-    ${samePos.map((item) => carCardHtml(item, { root: '../' })).join('\n    ')}
+    ${samePos.map((item) => carCardHtml(item, { root: '../', wiki: carWiki?.[String(item.id)] })).join('\n    ')}
   </div>
 </section>` : ''}
 
 <section class="section" data-reveal>
   <div class="cta-band">
     <div class="cta-row">
-      <a class="cta-btn is-primary" href="../?car=${car.id}">${ICONS.calc}在计算器中测算 ${esc(car.name)} →</a>
-      <a class="cta-btn" href="./">${ICONS.car}查看全部 ${allCars.length} 辆赛车</a>
+      <a class="cta-btn is-primary" href="../index.html?car=${car.id}">${ICONS.calc}在计算器中测算 ${esc(car.name)} →</a>
+      <a class="cta-btn" href="index.html">${ICONS.car}查看全部 ${allCars.length} 辆赛车</a>
       <a class="cta-btn" href="../guide.html">${ICONS.book}大招能量公式与百科</a>
     </div>
   </div>
@@ -1638,21 +1852,32 @@ function main() {
   const talents = loadTalents();
   const carWiki = loadCarWiki();
   const carById = new Map(cars.map((car) => [car.id, car]));
+  const globalTagMap = Object.create(null);
+  for (const entry of Object.values(carWiki)) {
+    for (const tag of Array.isArray(entry?.tags) ? entry.tags : []) {
+      if (!tag || !tag.text) continue;
+      const desc = String(tag.desc || '').trim();
+      if (!desc || globalTagMap[tag.text]) continue;
+      globalTagMap[tag.text] = tag.desc;
+    }
+  }
   const carsDir = join(ROOT, 'cars');
   mkdirSync(carsDir, { recursive: true });
 
   writeFileSync(join(ROOT, 'guide.html'), buildGuidePage(cars, talents), 'utf8');
-  writeFileSync(join(carsDir, 'index.html'), buildCarsIndexPage(cars), 'utf8');
+  writeFileSync(join(carsDir, 'index.html'), buildCarsIndexPage(cars, carWiki), 'utf8');
   for (const car of cars) {
     writeFileSync(
       join(carsDir, `${car.id}.html`),
-      buildCarPage(car, cars, carWiki[String(car.id)], carById),
+      buildCarPage(car, cars, carWiki[String(car.id)], carById, globalTagMap, carWiki),
       'utf8'
     );
   }
   writeFileSync(join(ROOT, 'sitemap.xml'), buildSitemap(cars), 'utf8');
+  writeFileSync(join(ROOT, 'data', 'drawer-cars.js'), buildDrawerCarsScript(cars), 'utf8');
 
   console.log(`[build-seo-pages] generated guide.html, cars/index.html, ${cars.length} car pages, sitemap.xml (${LAST_MOD})`);
+  console.log(`[build-seo-pages] generated data/drawer-cars.js (${cars.length} cars)`);
   console.log(`[build-seo-pages] talents: ${talents.length}, special chips listed: ${SPECIAL_CHIPS.length}, car wiki entries: ${Object.keys(carWiki).length}`);
 }
 

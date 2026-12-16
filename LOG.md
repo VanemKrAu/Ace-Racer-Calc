@@ -494,3 +494,17 @@
   2. 递增 `sw.js` 至 `calc-shell-v139`，同步重建 `cars/*.html` 并更新 `UI-SPEC.md`、`AGENTS.md`、双端 `SKILL.md`、`LOG.md` 与 `LOG-INDEX.md`。
 - 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check sw.js`、`node --check seo-pages.js`、`test-ace-core.py`、`test-identity-sync.py` 及全 200 辆车 HTML 审计通过；Playwright 桌面/手机实测 `12050`（法拉利 `36×54` 桌面 / `36×46` 手机）、`12095`（布加迪 `101×54`）、`12086`（奥迪 `128×54`）车标加载完整且 0 横向溢出。
+
+## 2026-12-16 全站滑出抽屉、目录景深、平衡演进、获取/品级素材上线、交互审计清零与全量包差分 Skill 升级（SW v143）
+
+- 改动：
+  1. 全站左侧玻璃滑出抽屉上线：新增 `site-drawer.css` / `site-drawer.js`，主站 `index.html` 与静态 SEO 页共用；「偏好与链接」置顶卡片（主站注入 `#authorMenu`，静态页无该菜单时隐藏）+ 计算器三模式直达 + 赛车目录定位筛选/搜索 + 使用指南章节；4 张 `.sd-section` 各自拥有独立坐标系指针柔光与 1.5px 镜面边框高光，性能模式与 `prefers-reduced-motion` 自动关闭；`build-seo-pages.mjs` 新增生成 `data/drawer-cars.js`（`window.__DRAWER_CARS`）；
+  2. 赛车目录卡片景深与三端均衡：`.car-card` 建立 `.car-card-scrim`（文字底衬）→ `.car-card-tags` / `.car-card-mid` → `.car-card-ghost`（右上角前半车身，车头清晰不虚化）→ 标题/链接热区的层级，Desktop 3 列、Tablet 600–1024px 2 列、Mobile ≤599px 1 列大车图；
+  3. 静态页顶栏与吸顶导航清透毛玻璃化：`.seo-topbar` 使用 `rgba(12,15,22,.42)` + `blur(26px) saturate(1.75)`，`.guide-toc` / `.car-quick-nav` 使用 `rgba(20,23,32,.36)` + `blur(24px) saturate(1.75)`；
+  4. 车辆出厂日期与 S 型平衡性调整演进：详情页接入 `.balance-origin-bar` 出厂/跨度摘要与 `.balance-flow` 左右交错阶段卡片，`.balance-flow-svg` 动态绘制三次贝塞尔 S 型连线并在滚动进入时描边成型；
+  5. 获取方式图标与官方品级徽章上线：新增 `data/icon/obtain/`（`commonnew_*.png`、`item_tag_icon_*.png`）与 `data/icon/ui/` 公共素材，详情页 Hero 接入 `.car-grade-emblem` 官方品级角标、`.car-acquire-pill` 带图标获取途径胶囊及玻璃态 `.seo-tip-popover` 词条释义气泡；
+  6. 四路 DeepSeek 交互 / 全链路审计发现的问题已全量清零；
+  7. 升级 `.agents/skills/ace-racer-update/SKILL.md` 并同步 `E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`：新增「0.5 · 全量包差分更新」总入口，明确全量包目录结构（`vehicles/`、`chips/`、`talents/`、`balance/balance.json`、`rk-assets/`）与 5 项差分检测（新增/转正车辆、平衡性与核心参数、芯片、赋能、全量素材与图文联动闭环），给出 `upload-bili.mjs` → `update.mjs --cdn-only` → `sync-car-wiki.mjs --from <full>/vehicles` → `build-seo-pages.mjs` 链路与缓存递增要求；第 9 节文件表补齐 `site-drawer.js`、`site-drawer.css`、`data/drawer-cars.js`、`data/icon/obtain/`、`data/icon/ui/`，并将 `sw.js` 版本刷新为 `calc-shell-v143`；
+  8. 文档同步：`AGENTS.md` 补齐抽屉、静态百科生成机制与素材目录；`UI-SPEC.md` 升级 v3.0 并新增第九章「全站抽屉与静态 SEO 深度组件规范」；`README.md` 与 `llms.txt` 补充出厂日期、平衡调整历史、获取方式与品级标签、全站抽屉与本地产物说明；`sw.js` 当前 `CACHE_NAME = 'calc-shell-v143'`。
+- 涉及文件：`site-drawer.css`、`site-drawer.js`、`seo-pages.css`、`seo-pages.js`、`scripts/build-seo-pages.mjs`、`data/drawer-cars.js`、`data/icon/obtain/`、`data/icon/ui/`、`guide.html`、`cars/*.html`、`sw.js`、`AGENTS.md`、`UI-SPEC.md`、`README.md`、`llms.txt`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：文档同步轮次仅改动上述文档目标，未改 `.js` / `.css` / `.html` / `.mjs` 业务代码或生成脚本；双端 `SKILL.md` 经 PowerShell `Get-FileHash` 校验 SHA256 完全一致；`git status` 确认仅目标文档变更。

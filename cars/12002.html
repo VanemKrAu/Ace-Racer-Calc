@@ -30,7 +30,10 @@
   <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/500.css">
   <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/700.css">
   <link rel="stylesheet" href="../seo-pages.css">
+  <link rel="stylesheet" href="../site-drawer.css">
   <script defer src="../seo-pages.js"></script>
+  <script defer src="../data/drawer-cars.js"></script>
+  <script defer src="../site-drawer.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -115,20 +118,24 @@
   <div class="seo-ambient" aria-hidden="true"><canvas id="seoAmbientCanvas"></canvas></div>
   <header class="seo-topbar">
     <div class="seo-topbar-inner">
-      <a class="seo-brand" href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg><span>王牌竞速计算器</span></a>
+      <div class="seo-topbar-left">
+        <button id="seoDrawerBtn" class="seo-drawer-btn" type="button" data-drawer-trigger data-root="../" data-current-car="1" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteDrawer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <a class="seo-brand" href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg><span>王牌竞速计算器</span></a>
+      </div>
       <nav class="seo-nav" aria-label="站内导航">
         <a href="../index.html">计算器</a>
         <a href="../guide.html">使用指南</a>
-        <a href="../cars/" aria-current="page">赛车目录</a>
+        <a href="../cars/index.html" aria-current="page">赛车目录</a>
       </nav>
     </div>
   </header>
   <main>
     <div class="wrap">
 
-<nav class="crumb" aria-label="面包屑导航"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="./">赛车目录</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">王牌竞速月宫舞灵</span></nav>
+<nav class="crumb" aria-label="面包屑导航"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="index.html">赛车目录</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">王牌竞速月宫舞灵</span></nav>
 <section class="car-detail-hero">
   <div class="seo-car-stage">
+    <span class="car-grade-emblem" title="兔年限定"><img class="car-grade-img" src="https://i0.hdslb.com/bfs/openplatform/760656dd50b1c933c30cf74f96ad487395b3aa48.png" data-local-src="../data/icon/obtain/item_tag_icon_tunianxianding.png" alt="兔年限定" loading="eager" fetchpriority="high" decoding="async"></span>
     <img class="seo-car-render" src="https://i0.hdslb.com/bfs/openplatform/1487129ec597dc900b3d54cfe7ddcf204b7b56cc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%88%E5%AE%AB%E8%88%9E%E7%81%B5_12002/body/12002_m.png" alt="王牌竞速 月宫舞灵 外观" loading="eager" fetchpriority="high" decoding="async">
   </div>
   <div class="car-detail-info">
@@ -138,6 +145,7 @@
       <span class="pill"><img class="pill-icon-img" src="https://i0.hdslb.com/bfs/openplatform/1c3fdf64e6be6a831853d493c5d86b68af588fe2.png" data-local-src="../data/icon/new_carport_icon_mountainroad.png" alt="" aria-hidden="true" loading="lazy" decoding="async">山路</span>
       <span class="pill"><img class="pill-brand-img is-brand-color" src="https://i0.hdslb.com/bfs/openplatform/d029540ad2768d12c695cceee09dad5ccc6d29d1.png" data-local-src="../data/icon/brands/brand_44.png" alt="" aria-hidden="true" loading="lazy" decoding="async">混沌</span>
       <span class="pill">S13</span>
+      <span class="pill">2023-01-20 出厂</span>
     </div>
     <h1>月宫舞灵</h1>
     <p class="car-detail-en">Moon Dancer</p>
@@ -157,8 +165,8 @@
 
     </div>
     <div class="cta-row">
-      <a class="cta-btn is-primary" href="../?car=12002"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>前往计算器测算 →</a>
-      <a class="cta-btn" href="./"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>全部赛车</a>
+      <a class="cta-btn is-primary" href="../index.html?car=12002"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>前往计算器测算 →</a>
+      <a class="cta-btn" href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>全部赛车</a>
       <a class="cta-btn" href="../guide.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>能量百科</a>
     </div>
   </div>
@@ -167,7 +175,8 @@
 <nav id="carQuickNav" class="car-quick-nav" aria-label="本车章节导航">
   <a class="guide-toc-link is-active" href="#sec-skills"><span>车辆原技能</span></a>
   <a class="guide-toc-link" href="#sec-charge"><span>充能参数</span></a>
-  <a class="guide-toc-link" href="#sec-specs"><span>规格与相克</span></a>
+  <a class="guide-toc-link" href="#sec-specs"><span>规格与配合克制</span></a>
+  <a class="guide-toc-link" href="#sec-balance"><span>历史调整</span></a>
   <a class="guide-toc-link" href="#sec-faq"><span>常见问题</span></a>
 </nav>
 
@@ -187,7 +196,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc"><span class="wiki-tip">加速推进</span>，极速提升45km/h，持续7秒。<br>加速开始时鼓舞600米范围内非辅助位队友，为其提供19%大招能量并使其极速永久提升5km/h（上限25km/h）。</p>
+      <p class="skill-desc"><span class="wiki-kw">加速推进</span>，极速提升45km/h，持续7秒。<br>加速开始时鼓舞600米范围内非辅助位队友，为其提供19%大招能量并使其极速永久提升5km/h（上限25km/h）。</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>月之鼓舞加速：45公里/小时 → <strong>60公里/小时</strong></span><span>开局时大招初始能量值：0% → <strong>20%</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -280,7 +289,7 @@
 
 <section id="sec-specs" class="section" data-reveal>
   <div class="section-head">
-    <h2>底盘规格、检验档案与相克关系</h2>
+    <h2>底盘规格、检验档案与配合克制</h2>
   </div>
   <div class="grid-2 specs-grid">
     <article class="card">
@@ -290,6 +299,7 @@
         <div class="kv-tile"><div class="kv-k">初始耐久</div><div class="kv-v">90</div></div>
         <div class="kv-tile"><div class="kv-k">加速倍率</div><div class="kv-v">1.06</div></div>
         <div class="kv-tile"><div class="kv-k">芯片槽位</div><div class="kv-v">○○△◇◣V</div></div>
+        <div class="kv-tile"><div class="kv-k">品级限定</div><div class="kv-v">兔年限定</div></div>
         <div class="kv-tile"><div class="kv-k">车辆类型</div><div class="kv-v">幻想阵营</div></div>
         <div class="kv-tile"><div class="kv-k">厂商</div><div class="kv-v">混沌</div></div>
         <div class="kv-tile"><div class="kv-k">能源类型</div><div class="kv-v">汽油</div></div>
@@ -299,15 +309,15 @@
         <div class="kv-tile"><div class="kv-k">能量控制单元</div><div class="kv-v">五代RECU，工作正常</div></div>
         <div class="kv-tile"><div class="kv-k">NOS</div><div class="kv-v">氮氧加速系统已安装</div></div>
       </div>
-      <div class="meta-row" style="margin-top:14px;">
-        <span class="pill" title="从赛季会员奖励中获取">获取 · 赛季会员</span>
+      <div class="car-acquire-row" aria-label="获取方式">
+        <button type="button" class="car-acquire-pill" data-tip="从赛季会员奖励中获取" aria-expanded="false"><img class="acquire-pill-ico" src="https://i0.hdslb.com/bfs/openplatform/ad338933a86adf1ae73edfefa8801974eb665ce5.png" data-local-src="../data/icon/obtain/commonnew_passconversion.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>赛季会员</span></button>
       </div>
     </article>
     <article class="card specs-restraint-card">
-      <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
+      <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>配合与被克制关系</h3></div>
       <div class="restraint-scroll-body">
         <div class="restraint-block">
-          <div class="restraint-label">本车可克制（6 辆）</div>
+          <div class="restraint-label">可相互配合（6 辆）</div>
           <div class="restraint-car-grid">
         <a class="restraint-car-card" href="10071.html">
           <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ecd6fd4a9a7c218a02f4304ebde7a314f6f2c091.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%BF%88%E5%87%AF%E4%BC%A6%20600LT_10071/body/10071_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -354,7 +364,7 @@
       </div>
         </div>
         <div class="restraint-block">
-          <div class="restraint-label">克制本车（5 辆）</div>
+          <div class="restraint-label">被克制车辆（5 辆）</div>
           <div class="restraint-car-grid">
         <a class="restraint-car-card" href="12012.html">
           <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -411,6 +421,143 @@
   </article>
 </section>
 
+<section id="sec-balance" class="section" data-reveal>
+  <div class="section-head">
+    <h2>历史平衡性调整</h2>
+  </div>
+  <div class="balance-origin-bar" data-reveal>
+    <div class="balance-origin-stage">
+      <img class="balance-origin-car" src="https://i0.hdslb.com/bfs/openplatform/1487129ec597dc900b3d54cfe7ddcf204b7b56cc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%88%E5%AE%AB%E8%88%9E%E7%81%B5_12002/body/12002_m.png" alt="王牌竞速 月宫舞灵 外观" loading="lazy" decoding="async">
+    </div>
+    <div class="balance-origin-info">
+      <div class="balance-origin-count">出厂至今共 5 次平衡调整</div>
+      <div class="balance-origin-span">2023-01-20 出厂 → 2024-08-08 最新调整</div>
+    </div>
+  </div>
+  <div class="balance-flow">
+    <svg class="balance-flow-svg" aria-hidden="true"></svg>
+  <article class="balance-stage is-left" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 01</span>
+      <span class="balance-date">2023-12-14</span>
+      <span class="balance-version">v2.0</span>
+      <span class="balance-stage-title">王牌竞速史上最大的游戏性更新现已推出</span>
+    </div>
+
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">综合调整</div>
+      <ul class="balance-group-lines">
+        <li>调整方向：小幅降低速度辅助能力</li>
+      </ul>
+    </div>
+    <div class="balance-group">
+      <div class="balance-group-label">大招调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">大招【月之鼓舞】效果调整：</span><span class="bal-old">使其极速永久提升6km/h（上限30km/h）</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">使其极速永久提升5km/h（上限25km/h）</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  <article class="balance-stage is-right" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 02</span>
+      <span class="balance-date">2023-12-15</span>
+      <span class="balance-version">v2.01</span>
+
+    </div>
+
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">综合调整</div>
+      <ul class="balance-group-lines">
+        <li>调整方向：小幅降低速度辅助能力</li>
+      </ul>
+    </div>
+    <div class="balance-group">
+      <div class="balance-group-label">大招调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">大招【月之鼓舞】效果调整：</span><span class="bal-old">使其极速永久提升6km/h（上限30km/h）</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">使其极速永久提升5km/h（上限25km/h）</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  <article class="balance-stage is-left" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 03</span>
+      <span class="balance-date">2023-12-21</span>
+      <span class="balance-version">v2.02</span>
+
+    </div>
+
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">综合调整</div>
+      <ul class="balance-group-lines">
+        <li>调整方向：小幅降低速度辅助能力</li>
+      </ul>
+    </div>
+    <div class="balance-group">
+      <div class="balance-group-label">大招调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">大招【月之鼓舞】效果调整：</span><span class="bal-old">使其极速永久提升6km/h（上限30km/h）</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">使其极速永久提升5km/h（上限25km/h）</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  <article class="balance-stage is-right" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 04</span>
+      <span class="balance-date">2023-12-28</span>
+      <span class="balance-version">v2.03</span>
+
+    </div>
+
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">综合调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">基础数值【平跑速度上限】调整：</span><span class="bal-old">202</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">205</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  <article class="balance-stage is-left is-latest" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 05</span>
+      <span class="balance-date">2024-08-08</span>
+      <span class="balance-version">v2.13</span>
+
+    </div>
+    <span class="balance-tag is-latest">最新</span>
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">综合调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">被动【月之祝福】效果调整：</span><span class="bal-old">友方全体每10秒永久提升4%充能效率</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">友方全体每10秒永久提升5%充能效率</span></li>
+      </ul>
+    </div>
+    <div class="balance-group">
+      <div class="balance-group-label">大招调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">大招【月之鼓舞】效果调整：</span><span class="bal-old">辅助能量17%</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">19%</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
 <section id="sec-faq" class="section" data-reveal>
   <div class="section-head">
     <h2>王牌竞速月宫舞灵 常见问题</h2>
@@ -436,7 +583,7 @@
     <h2>同定位赛车（辅助位）</h2>
   </div>
   <div class="car-grid">
-    <article class="car-card" data-quality="legend" data-pos="辅助位" data-spec="山路" data-vcount="1" data-search="兰博基尼 urus lamborghini urus 12085 辅助位 传说 山路 lanbojini urus lbjn ">
+    <article class="car-card" data-quality="legend" data-pos="辅助位" data-spec="山路" data-vcount="1" data-search="兰博基尼 urus lamborghini urus 12085 辅助位 传说 山路 lanbojini urus lbjn  首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/66e30005556195f25f29ba9bd80e7ff00b38dd00.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Urus_12085/body/12085_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -463,10 +610,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12085.html">车型详情</a>
-    <a class="is-primary" href="../?car=12085">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12085">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="辅助位" data-spec="城市" data-vcount="1" data-search="方程豹 豹8 fang cheng bao   bao 8 12092 辅助位 传说 城市 fangchengbao bao8 fcb b8">
+    <article class="car-card" data-quality="legend" data-pos="辅助位" data-spec="城市" data-vcount="1" data-search="方程豹 豹8 fang cheng bao   bao 8 12092 辅助位 传说 城市 fangchengbao bao8 fcb b8 黑金会员 赛季会员">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/3ab90719687f0b5b47df7b622b15f571f717240d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%96%B9%E7%A8%8B%E8%B1%B9%20%E8%B1%B98_12092/body/12092_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -493,10 +640,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12092.html">车型详情</a>
-    <a class="is-primary" href="../?car=12092">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12092">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="辅助位" data-spec="场地" data-vcount="1" data-search="幻海之汐 mirage tide 12081 辅助位 传说 场地 huanhaizhixi hhzx">
+    <article class="car-card" data-quality="legend" data-pos="辅助位" data-spec="场地" data-vcount="1" data-search="幻海之汐 mirage tide 12081 辅助位 传说 场地 huanhaizhixi hhzx 首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/aadcf95a5060a8a74846ccef77ccdf91fd75d582.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%BB%E6%B5%B7%E4%B9%8B%E6%B1%90_12081/body/12081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -523,10 +670,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12081.html">车型详情</a>
-    <a class="is-primary" href="../?car=12081">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12081">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="辅助位" data-spec="山路" data-vcount="1" data-search="蔚来et9 wei lai et9 12084 辅助位 传说 山路 weilaiet9 wle">
+    <article class="car-card" data-quality="legend" data-pos="辅助位" data-spec="山路" data-vcount="1" data-search="蔚来et9 wei lai et9 12084 辅助位 传说 山路 weilaiet9 wle 黑金会员 赛季会员">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/83d39f3b8da84c44866c6d1d7daadae01f5aac32.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%94%9A%E6%9D%A5ET9_12084/body/12084_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -553,10 +700,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12084.html">车型详情</a>
-    <a class="is-primary" href="../?car=12084">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12084">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="辅助位" data-spec="城市" data-vcount="1" data-search="坚盾 iron shield 12072 辅助位 传说 城市 jiandun jd">
+    <article class="car-card" data-quality="legend" data-pos="辅助位" data-spec="城市" data-vcount="1" data-search="坚盾 iron shield 12072 辅助位 传说 城市 jiandun jd 首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/0134c0f96bad73c042b9cca75d40d9025ff743ec.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9D%9A%E7%9B%BE_12072/body/12072_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -583,10 +730,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12072.html">车型详情</a>
-    <a class="is-primary" href="../?car=12072">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12072">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="辅助位" data-spec="场地" data-vcount="1" data-search="奥迪 rs 6 avant audi rs 6 avant 12058 辅助位 传说 场地 aodi rs 6 avant ad ">
+    <article class="car-card" data-quality="legend" data-pos="辅助位" data-spec="场地" data-vcount="1" data-search="奥迪 rs 6 avant audi rs 6 avant 12058 辅助位 传说 场地 aodi rs 6 avant ad  首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/4dfa2d18067f84683e2c81a43c9f44cb239c54ba.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20RS%206%20Avant_12058/body/12058_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -613,7 +760,7 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12058.html">车型详情</a>
-    <a class="is-primary" href="../?car=12058">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12058">直达测算</a>
   </div>
 </article>
   </div>
@@ -622,8 +769,8 @@
 <section class="section" data-reveal>
   <div class="cta-band">
     <div class="cta-row">
-      <a class="cta-btn is-primary" href="../?car=12002"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>在计算器中测算 月宫舞灵 →</a>
-      <a class="cta-btn" href="./"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>查看全部 200 辆赛车</a>
+      <a class="cta-btn is-primary" href="../index.html?car=12002"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>在计算器中测算 月宫舞灵 →</a>
+      <a class="cta-btn" href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>查看全部 200 辆赛车</a>
       <a class="cta-btn" href="../guide.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>大招能量公式与百科</a>
     </div>
   </div>
@@ -637,9 +784,10 @@
       <div class="seo-footer-links">
         <a href="../index.html">在线计算器</a>
         <a href="../guide.html">使用指南与百科</a>
-        <a href="../cars/">赛车目录</a>
+        <a href="../cars/index.html">赛车目录</a>
       </div>
     </div>
   </footer>
+  <div class="seo-global-corner" aria-hidden="true"><img class="seo-global-corner-img" src="https://i0.hdslb.com/bfs/openplatform/26ce5ef258ca0de0497eb79124a5f5bc5bba41b1.webp" data-local-src="../data/icon/ui/rk-corner-mark.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 </body>
 </html>

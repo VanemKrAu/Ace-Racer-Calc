@@ -91,7 +91,7 @@
 
 ### 1. 本地查看、PWA 缓存与静态缓存更新
 - 核心计算器与本地方案模块为无后端依赖的纯静态前端，使用本地任意静态 HTTP 服务（如 `npx serve .`）或现代浏览器打开 `index.html` 即可调试（在线社区库通过同源 `/api/plans`、`/api/vote` 重写到外部服务，本地离线时不启用；CSP 由 `vercel.json` 配置，`script-src` 不含 `'unsafe-inline'`）；
-- 每次修改涉及核心前端资产（`index.html`、`style.css`、`community-plans.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js` 或 `sw.js` 预缓存清单）时，**必须先读取并递增 `sw.js` 当前实际的 `CACHE_NAME`**（当前为 `calc-shell-v139`），避免 PWA 客户端命中旧缓存；
+- 每次修改涉及核心前端资产（`index.html`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js` 或 `sw.js` 预缓存清单）时，**必须先读取并递增 `sw.js` 当前实际的 `CACHE_NAME`**（当前为 `calc-shell-v143`），避免 PWA 客户端命中旧缓存；
 - **严禁把 200+ 个 `cars/*.html`（以及 `guide.html`、`cars/index.html`）塞进 `sw.js` 的 `PRECACHE`**：`sw.js` 只预缓存核心壳与首屏图标/数据；静态 SEO 页在访问后由运行时缓存按需回写，离线导航回退 `/index.html` / `OFFLINE_HTML`；
 - `vercel.json` 已配置 `/sw.js` 与 `/(robots\.txt|sitemap\.xml|llms\.txt)` 为 `no-cache, must-revalidate`，`/crawler.html` 与 `/v1`、`/v2` 为 `noindex, nofollow`。
 
@@ -100,9 +100,10 @@
   - `llms.txt`：面向搜索引擎与 AI 助手的站点概览（核心能力、入口、FAQ）；
   - `robots.txt`：显式允许主流爬虫并给出 `Sitemap: https://aceracercalc.top/sitemap.xml`；
   - `sitemap.xml`：首页、`guide.html`、`cars/` 与全部正式车 `cars/<id>.html`；
-  - `seo-pages.css` 与 `seo-pages.js`：`guide.html` 与 `cars/` 静态长尾页共享样式（深色玻璃 + `body[data-quality]` 强调色 + Noto Sans SC 字体 + `--r-md: 14px` 按钮 + `.seo-car-stage` 桌面宽展厅舞台）及无内联 CSP 交互脚本（CDN 失败本地兜底、WAAPI 折叠、Sticky TOC、目录默认收起筛选栏与详情页 PC 手电筒高光）；
+  - `seo-pages.css` 与 `seo-pages.js`：`guide.html` 与 `cars/` 静态长尾页共享样式（深色玻璃 + `body[data-quality]` 强调色 + Noto Sans SC 字体 + `--r-md: 14px` 按钮 + `.seo-car-stage` 桌面宽展厅舞台）及无内联 CSP 交互脚本（CDN 失败本地兜底、WAAPI 折叠、Sticky TOC、目录默认收起筛选栏与详情页 PC 手电筒高光）；已包含 `.seo-topbar` / `.guide-toc` / `.car-quick-nav` 清透毛玻璃、赛车目录卡片景深（Desktop 3 列 / Tablet 600–1024px 2 列 / Mobile ≤599px 1 列）、详情页 `.car-grade-emblem` 品级角标、`.car-acquire-pill` 带图标获取途径胶囊、S 型平衡历史 SVG 曲线时间线与 `.seo-tip-popover` 词条释义气泡；
+  - `site-drawer.js` 与 `site-drawer.css`：主站 `index.html` 与静态 SEO 页共用的全站左侧滑出玻璃抽屉（含「偏好与链接」置顶卡片、计算器直达、赛车目录定位筛选与搜索、使用指南章节；4 张 `.sd-section` 支持 PC 独立坐标系指针柔光与 1.5px 镜面边框高光，性能模式/减弱动效自动关闭）；静态页通过 `data/drawer-cars.js`（由 `build-seo-pages.mjs` 生成，`window.__DRAWER_CARS`）提供抽屉赛车索引；
   - `guide.html`、`cars/index.html`、`cars/<id>.html`：由 `scripts/build-seo-pages.mjs` 生成的静态 SEO/GEO 页面；
-  - `scripts/build-seo-pages.mjs`（`npm run build:seo`）：只读取 `car-database.js` 的正式车 `CAR_DATABASE` 与 `data/talents-data.js` 的 `window.TALENTS_DATA`，不读取 `UPCOMING_CARS`，并校验车辆定位/品质/专精/芯片槽/充能数值合法性；
+  - `scripts/build-seo-pages.mjs`（`npm run build:seo`）：只读取 `car-database.js` 的正式车 `CAR_DATABASE`、`data/talents-data.js` 的 `window.TALENTS_DATA` 与 `data/car-wiki.json`（含出厂时间、平衡历史、获取方式与品级标签、全量技能/面板/档案/故事），不读取 `UPCOMING_CARS`，并校验车辆定位/品质/专精/芯片槽/充能数值合法性；输出 `guide.html`、`cars/index.html`、`cars/<id>.html`、`sitemap.xml` 与 `data/drawer-cars.js`；
   - `scripts/update.mjs` 的 **Step 4.5** 会自动调用 `build-seo-pages.mjs`；新车正式入库或裁决后重跑 `extract-cars.js` 时，必须同步重跑 `build-seo-pages.mjs` 并一并提交生成的 `cars/*.html`、`cars/index.html`、`guide.html`、`sitemap.xml`；
   - **`UPCOMING_CARS` 预告车绝不允许进入静态 SEO 页**（`build-seo-pages.mjs` 在 `const UPCOMING_CARS` 前截断源码）。
 - **首页底部折叠 FAQ（`.seo-faq-section`）**：
@@ -125,16 +126,16 @@
 - 常用静态检查：`node --check sw.js`、`node --check <改动的 js>`、`node scripts/build-seo-pages.mjs`（或 `npm run build:seo`）、`node scripts/extract-cars.js`、`node scripts/dump-car-skills.mjs <车ID>`、`git diff --check`。
 
 ### 4. 代码修改规范（严守脚本零 `'unsafe-inline'` CSP）
-- 样式修改统一落在 `style.css`（全局通用）、`community-plans.css`（方案库专属）或 `seo-pages.css`（静态 SEO 页专属）；
-- 业务 JS 按模块落在 `csp-scripts/index-*.js`（含 `index-bindings.js` 全局事件绑定/图片兜底）及根目录独立脚本（`view.js`、`v4.js`、`community-plans.js`、`profile.js`、`liquid-theme.js`、`desk.js` 等）；数据更新脚本落在 `scripts/`；
+- 样式修改统一落在 `style.css`（全局通用）、`community-plans.css`（方案库专属）、`site-drawer.css`（全站抽屉专属）或 `seo-pages.css`（静态 SEO 页专属）；
+- 业务 JS 按模块落在 `csp-scripts/index-*.js`（含 `index-bindings.js` 全局事件绑定/图片兜底）及根目录独立脚本（`view.js`、`v4.js`、`community-plans.js`、`profile.js`、`liquid-theme.js`、`desk.js`、`site-drawer.js` 等）；数据更新脚本落在 `scripts/`；
 - **严禁向 `index.html` 或静态页新增内联 `<script>` 或内联事件属性**（`vercel.json` CSP 的 `script-src` 无 `'unsafe-inline'`；`style-src` 虽允许 `'unsafe-inline'`，仍约定样式统一落入 CSS 文件）；
 - 修改完成必须检查 `git status` 与 `git diff`，确认只有目标文件被改动，且同步追加 `LOG.md` 与 `LOG-INDEX.md`。
 
 ### 5. 目录与模块速查
-- 入口与样式：`index.html`、`style.css`、`community-plans.css`、`seo-pages.css`；
-- 业务脚本：`csp-scripts/index-bindings.js` + `csp-scripts/index-01.js` ~ `index-14.js`、`v4.js`、`view.js`、`community-plans.js`、`profile.js`、`liquid-theme.js`、`desk.js`；
-- 数据与映射：`car-database.js`（生成物，勿手改）、`cdn-icons.js`（生成物，勿手改）、`data/talents-data.js`、`data/car-overrides.json`、`data/bili-url-mapping.json`、`data/26-07-15_29734784_android/full/`；
-- 更新脚本：`scripts/update.mjs`、`scripts/extract-cars.js`、`scripts/dump-car-skills.mjs`、`scripts/upload-bili.mjs`、`scripts/cdn-code.mjs`、`scripts/build-seo-pages.mjs`、`scripts/sync-skill.sh`；
+- 入口与样式：`index.html`、`style.css`、`community-plans.css`、`site-drawer.css`、`seo-pages.css`；
+- 业务脚本：`csp-scripts/index-bindings.js` + `csp-scripts/index-01.js` ~ `index-14.js`、`v4.js`、`view.js`、`community-plans.js`、`profile.js`、`liquid-theme.js`、`desk.js`、`site-drawer.js`；
+- 数据与映射：`car-database.js`（生成物，勿手改）、`cdn-icons.js`（生成物，勿手改）、`data/talents-data.js`、`data/car-overrides.json`、`data/car-wiki.json`（静态百科构建期数据，勿直接手改）、`data/drawer-cars.js`（生成物，勿手改）、`data/bili-url-mapping.json`、`data/icon/obtain/`（获取方式与品级标签图）、`data/icon/ui/`（静态页公共背景/装饰素材）、`data/26-07-15_29734784_android/full/`；
+- 更新脚本：`scripts/update.mjs`、`scripts/extract-cars.js`、`scripts/dump-car-skills.mjs`、`scripts/upload-bili.mjs`、`scripts/cdn-code.mjs`、`scripts/build-seo-pages.mjs`、`scripts/sync-car-wiki.mjs`、`scripts/sync-skill.sh`；
 - 测试与构建：`scripts/test-ace-core.py`、`scripts/test-identity-sync.py`、`scripts/render-screenshots.py`、`package.json`（`build:seo`）、`sw.js`、`vercel.json`、`.github/workflows/public-safety-guard.yml`、`.vercelignore`、`.gitignore`；
 - 文档：`README.md`、`AGENTS.md`、`UI-SPEC.md`、`PRODUCT.md`、`DOCS_INDEX.md`、`LOG.md`、`LOG-INDEX.md`、`.agents/skills/ace-racer-update/SKILL.md`、`llms.txt`。
 

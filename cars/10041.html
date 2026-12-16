@@ -30,7 +30,10 @@
   <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/500.css">
   <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/700.css">
   <link rel="stylesheet" href="../seo-pages.css">
+  <link rel="stylesheet" href="../site-drawer.css">
   <script defer src="../seo-pages.js"></script>
+  <script defer src="../data/drawer-cars.js"></script>
+  <script defer src="../site-drawer.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -102,7 +105,7 @@
           "name": "路虎卫士 自带哪些充能特性？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "。"
+            "text": "路虎卫士 主打基础面板与主动大招充能，无额外固定被动自充能词条；可在计算器内按槽位与芯片配比测算大招周期。"
           }
         }
       ]
@@ -115,20 +118,24 @@
   <div class="seo-ambient" aria-hidden="true"><canvas id="seoAmbientCanvas"></canvas></div>
   <header class="seo-topbar">
     <div class="seo-topbar-inner">
-      <a class="seo-brand" href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg><span>王牌竞速计算器</span></a>
+      <div class="seo-topbar-left">
+        <button id="seoDrawerBtn" class="seo-drawer-btn" type="button" data-drawer-trigger data-root="../" data-current-car="1" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteDrawer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <a class="seo-brand" href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg><span>王牌竞速计算器</span></a>
+      </div>
       <nav class="seo-nav" aria-label="站内导航">
         <a href="../index.html">计算器</a>
         <a href="../guide.html">使用指南</a>
-        <a href="../cars/" aria-current="page">赛车目录</a>
+        <a href="../cars/index.html" aria-current="page">赛车目录</a>
       </nav>
     </div>
   </header>
   <main>
     <div class="wrap">
 
-<nav class="crumb" aria-label="面包屑导航"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="./">赛车目录</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">王牌竞速路虎卫士</span></nav>
+<nav class="crumb" aria-label="面包屑导航"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="index.html">赛车目录</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">王牌竞速路虎卫士</span></nav>
 <section class="car-detail-hero">
   <div class="seo-car-stage">
+    <span class="car-grade-emblem" title="黑金会员"><img class="car-grade-img" src="https://i0.hdslb.com/bfs/openplatform/d5fce97fbe0551a6ccb810c4c388a46d6f67219d.png" data-local-src="../data/icon/obtain/item_tag_icon_heijin.png" alt="黑金会员" loading="eager" fetchpriority="high" decoding="async"></span>
     <img class="seo-car-render" src="https://i0.hdslb.com/bfs/openplatform/2a31d2ca06f8835cec64e07f7d758c0798b94684.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%B7%AF%E8%99%8E%E5%8D%AB%E5%A3%AB_10041/body/10041_m.png" alt="王牌竞速 路虎卫士 外观" loading="eager" fetchpriority="high" decoding="async">
   </div>
   <div class="car-detail-info">
@@ -138,6 +145,7 @@
       <span class="pill"><img class="pill-icon-img" src="https://i0.hdslb.com/bfs/openplatform/1c3fdf64e6be6a831853d493c5d86b68af588fe2.png" data-local-src="../data/icon/new_carport_icon_mountainroad.png" alt="" aria-hidden="true" loading="lazy" decoding="async">山路</span>
       <span class="pill"><img class="pill-brand-img is-brand-color" src="https://i0.hdslb.com/bfs/openplatform/491dd949d1bc3f9cdfe00c0b73c012dcbbd90301.png" data-local-src="../data/icon/brands/brand_29.png" alt="" aria-hidden="true" loading="lazy" decoding="async">路虎</span>
       <span class="pill">S2</span>
+      <span class="pill">2021-08-27 出厂</span>
     </div>
     <h1>路虎卫士</h1>
     <p class="car-detail-en">Land Rover 卫士</p>
@@ -160,8 +168,8 @@
 
     </div>
     <div class="cta-row">
-      <a class="cta-btn is-primary" href="../?car=10041"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>前往计算器测算 →</a>
-      <a class="cta-btn" href="./"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>全部赛车</a>
+      <a class="cta-btn is-primary" href="../index.html?car=10041"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>前往计算器测算 →</a>
+      <a class="cta-btn" href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>全部赛车</a>
       <a class="cta-btn" href="../guide.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>能量百科</a>
     </div>
   </div>
@@ -170,7 +178,8 @@
 <nav id="carQuickNav" class="car-quick-nav" aria-label="本车章节导航">
   <a class="guide-toc-link is-active" href="#sec-skills"><span>车辆原技能</span></a>
   <a class="guide-toc-link" href="#sec-charge"><span>充能参数</span></a>
-  <a class="guide-toc-link" href="#sec-specs"><span>规格与相克</span></a>
+  <a class="guide-toc-link" href="#sec-specs"><span>规格与配合克制</span></a>
+  <a class="guide-toc-link" href="#sec-balance"><span>历史调整</span></a>
   <a class="guide-toc-link" href="#sec-faq"><span>常见问题</span></a>
 </nav>
 
@@ -190,7 +199,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">发射巨化光束干扰80米范围内敌方赛车，命中的敌方会变大秒，期间：<br>·极速降低20km/h<br>·体积变为原来的800%<br>·只能通过漂移获得集气量<br>发射光束后15秒内自身极速+15km/h（上限叠加至30km/h）。</p>
+      <p class="skill-desc">发射巨化光束干扰80米范围内敌方赛车，命中的敌方会变大15秒，期间：<br>·极速降低20km/h<br>·体积变为原来的800%<br>·只能通过漂移获得集气量<br>发射光束后15秒内自身极速+15km/h（上限叠加至30km/h）。</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>巨化光束干扰范围：80米 → <strong>200米</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -231,7 +240,7 @@
         <div class="kv-tile"><div class="kv-k">极速降低</div><div class="kv-v">20km/h</div></div>
         <div class="kv-tile"><div class="kv-k">持续时间</div><div class="kv-v">15秒</div></div>
         <div class="kv-tile"><div class="kv-k">作用范围</div><div class="kv-v">80米</div></div>
-        <div class="kv-tile"><div class="kv-k">命中类型</div><div class="kv-v"><span class="wiki-tip">锁定类</span></div></div>
+        <div class="kv-tile"><div class="kv-k">命中类型</div><div class="kv-v"><span class="wiki-kw">锁定类</span></div></div>
         <div class="kv-tile"><div class="kv-k">可否净化</div><div class="kv-v">可净化</div></div>
         <div class="kv-tile"><div class="kv-k">加速动力</div><div class="kv-v">低</div></div>
       </div>
@@ -275,7 +284,7 @@
 
 <section id="sec-specs" class="section" data-reveal>
   <div class="section-head">
-    <h2>底盘规格、检验档案与相克关系</h2>
+    <h2>底盘规格、检验档案与配合克制</h2>
   </div>
   <div class="grid-2 specs-grid">
     <article class="card">
@@ -285,6 +294,7 @@
         <div class="kv-tile"><div class="kv-k">初始耐久</div><div class="kv-v">130</div></div>
         <div class="kv-tile"><div class="kv-k">加速倍率</div><div class="kv-v">1.035</div></div>
         <div class="kv-tile"><div class="kv-k">芯片槽位</div><div class="kv-v">○○△◣◣V</div></div>
+        <div class="kv-tile"><div class="kv-k">品级限定</div><div class="kv-v">黑金会员</div></div>
         <div class="kv-tile"><div class="kv-k">车辆类型</div><div class="kv-v">真实阵营</div></div>
         <div class="kv-tile"><div class="kv-k">厂商</div><div class="kv-v">路虎</div></div>
         <div class="kv-tile"><div class="kv-k">能源类型</div><div class="kv-v">汽油+48V轻混</div></div>
@@ -294,15 +304,15 @@
         <div class="kv-tile"><div class="kv-k">能量控制单元</div><div class="kv-v">五代RECU，工作正常</div></div>
         <div class="kv-tile"><div class="kv-k">NOS</div><div class="kv-v">氮氧加速系统已安装</div></div>
       </div>
-      <div class="meta-row" style="margin-top:14px;">
-        <span class="pill" title="从赛季会员奖励中获取">获取 · 赛季会员</span>
+      <div class="car-acquire-row" aria-label="获取方式">
+        <button type="button" class="car-acquire-pill" data-tip="从赛季会员奖励中获取" aria-expanded="false"><img class="acquire-pill-ico" src="https://i0.hdslb.com/bfs/openplatform/ad338933a86adf1ae73edfefa8801974eb665ce5.png" data-local-src="../data/icon/obtain/commonnew_passconversion.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>赛季会员</span></button>
       </div>
     </article>
     <article class="card specs-restraint-card">
-      <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
+      <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>配合与被克制关系</h3></div>
       <div class="restraint-scroll-body">
         <div class="restraint-block">
-          <div class="restraint-label">本车可克制（6 辆）</div>
+          <div class="restraint-label">可相互配合（6 辆）</div>
           <div class="restraint-car-grid">
         <a class="restraint-car-card" href="10052.html">
           <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/89f7ba85602660f106b927f098e5036a2d893ec0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9A%97%E5%A4%9C%E9%AD%85%E5%BD%B1_10052/body/10052_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -349,7 +359,7 @@
       </div>
         </div>
         <div class="restraint-block">
-          <div class="restraint-label">克制本车（10 辆）</div>
+          <div class="restraint-label">被克制车辆（10 辆）</div>
           <div class="restraint-car-grid">
         <a class="restraint-car-card" href="10070.html">
           <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9dd11a71dcb23b59122d38b5716a3452af8fb58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%BA%E6%A2%B0%E5%92%86%E5%93%AE%E8%99%8E_10070/body/10070_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -441,6 +451,21 @@
   </article>
 </section>
 
+<section id="sec-balance" class="section" data-reveal>
+  <div class="section-head">
+    <h2>历史平衡性调整</h2>
+  </div>
+  <div class="balance-origin-bar" data-reveal>
+    <div class="balance-origin-stage">
+      <img class="balance-origin-car" src="https://i0.hdslb.com/bfs/openplatform/2a31d2ca06f8835cec64e07f7d758c0798b94684.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%B7%AF%E8%99%8E%E5%8D%AB%E5%A3%AB_10041/body/10041_m.png" alt="王牌竞速 路虎卫士 外观" loading="lazy" decoding="async">
+    </div>
+    <div class="balance-origin-info">
+      <div class="balance-origin-count">2021-08-27 出厂至今未调整</div>
+      <div class="balance-origin-span">保持初版参数 · 暂无平衡性调整记录</div>
+    </div>
+  </div>
+</section>
+
 <section id="sec-faq" class="section" data-reveal>
   <div class="section-head">
     <h2>王牌竞速路虎卫士 常见问题</h2>
@@ -456,7 +481,7 @@
   </details>
   <details class="seo-acc">
     <summary><span>路虎卫士 自带哪些充能特性？</span><svg class="seo-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-    <div class="seo-acc-body">。</div>
+    <div class="seo-acc-body">路虎卫士 主打基础面板与主动大招充能，无额外固定被动自充能词条；可在计算器内按槽位与芯片配比测算大招周期。</div>
   </details></div>
   </div>
 </section>
@@ -466,7 +491,7 @@
     <h2>同定位赛车（干扰位）</h2>
   </div>
   <div class="car-grid">
-    <article class="car-card" data-quality="legend" data-pos="干扰位" data-spec="城市" data-vcount="1" data-search="奥迪 rs e-tron gt audi rs e-tron gt 12086 干扰位 传说 城市 aodi rs e-tron gt ad ">
+    <article class="car-card" data-quality="legend" data-pos="干扰位" data-spec="城市" data-vcount="1" data-search="奥迪 rs e-tron gt audi rs e-tron gt 12086 干扰位 传说 城市 aodi rs e-tron gt ad  首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/c047d034017822fb3c73e956acbb6acaac7b625d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20RS%20e-tron%20GT_12086/body/12086_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -493,10 +518,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12086.html">车型详情</a>
-    <a class="is-primary" href="../?car=12086">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12086">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="干扰位" data-spec="场地" data-vcount="1" data-search="终焉梦魇 zhong yan meng yan 12090 干扰位 传说 场地 zhongyanmengyan zymy">
+    <article class="car-card" data-quality="legend" data-pos="干扰位" data-spec="场地" data-vcount="1" data-search="终焉梦魇 zhong yan meng yan 12090 干扰位 传说 场地 zhongyanmengyan zymy 首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/65ad0c5870ad28d4bb2df70242494c99becbbdcc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%BB%88%E7%84%89%E6%A2%A6%E9%AD%87_12090/body/12090_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -523,10 +548,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12090.html">车型详情</a>
-    <a class="is-primary" href="../?car=12090">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12090">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="干扰位" data-spec="山路" data-vcount="1" data-search="丰田 gr supra toyota gr supra 12101 干扰位 传说 山路 fengtian gr supra ft ">
+    <article class="car-card" data-quality="legend" data-pos="干扰位" data-spec="山路" data-vcount="1" data-search="丰田 gr supra toyota gr supra 12101 干扰位 传说 山路 fengtian gr supra ft  黑金会员 赛季会员">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/e29556d54216120d253c307002d4308eab9b29b4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%B8%B0%E7%94%B0%20GR%20SUPRA_12101/body/12101_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -553,10 +578,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12101.html">车型详情</a>
-    <a class="is-primary" href="../?car=12101">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12101">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="干扰位" data-spec="城市" data-vcount="1" data-search="炎龙驹 yan long ju 12104 干扰位 传说 城市 yanlongju ylj">
+    <article class="car-card" data-quality="legend" data-pos="干扰位" data-spec="城市" data-vcount="1" data-search="炎龙驹 yan long ju 12104 干扰位 传说 城市 yanlongju ylj 首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/91cc4888705d98530f64a17dd24d6677ad09ca7f.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%82%8E%E9%BE%99%E9%A9%B9_12104/body/12104_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -583,10 +608,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12104.html">车型详情</a>
-    <a class="is-primary" href="../?car=12104">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12104">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="干扰位" data-spec="山路" data-vcount="1" data-search="丰田 86 toyota 86 10019 干扰位 传说 山路 fengtian 86 ft ">
+    <article class="car-card" data-quality="legend" data-pos="干扰位" data-spec="山路" data-vcount="1" data-search="丰田 86 toyota 86 10019 干扰位 传说 山路 fengtian 86 ft  黑金会员 赛季会员">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/8c5d814b2f76edb79f717ca6e3de04ac0e3c7d80.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%B8%B0%E7%94%B0%2086_10019/body/10019_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -613,10 +638,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/10019.html">车型详情</a>
-    <a class="is-primary" href="../?car=10019">直达测算</a>
+    <a class="is-primary" href="../index.html?car=10019">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="干扰位" data-spec="山路" data-vcount="1" data-search="清规·浩然 qinggui haoran 12097 干扰位 传说 山路 qinggui·haoran qg·hr">
+    <article class="car-card" data-quality="legend" data-pos="干扰位" data-spec="山路" data-vcount="1" data-search="清规·浩然 qinggui haoran 12097 干扰位 传说 山路 qinggui·haoran qg·hr 限时活动">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/696af623761fbcdafa1be64291695806df2f205b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B8%85%E8%A7%84%C2%B7%E6%B5%A9%E7%84%B6_12097/body/12097_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -643,7 +668,7 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12097.html">车型详情</a>
-    <a class="is-primary" href="../?car=12097">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12097">直达测算</a>
   </div>
 </article>
   </div>
@@ -652,8 +677,8 @@
 <section class="section" data-reveal>
   <div class="cta-band">
     <div class="cta-row">
-      <a class="cta-btn is-primary" href="../?car=10041"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>在计算器中测算 路虎卫士 →</a>
-      <a class="cta-btn" href="./"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>查看全部 200 辆赛车</a>
+      <a class="cta-btn is-primary" href="../index.html?car=10041"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>在计算器中测算 路虎卫士 →</a>
+      <a class="cta-btn" href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>查看全部 200 辆赛车</a>
       <a class="cta-btn" href="../guide.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>大招能量公式与百科</a>
     </div>
   </div>
@@ -667,9 +692,10 @@
       <div class="seo-footer-links">
         <a href="../index.html">在线计算器</a>
         <a href="../guide.html">使用指南与百科</a>
-        <a href="../cars/">赛车目录</a>
+        <a href="../cars/index.html">赛车目录</a>
       </div>
     </div>
   </footer>
+  <div class="seo-global-corner" aria-hidden="true"><img class="seo-global-corner-img" src="https://i0.hdslb.com/bfs/openplatform/26ce5ef258ca0de0497eb79124a5f5bc5bba41b1.webp" data-local-src="../data/icon/ui/rk-corner-mark.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 </body>
 </html>

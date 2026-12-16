@@ -30,7 +30,10 @@
   <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/500.css">
   <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/700.css">
   <link rel="stylesheet" href="../seo-pages.css">
+  <link rel="stylesheet" href="../site-drawer.css">
   <script defer src="../seo-pages.js"></script>
+  <script defer src="../data/drawer-cars.js"></script>
+  <script defer src="../site-drawer.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -102,7 +105,7 @@
           "name": "莲花 Evija 自带哪些充能特性？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "。"
+            "text": "莲花 Evija 主打基础面板与主动大招充能，无额外固定被动自充能词条；可在计算器内按槽位与芯片配比测算大招周期。"
           }
         }
       ]
@@ -115,20 +118,24 @@
   <div class="seo-ambient" aria-hidden="true"><canvas id="seoAmbientCanvas"></canvas></div>
   <header class="seo-topbar">
     <div class="seo-topbar-inner">
-      <a class="seo-brand" href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg><span>王牌竞速计算器</span></a>
+      <div class="seo-topbar-left">
+        <button id="seoDrawerBtn" class="seo-drawer-btn" type="button" data-drawer-trigger data-root="../" data-current-car="1" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteDrawer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <a class="seo-brand" href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg><span>王牌竞速计算器</span></a>
+      </div>
       <nav class="seo-nav" aria-label="站内导航">
         <a href="../index.html">计算器</a>
         <a href="../guide.html">使用指南</a>
-        <a href="../cars/" aria-current="page">赛车目录</a>
+        <a href="../cars/index.html" aria-current="page">赛车目录</a>
       </nav>
     </div>
   </header>
   <main>
     <div class="wrap">
 
-<nav class="crumb" aria-label="面包屑导航"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="./">赛车目录</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">王牌竞速莲花 Evija</span></nav>
+<nav class="crumb" aria-label="面包屑导航"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="index.html">赛车目录</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">王牌竞速莲花 Evija</span></nav>
 <section class="car-detail-hero">
   <div class="seo-car-stage">
+    <span class="car-grade-emblem" title="工坊豪车"><img class="car-grade-img" src="https://i0.hdslb.com/bfs/openplatform/1c5b008d7807907d9f3888b70cd82af8b9ffcfb9.png" data-local-src="../data/icon/obtain/item_tag_icon_gongfanghaoche.png" alt="工坊豪车" loading="eager" fetchpriority="high" decoding="async"></span>
     <img class="seo-car-render" src="https://i0.hdslb.com/bfs/openplatform/a330f16b0d281723daeada55492204450dd68171.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B2%E8%8A%B1%20Evija_12007/body/12007_m.png" alt="王牌竞速 莲花 Evija 外观" loading="eager" fetchpriority="high" decoding="async">
   </div>
   <div class="car-detail-info">
@@ -138,6 +145,7 @@
       <span class="pill"><img class="pill-icon-img" src="https://i0.hdslb.com/bfs/openplatform/6b03fddcf523615f52c09516e0a5ae941c6c196c.png" data-local-src="../data/icon/new_carport_icon_city.png" alt="" aria-hidden="true" loading="lazy" decoding="async">城市</span>
       <span class="pill"><img class="pill-brand-img is-brand-color" src="https://i0.hdslb.com/bfs/openplatform/619c3b957d86bb1b9b6698e4f92f4163147d9124.png" data-local-src="../data/icon/brands/brand_15.png" alt="" aria-hidden="true" loading="lazy" decoding="async">莲花</span>
       <span class="pill">S14</span>
+      <span class="pill">2023-04-28 出厂</span>
     </div>
     <h1>莲花 Evija</h1>
     <p class="car-detail-en">Lotus Evija</p>
@@ -158,8 +166,8 @@
 
     </div>
     <div class="cta-row">
-      <a class="cta-btn is-primary" href="../?car=12007"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>前往计算器测算 →</a>
-      <a class="cta-btn" href="./"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>全部赛车</a>
+      <a class="cta-btn is-primary" href="../index.html?car=12007"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>前往计算器测算 →</a>
+      <a class="cta-btn" href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>全部赛车</a>
       <a class="cta-btn" href="../guide.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>能量百科</a>
     </div>
   </div>
@@ -168,7 +176,8 @@
 <nav id="carQuickNav" class="car-quick-nav" aria-label="本车章节导航">
   <a class="guide-toc-link is-active" href="#sec-skills"><span>车辆原技能</span></a>
   <a class="guide-toc-link" href="#sec-charge"><span>充能参数</span></a>
-  <a class="guide-toc-link" href="#sec-specs"><span>规格与相克</span></a>
+  <a class="guide-toc-link" href="#sec-specs"><span>规格与配合克制</span></a>
+  <a class="guide-toc-link" href="#sec-balance"><span>历史调整</span></a>
   <a class="guide-toc-link" href="#sec-faq"><span>常见问题</span></a>
 </nav>
 
@@ -188,7 +197,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc"><span class="wiki-tip">加速推进</span>，极速提升25km/h，持续6秒。大招期间每次使用氮气：<br>·进入2秒<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button><br>·延长大招1.2秒<br>·大招加速额外+8km/h（上限叠加至40km/h）</p>
+      <p class="skill-desc"><span class="wiki-kw">加速推进</span>，极速提升25km/h，持续6秒。大招期间每次使用氮气：<br>·进入2秒<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button><br>·延长大招1.2秒<br>·大招加速额外+8km/h（上限叠加至40km/h）</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>极致动力加速：25公里/小时 → <strong>50公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -270,7 +279,7 @@
 
 <section id="sec-specs" class="section" data-reveal>
   <div class="section-head">
-    <h2>底盘规格、检验档案与相克关系</h2>
+    <h2>底盘规格、检验档案与配合克制</h2>
   </div>
   <div class="grid-2 specs-grid">
     <article class="card">
@@ -280,6 +289,7 @@
         <div class="kv-tile"><div class="kv-k">初始耐久</div><div class="kv-v">120</div></div>
         <div class="kv-tile"><div class="kv-k">加速倍率</div><div class="kv-v">1.3</div></div>
         <div class="kv-tile"><div class="kv-k">芯片槽位</div><div class="kv-v">○○△◇◣V</div></div>
+        <div class="kv-tile"><div class="kv-k">品级限定</div><div class="kv-v">工坊豪车</div></div>
         <div class="kv-tile"><div class="kv-k">车辆类型</div><div class="kv-v">真实阵营</div></div>
         <div class="kv-tile"><div class="kv-k">厂商</div><div class="kv-v">莲花</div></div>
         <div class="kv-tile"><div class="kv-k">能源类型</div><div class="kv-v">纯电动</div></div>
@@ -289,15 +299,15 @@
         <div class="kv-tile"><div class="kv-k">能量控制单元</div><div class="kv-v">五代RECU，工作正常</div></div>
         <div class="kv-tile"><div class="kv-k">NOS</div><div class="kv-v">氮氧加速系统已安装</div></div>
       </div>
-      <div class="meta-row" style="margin-top:14px;">
-        <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
+      <div class="car-acquire-row" aria-label="获取方式">
+        <button type="button" class="car-acquire-pill" data-tip="参与王牌补给获取" aria-expanded="false"><img class="acquire-pill-ico" src="https://i0.hdslb.com/bfs/openplatform/2ba0ff0d126c839e0514bacaeae38efde3faf851.png" data-local-src="../data/icon/obtain/commonnew_acesupply.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>王牌补给</span></button>
       </div>
     </article>
     <article class="card specs-restraint-card">
-      <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
+      <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>配合与被克制关系</h3></div>
       <div class="restraint-scroll-body">
         <div class="restraint-block">
-          <div class="restraint-label">本车可克制（5 辆）</div>
+          <div class="restraint-label">可相互配合（5 辆）</div>
           <div class="restraint-car-grid">
         <a class="restraint-car-card" href="10089.html">
           <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a461e643c7906f2c60f430198438e0b4b43f1324.png" data-local-src="../data/26-07-15_29734784_android/full/assets/AITO%20%E9%97%AE%E7%95%8C%20M5%20EV_10089/body/10089_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -337,7 +347,7 @@
       </div>
         </div>
         <div class="restraint-block">
-          <div class="restraint-label">克制本车（10 辆）</div>
+          <div class="restraint-label">被克制车辆（10 辆）</div>
           <div class="restraint-car-grid">
         <a class="restraint-car-card" href="12005.html">
           <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/04f59c6351f94150f65261337eb68a1e2c9776e2.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%B7%AF%E8%99%8E%20Range%20Rover%20Evoque_12005/body/12005_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -429,6 +439,161 @@
   </article>
 </section>
 
+<section id="sec-balance" class="section" data-reveal>
+  <div class="section-head">
+    <h2>历史平衡性调整</h2>
+  </div>
+  <div class="balance-origin-bar" data-reveal>
+    <div class="balance-origin-stage">
+      <img class="balance-origin-car" src="https://i0.hdslb.com/bfs/openplatform/a330f16b0d281723daeada55492204450dd68171.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B2%E8%8A%B1%20Evija_12007/body/12007_m.png" alt="王牌竞速 莲花 Evija 外观" loading="lazy" decoding="async">
+    </div>
+    <div class="balance-origin-info">
+      <div class="balance-origin-count">出厂至今共 6 次平衡调整</div>
+      <div class="balance-origin-span">2023-04-28 出厂 → 2026-05-21 最新调整</div>
+    </div>
+  </div>
+  <div class="balance-flow">
+    <svg class="balance-flow-svg" aria-hidden="true"></svg>
+  <article class="balance-stage is-left" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 01</span>
+      <span class="balance-date">2023-12-14</span>
+      <span class="balance-version">v2.0</span>
+      <span class="balance-stage-title">王牌竞速史上最大的游戏性更新现已推出</span>
+    </div>
+
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">综合调整</div>
+      <ul class="balance-group-lines">
+        <li>调整方向：降低大招和平跑速度</li>
+        <li><span class="bal-prefix">基础数值【平跑速度上限】调整：</span><span class="bal-old">222</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">216</span></li>
+      </ul>
+    </div>
+    <div class="balance-group">
+      <div class="balance-group-label">大招调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">大招【极致动力】效果调整：</span><span class="bal-old">1/5/7/9/10级加速30/35/40/50/60km/h</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">25/30/35/40/50km/h</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  <article class="balance-stage is-right" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 02</span>
+      <span class="balance-date">2023-12-15</span>
+      <span class="balance-version">v2.01</span>
+
+    </div>
+
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">综合调整</div>
+      <ul class="balance-group-lines">
+        <li>调整方向：降低大招和平跑速度</li>
+        <li><span class="bal-prefix">基础数值【平跑速度上限】调整：</span><span class="bal-old">222</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">216</span></li>
+      </ul>
+    </div>
+    <div class="balance-group">
+      <div class="balance-group-label">大招调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">大招【极致动力】效果调整：</span><span class="bal-old">1/5/7/9/10级加速30/35/40/50/60km/h</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">25/30/35/40/50km/h</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  <article class="balance-stage is-left" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 03</span>
+      <span class="balance-date">2023-12-21</span>
+      <span class="balance-version">v2.02</span>
+
+    </div>
+
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">综合调整</div>
+      <ul class="balance-group-lines">
+        <li>调整方向：降低大招和平跑速度</li>
+        <li><span class="bal-prefix">基础数值【平跑速度上限】调整：</span><span class="bal-old">222</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">216</span></li>
+      </ul>
+    </div>
+    <div class="balance-group">
+      <div class="balance-group-label">大招调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">大招【极致动力】效果调整：</span><span class="bal-old">1/5/7/9/10级加速30/35/40/50/60km/h</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">25/30/35/40/50km/h</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  <article class="balance-stage is-right" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 04</span>
+      <span class="balance-date">2024-05-09</span>
+      <span class="balance-version">v2.06</span>
+
+    </div>
+
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">综合调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-old">平跑速度上限216km/h</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">210km/h；</span></li>
+        <li><span class="bal-prefix">蓝色氮气速度：</span><span class="bal-old">24.4km/h</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">22km/h；</span></li>
+        <li><span class="bal-prefix">紫色氮气速度：</span><span class="bal-old">36.6km/h</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">33km/h</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  <article class="balance-stage is-left" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 05</span>
+      <span class="balance-date">2025-08-28</span>
+      <span class="balance-version">v2.25</span>
+
+    </div>
+
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">综合调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">基础数值调整：</span><span class="bal-old">氮气时间6.2秒</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">5.6秒</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  <article class="balance-stage is-right is-latest" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 06</span>
+      <span class="balance-date">2026-05-21</span>
+      <span class="balance-version">v2.33</span>
+      <span class="balance-stage-title">S33W1</span>
+    </div>
+    <span class="balance-tag is-latest">最新</span>
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">综合调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">基础数值调整：</span><span class="bal-old">平跑速度上限210</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">218</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
 <section id="sec-faq" class="section" data-reveal>
   <div class="section-head">
     <h2>王牌竞速莲花 Evija 常见问题</h2>
@@ -444,7 +609,7 @@
   </details>
   <details class="seo-acc">
     <summary><span>莲花 Evija 自带哪些充能特性？</span><svg class="seo-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-    <div class="seo-acc-body">。</div>
+    <div class="seo-acc-body">莲花 Evija 主打基础面板与主动大招充能，无额外固定被动自充能词条；可在计算器内按槽位与芯片配比测算大招周期。</div>
   </details></div>
   </div>
 </section>
@@ -454,7 +619,7 @@
     <h2>同定位赛车（竞速位）</h2>
   </div>
   <div class="car-grid">
-    <article class="car-card" data-quality="legend" data-pos="竞速位" data-spec="山路" data-vcount="1" data-search="法拉利 sf90 xx stradale ferrari sf90 xx stradale 12050 竞速位 传说 山路 falali sf90 xx stradale fll ">
+    <article class="car-card" data-quality="legend" data-pos="竞速位" data-spec="山路" data-vcount="1" data-search="法拉利 sf90 xx stradale ferrari sf90 xx stradale 12050 竞速位 传说 山路 falali sf90 xx stradale fll  稀世珍宝 珍宝阁">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/0cd43638ecc8012ffefebc815fb10ef27adbe685.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B3%95%E6%8B%89%E5%88%A9%20SF90%20XX%20Stradale_12050/body/12050_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -481,10 +646,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12050.html">车型详情</a>
-    <a class="is-primary" href="../?car=12050">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12050">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="竞速位" data-spec="山路" data-vcount="2" data-search="布加迪 bolide bugatti bolide 12095 竞速位 传说 山路 bujiadi bolide bjd ">
+    <article class="car-card" data-quality="legend" data-pos="竞速位" data-spec="山路" data-vcount="2" data-search="布加迪 bolide bugatti bolide 12095 竞速位 传说 山路 bujiadi bolide bjd  耀世 耀世臻藏">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/170b08498b5da29b84ccb817b81ed68f8fe04199.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B8%83%E5%8A%A0%E8%BF%AA%20Bolide_12095/body/12095_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -511,10 +676,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12095.html">车型详情</a>
-    <a class="is-primary" href="../?car=12095">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12095">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="竞速位" data-spec="城市" data-vcount="1" data-search="布加迪 veyron bugatti veyron 12098 竞速位 传说 城市 bujiadi veyron bjd ">
+    <article class="car-card" data-quality="legend" data-pos="竞速位" data-spec="城市" data-vcount="1" data-search="布加迪 veyron bugatti veyron 12098 竞速位 传说 城市 bujiadi veyron bjd  稀世珍宝 珍宝阁">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/c14b36a050a0469655d83cbe9c897291a0ca66d9.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B8%83%E5%8A%A0%E8%BF%AA%20Veyron_12098/body/12098_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -541,10 +706,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12098.html">车型详情</a>
-    <a class="is-primary" href="../?car=12098">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12098">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="竞速位" data-spec="场地" data-vcount="1" data-search="莲花 evija x lotus evija x 12093 竞速位 传说 场地 lianhua evija x lh ">
+    <article class="car-card" data-quality="legend" data-pos="竞速位" data-spec="场地" data-vcount="1" data-search="莲花 evija x lotus evija x 12093 竞速位 传说 场地 lianhua evija x lh  稀世珍宝 珍宝阁">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/de65ed04e42aa31bbefc5105b685701bbdb3abc3.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B2%E8%8A%B1%20Evija%20X_12093/body/12093_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -571,10 +736,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12093.html">车型详情</a>
-    <a class="is-primary" href="../?car=12093">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12093">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="竞速位" data-spec="城市" data-vcount="1" data-search="逍遥 xiaoyao 12087 竞速位 传说 城市 xiaoyao xy">
+    <article class="car-card" data-quality="legend" data-pos="竞速位" data-spec="城市" data-vcount="1" data-search="逍遥 xiaoyao 12087 竞速位 传说 城市 xiaoyao xy 首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/0adfcb35e285b1c42f50c41977c0377339578f8a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%80%8D%E9%81%A5_12087/body/12087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -601,10 +766,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12087.html">车型详情</a>
-    <a class="is-primary" href="../?car=12087">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12087">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="竞速位" data-spec="城市" data-vcount="1" data-search="光天使 light angel 12082 竞速位 传说 城市 guangtianshi gts">
+    <article class="car-card" data-quality="legend" data-pos="竞速位" data-spec="城市" data-vcount="1" data-search="光天使 light angel 12082 竞速位 传说 城市 guangtianshi gts 首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/743ae50f61b7a22d8d64404049d45d47c7655fbd.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%89%E5%A4%A9%E4%BD%BF_12082/body/12082_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -631,7 +796,7 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12082.html">车型详情</a>
-    <a class="is-primary" href="../?car=12082">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12082">直达测算</a>
   </div>
 </article>
   </div>
@@ -640,8 +805,8 @@
 <section class="section" data-reveal>
   <div class="cta-band">
     <div class="cta-row">
-      <a class="cta-btn is-primary" href="../?car=12007"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>在计算器中测算 莲花 Evija →</a>
-      <a class="cta-btn" href="./"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>查看全部 200 辆赛车</a>
+      <a class="cta-btn is-primary" href="../index.html?car=12007"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>在计算器中测算 莲花 Evija →</a>
+      <a class="cta-btn" href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>查看全部 200 辆赛车</a>
       <a class="cta-btn" href="../guide.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>大招能量公式与百科</a>
     </div>
   </div>
@@ -655,9 +820,10 @@
       <div class="seo-footer-links">
         <a href="../index.html">在线计算器</a>
         <a href="../guide.html">使用指南与百科</a>
-        <a href="../cars/">赛车目录</a>
+        <a href="../cars/index.html">赛车目录</a>
       </div>
     </div>
   </footer>
+  <div class="seo-global-corner" aria-hidden="true"><img class="seo-global-corner-img" src="https://i0.hdslb.com/bfs/openplatform/26ce5ef258ca0de0497eb79124a5f5bc5bba41b1.webp" data-local-src="../data/icon/ui/rk-corner-mark.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 </body>
 </html>

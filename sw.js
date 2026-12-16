@@ -1,11 +1,11 @@
-// 王牌竞速芯片计算器 · Service Worker (calc-shell-v133)
+// 王牌竞速芯片计算器 · Service Worker (calc-shell-v143)
 //
 // 核心策略：
 // 1) install 时预缓存首页核心骨架、图标与静态数据脚本，确保 PWA 离线首屏可用；
 // 2) 运行时采用「网络优先 + 成功回写 + 离线缓存回退」策略，并忽略静态资源查询串（如 manifest.json?v=5）；
 // 3) 社区动态 /api/* 与统计 /_vercel/* 绝不落入 SW 缓存桶；升级 CACHE_NAME 时在 activate 整体淘汰旧桶。
 
-const CACHE_NAME = 'calc-shell-v139';
+const CACHE_NAME = 'calc-shell-v143';
 
 // 离线真正要用到的核心骨架与静态资源。html2canvas 只在导出长图时用，走运行时缓存即可。
 const PRECACHE = [
@@ -27,6 +27,8 @@ const PRECACHE = [
     '/csp-scripts/index-13.js',
     '/csp-scripts/index-14.js',
     '/style.css',
+    '/seo-pages.css',
+    '/seo-pages.js',
     '/cdn-icons.js',
     '/v4.js',
     '/view.js',
@@ -34,9 +36,12 @@ const PRECACHE = [
     '/desk.js',
     '/community-plans.css',
     '/community-plans.js',
+    '/site-drawer.css',
+    '/site-drawer.js',
     '/profile.js',
     '/car-database.js',
     '/data/talents-data.js',
+    '/data/drawer-cars.js',
     '/data/icon/pro_helmet_m.png',
     '/data/icon/chip_hunter.png',
     '/data/icon/chip_wphx.png',
@@ -54,6 +59,10 @@ const PRECACHE = [
     '/data/icon/racer_icon_buff_7.png',
     '/data/icon/racer_icon_buff_9.png',
     '/data/icon/icon_mhyck_m.png',
+    '/data/icon/ui/rk-carbon-bg.webp',
+    '/data/icon/ui/rk-corner-mark.webp',
+    '/data/icon/ui/rk-garage-bg.webp',
+    '/data/icon/ui/rk-stage-bg.webp',
     '/data/icon/talents/skill_green_02.png',
     '/data/icon/talents/skill_green_03.png',
     '/data/icon/talents/skill_green_04.png',
@@ -171,7 +180,7 @@ self.addEventListener('fetch', (event) => {
                         });
                     });
                 }
-                return undefined;
+                return Response.error();
             });
         })
     );

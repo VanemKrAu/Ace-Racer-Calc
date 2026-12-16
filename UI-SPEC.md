@@ -1,7 +1,7 @@
 # 王牌竞速芯片计算器 · 网站 UI 设计与工程规范 (UI-SPEC)
 
-> **版本**：v2.9 (2026-12-16)
-> **适用范围**：本项目所有前端页面与脚本，包括主页面 `index.html`、样式（`style.css`、`community-plans.css`、`seo-pages.css`）、数据脚本（`car-database.js`、`data/talents-data.js`、`cdn-icons.js`）、动态交互脚本（`csp-scripts/index-bindings.js`、`csp-scripts/index-01.js` ~ `index-14.js`、`v4.js`、`community-plans.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js`）以及静态 SEO 长尾页（`guide.html`、`cars/index.html`、`cars/<id>.html`）。
+> **版本**：v3.0 (2026-12-16)
+> **适用范围**：本项目所有前端页面与脚本，包括主页面 `index.html`、样式（`style.css`、`community-plans.css`、`site-drawer.css`、`seo-pages.css`）、数据脚本（`car-database.js`、`data/talents-data.js`、`data/drawer-cars.js`、`cdn-icons.js`）、动态交互脚本（`csp-scripts/index-bindings.js`、`csp-scripts/index-01.js` ~ `index-14.js`、`v4.js`、`community-plans.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js`、`site-drawer.js`）以及静态 SEO 长尾页（`guide.html`、`cars/index.html`、`cars/<id>.html`）。
 > **核心宗旨**：**所有后续开发人员与 Agent 必须 100% 遵守本规范，严禁凭主观臆想自创 UI 或随意打破既有排版平衡**。
 
 ---
@@ -15,6 +15,7 @@
 - [六、 赋能系统与状态互斥设计规范](#六-赋能系统与状态互斥设计规范)
 - [七、 移动端与全端响应式适配规范](#七-移动端与全端响应式适配规范)
 - [八、 核心组件、交互样板与 SEO FAQ 规范](#八-核心组件交互样板与-seo-faq-规范)
+- [九、 全站抽屉与静态 SEO 深度组件规范](#九-全站抽屉与静态-seo-深度组件规范)
 
 ---
 
@@ -277,7 +278,7 @@ if (shouldShut) {
 - 位于 `index.html` 分享卡之后、页脚之前，**默认折叠**（使用 `<details class="tutorial-details seo-faq-details">`，不默认加 `open`），外层必须声明 `data-html2canvas-ignore="true"`，避免进入长截图导出；
 - 复用 `.section-divider`（眉标通过 CSS `::before` 注入 `GUIDE · 百科` / `GUIDE · WIKI`）、`.tutorial-details` 折叠视觉与 `.card` 玻璃 Token（`--surface`、`--surface-edge`、`--surface-rim`、`--surface-drop`），中英双语使用 `.zh` / `.lang-en`，样式统一落在 `style.css` 末尾；
 - 内容包含 6 条高频 FAQ 与 `guide.html` / `cars/` 百科入口链接；修改其文案或数字（如车辆数、赋能数、芯片数）时，必须同步核对首页 JSON-LD `FAQPage`、`llms.txt` 与 `README.md`，保持零虚构一致；
-- 静态 SEO 页（`guide.html`、`cars/`）使用独立样式 `seo-pages.css` 与无内联交互脚本 `seo-pages.js`（加载 `Noto Sans SC` 字体、统一 `14px` 按钮圆角、透明浮空芯片/赋能/游戏原技能与 51 家自适应色调厂商车标图标及启动+捕获双阶段本地兜底、计算器同款去底抠图槽位 `1d`–`5d`、目录默认收起的平滑展开筛选栏与卡片右上角前半车身原色浮现、PC 端指针手电筒与边框高光、点击式磨砂玻璃词条与标签释义气泡 `.seo-tip-popover`、详情页无外框开放展台 `.car-detail-hero` + 手机端负边距全幅 `1.15×` 放大 `.seo-car-stage` 与虚化车影环境光 `#seoAmbientCanvas`、去噪精简文案并按重点顺排：原技能与内嵌面板置顶 → 核心充能与自充机制 → 底盘检验规格与等高带图滚动相克关系 → 车厂大徽章 `.story-hero-head`（去重双层抬头，54px 桌面 / 46px 手机徽章光晕 + 制造厂商堆叠标题）配纯净车厂故事卡 → FAQ/同定位车型，及移动端响应式栈表），不得把主站 `style.css` 的复杂布局规则复制进静态页，也不得在静态页写内联脚本（CSP `script-src` 无 `'unsafe-inline'`）。
+- 静态 SEO 页（`guide.html`、`cars/`）使用独立样式 `seo-pages.css` 与无内联交互脚本 `seo-pages.js`（加载 `Noto Sans SC` 字体、统一 `14px` 按钮圆角、透明浮空芯片/赋能/游戏原技能与 51 家自适应色调厂商车标图标及启动+捕获双阶段本地兜底、计算器同款去底抠图槽位 `1d`–`5d`、目录默认收起的平滑展开筛选栏与卡片右上角前半车身原色浮现、PC 端指针手电筒与边框高光、点击式磨砂玻璃词条与标签释义气泡 `.seo-tip-popover`、详情页无外框开放展台 `.car-detail-hero` + 手机端负边距全幅 `1.15×` 放大 `.seo-car-stage` 与虚化车影环境光 `#seoAmbientCanvas`、去噪精简文案并按重点顺排：原技能与内嵌面板置顶 → 核心充能与自充机制 → 底盘检验规格与等高带图滚动配合/被克制关系（`match` 为可相互配合车辆，`beRestraint` 为被克制车辆） → 车厂大徽章 `.story-hero-head`（去重双层抬头，54px 桌面 / 46px 手机徽章光晕 + 制造厂商堆叠标题）配纯净车厂故事卡 → FAQ/同定位车型，及移动端响应式栈表），不得把主站 `style.css` 的复杂布局规则复制进静态页，也不得在静态页写内联脚本（CSP `script-src` 无 `'unsafe-inline'`）。
 
 ### 4. 底部结果胶囊（`.ds-dock` · SaltUI 通透玻璃 + 饱满胶囊体块）
 - **柱面受光基底**：暗色模式 `--glass-tint` 为 `linear-gradient(180deg, rgba(255,255,255,.11) 0%, rgba(28,31,40,.22) 34%, rgba(16,18,24,.30) 100%)`，浅色模式为 `linear-gradient(180deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.26) 46%, rgba(232,238,248,.32) 100%)`；顶部圆润受光亮带、底部沉稳厚度暗槽，既保留通透又聚拢胶囊体块；严禁回退到高不透明度浓灰底。
@@ -287,6 +288,48 @@ if (shouldShut) {
 - **Chromium 折射层**：`view.js` 的 `capsuleMap` 边缘 bezel 为 `Math.min(24, r * 0.96)`，透镜曲线为 `0.72 * (tt * tt * (3 - 2 * tt)) + 0.28 * tt`（平滑延伸进边缘 20px+，端帽饱满鼓起，中心 0 畸变）；SVG `feDisplacementMap` 单通道 `scale="-28"`（验证后淘汰 RGB 分离方案的彩色拖影）；`body.ds-lg-refract .ds-dock::before` 使用 `url(#ds-lg-filter) blur(2.8px) saturate(1.9)`，通用回退层 `.ds-dock` 使用 `blur(12px) saturate(1.9)`。
 - **选中胶囊**：`.ds-dock-item.is-active` 使用清透亮底渐变 + 上缘高光与细描边（`--dock-2` / `--dock-2-rim` / `--dock-2-shadow`）。
 - **降级红线**：`body.ds-c.performance-mode`、`body.diag-nodock`、`@media (prefers-reduced-transparency: reduce)` 均回退 `var(--cell)` 纯色底并关闭 `backdrop-filter`；`.lt-snap-body` 快照使用固定纯色底并全局禁用滤镜；不得破坏 `ds-results-visible` / `pv-sheet-open` / 输入聚焦隐藏与 `ResizeObserver` 宽度联动。
+
+---
+
+## 九、 全站抽屉与静态 SEO 深度组件规范
+
+### 1. 全站左侧滑出玻璃抽屉（`site-drawer.css` / `site-drawer.js`）
+- 主站 `index.html` 与静态 SEO 页（`guide.html`、`cars/index.html`、`cars/*.html`）共用同一套左侧抽屉：宽度 `--sd-w: 340px`（`max-width: 100vw`），深色 `--sd-bg: rgba(22, 23, 29, .86)` / 浅色 `rgba(248, 250, 253, .88)`，`backdrop-filter: blur(26px) saturate(1.65)`，遮罩 `.site-drawer-backdrop`，从 `translate3d(-100%, 0, 0)` 滑入；打开时 `body.site-drawer-open` 锁定页面滚动。
+- 抽屉由 4 张 `.sd-section` 组成：
+  1. **「偏好与链接」置顶卡片**（`#sdToolsSection`）：主站把原左上角菜单 `#authorMenu` 移入 `#siteDrawerToolsSlot` 并取消 `hidden`；静态页无该菜单时该卡片保持隐藏，但始终位于第一顺位；
+  2. **计算器直达**（`.sd-calc`）：含计算器入口与三模式胶囊 `sd-mode-pills`；
+  3. **赛车目录**（`data-sd-section="cars"`）：定位筛选 `sd-pos-pills` + 搜索列表，静态页数据来自 `data/drawer-cars.js`（`window.__DRAWER_CARS`）；
+  4. **使用指南**（`data-sd-section="guide"`）：指向 `guide.html` 的 7 个章节锚点。
+- 四张 `.sd-section` 在 PC 细指针下（`@media (hover: hover) and (pointer: fine)`）各自拥有**独立坐标系**的指针柔光与边框高光：`::before` 为 240px 径向柔光，`::after` 用 `padding: 1.5px` + `mask-composite: exclude` 镂空出 1.5px 镜面边框高光（含 `--acc` 混色描边）；`--sd-mx` / `--sd-my` / `--sd-scroll` 由 `site-drawer.js` 逐卡维护，滚动时打光随内容平移；`body.performance-mode` 与 `prefers-reduced-motion: reduce` 下自动关闭打光。
+- 行为约定：支持遮罩点击与 `Esc` 关闭；打开时以 `inert` 隔离背景；中英双语 `.sd-zh` / `.sd-en` 随 `body.en-mode` 切换，搜索同时命中车名与指南章节。
+
+### 2. 静态页顶栏与吸顶导航清透毛玻璃参数
+- `.seo-topbar`（吸顶 `top: 0`）：`background: rgba(12, 15, 22, .42)`、`border-bottom: 1px solid rgba(255, 255, 255, .10)`，`backdrop-filter: blur(26px) saturate(1.75)`。
+- `.guide-toc` 与 `.car-quick-nav`（吸顶 `top: 56px`，圆角 `var(--r-lg)`）：`background: rgba(20, 23, 32, .36)`、`border: 1px solid rgba(255, 255, 255, .11)`、`box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55)`，`backdrop-filter: blur(24px) saturate(1.75)`，横向滚动隐藏滚动条。
+- 统一原则：低 alpha 通透底色 + 1px 细边 + 顶部内高光；禁止回退为不透明实色条，移动端保持单行横向滚动。
+
+### 3. 赛车目录卡片景深层次（`.car-card`）
+- 网格断点：Desktop 3 列（`>1024px`）→ Tablet 2 列（`600px–1024px`，`@media (max-width: 1024px)`）→ Mobile 1 列（`≤599px`，`@media (max-width: 599px)`，车图放大至 `clamp(296px, 78vw, 368px)`）。
+- 卡片内层级（自下而上）：
+  - `.car-card-scrim`（`z-index: 1`）：左侧文字区微暗化遮罩，保证车漆较亮时标题对比度；
+  - `.car-card-tags` 与 `.car-card-mid`（均 `z-index: 2`）：定位/品质/专精徽章（`width: max-content; flex-wrap: nowrap; gap: 4px;` 保持单行整齐不折行）与槽位参数区，位于车身图之下；
+  - `.car-card-ghost`（`z-index: 3`）：右上角前半车身展示区（桌面 `top: -6px; right: -92px; width: 296px; height: 156px`），带品质色径向柔光 `::before`；车头保持清晰锐利**不虚化**（`img` 静态不透明度 `.90`、悬停 `1.0`），只在最左边缘与底边轻柔收边；
+  - `.car-card-name` / `.car-card-en`（`z-index: 5`）与覆盖链接 `::after`（`z-index: 4`）：标题与点击热区位于最上层。
+- 禁止把 `.car-card-ghost` 压到徽章/参数区下方，也禁止对车头加模糊滤镜，否则会破坏「车头清晰浮现」的景深设计。
+
+### 4. 车辆详情页品级角标与获取途径胶囊
+- `.car-grade-emblem`（位于 `.seo-car-stage` 右下角 `right: 12px; bottom: 16px;`，平板 `right: 20px; bottom: 14px;`，移动 `right: 16px; bottom: 12px;`）：官方品级标签图直接悬浮展示，桌面 `height: 52px`（平板 `44px`，移动端 `40px`）、`object-fit: contain`、`filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .55))`；不得外包方框底色或挤压主标题换行；素材来自 `data/icon/obtain/item_tag_icon_*.png`（CDN + 本地双层兜底）。
+- `.car-acquire-pill`（位于 `.car-acquire-row`）：带 18px 获取方式图标（`data/icon/obtain/commonnew_*.png`，`filter: brightness(0) invert(1)`）+ 文本的胶囊（`border-radius: var(--r-sm)`、`padding: 5px 11px`、微透底 + 1px 边 + 内高光）；带释义条目用 `<button>` 并挂 `data-tip` 打开 `.seo-tip-popover`，激活态 `.is-active` 使用 `--acc-ink` 与 `--acc` 混色描边。
+
+### 5. S 型平衡历史调整 SVG 曲线时间线
+- 详情页 `#sec-balance` 由 `build-seo-pages.mjs` 输出 `.balance-origin-bar`（出厂时间 + 车图舞台 `balance-origin-stage` + 调整次数/时间跨度）与 `.balance-flow` 内的 `.balance-stage` 阶段卡片（`.is-left` / `.is-right` 左右交错、`.is-latest` 标记最新，含日期 / 版本 / 调整分组列表）。
+- `.balance-flow-svg` 由 `seo-pages.js` 采用忽略 `transform` 的布局偏移坐标实时计算绘制 S 型三次贝塞尔连线（`markerWidth/Height: 15px` 锋利燕尾箭头、`stroke-width: 2.2/2.6px`），DOMContentLoaded 后立即呈现且随 `ResizeObserver` / 视口缩放同步自适应更新，零卡顿阻塞；无调整记录车辆显示 `.balance-empty` 空态。
+- 该时间线仅在详情页呈现。
+
+### 6. 玻璃态词条释义气泡（`.seo-tip-popover`）
+- 技能正文 `#tips` 词条与 Hero 特性标签 `.car-tag-chip` 改为带 `data-tip` 的语义 `<button>`，点击由 `seo-pages.js` 单例气泡弹出释义（不再依赖原生 `title`）。
+- 气泡为 `position: fixed; z-index: 90`，`max-width: min(296px, calc(100vw - 24px))`、`border-radius: 12px`，`background: rgba(24, 26, 33, .62)` + `backdrop-filter: blur(28px) saturate(1.75)`，1px 细边 + 顶部内高光 + 投影；箭头 `::before` 随 `.is-below` 上下翻转，支持视口内自动避让、滚动跟随，并在超出触发元素视口时隐藏。
+- 交互约定：点击触发、`Esc` 或空白关闭；长文气泡内部可滚动（`max-height: calc(100vh - 28px)`）。
 
 ---
 **遵循本规范是一切前端修改的最高前提。未经评审严禁违背上述任何一项规则。**
