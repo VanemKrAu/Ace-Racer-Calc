@@ -77,7 +77,6 @@
   var ICON_CAR = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>';
   var ICON_BOOK = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>';
   var ICON_CHEV = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-  var ICON_TRI_RIGHT = '<svg class="ico sd-tri-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.5 3.2L11.8 8l-6.3 4.8V3.2z"/></svg>';
   var ICON_SLIDERS = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>';
 
   var state = {
@@ -311,7 +310,7 @@
       +     '<a class="sd-sec-linkhead" id="sdCarsLink" href="' + root + 'cars/index.html" data-sd-href="cars/index.html" target="_self" aria-label="前往赛车目录完整页面 / Open Cars Directory">'
       +       '<span class="sd-sec-ico" aria-hidden="true">' + ICON_CAR + '</span>'
       +       '<span class="sd-sec-title"><span class="sd-zh">赛车目录</span><span class="sd-en">Cars Directory</span></span>'
-      +       '<span class="sd-sec-go" aria-hidden="true">' + ICON_TRI_RIGHT + '</span>'
+      +       '<span class="sd-sec-go" aria-hidden="true">' + ICON_ARROW + '</span>'
       +     '</a>'
       +     '<div class="sd-sec-body" id="sdCarsBody">'
       +       '<div class="sd-sec-pad">'
@@ -330,7 +329,7 @@
       +     '<a class="sd-sec-linkhead" id="sdGuideLink" href="' + root + 'guide.html" data-sd-href="guide.html" target="_self" aria-label="前往使用指南完整页面 / Open Guide">'
       +       '<span class="sd-sec-ico" aria-hidden="true">' + ICON_BOOK + '</span>'
       +       '<span class="sd-sec-title"><span class="sd-zh">使用指南</span><span class="sd-en">Guide</span></span>'
-      +       '<span class="sd-sec-go" aria-hidden="true">' + ICON_TRI_RIGHT + '</span>'
+      +       '<span class="sd-sec-go" aria-hidden="true">' + ICON_ARROW + '</span>'
       +     '</a>'
       +     '<div class="sd-sec-body" id="sdGuideBody">'
       +       '<div class="sd-sec-pad">'

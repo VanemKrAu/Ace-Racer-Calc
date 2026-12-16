@@ -500,7 +500,15 @@ body.performance-mode .site-drawer {
 .sd-calc-go {
   flex: none;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--sd-ink-3);
+  transition: color .16s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+
+.sd-calc-link:hover .sd-calc-go {
+  color: var(--sd-acc-ink);
+  transform: translateX(2px);
 }
 
 .sd-mode-pills {
@@ -597,11 +605,6 @@ body.performance-mode .site-drawer {
   justify-content: center;
   color: var(--sd-ink-3);
   transition: color .16s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
-}
-
-.sd-sec-go .sd-tri-ico {
-  width: 12px;
-  height: 12px;
 }
 
 .sd-sec-linkhead:hover .sd-sec-go {
