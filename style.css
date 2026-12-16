@@ -1594,7 +1594,7 @@ body.en-mode.ds-c .share-block .section-divider > span::before { content: "EXPOR
 .ds-c[data-quality="rare"] .car-stage::after { content: "RARE"; }
 .ds-c[data-quality="common"] .car-stage::after { content: "COMMON"; }
 .ds-c #carImage { position: relative; }
-.ds-c #carPreviewName { font-size: 22px; letter-spacing: -.2px; }
+.ds-c #carPreviewName { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
 @media (max-width: 849px) {
   .ds-c .car-hero { background: transparent !important; background-image: none !important; box-shadow: none !important; margin: 0 -14px; border-radius: 0; }
   .ds-c .car-stage { min-height: 250px; padding-top: 18px; }

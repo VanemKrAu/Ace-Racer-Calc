@@ -1189,7 +1189,7 @@
       }
       if (y > MORPH_START && !heroIntroLocked) {
         lockHeroIntroAnim();
-        if (!carMetrics) measureCarMorph(true);
+        measureCarMorph(true);
       }
       if (!carMetrics) {
         measureCarMorph(true);
@@ -1237,13 +1237,14 @@
       } else {
         var MOVE_END_C = 0.90;
         var pC = linC >= MOVE_END_C ? 1 : Math.pow(linC / MOVE_END_C, 1.32);
-        var endScaleC = m.ewC / m.swC;
+        var endScaleC = Math.min(m.ewC / m.swC, m.ehC / m.shC);
         var sC = 1 + (endScaleC - 1) * pC;
+        var targetLeftC = m.exC + (m.ewC - m.swC * endScaleC) * 0.5;
         var targetTopC = m.eyC + (m.ehC - m.shC * endScaleC) * 0.5;
         var natTopC = m.syC - y;
         var clampedNatTopC = natTopC < targetTopC ? targetTopC : natTopC;
         var curTopC = clampedNatTopC + (targetTopC - clampedNatTopC) * pC;
-        var txC = (m.exC - m.sxC) * pC;
+        var txC = (targetLeftC - m.sxC) * pC;
         var tyC = curTopC - natTopC;
         heroCar.style.visibility = 'visible';
         heroCar.style.transform = 'translate3d(' + txC.toFixed(2) + 'px,' + tyC.toFixed(2) + 'px,0) scale(' + sC.toFixed(4) + ')';
@@ -1314,15 +1315,23 @@
       }
     }
 
+    var lastSyncY = -1;
     function sync() {
       rafId = 0;
+      var curY = window.scrollY || window.pageYOffset || 0;
+      if (curY === lastSyncY) return;
+      lastSyncY = curY;
       applyState(false, false, false);
     }
 
     function schedule() {
       userScrolled = true;
-      if (rafId) return;
-      rafId = requestAnimationFrame(sync);
+      var curY = window.scrollY || window.pageYOffset || 0;
+      if (curY !== lastSyncY) {
+        lastSyncY = curY;
+        applyState(false, false, false);
+      }
+      if (!rafId) rafId = requestAnimationFrame(sync);
     }
 
     if (shouldForceTop && !userInteractedScroll) {
