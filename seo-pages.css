@@ -317,20 +317,36 @@ img {
 }
 
 .seo-brand {
-  display: inline-flex;
+  display: inline-grid;
+  grid-template-columns: 1fr;
   align-items: center;
-  gap: 9px;
   min-width: 0;
   font-weight: 700;
   font-size: 15px;
   letter-spacing: -.01em;
+  transition: grid-template-columns .34s var(--ease-out), opacity .24s ease;
 }
 
-.seo-brand span {
+.seo-brand-clip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.seo-brand-text {
+  display: inline;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  line-height: 1.2;
+}
+
+.seo-brand-mid {
+  display: inline;
 }
 
 .seo-brand-logo {
@@ -426,6 +442,10 @@ img {
 .seo-topbar.is-instant .seo-topbar-inner,
 .seo-topbar.is-instant .seo-topbar-inner::before,
 .seo-topbar.is-instant .seo-drawer-btn,
+.seo-topbar.is-instant .seo-brand,
+.seo-topbar.is-instant .seo-brand-clip,
+.seo-topbar.is-instant .seo-brand-logo,
+.seo-topbar.is-instant .seo-brand-mid,
 .seo-topbar.is-instant .seo-nav a,
 .seo-topbar.is-instant .seo-nav-label-wrap {
   transition: none !important;
@@ -3213,13 +3233,15 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .seo-nav { gap: 6px; }
   .seo-nav a { height: 36px; min-width: 36px; padding: 0 9px; font-size: 12px; }
   .seo-nav a .ico { width: 17px; height: 17px; }
-  .seo-topbar.is-scrolled .seo-topbar-inner { padding: 5px 7px; }
-  .seo-topbar.is-scrolled .seo-drawer-btn { width: 34px; height: 34px; }
-  .seo-topbar.is-scrolled .seo-brand-logo { width: 26px; height: 26px; }
-  .seo-topbar.is-scrolled .seo-nav { gap: 5px; }
-  .seo-topbar.is-scrolled .seo-nav a { height: 34px; min-width: 34px; padding: 0 9px; font-size: 12px; }
-  .seo-topbar.is-scrolled .seo-nav a .ico { width: 15px; height: 15px; }
-  .seo-topbar.is-scrolled .seo-nav-label-wrap { margin-left: 5px; }
+  .seo-topbar.is-scrolled .seo-topbar-inner { padding: 5px 7px; gap: 6px; }
+  .seo-topbar.is-scrolled .seo-drawer-btn { width: 32px; height: 32px; }
+  .seo-topbar.is-scrolled .seo-brand { font-size: 12px; }
+  .seo-topbar.is-scrolled .seo-brand-clip { gap: 5px; }
+  .seo-topbar.is-scrolled .seo-brand-logo { width: 24px; height: 24px; border-radius: 7px; }
+  .seo-topbar.is-scrolled .seo-nav { gap: 4px; }
+  .seo-topbar.is-scrolled .seo-nav a { height: 34px; min-width: 34px; padding: 0 7px; font-size: 11.5px; }
+  .seo-topbar.is-scrolled .seo-nav a .ico { width: 14px; height: 14px; }
+  .seo-topbar.is-scrolled .seo-nav-label-wrap { margin-left: 4px; }
   .hero { padding: 20px 18px; }
   .grid-3, .grid-2, .chip-grid, .talent-grid { grid-template-columns: 1fr; }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3264,7 +3286,6 @@ html.seo-js-ready .balance-stage[data-reveal] {
 }
 
 @media (max-width: 640px) {
-  .seo-topbar.is-scrolled .seo-brand span { display: none; }
   .seo-label-full { display: none; }
   .seo-label-short { display: inline; }
   .restraint-car-grid {
@@ -3304,8 +3325,12 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .car-card-top { padding-right: 42%; }
 }
 
-@media (max-width: 520px) {
-  .seo-brand span { display: none; }
+@media (max-width: 559px) {
+  .seo-topbar.is-scrolled .seo-brand-mid { display: none; }
+}
+
+@media (max-width: 344px) {
+  .seo-brand-text { display: none; }
 }
 
 @media (max-width: 330px) {
@@ -3314,7 +3339,7 @@ html.seo-js-ready .balance-stage[data-reveal] {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .seo-topbar-inner, .seo-topbar-inner::before, .seo-drawer-btn, .seo-brand-logo, .seo-nav a, .seo-nav-label-wrap {
+  .seo-topbar-inner, .seo-topbar-inner::before, .seo-drawer-btn, .seo-brand, .seo-brand-clip, .seo-brand-logo, .seo-nav a, .seo-nav-label-wrap {
     transition: none !important;
   }
   .hero, .seo-car-render, html.seo-js-ready [data-reveal] {

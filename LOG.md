@@ -527,3 +527,13 @@
   3. 重建全站 `guide.html`、`cars/index.html`、200 张 `cars/*.html`、`sitemap.xml` 与 `data/drawer-cars.js`，递增 `sw.js` 至 `calc-shell-v148`，同步更新 `UI-SPEC.md`、`AGENTS.md`、`SKILL.md` 及镜像、本日志。
 - 涉及文件：`index.html`、`style.css`、`csp-scripts/index-bindings.js`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml`、`data/drawer-cars.js`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 1440×900（深/浅色）与 375×812 多端顶部态/滚动悬浮态 11 张截图实测、`#topLogoBtn` 点击平滑回顶、`node --check`、`test-ace-core.py`、`test-identity-sync.py` 与 `gitleaks` 全部通过。
+
+## 2026-12-16 主站标题一镜到底 FLIP 缩放、多端顶栏标题留白优化与编辑浮条避让（SW v149）
+
+- 改动：
+  1. 主站计算器顶栏「一镜到底」Scroll-Linked FLIP 动效（`csp-scripts/index-bindings.js`、`style.css`）：页面首屏 `.header` 的 `60×60` 站点 Logo（`.brand-mark`）与主标题 `<h1>` 在 `scrollY ∈ [0, 62]` 区间随滚动进度逐帧执行 GPU `translate3d + scale` 缩放位移（`.is-brand-morphing` 置顶，`p ≥ 0.78` 与悬浮栏 `--tb-brand-op` 交叉淡入并淡出副标题），无缝汇入顶部居中悬浮胶囊内的 `#topLogoBtn`；点击回顶支持逆向无缝复原，并在长图导出（`body.lt-snap-body`）与 `prefers-reduced-motion` 下自动退场；
+  2. 平板与手机端顶栏标题自适应留白（`index.html`、`style.css`、`seo-pages.css`、`seo-pages.js`、`scripts/build-seo-pages.mjs`）：放宽顶栏品牌名展示断点，使 `≥560px` 平板端与桌面端一致显示完整「王牌竞速计算器」；在 `index.html` `#topLogoBtn` 与静态页 `.seo-brand-text` 中包裹 `.top-brand-mid` / `.seo-brand-mid`（「竞速」），使 `≤559px` 手机端滚动态精简显示「王牌计算器」（英文 `Ace Calc`），同时静态页与指南/目录页恢复顶部正常在左上角展示完整「王牌竞速计算器」（仅 `<345px` 极窄屏隐藏文字）并在下滚时平稳收拢为悬浮胶囊；
+  3. 社区方案编辑悬浮条避让修复（`community-plans.css`、`community-plans.js`、`csp-scripts/index-bindings.js`）：由 `initTopBarFloat()` 同步 `body.top-bar-scrolled`，桌面端滚动态将 `.cp-editing-bar` 由 `top: 10px` 平滑下移至 `top: 70px`、抽屉开启时淡出；移动端（`≤759px`）固定 `top: 62px` 并为 `body.cp-editing-active .header` 让出 `padding-top: 62px` 且触发重算，彻底避免与顶部悬浮条和主标题文字重叠；
+  4. 同步重建 `guide.html`、`cars/index.html`、`cars/*.html` 与 `sitemap.xml`，递增 `sw.js` 至 `calc-shell-v149`，更新 `UI-SPEC.md`、`AGENTS.md`、`SKILL.md` 及工作区镜像、本日志。
+- 涉及文件：`index.html`、`style.css`、`csp-scripts/index-bindings.js`、`community-plans.css`、`community-plans.js`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 1440×900 / 820×1024 / 600×900 / 375×812 / 360×800 多端校验（主站 FLIP 中程缩放与回顶复原、指南/目录原顶栏与完整/紧凑标题、编辑浮条桌面与手机防遮挡 0 报错）、全量语法与同步脚本及 `gitleaks` 全部通过。

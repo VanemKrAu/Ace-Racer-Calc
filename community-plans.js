@@ -6008,12 +6008,14 @@
       var ebSave = bar.querySelector('.cp-eb-save');
       if (ebSave) ebSave.addEventListener('click', function () { CommunityPlans.openSaveModal(); });
       document.body.classList.add('cp-editing-active');
+      window.dispatchEvent(new Event('resize'));
       requestAnimationFrame(function () { bar.classList.add('is-show'); });
     },
 
     hideEditingBar: function () {
       var bar = document.getElementById('cpEditingBar');
       document.body.classList.remove('cp-editing-active');
+      window.dispatchEvent(new Event('resize'));
       if (!bar) return;
       bar.classList.remove('is-show');
       setTimeout(function () {
