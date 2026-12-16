@@ -899,7 +899,7 @@ ${body.jsonLd}
     <div class="seo-topbar-inner">
       <div class="seo-topbar-left">
         <button id="seoDrawerBtn" class="seo-drawer-btn" type="button" data-drawer-trigger data-root="${esc(root || './')}" data-current-car="${quality && navActive === 'cars' ? '1' : ''}" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteDrawer">${ICONS.menu}</button>
-        <a class="seo-brand" href="${homeHref}"><img class="seo-brand-logo" src="https://i0.hdslb.com/bfs/openplatform/98b8c12bc7177aa56b9b3c75b3a5b1cda3fad086.jpg" data-local-src="${root}icon-192.png" alt="" width="28" height="28"><span>王牌竞速计算器</span></a>
+        <a class="seo-brand" href="${homeHref}"><span class="seo-brand-clip"><img class="seo-brand-logo" src="https://i0.hdslb.com/bfs/openplatform/98b8c12bc7177aa56b9b3c75b3a5b1cda3fad086.jpg" data-local-src="${root}icon-192.png" alt="" width="28" height="28"><span class="seo-brand-text">王牌<span class="seo-brand-mid">竞速</span>计算器</span></span></a>
       </div>
       <nav class="seo-nav" aria-label="站内导航">
         ${navItems.map((item) => `<a href="${item.href}"${item.key === navActive ? ' aria-current="page"' : ''} aria-label="${esc(item.label)}" title="${esc(item.label)}">${item.icon}<span class="seo-nav-label-wrap"><span class="seo-nav-label"><span class="seo-label-full">${esc(item.label)}</span><span class="seo-label-short">${esc(item.shortLabel)}</span></span></span></a>`).join('\n        ')}

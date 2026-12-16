@@ -959,7 +959,7 @@
     }
   }
 
-  // 10. 顶部栏滚动收拢悬浮胶囊（滞后阈值避免抖动 + 首屏定位无闪跳）
+  // 10. 顶部栏滚动收拢悬浮胶囊
   function initTopbarFloat() {
     var topbar = document.querySelector('.seo-topbar');
     if (!topbar) return;
