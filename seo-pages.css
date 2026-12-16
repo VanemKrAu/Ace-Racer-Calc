@@ -1389,30 +1389,27 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
 
 .car-card-actions a:active { transform: scale(.975); }
 
-/* ---------- 车辆详情页：复刻主站 .car-hero / .car-stage ---------- */
+/* ---------- 车辆详情页：无卡片外框开放展台（复刻主站 .car-hero / .car-stage） ---------- */
 .car-detail-hero {
   position: relative;
-  overflow: hidden;
-  border-radius: var(--r-lg);
-  background: radial-gradient(72% 36% at 50% 38%, var(--acc-glow), transparent 100%), var(--surface);
-  border: 1px solid color-mix(in oklab, var(--acc) 22%, var(--surface-edge));
-  box-shadow: inset 0 1px 0 var(--surface-rim), 0 20px 44px -24px rgba(0, 0, 0, .72);
+  overflow: visible;
   display: grid;
-  grid-template-columns: minmax(0, 1.24fr) minmax(0, .92fr);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, .92fr);
+  gap: 20px;
+  align-items: center;
+  padding: 6px 0 10px;
   animation: heroReveal .48s var(--ease-out) both;
 }
 
 .seo-car-stage {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: visible;
   min-height: 360px;
-  padding: 28px 14px 18px;
+  padding: 26px 8px 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(74% 48% at 50% 44%, var(--acc-glow), transparent 78%);
 }
 
 /* 主站同款地面聚光 */
@@ -1422,12 +1419,12 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
   z-index: -1;
   left: 50%;
   bottom: 7%;
-  width: 88%;
-  height: 34%;
+  width: 90%;
+  height: 36%;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--acc) 55%, transparent), transparent);
-  opacity: .62;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--acc) 56%, transparent), transparent);
+  opacity: .64;
 }
 
 /* 主站同款品质描边倾斜大字 */
@@ -1436,10 +1433,10 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
   z-index: -1;
   left: 0;
   right: 0;
-  top: 7%;
+  top: 6%;
   text-align: center;
   white-space: nowrap;
-  font: 900 clamp(64px, 9vw, 118px)/1 var(--round);
+  font: 900 clamp(68px, 9.4vw, 122px)/1 var(--round);
   letter-spacing: .04em;
   font-style: italic;
   color: transparent;
@@ -1452,23 +1449,25 @@ body[data-quality="epic"] .seo-car-stage::after { content: "EPIC"; opacity: .62;
 body[data-quality="rare"] .seo-car-stage::after { content: "RARE"; opacity: .56; }
 body[data-quality="common"] .seo-car-stage::after {
   content: "COMMON";
-  font-size: clamp(50px, 7.6vw, 96px);
-  top: 9%;
+  font-size: clamp(54px, 7.8vw, 98px);
+  top: 8%;
   opacity: .5;
 }
 
 .seo-car-render {
+  --car-scale: 1.05;
   position: relative;
   z-index: 1;
-  width: min(98%, 590px);
-  max-height: 315px;
+  width: min(100%, 620px);
+  max-height: 335px;
   object-fit: contain;
-  filter: drop-shadow(0 22px 22px rgba(0, 0, 0, .52));
+  transform: scale(var(--car-scale));
+  filter: drop-shadow(0 24px 24px rgba(0, 0, 0, .54));
   animation: carRenderIn .65s var(--ease-out) both;
 }
 
 .car-detail-info {
-  padding: 24px 24px 24px 18px;
+  padding: 8px 4px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2150,6 +2149,47 @@ button.car-tag-chip:focus-visible {
   }
 }
 
+.pill-brand-img {
+  width: auto;
+  max-width: 24px;
+  height: 15px;
+  object-fit: contain;
+  flex: none;
+}
+
+.is-brand-mono {
+  filter: brightness(0) invert(0.95) drop-shadow(0 2px 5px rgba(0, 0, 0, .45));
+}
+
+.is-brand-color {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, .42)) drop-shadow(0 3px 8px rgba(0, 0, 0, .45));
+}
+
+.story-brand-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+
+.story-brand-logo {
+  width: auto;
+  max-width: 78px;
+  height: 32px;
+  object-fit: contain;
+  flex: none;
+}
+
+.story-brand-name {
+  font-family: var(--round);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+
 .story-text {
   margin: 0;
   font-size: 14px;
@@ -2173,15 +2213,15 @@ button.car-tag-chip:focus-visible {
     --lg-sheen-rim-tint: color-mix(in srgb, var(--acc) 48%, transparent);
   }
 
-  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-detail-hero, .car-card, .skill-card) {
+  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card) {
     position: relative;
     --lg-scroll: none;
   }
-  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-detail-hero, .skill-card) > * {
+  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .skill-card) > * {
     position: relative;
   }
 
-  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-detail-hero, .car-card, .skill-card)::before {
+  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card)::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -2197,7 +2237,7 @@ button.car-tag-chip:focus-visible {
     transition: opacity 280ms var(--lg-spring);
   }
 
-  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-detail-hero, .car-card, .skill-card)::after {
+  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card)::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -2242,8 +2282,8 @@ button.car-tag-chip:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-detail-hero, .car-card, .skill-card)::before,
-  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-detail-hero, .car-card, .skill-card)::after {
+  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card)::before,
+  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card)::after {
     content: none !important;
     display: none !important;
   }
@@ -2287,28 +2327,36 @@ button.car-tag-chip:focus-visible {
 }
 
 @keyframes carRenderIn {
-  from { opacity: 0; transform: translateX(14px) scale(.97); }
-  to { opacity: 1; transform: translateX(0) scale(1); }
+  from { opacity: 0; transform: translateX(14px) scale(calc(var(--car-scale, 1) * .96)); }
+  to { opacity: 1; transform: translateX(0) scale(var(--car-scale, 1)); }
 }
 
 /* ---------- 断点自适应 ---------- */
 @media (max-width: 980px) {
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .car-detail-hero { grid-template-columns: 1fr; }
+  .car-detail-hero {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
   .seo-car-stage {
-    min-height: 240px;
-    padding: 26px 16px 18px;
+    margin: 0 -18px;
+    min-height: 268px;
+    padding: 20px 0 8px;
+    overflow: hidden;
   }
   .seo-car-render {
-    width: min(100%, 440px);
-    max-height: 228px;
+    --car-scale: 1.15;
+    width: 100%;
+    max-width: 520px;
+    max-height: 256px;
   }
   .seo-ambient { height: calc(100% + env(safe-area-inset-bottom, 0px) + 72px); }
   .seo-ambient canvas { top: 48%; }
   .seo-ambient canvas.is-on { opacity: .72; }
-  .seo-car-stage::after { font-size: clamp(54px, 16vw, 96px); }
-  body[data-quality="common"] .seo-car-stage::after { font-size: clamp(44px, 13.5vw, 80px); }
+  .seo-car-stage::after { font-size: clamp(64px, 21vw, 114px); top: 8%; }
+  body[data-quality="common"] .seo-car-stage::after { font-size: clamp(50px, 16.5vw, 92px); }
   .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .specs-grid { grid-template-columns: 1fr; }
   .specs-grid > .card { min-height: auto; }
@@ -2330,7 +2378,8 @@ button.car-tag-chip:focus-visible {
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guide-toc,
   .car-quick-nav { top: 58px; margin-top: 12px; padding: 6px; }
-  .car-detail-info { padding: 18px; }
+  .seo-car-stage { margin: 0 -14px; min-height: 256px; }
+  .car-detail-info { padding: 4px 0 6px; }
   .cta-row { flex-direction: column; }
   .cta-btn { width: 100%; }
   .car-card-ghost { right: -16%; width: 68%; height: 136px; }

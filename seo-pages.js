@@ -402,7 +402,7 @@
     if (!window.matchMedia) return;
     var finePointerMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
     var reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var SELECTOR = '.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-detail-hero, .car-card, .skill-card';
+    var SELECTOR = '.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card';
     var activeCard = null;
     var pointer = null;
     var frame = null;
