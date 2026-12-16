@@ -1048,36 +1048,51 @@
       topCarBtn && targetCarImg && targetCarName && heroCar && heroCarName
     );
     var carMetrics = null;
-    var MORPH_START = 24;
-    var MORPH_END = 220;
+    var heroIntroLocked = false;
+    var MORPH_START = 4;
+    var DEFAULT_MORPH_END = 336;
+
+    function lockHeroIntroAnim() {
+      if (heroIntroLocked) return;
+      heroIntroLocked = true;
+      if (detailHero) detailHero.style.animation = 'none';
+      if (heroCar) heroCar.style.animation = 'none';
+    }
 
     function canCarMorph() {
       return hasCarMorph && !prefersReduced && (!carMorphMQ || carMorphMQ.matches);
     }
 
     function clearCarMorphStyles() {
-      topbar.style.removeProperty('--seo-car-op');
+      topbar.style.removeProperty('--seo-img-op');
+      topbar.style.removeProperty('--seo-name-op');
+      if (topCarBtn) topCarBtn.classList.remove('is-interactive');
       document.body.classList.remove('is-seo-car-morphing');
       if (heroCar) {
         heroCar.style.transform = '';
         heroCar.style.opacity = '';
         heroCar.style.visibility = '';
-        heroCar.style.animation = '';
       }
       if (heroCarName) {
         heroCarName.style.transform = '';
         heroCarName.style.opacity = '';
         heroCarName.style.visibility = '';
       }
-      if (detailHero) detailHero.style.animation = '';
     }
 
-    function measureCarMorph() {
+    function measureCarMorph(allowDuringIntro) {
       if (!canCarMorph()) {
         carMetrics = null;
         return;
       }
       var y = window.scrollY || window.pageYOffset || 0;
+      if (y > MORPH_START) {
+        lockHeroIntroAnim();
+      } else if (!heroIntroLocked && !allowDuringIntro) {
+        // 首屏开屏动画尚未结束且停在顶部时，不打断并重播 CSS 入场动画，待 animationend 再精测
+        return;
+      }
+
       var prevHAnim = detailHero.style.animation;
       var prevHTf = detailHero.style.transform;
       var prevCAnim = heroCar.style.animation;
@@ -1107,9 +1122,15 @@
       if (!wasInstant) topbar.classList.remove('is-instant');
       void topbar.offsetHeight;
 
-      detailHero.style.animation = prevHAnim;
-      detailHero.style.transform = prevHTf;
-      heroCar.style.animation = prevCAnim;
+      if (heroIntroLocked) {
+        detailHero.style.animation = 'none';
+        detailHero.style.transform = '';
+        heroCar.style.animation = 'none';
+      } else {
+        detailHero.style.animation = prevHAnim;
+        detailHero.style.transform = prevHTf;
+        heroCar.style.animation = prevCAnim;
+      }
       heroCar.style.transform = prevCTf;
       heroCarName.style.transform = prevTTf;
 
@@ -1118,82 +1139,137 @@
         return;
       }
 
+      var syC = carR.top + y;
+      var shC = carR.height;
+      var syT = titleR.top + y;
+      // 车名随自身高度提前平滑吸附；车身图等待展台将滚过顶栏下缘再完成收拢
+      var dynEndC = Math.max(300, Math.min(372, Math.round(syC + shC * 0.82 - 46)));
+      var dynEndT = Math.max(140, Math.min(230, Math.round(syT - endNameR.top - 4)));
+
       carMetrics = {
         sxC: carR.left,
-        syC: carR.top + y,
+        syC: syC,
         swC: carR.width,
-        shC: carR.height,
+        shC: shC,
         exC: endCarR.left,
         eyC: endCarR.top,
         ewC: endCarR.width,
         ehC: endCarR.height,
         sxT: titleR.left,
-        syT: titleR.top + y,
+        syT: syT,
         shT: titleR.height,
         exT: endNameR.left,
         eyT: endNameR.top,
         ehT: endNameR.height,
-        endScaleT: dstFs / srcFs
+        endScaleT: dstFs / srcFs,
+        morphEndC: dynEndC || DEFAULT_MORPH_END,
+        morphEndT: dynEndT
       };
     }
 
     function applyCarMorph(y) {
-      if (!canCarMorph() || !carMetrics) {
+      if (!canCarMorph()) {
         clearCarMorphStyles();
         if (hasCarMorph && scrolled && (prefersReduced || (carMorphMQ && carMorphMQ.matches))) {
-          topbar.style.setProperty('--seo-car-op', '1');
+          topbar.style.setProperty('--seo-img-op', '1');
+          topbar.style.setProperty('--seo-name-op', '1');
+          if (topCarBtn) topCarBtn.classList.add('is-interactive');
         }
         return;
       }
-      var p = y <= MORPH_START ? 0 : (y >= MORPH_END ? 1 : (y - MORPH_START) / (MORPH_END - MORPH_START));
-      if (p <= 0) {
+      if (y > MORPH_START && !heroIntroLocked) {
+        lockHeroIntroAnim();
+        if (!carMetrics) measureCarMorph(true);
+      }
+      if (!carMetrics) {
+        measureCarMorph(true);
+        if (!carMetrics) {
+          clearCarMorphStyles();
+          return;
+        }
+      }
+      var m = carMetrics;
+      var morphEndC = m.morphEndC || DEFAULT_MORPH_END;
+      var morphEndT = m.morphEndT || 180;
+      var linC = y <= MORPH_START ? 0 : (y >= morphEndC ? 1 : (y - MORPH_START) / (morphEndC - MORPH_START));
+      var linT = y <= MORPH_START ? 0 : (y >= morphEndT ? 1 : (y - MORPH_START) / (morphEndT - MORPH_START));
+
+      if (linC <= 0 && linT <= 0) {
         document.body.classList.remove('is-seo-car-morphing');
-        topbar.style.setProperty('--seo-car-op', '0');
+        topbar.style.setProperty('--seo-img-op', '0');
+        topbar.style.setProperty('--seo-name-op', '0');
+        if (topCarBtn) topCarBtn.classList.remove('is-interactive');
         heroCar.style.transform = '';
         heroCar.style.opacity = '';
         heroCar.style.visibility = '';
-        heroCar.style.animation = '';
         heroCarName.style.transform = '';
         heroCarName.style.opacity = '';
         heroCarName.style.visibility = '';
-        detailHero.style.animation = '';
         return;
       }
-      if (p >= 1) {
-        document.body.classList.remove('is-seo-car-morphing');
-        topbar.style.setProperty('--seo-car-op', '1');
+
+      lockHeroIntroAnim();
+
+      var anyFlying = (linC > 0 && linC < 1) || (linT > 0 && linT < 1);
+      document.body.classList.toggle('is-seo-car-morphing', anyFlying);
+      if (topCarBtn) topCarBtn.classList.toggle('is-interactive', linT >= 0.86 || linC >= 0.90);
+
+      // 1) 车身图独立形变：前 90% 抵达目标尺寸与槽位坐标，后 10% 原地零偏移交叉淡入
+      if (linC >= 1) {
+        topbar.style.setProperty('--seo-img-op', '1');
         heroCar.style.opacity = '0';
         heroCar.style.visibility = 'hidden';
-        heroCarName.style.opacity = '0';
-        heroCarName.style.visibility = 'hidden';
-        return;
+      } else if (linC <= 0) {
+        topbar.style.setProperty('--seo-img-op', '0');
+        heroCar.style.transform = '';
+        heroCar.style.opacity = '';
+        heroCar.style.visibility = '';
+      } else {
+        var MOVE_END_C = 0.90;
+        var pC = linC >= MOVE_END_C ? 1 : Math.pow(linC / MOVE_END_C, 1.32);
+        var endScaleC = m.ewC / m.swC;
+        var sC = 1 + (endScaleC - 1) * pC;
+        var targetTopC = m.eyC + (m.ehC - m.shC * endScaleC) * 0.5;
+        var natTopC = m.syC - y;
+        var clampedNatTopC = natTopC < targetTopC ? targetTopC : natTopC;
+        var curTopC = clampedNatTopC + (targetTopC - clampedNatTopC) * pC;
+        var txC = (m.exC - m.sxC) * pC;
+        var tyC = curTopC - natTopC;
+        heroCar.style.visibility = 'visible';
+        heroCar.style.transform = 'translate3d(' + txC.toFixed(2) + 'px,' + tyC.toFixed(2) + 'px,0) scale(' + sC.toFixed(4) + ')';
+
+        var handoffC = linC <= MOVE_END_C ? 0 : (linC - MOVE_END_C) / (1 - MOVE_END_C);
+        heroCar.style.opacity = (1 - handoffC).toFixed(3);
+        topbar.style.setProperty('--seo-img-op', handoffC.toFixed(3));
       }
 
-      document.body.classList.add('is-seo-car-morphing');
-      detailHero.style.animation = 'none';
-      heroCar.style.animation = 'none';
+      // 2) 车名标题独立形变：前 86% 抵达目标尺寸与槽位坐标，后 14% 原地零偏移交叉淡入
+      if (linT >= 1) {
+        topbar.style.setProperty('--seo-name-op', '1');
+        heroCarName.style.opacity = '0';
+        heroCarName.style.visibility = 'hidden';
+      } else if (linT <= 0) {
+        topbar.style.setProperty('--seo-name-op', '0');
+        heroCarName.style.transform = '';
+        heroCarName.style.opacity = '';
+        heroCarName.style.visibility = '';
+      } else {
+        var MOVE_END_T = 0.86;
+        var pT = linT >= MOVE_END_T ? 1 : Math.pow(linT / MOVE_END_T, 1.06);
+        var sT = 1 + (m.endScaleT - 1) * pT;
+        var targetTopT = m.eyT + (m.ehT - m.shT * m.endScaleT) * 0.5;
+        var natTopT = m.syT - y;
+        var clampedNatTopT = natTopT < targetTopT ? targetTopT : natTopT;
+        var curTopT = clampedNatTopT + (targetTopT - clampedNatTopT) * pT;
+        var txT = (m.exT - m.sxT) * pT;
+        var tyT = curTopT - natTopT;
+        heroCarName.style.visibility = 'visible';
+        heroCarName.style.transform = 'translate3d(' + txT.toFixed(2) + 'px,' + tyT.toFixed(2) + 'px,0) scale(' + sT.toFixed(4) + ')';
 
-      var m = carMetrics;
-      var endScaleC = m.ewC / m.swC;
-      var sC = 1 + (endScaleC - 1) * p;
-      var targetTopC = m.eyC + (m.ehC - m.shC * endScaleC) * 0.5;
-      var txC = (m.exC - m.sxC) * p;
-      var tyC = (targetTopC - (m.syC - y)) * p;
-      heroCar.style.visibility = 'visible';
-      heroCar.style.transform = 'translate3d(' + txC.toFixed(2) + 'px,' + tyC.toFixed(2) + 'px,0) scale(' + sC.toFixed(4) + ')';
-
-      var sT = 1 + (m.endScaleT - 1) * p;
-      var targetTopT = m.eyT + (m.ehT - m.shT * m.endScaleT) * 0.5;
-      var txT = (m.exT - m.sxT) * p;
-      var tyT = (targetTopT - (m.syT - y)) * p;
-      heroCarName.style.visibility = 'visible';
-      heroCarName.style.transform = 'translate3d(' + txT.toFixed(2) + 'px,' + tyT.toFixed(2) + 'px,0) scale(' + sT.toFixed(4) + ')';
-
-      var handoff = p < 0.80 ? 0 : (p - 0.80) / 0.20;
-      var heroOp = (1 - handoff).toFixed(3);
-      heroCar.style.opacity = heroOp;
-      heroCarName.style.opacity = heroOp;
-      topbar.style.setProperty('--seo-car-op', handoff.toFixed(3));
+        var handoffT = linT <= MOVE_END_T ? 0 : (linT - MOVE_END_T) / (1 - MOVE_END_T);
+        heroCarName.style.opacity = (1 - handoffT).toFixed(3);
+        topbar.style.setProperty('--seo-name-op', handoffT.toFixed(3));
+      }
     }
 
     function playDropIn() {
@@ -1207,7 +1283,7 @@
       }, 420);
     }
 
-    function applyState(instant, allowDropIn) {
+    function applyState(instant, allowDropIn, allowDuringIntro) {
       var y = window.scrollY || window.pageYOffset || 0;
       if (instant) scrolled = y > 44;
       else if (!scrolled && y > 44) scrolled = true;
@@ -1215,7 +1291,7 @@
       if (instant) {
         topbar.classList.add('is-instant');
         topbar.classList.toggle('is-scrolled', scrolled);
-        measureCarMorph();
+        measureCarMorph(Boolean(allowDuringIntro));
         applyCarMorph(y);
         void topbar.offsetHeight;
         if (allowDropIn && scrolled) playDropIn();
@@ -1230,7 +1306,7 @@
 
     function sync() {
       rafId = 0;
-      applyState(false, false);
+      applyState(false, false, false);
     }
 
     function schedule() {
@@ -1252,12 +1328,27 @@
       if (ev && ev.persisted && shouldForceTop && !userInteractedScroll) {
         try { window.scrollTo(0, 0); } catch (_) {}
       }
-      if (!userScrolled) applyState(true, true);
+      if (!userScrolled) applyState(true, true, false);
     }
 
     function remeasureCar() {
-      measureCarMorph();
+      measureCarMorph(false);
       applyCarMorph(window.scrollY || window.pageYOffset || 0);
+    }
+
+    if (hasCarMorph) {
+      heroCar.addEventListener('animationend', function () {
+        lockHeroIntroAnim();
+        measureCarMorph(true);
+        applyCarMorph(window.scrollY || window.pageYOffset || 0);
+      }, { once: true });
+      setTimeout(function () {
+        if (!heroIntroLocked) {
+          lockHeroIntroAnim();
+          measureCarMorph(true);
+          applyCarMorph(window.scrollY || window.pageYOffset || 0);
+        }
+      }, 720);
     }
 
     if (topCarBtn) {
@@ -1273,11 +1364,11 @@
     }
 
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', function () { applyState(true, false); }, { passive: true });
+    window.addEventListener('resize', function () { lockHeroIntroAnim(); applyState(true, false, true); }, { passive: true });
     window.addEventListener('load', onInitialLanding, { once: true });
     window.addEventListener('pageshow', onInitialLanding);
-    window.addEventListener('hashchange', function () { applyState(true, false); });
-    applyState(true, true);
+    window.addEventListener('hashchange', function () { applyState(true, false, true); });
+    applyState(true, true, true);
   }
 
   document.addEventListener('DOMContentLoaded', function () {

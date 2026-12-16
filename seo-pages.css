@@ -332,11 +332,10 @@ img {
     color: var(--ink);
     font: 700 13.5px/1.2 var(--sans);
     cursor: pointer;
-    opacity: var(--seo-car-op, 0);
     pointer-events: none;
-    transition: opacity .16s ease, background-color .18s var(--ease-out), transform .14s var(--ease-out);
+    transition: background-color .18s var(--ease-out), transform .14s var(--ease-out);
   }
-  body.seo-has-car-morph .seo-topbar.is-scrolled .seo-top-car {
+  body.seo-has-car-morph .seo-topbar.is-scrolled .seo-top-car.is-interactive {
     pointer-events: auto;
   }
   body.seo-has-car-morph .seo-top-car-img {
@@ -344,6 +343,7 @@ img {
     height: 28px;
     object-fit: contain;
     flex: none;
+    opacity: var(--seo-img-op, 0);
     filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .45));
   }
   body.seo-has-car-morph .seo-top-car-name {
@@ -351,9 +351,10 @@ img {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    opacity: var(--seo-name-op, 0);
   }
   @media (hover: hover) and (pointer: fine) {
-    body.seo-has-car-morph .seo-topbar.is-scrolled .seo-top-car:hover {
+    body.seo-has-car-morph .seo-topbar.is-scrolled .seo-top-car.is-interactive:hover {
       background: rgba(255, 255, 255, .09);
     }
   }
@@ -362,20 +363,23 @@ img {
   }
   body.seo-has-car-morph .seo-car-render {
     --car-scale: 1;
+    position: relative;
+    z-index: 60;
     width: min(100%, 650px);
     max-height: 350px;
     transform: none;
     transform-origin: top left;
+    will-change: transform, opacity;
   }
   body.seo-has-car-morph .car-detail-info h1 {
+    position: relative;
+    z-index: 60;
     transform-origin: top left;
+    will-change: transform, opacity;
   }
   body.is-seo-car-morphing .seo-car-render,
   body.is-seo-car-morphing .car-detail-info h1 {
-    position: relative;
-    z-index: 60;
     pointer-events: none;
-    will-change: transform, opacity;
   }
 }
 
@@ -3494,7 +3498,8 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .seo-topbar-inner, .seo-topbar-inner::before, .seo-drawer-btn, .seo-brand, .seo-brand-clip, .seo-brand-logo, .seo-top-divider, .seo-top-car, .seo-nav a, .seo-nav-label-wrap {
     transition: none !important;
   }
-  body.seo-has-car-morph .seo-topbar.is-scrolled .seo-top-car {
+  body.seo-has-car-morph .seo-topbar.is-scrolled .seo-top-car-img,
+  body.seo-has-car-morph .seo-topbar.is-scrolled .seo-top-car-name {
     opacity: 1 !important;
   }
   body.seo-has-car-morph .seo-car-render,
