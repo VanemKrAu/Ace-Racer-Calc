@@ -487,7 +487,7 @@ console.log(JSON.stringify(car, null, 2));
 
 ### 6.3 缓存更新与上线转正
 
-- 当前 `sw.js` 的 `CACHE_NAME = 'calc-shell-v134'`。每次改动前端核心资产（`index.html`、`style.css`、`community-plans.*`、`csp-scripts/*`、`v4.js`、`view.js`、`community-plans.js`、`liquid-theme.js`、`desk.js`、预缓存清单等）需读取实际值并递增 `CACHE_NAME`；新图标如属于离线首屏核心资源则加入 `PRECACHE`。
+- 当前 `sw.js` 的 `CACHE_NAME = 'calc-shell-v135'`。每次改动前端核心资产（`index.html`、`style.css`、`community-plans.*`、`csp-scripts/*`、`v4.js`、`view.js`、`community-plans.js`、`liquid-theme.js`、`desk.js`、预缓存清单等）需读取实际值并递增 `CACHE_NAME`；新图标如属于离线首屏核心资源则加入 `PRECACHE`。
 - **不要把 200+ 个 `cars/*.html`（以及 `guide.html`、`cars/index.html`）塞进 `sw.js` 的 `PRECACHE`**：它们不是核心计算器壳；`sw.js` 对同源 GET 采用网络优先 + 成功回写策略，导航离线时才回退 `/index.html` 或 `OFFLINE_HTML`，静态 SEO 页在访问后按需运行时缓存即可。
 - `vercel.json` 已为 `/sw.js` 设置 `no-cache, must-revalidate`，为 `/(robots\.txt|sitemap\.xml|llms\.txt)` 设置 `public, max-age=0, must-revalidate`；如新增 `data/` 下非 `vehicles/` 静态图片，确认 `.vercelignore` 未意外排除该路径（`data/icon/` 未被排除；`data/*/full/vehicles/`、`full/assets` 下 skins/skill-icons/small body、`data/*/full/*.json` 等被排除）。
 - 全站所有图片遵循「优先 B 站 CDN，CDN 失效自动回退仓库本地」两层防范：
@@ -544,9 +544,11 @@ git push origin main
 | `scripts/update.mjs` | 主工作流脚本：扫描/复制 `single-*` 数据（`--from` 指定源目录、`--cdn-only` 仅重建 CDN 与 SEO 映射与静态页）→ 重建数据库 → 上传图片 → 生成 `cdn-icons.js` → Step 4.5 运行 `build-seo-pages.mjs` |
 | `scripts/extract-cars.js` | 从 `full/vehicles/*.json`（+ 可选 JSONL）提取数据生成 `car-database.js`；顶部 `ADDED_AT` 登记入库时间、`RELEASE_PATCH` 补排期、`FIELD_OVERRIDE` 为早期覆盖存档（**不要再往里加条目**）、`ASSIST_OVERRIDE` 辅助充能补充表；输出块维护 `UPCOMING_CARS` |
 | `scripts/cdn-code.mjs` | `generateCDNBlock(icons, carImages)`：根据 `data/bili-url-mapping.json` 生成 `cdn-icons.js`（`_ICONS` / `_CAR_IMG`，车辆 ID 按数字降序），由 `update.mjs` 调用 |
-| `scripts/build-seo-pages.mjs` | SEO / GEO 静态页生成器：只读 `CAR_DATABASE` 正式车与 `data/talents-data.js`，生成 `guide.html`、`cars/index.html`、`cars/<id>.html`、`sitemap.xml`；含数据合法性校验，明确不读取 `UPCOMING_CARS`（`npm run build:seo` 可单独运行） |
-| `seo-pages.css` | 静态 SEO 页共享样式（`Noto Sans SC`、统一 14px 按钮圆角、目录卡片右上角半身浮现、详情页整页 `.seo-ambient` + `.seo-car-stage` 光影舞台与移动端栈表） |
-| `seo-pages.js` | 静态 SEO 页无内联 CSP 交互脚本（图床失效本地兜底、滚动揭露、WAAPI 折叠、Sticky 目录跟踪、目录筛选与详情页 `#seoAmbientCanvas` 环境光绘制） |
+| `scripts/build-seo-pages.mjs` | SEO / GEO 静态页生成器：只读 `CAR_DATABASE` 正式车、`data/talents-data.js` 与 `data/car-wiki.json`，生成 `guide.html`、`cars/index.html`、`cars/<id>.html`、`sitemap.xml`；含数据合法性校验，明确不读取 `UPCOMING_CARS`（`npm run build:seo` 可单独运行） |
+| `scripts/sync-car-wiki.mjs` | 从全量导出包（默认 `E:\AceRacer\RECA-private\deploy\community-export\26-12-11_29949296_android`，兜底本地 `data/26-07-15_29734784_android/full/vehicles`）抽取 200 辆正式车的全量技能、被动、SP、面板、档案、克制与车厂故事写入 `data/car-wiki.json`（严格跳过预告车） |
+| `data/car-wiki.json` | 200 辆正式车结构化全量百科数据（仅构建期使用，已列入 `.vercelignore`） |
+| `seo-pages.css` | 静态 SEO 页共享样式（`Noto Sans SC`、统一 14px 按钮圆角、目录卡片右上角半身浮现、手电筒鼠标高光、详情页整页 `.seo-ambient` + `.seo-car-stage` 与移动端栈表） |
+| `seo-pages.js` | 静态 SEO 页无内联 CSP 交互脚本（图床失效本地兜底、滚动揭露、WAAPI 折叠与目录筛选抽屉、Sticky 目录跟踪、详情页 `#seoAmbientCanvas` 与 PC 手电筒打光） |
 | `cdn-icons.js` | 自动生成的 CDN 映射脚本（`var _BILI_CDN = true; var _ICONS = {...}; var _CAR_IMG = {...};`），由 `index.html` 引入；不要手改，由 `update.mjs` 重建 |
 | `scripts/dump-car-skills.mjs` | **证据包生成器** —— 把一辆车的技能原文摊开（含灰色条件小字）+ 打印当前库值 + 归属自检。`--added` / `--unaudited` 可批量 |
 | `scripts/upload-bili.mjs` | 上传新图片到 B站 CDN，保存 `data/bili-url-mapping.json`（已存在映射会 SKIP） |
@@ -560,7 +562,7 @@ git push origin main
 | `car-database.js` | 全部车辆数据（生成物，勿手改）；含 `CAR_DATABASE` 与末尾 `UPCOMING_CARS` |
 | `data/26-07-15_29734784_android/full/vehicles/` | 车辆 JSON 源文件（主数据源） |
 | `data/26-07-15_29734784_android/full/assets/` | 车辆图片源文件（站点只用 `body/*_m.png`） |
-| `sw.js` | Service Worker（当前 `CACHE_NAME = 'calc-shell-v134'`），预缓存核心壳与首屏图标；不预缓存 `cars/*.html` |
+| `sw.js` | Service Worker（当前 `CACHE_NAME = 'calc-shell-v135'`），预缓存核心壳与首屏图标；不预缓存 `cars/*.html` |
 | `vercel.json` | 重写 `/api/plans`、`/api/vote`、`/v1`、`/v2`；配置 CSP/安全头与静态资源缓存策略（`scripts/` 与 `*.md` 由 `.vercelignore` 排除） |
 | `.github/workflows/public-safety-guard.yml` | 公开前端仓库安全守卫：拒绝非前端/凭据路径并执行 gitleaks 扫描 |
 | `package.json` | 依赖 `pinyin`；脚本 `build:seo` → `node scripts/build-seo-pages.mjs` |

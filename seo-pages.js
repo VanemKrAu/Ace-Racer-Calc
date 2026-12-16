@@ -139,9 +139,9 @@
     [].forEach.call(document.querySelectorAll('details.seo-acc'), animateDetails);
   }
 
-  // 4. 使用指南页：吸顶章节导航联动
+  // 4. 使用指南与详情页：吸顶章节导航联动
   function initGuideToc() {
-    var toc = document.getElementById('guideToc');
+    var toc = document.getElementById('guideToc') || document.getElementById('carQuickNav');
     if (!toc) return;
     var links = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
     var targets = links.map(function (a) {
@@ -198,10 +198,56 @@
     var countEl = document.getElementById('dirCount');
     var emptyEl = document.getElementById('dirEmpty');
     var resetBtn = document.getElementById('dirResetBtn');
+    var toggleBtn = document.getElementById('dirFilterToggle');
+    var filterPanel = document.getElementById('dirFilterPanel');
+    var activeBadge = document.getElementById('dirActiveBadge');
     var cards = [].slice.call(root.querySelectorAll('.car-card'));
     var groups = [].slice.call(root.querySelectorAll('.car-group'));
     var totalCount = cards.length;
     var state = { q: '', pos: '', qual: '', spec: '', vslot: '' };
+
+    function setFilterPanelOpen(open) {
+      if (!toggleBtn || !filterPanel) return;
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggleBtn.classList.toggle('is-open', open);
+      if (prefersReduced || !filterPanel.animate) {
+        filterPanel.hidden = !open;
+        return;
+      }
+      if (filterPanel.__seoAnim) filterPanel.__seoAnim.cancel();
+      if (open) {
+        filterPanel.hidden = false;
+        var toStyles = measureBox(filterPanel);
+        toStyles.opacity = '1';
+        var anim = filterPanel.animate([
+          { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 },
+          toStyles
+        ], { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        filterPanel.__seoAnim = anim;
+        anim.onfinish = function () { filterPanel.__seoAnim = null; };
+        anim.oncancel = function () { filterPanel.__seoAnim = null; };
+      } else {
+        var fromStyles = measureBox(filterPanel);
+        fromStyles.opacity = '1';
+        var closeAnim = filterPanel.animate([
+          fromStyles,
+          { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 }
+        ], { duration: 200, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
+        filterPanel.__seoAnim = closeAnim;
+        closeAnim.onfinish = function () {
+          filterPanel.__seoAnim = null;
+          filterPanel.hidden = true;
+        };
+        closeAnim.oncancel = function () { filterPanel.__seoAnim = null; };
+      }
+    }
+
+    if (toggleBtn && filterPanel) {
+      toggleBtn.addEventListener('click', function () {
+        var isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        setFilterPanelOpen(!isExpanded);
+      });
+    }
 
     function updateGroupBtns(attr, val) {
       [].forEach.call(document.querySelectorAll('[data-filter-group="' + attr + '"]'), function (btn) {
@@ -248,6 +294,11 @@
       if (resetBtn) {
         var hasFilter = Boolean(q || state.pos || state.qual || state.spec || state.vslot);
         resetBtn.hidden = !hasFilter;
+      }
+      if (activeBadge) {
+        var dimCount = (state.pos ? 1 : 0) + (state.qual ? 1 : 0) + (state.spec ? 1 : 0) + (state.vslot ? 1 : 0);
+        activeBadge.textContent = String(dimCount);
+        activeBadge.hidden = dimCount === 0;
       }
     }
 
@@ -339,11 +390,141 @@
     });
   }
 
+  // 7. PC 端桌面玻璃卡片指针手电筒打光 + 1.5px 镜面边框高光（复刻主站 view.js）
+  function initCardSheen() {
+    if (!window.matchMedia) return;
+    var finePointerMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var SELECTOR = '.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-detail-hero, .car-card, .skill-card';
+    var activeCard = null;
+    var pointer = null;
+    var frame = null;
+    var rectDirty = true;
+    var cachedRect = null;
+    var cutFrames = new WeakMap();
+
+    function canSheen() {
+      return finePointerMQ.matches && !reducedMotionMQ.matches;
+    }
+    function cardAt(node) {
+      return node && node.closest ? node.closest(SELECTOR) : null;
+    }
+    function clearCut(card) {
+      if (!card) return;
+      var id = cutFrames.get(card);
+      if (id !== undefined) {
+        cancelAnimationFrame(id);
+        cutFrames.delete(card);
+      }
+      card.classList.remove('lg-sheen-cut');
+    }
+    function deactivate() {
+      if (activeCard) activeCard.classList.remove('lg-sheen-on');
+      activeCard = null;
+      cachedRect = null;
+      rectDirty = true;
+    }
+    function reset() {
+      pointer = null;
+      if (frame !== null) {
+        cancelAnimationFrame(frame);
+        frame = null;
+      }
+      clearCut(activeCard);
+      deactivate();
+    }
+    function measureCard(card) {
+      var r = card.getBoundingClientRect();
+      cachedRect = {
+        left: r.left,
+        right: r.right,
+        top: r.top,
+        bottom: r.bottom,
+        clientLeft: card.clientLeft || 0,
+        clientTop: card.clientTop || 0
+      };
+      rectDirty = false;
+      var sl = card.scrollLeft || 0;
+      var st = card.scrollTop || 0;
+      if (sl || st) card.style.setProperty('--lg-scroll', sl + 'px ' + st + 'px');
+      else card.style.removeProperty('--lg-scroll');
+    }
+    function writePosition(card) {
+      var r = cachedRect;
+      if (!r || !pointer) return false;
+      if (pointer.x < r.left - 1 || pointer.x > r.right + 1 || pointer.y < r.top - 1 || pointer.y > r.bottom + 1) {
+        return false;
+      }
+      var mx = Math.min(Math.max(0, Math.round(pointer.x - r.left - r.clientLeft)), Math.max(0, Math.round(r.right - r.left)));
+      var my = Math.min(Math.max(0, Math.round(pointer.y - r.top - r.clientTop)), Math.max(0, Math.round(r.bottom - r.top)));
+      card.style.setProperty('--lg-mx', mx + 'px');
+      card.style.setProperty('--lg-my', my + 'px');
+      return true;
+    }
+    function activate(card) {
+      var prev = activeCard;
+      measureCard(card);
+      if (!writePosition(card)) { deactivate(); return; }
+      if (prev && (prev.contains(card) || card.contains(prev))) {
+        prev.classList.add('lg-sheen-cut');
+        cutFrames.set(prev, requestAnimationFrame(function () {
+          window.getComputedStyle(prev, '::before').opacity;
+          window.getComputedStyle(prev, '::after').opacity;
+          clearCut(prev);
+        }));
+      }
+      if (prev) prev.classList.remove('lg-sheen-on');
+      clearCut(card);
+      activeCard = card;
+      activeCard.classList.add('lg-sheen-on');
+    }
+    function update() {
+      frame = null;
+      if (!canSheen() || !activeCard || !pointer) { reset(); return; }
+      var card = activeCard;
+      if (rectDirty) card = cardAt(document.elementFromPoint(pointer.x, pointer.y));
+      if (!card) reset();
+      else if (card !== activeCard) activate(card);
+      else {
+        if (rectDirty) measureCard(card);
+        if (!writePosition(card)) deactivate();
+      }
+    }
+    function schedule() {
+      if (frame === null) frame = requestAnimationFrame(update);
+    }
+
+    document.addEventListener('pointermove', function (e) {
+      if (!canSheen() || (e.pointerType && e.pointerType !== 'mouse')) { reset(); return; }
+      var card = cardAt(e.target);
+      if (!card) { reset(); return; }
+      pointer = { x: e.clientX, y: e.clientY };
+      if (card !== activeCard) activate(card);
+      else schedule();
+    }, { passive: true });
+    document.addEventListener('pointerleave', reset, { passive: true });
+    document.documentElement.addEventListener('pointerleave', reset, { passive: true });
+    document.addEventListener('pointercancel', reset, { passive: true });
+    document.addEventListener('visibilitychange', reset);
+    function recheck() {
+      if (!activeCard || !pointer) return;
+      rectDirty = true;
+      schedule();
+    }
+    document.addEventListener('scroll', recheck, { passive: true, capture: true });
+    window.addEventListener('resize', recheck, { passive: true });
+    window.addEventListener('blur', reset);
+    [finePointerMQ, reducedMotionMQ].forEach(function (mq) {
+      if (mq.addEventListener) mq.addEventListener('change', function () { if (!canSheen()) reset(); });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initReveals();
     initAccordions();
     initGuideToc();
     initDirectoryFilter();
     initAmbient();
+    initCardSheen();
   });
 })();

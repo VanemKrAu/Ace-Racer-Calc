@@ -19,6 +19,7 @@ data/*/full/assets/*/body/*_s.png
 data/*/full/packages/
 data/*/full/*.json
 data/*/single-*/
+data/car-wiki.json
 *.zip
 scripts/
 *.md
