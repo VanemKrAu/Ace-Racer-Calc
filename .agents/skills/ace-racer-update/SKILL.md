@@ -39,6 +39,66 @@ user-invocable: true
 
 ---
 
+## 0.5 · 全量包差分更新（总入口：拿到全量包先排查变动）
+
+> **用户提供全量导出包（而非 `single-*` 增量包）时，先执行本节逐项排查全量包中的全部变动，再按需进入第 1~6 节的裁决与入库流程。** 全量包不只是「多了一辆新车」，里边可能同时包含新增/转正车辆、平衡性调整、芯片变化、赋能变化与公共素材更新，不能只扫 `single-*` 目录了事。
+
+### 全量包常见目录结构
+
+以全量导出根的 `full/` 为例（例如 `.../community-export/<日期_版本_平台>/full/`）：
+
+```
+<PKG>/full/
+├── vehicles/
+│   ├── vehicles.json                 # 全量车辆索引（含 publication.state / releaseText 等）
+│   ├── vehicles/<id>.json            # 每辆车一份明细
+│   └── images/<车名>_<id>/            # 车身图（body/*_m.png）、技能/套件图标等
+├── chips/
+│   ├── chips.json                    # 全量芯片定义
+│   └── images/                       # 全量芯片图标
+├── talents/
+│   ├── talents.json                  # 全量赋能定义
+│   └── images/                       # 全量赋能图标
+├── balance/
+│   └── balance.json                  # 全量平衡性调整公告
+└── packages/                         # 同内容分包 zip（通常无需单独处理）
+```
+
+外置全量素材库（如 `rk-assets/`，具体路径按本次提供位置确认）存放公共 UI 图：获取方式 `commonnew_*.png`、品级标签 `item_tag_icon_*.png` 等，按前端引用归位到 `data/icon/obtain/`（获取方式与品级标签）或 `data/icon/ui/`（其他公共背景/装饰 UI 图）。
+
+### 必须逐项核查的 5 项全量差分检测（可并行执行）
+
+1. **新增 / 转正车辆**
+   - 读取全量包 `vehicles/vehicles.json`，过滤 `publication.state === 'released'`，与 `car-database.js`（以及 `scripts/extract-cars.js` 中的 `UPCOMING_CARS`）比对 ID 差集，列出缺失车辆；
+   - 缺失车辆按第 1~6 节逐辆处理：人工逐句阅读原文 + `node scripts/dump-car-skills.mjs <车ID>` + 写 `data/car-overrides.json`（含 evidence）+ 在 `extract-cars.js` 的 `ADDED_AT` 登记时间 + 复制 `body/*_m.png` 并上传 B 站 CDN 后入库；
+   - 若缺失车辆原本登记在 `UPCOMING_CARS` 中，则按 6.3 节正式上线转正（从 `UPCOMING_CARS` 移除，按正式车流程入库并重建静态页）。
+2. **平衡性调整与参数核查**
+   - 比对 `balance/balance.json` 最新公告与 `data/car-wiki.json` / 现有 `CAR_DATABASE`；
+   - 同时核查是否有热更 / 平衡调整改动了车辆核心参数：`levels[0].stats.charge.ace_charge`、`skills.ultimate.init_ratio`、大招时长 / 阈值 / 芯片槽位（`chip_slots`）；
+   - 受影响车辆更新 `data/car-overrides.json`，并重新执行 `node scripts/extract-cars.js` 与 `node scripts/sync-car-wiki.mjs`（同步 `balanceHistory` 与出厂时间）。
+3. **芯片更新核查**
+   - 比对 `chips/` 与前端 `csp-scripts/index-11.js` 的 `CHIP_REGISTRY` 及 `scripts/build-seo-pages.mjs` 的 `SPECIAL_CHIPS`；
+   - 核查新增芯片、转正 `comingSoon` 芯片、属性数值修改，以及缺失的 `data/icon/chip_*.png`（随后按 CDN 上传流程补齐）。
+4. **赋能更新核查**
+   - 比对 `talents/` 与 `data/talents-data.js`（同时是首页与 `guide.html` 的自动生成数据源）；
+   - 核查新增赋能、数值或分类/派系修改。
+5. **全量素材与图文联动闭环**
+   - 提取并同步车辆技能图标 `data/icon/skills/`、品牌图标 `data/icon/brands/`、获取方式与品级标签图 `data/icon/obtain/`（外置 `rk-assets/` 中的 `commonnew_*.png`、`item_tag_icon_*.png` 等归位到对应目录）；
+   - 依次运行：
+     ```bash
+     node scripts/upload-bili.mjs
+     node scripts/update.mjs --cdn-only
+     node scripts/sync-car-wiki.mjs --from <全量包full目录>/vehicles
+     node scripts/build-seo-pages.mjs
+     ```
+     说明：`sync-car-wiki.mjs --from <全量包full目录>/vehicles` 会读取 `vehicles.json` 的出厂时间，并自动向上查找 `../balance/balance.json`（也可显式加 `--balance <全量包full目录>/balance/balance.json`）；`build-seo-pages.mjs` 会重建 `guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml` 与 `data/drawer-cars.js`；
+   - 若 `sync-car-wiki.mjs` 本次新增或更新了图标文件，完成后再补跑一次 `node scripts/upload-bili.mjs` 与 `node scripts/update.mjs --cdn-only`，确保新图写入 `cdn-icons.js`；
+   - 按本次改动影响面读取并递增 `sw.js` 的 `CACHE_NAME`（当前最新为 `calc-shell-v143`），并完成第 8 节 Git 3 项核查。
+
+> 本节与第 1~6 节的 `single-*` 增量流程兼容；只提供单辆车的 `single-*` 目录时，仍直接走第 1 节。
+
+---
+
 ## 1 · 新车更新：六步
 
 ### 第 1 步 · 拉数据
@@ -487,9 +547,9 @@ console.log(JSON.stringify(car, null, 2));
 
 ### 6.3 缓存更新与上线转正
 
-- 当前 `sw.js` 的 `CACHE_NAME = 'calc-shell-v139'`。每次改动前端核心资产（`index.html`、`style.css`、`community-plans.*`、`csp-scripts/*`、`v4.js`、`view.js`、`community-plans.js`、`liquid-theme.js`、`desk.js`、预缓存清单等）需读取实际值并递增 `CACHE_NAME`；新图标如属于离线首屏核心资源则加入 `PRECACHE`。
+- 当前 `sw.js` 的 `CACHE_NAME = 'calc-shell-v143'`。每次改动前端核心资产（`index.html`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`community-plans.js`、`liquid-theme.js`、`desk.js`、预缓存清单等）需读取实际值并递增 `CACHE_NAME`；新图标如属于离线首屏核心资源则加入 `PRECACHE`（`data/drawer-cars.js` 为静态页抽屉数据，当前已在 `PRECACHE` 中）。
 - **不要把 200+ 个 `cars/*.html`（以及 `guide.html`、`cars/index.html`）塞进 `sw.js` 的 `PRECACHE`**：它们不是核心计算器壳；`sw.js` 对同源 GET 采用网络优先 + 成功回写策略，导航离线时才回退 `/index.html` 或 `OFFLINE_HTML`，静态 SEO 页在访问后按需运行时缓存即可。
-- `vercel.json` 已为 `/sw.js` 设置 `no-cache, must-revalidate`，为 `/(robots\.txt|sitemap\.xml|llms\.txt)` 设置 `public, max-age=0, must-revalidate`；如新增 `data/` 下非 `vehicles/` 静态图片，确认 `.vercelignore` 未意外排除该路径（`data/icon/` 及子目录 `data/icon/skills/`、`data/icon/brands/` 未被排除；`data/*/full/vehicles/`、`full/assets` 下 skins/skill-icons/small body、`data/*/full/*.json` 等被排除）。
+- `vercel.json` 已为 `/sw.js` 设置 `no-cache, must-revalidate`，为 `/(robots\.txt|sitemap\.xml|llms\.txt)` 设置 `public, max-age=0, must-revalidate`；如新增 `data/` 下非 `vehicles/` 静态图片，确认 `.vercelignore` 未意外排除该路径（`data/icon/` 及子目录 `data/icon/skills/`、`data/icon/brands/`、`data/icon/obtain/`、`data/icon/ui/` 未被排除；`data/*/full/vehicles/`、`full/assets` 下 skins/skill-icons/small body、`data/*/full/*.json` 等被排除）。
 - 全站所有图片遵循「优先 B 站 CDN，CDN 失效自动回退仓库本地」两层防范：
   - `cdn-icons.js` 提供 `_ICONS`（`data/icon/<key>` → CDN URL，含 `skills/*.png`）与 `_CAR_IMG`（车辆 ID → CDN URL），`index.html` 引入；
   - `csp-scripts/index-bindings.js` 在 `<head>` 阶段挂全局捕获 `error` 监听：按 `img.dataset.localSrc` → 增益装置/品牌静态兜底表 → `_ICONS` URL 反查 `data/icon/<key>` 解析本地路径并切回，随后 `stopPropagation` 阻止同轮失败事件继续传播导致容器私有处理器误删；`#carImage` 自带的 `onerror` 在 `index-08.js` 按 CDN → 本地 → 占位图逐级回退；
@@ -544,11 +604,16 @@ git push origin main
 | `scripts/update.mjs` | 主工作流脚本：扫描/复制 `single-*` 数据（`--from` 指定源目录、`--cdn-only` 仅重建 CDN 与 SEO 映射与静态页）→ 重建数据库 → 上传图片 → 生成 `cdn-icons.js` → Step 4.5 运行 `build-seo-pages.mjs` |
 | `scripts/extract-cars.js` | 从 `full/vehicles/*.json`（+ 可选 JSONL）提取数据生成 `car-database.js`；顶部 `ADDED_AT` 登记入库时间、`RELEASE_PATCH` 补排期、`FIELD_OVERRIDE` 为早期覆盖存档（**不要再往里加条目**）、`ASSIST_OVERRIDE` 辅助充能补充表；输出块维护 `UPCOMING_CARS` |
 | `scripts/cdn-code.mjs` | `generateCDNBlock(icons, carImages)`：根据 `data/bili-url-mapping.json` 生成 `cdn-icons.js`（`_ICONS` / `_CAR_IMG`，车辆 ID 按数字降序），由 `update.mjs` 调用 |
-| `scripts/build-seo-pages.mjs` | SEO / GEO 静态页生成器：只读 `CAR_DATABASE` 正式车、`data/talents-data.js` 与 `data/car-wiki.json`，生成 `guide.html`、`cars/index.html`、`cars/<id>.html`、`sitemap.xml`；含数据合法性校验，明确不读取 `UPCOMING_CARS`（`npm run build:seo` 可单独运行） |
-| `scripts/sync-car-wiki.mjs` | 从全量导出包（默认 `E:\AceRacer\RECA-private\deploy\community-export\26-12-11_29949296_android`，兜底本地 `data/26-07-15_29734784_android/full/vehicles`）抽取 200 辆正式车的全量技能、被动、SP、面板、档案、克制、故事及技能/套件图标（拷贝去重 PNG 至 `data/icon/skills/`）写入 `data/car-wiki.json`（严格跳过预告车） |
-| `data/car-wiki.json` | 200 辆正式车结构化全量百科数据（仅构建期使用，已列入 `.vercelignore`） |
-| `seo-pages.css` | 静态 SEO 页共享样式（`Noto Sans SC`、统一 14px 按钮圆角、目录卡片右上角半身浮现、手电筒鼠标高光、详情页整页 `.seo-ambient` + 桌面宽展厅 `.seo-car-stage`、原技能置顶无胶囊标眉排版与移动端栈表） |
-| `seo-pages.js` | 静态 SEO 页无内联 CSP 交互脚本（图床失效本地兜底、滚动揭露、WAAPI 折叠与目录筛选抽屉、Sticky 目录跟踪、详情页 `#seoAmbientCanvas` 与 PC 手电筒打光） |
+| `scripts/build-seo-pages.mjs` | SEO / GEO 静态页生成器：只读 `CAR_DATABASE` 正式车、`data/talents-data.js` 与 `data/car-wiki.json`，生成 `guide.html`、`cars/index.html`、`cars/<id>.html`、`sitemap.xml` 与 `data/drawer-cars.js`；含数据合法性校验，明确不读取 `UPCOMING_CARS`（`npm run build:seo` 可单独运行） |
+| `scripts/sync-car-wiki.mjs` | 从全量导出包抽取 200 辆正式车的全量技能、被动、SP、面板、档案、克制、故事、出厂日期、平衡性调整历史（`balanceHistory`）、获取方式与品级标签及技能/套件图标（拷贝去重 PNG 至 `data/icon/skills/`）写入 `data/car-wiki.json`（严格跳过预告车）；支持 `--from <车辆 JSON 目录>`（默认 `E:\AceRacer\RECA-private\deploy\community-export\26-12-11_29949296_android\full\vehicles`，兜底本地 `data/26-07-15_29734784_android/full/vehicles`）与 `--balance <balance.json>` |
+| `data/car-wiki.json` | 200 辆正式车结构化全量百科数据（技能/被动/SP/面板/档案/故事、出厂时间、平衡历史、获取方式与品级标签；仅构建期使用，已列入 `.vercelignore`） |
+| `seo-pages.css` | 静态 SEO 页共享样式（`Noto Sans SC`、统一 14px 按钮圆角、目录卡片景深与车头清晰浮现、`.seo-topbar` / `.guide-toc` / `.car-quick-nav` 清透毛玻璃、手电筒鼠标高光、详情页整页 `.seo-ambient` + 桌面宽展厅 `.seo-car-stage`、品级角标与获取途径胶囊、S 型平衡历史曲线时间线、原技能置顶无胶囊标眉排版与移动端栈表） |
+| `seo-pages.js` | 静态 SEO 页无内联 CSP 交互脚本（图床失效本地兜底、滚动揭露、WAAPI 折叠与目录筛选抽屉、Sticky 目录跟踪、详情页 `#seoAmbientCanvas` 与 PC 手电筒打光、`.seo-tip-popover` 词条释义气泡、S 型平衡曲线描边绘制） |
+| `site-drawer.js` | 全站左侧滑出抽屉交互（主站与静态 SEO 页共用；动态构建「偏好与链接」置顶、计算器直达、赛车目录搜索/定位筛选、使用指南章节，支持遮罩/Esc 关闭与桌面指针打光坐标） |
+| `site-drawer.css` | 全站抽屉样式（340px 毛玻璃面板与深浅主题变量；4 张 `.sd-section` 独立坐标系指针柔光与 1.5px 镜面边框高光，性能模式/减弱动效自动关闭） |
+| `data/drawer-cars.js` | 由 `build-seo-pages.mjs` 生成的抽屉赛车索引（`window.__DRAWER_CARS`：id/name/pos/q/py），供静态页 `site-drawer.js` 搜索与按定位筛选 |
+| `data/icon/obtain/` | 获取方式（`commonnew_*.png`）与官方品级标签（`item_tag_icon_*.png`）公共 UI 图，供详情页品级角标与获取途径胶囊使用 |
+| `data/icon/ui/` | 静态 SEO 页公共背景与装饰素材（`hero-cars-bg.jpg`、`hero-guide-bg.jpg`、`rk-*.webp` 等） |
 | `cdn-icons.js` | 自动生成的 CDN 映射脚本（`var _BILI_CDN = true; var _ICONS = {...}; var _CAR_IMG = {...};`），由 `index.html` 引入；不要手改，由 `update.mjs` 重建 |
 | `scripts/dump-car-skills.mjs` | **证据包生成器** —— 把一辆车的技能原文摊开（含灰色条件小字）+ 打印当前库值 + 归属自检。`--added` / `--unaudited` 可批量 |
 | `scripts/upload-bili.mjs` | 上传新图片到 B站 CDN，保存 `data/bili-url-mapping.json`（已存在映射会 SKIP） |
@@ -562,7 +627,7 @@ git push origin main
 | `car-database.js` | 全部车辆数据（生成物，勿手改）；含 `CAR_DATABASE` 与末尾 `UPCOMING_CARS` |
 | `data/26-07-15_29734784_android/full/vehicles/` | 车辆 JSON 源文件（主数据源） |
 | `data/26-07-15_29734784_android/full/assets/` | 车辆图片源文件（站点只用 `body/*_m.png`） |
-| `sw.js` | Service Worker（当前 `CACHE_NAME = 'calc-shell-v139'`），预缓存核心壳与首屏图标；不预缓存 `cars/*.html` |
+| `sw.js` | Service Worker（当前 `CACHE_NAME = 'calc-shell-v143'`），预缓存核心壳、首屏图标与静态数据；不预缓存 `cars/*.html`；每次修改前端核心壳资源后须读取实际值并顺延递增 |
 | `vercel.json` | 重写 `/api/plans`、`/api/vote`、`/v1`、`/v2`；配置 CSP/安全头与静态资源缓存策略（`scripts/` 与 `*.md` 由 `.vercelignore` 排除） |
 | `.github/workflows/public-safety-guard.yml` | 公开前端仓库安全守卫：拒绝非前端/凭据路径并执行 gitleaks 扫描 |
 | `package.json` | 依赖 `pinyin`；脚本 `build:seo` → `node scripts/build-seo-pages.mjs` |

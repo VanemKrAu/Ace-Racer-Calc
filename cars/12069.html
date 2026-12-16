@@ -30,7 +30,10 @@
   <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/500.css">
   <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/700.css">
   <link rel="stylesheet" href="../seo-pages.css">
+  <link rel="stylesheet" href="../site-drawer.css">
   <script defer src="../seo-pages.js"></script>
+  <script defer src="../data/drawer-cars.js"></script>
+  <script defer src="../site-drawer.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -102,7 +105,7 @@
           "name": "雪佛兰 Corvette C8 自带哪些充能特性？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "。"
+            "text": "雪佛兰 Corvette C8 主打基础面板与主动大招充能，无额外固定被动自充能词条；可在计算器内按槽位与芯片配比测算大招周期。"
           }
         }
       ]
@@ -115,20 +118,24 @@
   <div class="seo-ambient" aria-hidden="true"><canvas id="seoAmbientCanvas"></canvas></div>
   <header class="seo-topbar">
     <div class="seo-topbar-inner">
-      <a class="seo-brand" href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg><span>王牌竞速计算器</span></a>
+      <div class="seo-topbar-left">
+        <button id="seoDrawerBtn" class="seo-drawer-btn" type="button" data-drawer-trigger data-root="../" data-current-car="1" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteDrawer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <a class="seo-brand" href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg><span>王牌竞速计算器</span></a>
+      </div>
       <nav class="seo-nav" aria-label="站内导航">
         <a href="../index.html">计算器</a>
         <a href="../guide.html">使用指南</a>
-        <a href="../cars/" aria-current="page">赛车目录</a>
+        <a href="../cars/index.html" aria-current="page">赛车目录</a>
       </nav>
     </div>
   </header>
   <main>
     <div class="wrap">
 
-<nav class="crumb" aria-label="面包屑导航"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="./">赛车目录</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">王牌竞速雪佛兰 Corvette C8</span></nav>
+<nav class="crumb" aria-label="面包屑导航"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="index.html">赛车目录</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">王牌竞速雪佛兰 Corvette C8</span></nav>
 <section class="car-detail-hero">
   <div class="seo-car-stage">
+
     <img class="seo-car-render" src="https://i0.hdslb.com/bfs/openplatform/606bca768bf3f77c44185180e1b0f20d1275724f.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Corvette%20C8_12069/body/12069_m.png" alt="王牌竞速 雪佛兰 Corvette C8 外观" loading="eager" fetchpriority="high" decoding="async">
   </div>
   <div class="car-detail-info">
@@ -138,6 +145,7 @@
       <span class="pill"><img class="pill-icon-img" src="https://i0.hdslb.com/bfs/openplatform/6b03fddcf523615f52c09516e0a5ae941c6c196c.png" data-local-src="../data/icon/new_carport_icon_city.png" alt="" aria-hidden="true" loading="lazy" decoding="async">城市</span>
       <span class="pill"><img class="pill-brand-img is-brand-color" src="https://i0.hdslb.com/bfs/openplatform/c1fde7656d9190f6b611a788384f0b9f1fc6e86b.png" data-local-src="../data/icon/brands/brand_27.png" alt="" aria-hidden="true" loading="lazy" decoding="async">雪佛兰</span>
       <span class="pill">S27</span>
+      <span class="pill">2025-07-18 出厂</span>
     </div>
     <h1>雪佛兰 Corvette C8</h1>
     <p class="car-detail-en">Chevrolet Corvette C8</p>
@@ -159,8 +167,8 @@
 
     </div>
     <div class="cta-row">
-      <a class="cta-btn is-primary" href="../?car=12069"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>前往计算器测算 →</a>
-      <a class="cta-btn" href="./"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>全部赛车</a>
+      <a class="cta-btn is-primary" href="../index.html?car=12069"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>前往计算器测算 →</a>
+      <a class="cta-btn" href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>全部赛车</a>
       <a class="cta-btn" href="../guide.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>能量百科</a>
     </div>
   </div>
@@ -169,7 +177,8 @@
 <nav id="carQuickNav" class="car-quick-nav" aria-label="本车章节导航">
   <a class="guide-toc-link is-active" href="#sec-skills"><span>车辆原技能</span></a>
   <a class="guide-toc-link" href="#sec-charge"><span>充能参数</span></a>
-  <a class="guide-toc-link" href="#sec-specs"><span>规格与相克</span></a>
+  <a class="guide-toc-link" href="#sec-specs"><span>规格与配合克制</span></a>
+  <a class="guide-toc-link" href="#sec-balance"><span>历史调整</span></a>
   <a class="guide-toc-link" href="#sec-faq"><span>常见问题</span></a>
 </nav>
 
@@ -230,7 +239,7 @@
         <div class="kv-tile"><div class="kv-k">额外加速时长</div><div class="kv-v">8秒</div></div>
         <div class="kv-tile"><div class="kv-k">敌方幻想减速</div><div class="kv-v">30km/h</div></div>
         <div class="kv-tile"><div class="kv-k">减速效果时长</div><div class="kv-v">8秒</div></div>
-        <div class="kv-tile"><div class="kv-k">减速命中类型</div><div class="kv-v"><span class="wiki-tip">锁定类</span></div></div>
+        <div class="kv-tile"><div class="kv-k">减速命中类型</div><div class="kv-v"><span class="wiki-kw">锁定类</span></div></div>
         <div class="kv-tile"><div class="kv-k">减速作用范围</div><div class="kv-v">无限制</div></div>
         <div class="kv-tile"><div class="kv-k">减速可否净化</div><div class="kv-v">可净化</div></div>
         <div class="kv-tile"><div class="kv-k">加速动力</div><div class="kv-v">中</div></div>
@@ -254,7 +263,7 @@
       <h4 class="skill-panels-title">被动面板数值</h4>
       <div class="panel-kv-grid">
         <div class="kv-tile"><div class="kv-k">友方极速提升</div><div class="kv-v">16km/h</div><div class="kv-cond">(非竞速位)</div></div>
-        <div class="kv-tile"><div class="kv-k">命中类型</div><div class="kv-v"><span class="wiki-tip">锁定类</span></div></div>
+        <div class="kv-tile"><div class="kv-k">命中类型</div><div class="kv-v"><span class="wiki-kw">锁定类</span></div></div>
       </div>
     </div>
 
@@ -281,7 +290,7 @@
 
 <section id="sec-specs" class="section" data-reveal>
   <div class="section-head">
-    <h2>底盘规格、检验档案与相克关系</h2>
+    <h2>底盘规格、检验档案与配合克制</h2>
   </div>
   <div class="grid-2 specs-grid">
     <article class="card">
@@ -300,15 +309,15 @@
         <div class="kv-tile"><div class="kv-k">能量控制单元</div><div class="kv-v">五代RECU，工作正常</div></div>
         <div class="kv-tile"><div class="kv-k">NOS</div><div class="kv-v">氮氧加速系统已安装</div></div>
       </div>
-      <div class="meta-row" style="margin-top:14px;">
-        <span class="pill" title="参与限时活动获取">获取 · 限时活动</span>
+      <div class="car-acquire-row" aria-label="获取方式">
+        <button type="button" class="car-acquire-pill" data-tip="参与限时活动获取" aria-expanded="false"><img class="acquire-pill-ico" src="https://i0.hdslb.com/bfs/openplatform/28246b59dd6e176d71b834aef8ef2f1033db7d52.png" data-local-src="../data/icon/obtain/commonnew_activityconversion.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>限时活动</span></button>
       </div>
     </article>
     <article class="card specs-restraint-card">
-      <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
+      <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>配合与被克制关系</h3></div>
       <div class="restraint-scroll-body">
         <div class="restraint-block">
-          <div class="restraint-label">本车可克制（1 辆）</div>
+          <div class="restraint-label">可相互配合（1 辆）</div>
           <div class="restraint-car-grid">
         <a class="restraint-car-card" href="12080.html">
           <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -320,7 +329,7 @@
       </div>
         </div>
         <div class="restraint-block">
-          <div class="restraint-label">克制本车（4 辆）</div>
+          <div class="restraint-label">被克制车辆（4 辆）</div>
           <div class="restraint-car-grid">
         <a class="restraint-car-card" href="12012.html">
           <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -370,6 +379,82 @@
   </article>
 </section>
 
+<section id="sec-balance" class="section" data-reveal>
+  <div class="section-head">
+    <h2>历史平衡性调整</h2>
+  </div>
+  <div class="balance-origin-bar" data-reveal>
+    <div class="balance-origin-stage">
+      <img class="balance-origin-car" src="https://i0.hdslb.com/bfs/openplatform/606bca768bf3f77c44185180e1b0f20d1275724f.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Corvette%20C8_12069/body/12069_m.png" alt="王牌竞速 雪佛兰 Corvette C8 外观" loading="lazy" decoding="async">
+    </div>
+    <div class="balance-origin-info">
+      <div class="balance-origin-count">出厂至今共 3 次平衡调整</div>
+      <div class="balance-origin-span">2025-07-18 出厂 → 2026-07-16 最新调整</div>
+    </div>
+  </div>
+  <div class="balance-flow">
+    <svg class="balance-flow-svg" aria-hidden="true"></svg>
+  <article class="balance-stage is-left" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 01</span>
+      <span class="balance-date">2025-11-06</span>
+      <span class="balance-version">v2.27</span>
+
+    </div>
+
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">大招调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">大招【针锋相对】干扰效果调整：</span><span class="bal-old">大招期间持续使敌方竞速车极速-20km/h</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">大招期间持续使敌方竞速车极速-35km/h</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  <article class="balance-stage is-right" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 02</span>
+      <span class="balance-date">2026-06-11</span>
+      <span class="balance-version">v2.34</span>
+
+    </div>
+
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">大招调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">大招【针锋相对】效果调整：</span><span class="bal-old">敌方每有一台竞速车，自身8秒内极速额外+40km/h</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">敌方每有一台幻想车，自身8秒内极速额外+30km/h</span></li>
+        <li><span class="bal-prefix">大招【针锋相对】干扰效果调整：</span><span class="bal-old">大招期间持续使敌方竞速车极速-35km/h，持续8秒</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">大招期间持续使敌方幻想车极速-20km/h，持续8秒</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  <article class="balance-stage is-left is-latest" data-reveal>
+  <div class="balance-stage-head">
+    <div class="balance-stage-meta">
+      <span class="balance-stage-no">阶段 03</span>
+      <span class="balance-date">2026-07-16</span>
+      <span class="balance-version">v2.35</span>
+      <span class="balance-stage-title">S34W1</span>
+    </div>
+    <span class="balance-tag is-latest">最新</span>
+  </div>
+  <div class="balance-groups">
+    <div class="balance-group">
+      <div class="balance-group-label">大招调整</div>
+      <ul class="balance-group-lines">
+        <li><span class="bal-prefix">大招【针锋相对】干扰效果调整：</span><span class="bal-old">大招期间持续使敌方幻想车极速-20km/h，持续8秒</span><span class="bal-arrow" aria-hidden="true">→</span><span class="bal-new">大招期间持续使敌方幻想车极速-30km/h，持续8秒</span></li>
+      </ul>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
 <section id="sec-faq" class="section" data-reveal>
   <div class="section-head">
     <h2>王牌竞速雪佛兰 Corvette C8 常见问题</h2>
@@ -385,7 +470,7 @@
   </details>
   <details class="seo-acc">
     <summary><span>雪佛兰 Corvette C8 自带哪些充能特性？</span><svg class="seo-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-    <div class="seo-acc-body">。</div>
+    <div class="seo-acc-body">雪佛兰 Corvette C8 主打基础面板与主动大招充能，无额外固定被动自充能词条；可在计算器内按槽位与芯片配比测算大招周期。</div>
   </details></div>
   </div>
 </section>
@@ -395,7 +480,7 @@
     <h2>同定位赛车（天平位）</h2>
   </div>
   <div class="car-grid">
-    <article class="car-card" data-quality="legend" data-pos="天平位" data-spec="场地" data-vcount="1" data-search="狻猊 suan ni 12089 天平位 传说 场地 suanni sn">
+    <article class="car-card" data-quality="legend" data-pos="天平位" data-spec="场地" data-vcount="1" data-search="狻猊 suan ni 12089 天平位 传说 场地 suanni sn 首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/1e7569e7be17159432db57440c377a71c8c52a1c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8B%BB%E7%8C%8A_12089/body/12089_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -422,10 +507,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12089.html">车型详情</a>
-    <a class="is-primary" href="../?car=12089">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12089">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="天平位" data-spec="城市" data-vcount="1" data-search="罗刹 luo cha 12094 天平位 传说 城市 luocha lc">
+    <article class="car-card" data-quality="legend" data-pos="天平位" data-spec="城市" data-vcount="1" data-search="罗刹 luo cha 12094 天平位 传说 城市 luocha lc 首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/88b4ff190be850ce6da80a67fc0045e2b1b93849.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%BD%97%E5%88%B9_12094/body/12094_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -452,10 +537,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12094.html">车型详情</a>
-    <a class="is-primary" href="../?car=12094">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12094">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="天平位" data-spec="山路" data-vcount="1" data-search="百变小鹦 colorful parrot 12099 天平位 传说 山路 baibianxiaoying bbxy">
+    <article class="car-card" data-quality="legend" data-pos="天平位" data-spec="山路" data-vcount="1" data-search="百变小鹦 colorful parrot 12099 天平位 传说 山路 baibianxiaoying bbxy 首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/3c9c54ec21f9620e91551f0c5eb31da4b8c3fc09.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%99%BE%E5%8F%98%E5%B0%8F%E9%B9%A6_12099/body/12099_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -482,10 +567,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12099.html">车型详情</a>
-    <a class="is-primary" href="../?car=12099">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12099">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="天平位" data-spec="山路" data-vcount="1" data-search="逐风青骥 wind steed 12077 天平位 传说 山路 zhufengqingji zfqj">
+    <article class="car-card" data-quality="legend" data-pos="天平位" data-spec="山路" data-vcount="1" data-search="逐风青骥 wind steed 12077 天平位 传说 山路 zhufengqingji zfqj 马年限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/9bda944ed93d58042e7833f3585444cd0524962c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%80%90%E9%A3%8E%E9%9D%92%E9%AA%A5_12077/body/12077_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -512,10 +597,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12077.html">车型详情</a>
-    <a class="is-primary" href="../?car=12077">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12077">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="天平位" data-spec="城市" data-vcount="1" data-search="保时捷 taycan turbo s porsche taycan turbo s 12080 天平位 传说 城市 baoshijie taycan turbo s bsj ">
+    <article class="car-card" data-quality="legend" data-pos="天平位" data-spec="城市" data-vcount="1" data-search="保时捷 taycan turbo s porsche taycan turbo s 12080 天平位 传说 城市 baoshijie taycan turbo s bsj  首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -542,10 +627,10 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12080.html">车型详情</a>
-    <a class="is-primary" href="../?car=12080">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12080">直达测算</a>
   </div>
 </article>
-    <article class="car-card" data-quality="legend" data-pos="天平位" data-spec="场地" data-vcount="1" data-search="王牌方程式 evo ace formula evo 12031 天平位 传说 场地 wangpaifangchengshi evo wpfcs ">
+    <article class="car-card" data-quality="legend" data-pos="天平位" data-spec="场地" data-vcount="1" data-search="王牌方程式 evo ace formula evo 12031 天平位 传说 场地 wangpaifangchengshi evo wpfcs  首发限定 王牌补给">
   <div class="car-card-ghost" aria-hidden="true">
     <img class="car-card-ghost-img" src="https://i0.hdslb.com/bfs/openplatform/6fd9fa1f8312db24553f18d366aeaf113e7d4fa0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8E%8B%E7%89%8C%E6%96%B9%E7%A8%8B%E5%BC%8F%20EVO_12031/body/12031_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
   </div>
@@ -572,7 +657,7 @@
   </div>
   <div class="car-card-actions">
     <a href="../cars/12031.html">车型详情</a>
-    <a class="is-primary" href="../?car=12031">直达测算</a>
+    <a class="is-primary" href="../index.html?car=12031">直达测算</a>
   </div>
 </article>
   </div>
@@ -581,8 +666,8 @@
 <section class="section" data-reveal>
   <div class="cta-band">
     <div class="cta-row">
-      <a class="cta-btn is-primary" href="../?car=12069"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>在计算器中测算 雪佛兰 Corvette C8 →</a>
-      <a class="cta-btn" href="./"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>查看全部 200 辆赛车</a>
+      <a class="cta-btn is-primary" href="../index.html?car=12069"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h2M13.5 11h2M8.5 15h2M13.5 15h2M8.5 18h7"/></svg>在计算器中测算 雪佛兰 Corvette C8 →</a>
+      <a class="cta-btn" href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>查看全部 200 辆赛车</a>
       <a class="cta-btn" href="../guide.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>大招能量公式与百科</a>
     </div>
   </div>
@@ -596,9 +681,10 @@
       <div class="seo-footer-links">
         <a href="../index.html">在线计算器</a>
         <a href="../guide.html">使用指南与百科</a>
-        <a href="../cars/">赛车目录</a>
+        <a href="../cars/index.html">赛车目录</a>
       </div>
     </div>
   </footer>
+  <div class="seo-global-corner" aria-hidden="true"><img class="seo-global-corner-img" src="https://i0.hdslb.com/bfs/openplatform/26ce5ef258ca0de0497eb79124a5f5bc5bba41b1.webp" data-local-src="../data/icon/ui/rk-corner-mark.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 </body>
 </html>

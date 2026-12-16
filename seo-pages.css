@@ -72,7 +72,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 122px;
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -143,6 +144,56 @@ body[data-quality] {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* ---------- 全页背景点缀（官方游戏资产，极低透明度） ---------- */
+.seo-global-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(96, 116, 168, .10), transparent 68%),
+    radial-gradient(100% 100% at 50% 46%, transparent 42%, rgba(2, 4, 10, .52) 100%);
+}
+
+.seo-global-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .22;
+  filter: saturate(.86) contrast(.96);
+}
+
+.seo-global-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .8;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, .026) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(25deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 7px);
+}
+
+.seo-global-corner {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .14;
+}
+
+.seo-global-corner-img {
+  width: 200px;
+  height: auto;
+}
+
+body[data-quality] .seo-global-corner {
+  opacity: .09;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -172,10 +223,11 @@ img {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(11, 13, 20, .82);
-  border-bottom: 1px solid var(--surface-edge);
-  backdrop-filter: blur(18px) saturate(1.5);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  background: rgba(12, 15, 22, .42);
+  border-bottom: 1px solid rgba(255, 255, 255, .10);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .04), 0 8px 24px -16px rgba(0, 0, 0, .55);
+  backdrop-filter: blur(26px) saturate(1.75);
+  -webkit-backdrop-filter: blur(26px) saturate(1.75);
 }
 
 .seo-topbar-inner {
@@ -186,6 +238,46 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.seo-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.seo-drawer-btn {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color .18s var(--ease-out), color .18s var(--ease-out), border-color .18s var(--ease-out), transform .14s var(--ease-out);
+}
+
+.seo-drawer-btn .ico {
+  width: 19px;
+  height: 19px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .seo-drawer-btn:hover {
+    color: var(--ink);
+    background: var(--fill-hover);
+  }
+}
+
+.seo-drawer-btn:active {
+  transform: scale(.97);
 }
 
 .seo-brand {
@@ -196,6 +288,13 @@ img {
   font-weight: 700;
   font-size: 15px;
   letter-spacing: -.01em;
+}
+
+.seo-brand span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .seo-brand .ico {
@@ -209,10 +308,19 @@ img {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.seo-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .seo-nav a {
+  flex: none;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -339,6 +447,55 @@ h3 {
 
 .lead strong { color: var(--ink); }
 
+/* ---------- 指南 / 目录 Hero：官方游戏视觉陈列 ---------- */
+.hero-showcase {
+  position: relative;
+  overflow: hidden;
+  min-height: 272px;
+}
+
+.hero-showcase .hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-showcase .hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 660px;
+}
+
+.hero-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .72;
+  filter: saturate(1.05) contrast(1.04);
+}
+
+.hero-bg-photo.is-garage {
+  object-position: right center;
+  opacity: .9;
+}
+
+.hero-bg-photo.is-carbon {
+  object-position: right center;
+  opacity: .95;
+}
+
+.hero-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 9, 14, .97) 0%, rgba(7, 9, 14, .9) 32%, rgba(7, 9, 14, .52) 58%, rgba(7, 9, 14, .14) 84%, rgba(7, 9, 14, .04) 100%),
+    linear-gradient(180deg, rgba(7, 9, 14, .1) 0%, rgba(5, 6, 10, .58) 100%);
+}
+
 .meta-row {
   display: flex;
   flex-wrap: wrap;
@@ -378,6 +535,25 @@ h3 {
   color: var(--acc-ink);
   background: color-mix(in oklab, var(--acc) 14%, rgba(255, 255, 255, .04));
   border-color: color-mix(in oklab, var(--acc) 34%, transparent);
+}
+
+.car-grade-emblem {
+  position: absolute;
+  right: 12px;
+  bottom: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.car-grade-img {
+  height: 52px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  opacity: .96;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .55));
 }
 
 .badge.is-sp {
@@ -448,16 +624,16 @@ h3 {
 /* ---------- 指南吸顶目录条 ---------- */
 .guide-toc {
   position: sticky;
-  top: 64px;
+  top: 56px;
   z-index: 30;
   margin-top: 16px;
   padding: 8px;
   border-radius: var(--r-lg);
-  background: rgba(14, 17, 26, .84);
-  border: 1px solid var(--surface-edge);
-  box-shadow: inset 0 1px 0 var(--surface-rim), 0 10px 26px -16px rgba(0, 0, 0, .82);
-  backdrop-filter: blur(18px) saturate(1.5);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  background: rgba(20, 23, 32, .36);
+  border: 1px solid rgba(255, 255, 255, .11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55);
+  backdrop-filter: blur(24px) saturate(1.75);
+  -webkit-backdrop-filter: blur(24px) saturate(1.75);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1179,12 +1355,9 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
   padding: 18px;
   border-radius: var(--r-lg);
   background-color: rgba(20, 23, 32, .82);
-  background-image: linear-gradient(90deg, transparent 8%, color-mix(in oklab, var(--acc) 62%, transparent) 50%, transparent 92%);
-  background-size: 100% 2px;
-  background-repeat: no-repeat;
-  background-position: top;
   border: 1px solid var(--surface-edge);
   box-shadow: inset 0 1px 0 var(--surface-rim);
+  cursor: pointer;
   transition: transform .24s var(--ease-out), border-color .24s var(--ease-out), box-shadow .24s var(--ease-out);
 }
 
@@ -1196,29 +1369,29 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
   }
 }
 
-/* 右上角前半车身浮现区域：保留真实鲜明车漆色，只在左侧与底边柔和溶入暗面 */
+/* 右上角前 2/3 车身浮现区域：保持车头清晰锐利不虚化，只在最左边缘与底边轻柔收边 */
 .car-card-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(95deg, rgba(16, 19, 27, .9) 0%, rgba(16, 19, 27, .62) 44%, transparent 74%);
+  background: linear-gradient(95deg, rgba(16, 19, 27, .9) 0%, rgba(16, 19, 27, .62) 34%, transparent 56%);
   pointer-events: none;
-  z-index: 2;
+  z-index: 1;
 }
 
 .car-card-ghost {
   position: absolute;
-  top: -8px;
-  right: -21%;
-  width: 78%;
-  height: 148px;
+  top: -6px;
+  right: -92px;
+  width: 296px;
+  height: 156px;
   pointer-events: none;
-  z-index: 1;
+  z-index: 3;
 }
 
 .car-card-ghost::before {
   content: "";
   position: absolute;
-  inset: 6px 14% 12% 12%;
+  inset: 10px 26% 12% 10%;
   border-radius: 50%;
   background: radial-gradient(closest-side, color-mix(in oklab, var(--acc) 32%, transparent), transparent);
   opacity: .84;
@@ -1230,16 +1403,16 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
   height: 100%;
   object-fit: contain;
   object-position: left center;
-  opacity: .9;
+  opacity: .94;
   filter: saturate(1.1) contrast(1.03);
-  transform: scale(1.04);
+  transform: scale(1.02);
   -webkit-mask-image:
-    linear-gradient(252deg, #000 0%, #000 44%, rgba(0, 0, 0, .58) 70%, transparent 94%),
-    linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+    linear-gradient(270deg, #000 0%, #000 88%, rgba(0, 0, 0, .55) 95%, transparent 100%),
+    linear-gradient(180deg, #000 0%, #000 82%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(252deg, #000 0%, #000 44%, rgba(0, 0, 0, .58) 70%, transparent 94%),
-    linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+    linear-gradient(270deg, #000 0%, #000 88%, rgba(0, 0, 0, .55) 95%, transparent 100%),
+    linear-gradient(180deg, #000 0%, #000 82%, transparent 100%);
   mask-composite: intersect;
   transition: opacity .32s var(--ease-out), transform .36s var(--ease-out), filter .32s var(--ease-out);
 }
@@ -1257,12 +1430,13 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
 
 /* 左侧文字底衬微暗化，保证车辆浅色车漆下标题对比度 */
 .car-card-top {
-  position: relative;
-  z-index: 3;
-  padding-right: 36%;
+  position: static;
+  padding-right: 38%;
 }
 
 .car-card-name {
+  position: relative;
+  z-index: 5;
   margin: 0;
   font-family: var(--round);
   font-size: 17px;
@@ -1271,11 +1445,20 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
   text-shadow: 0 2px 12px rgba(5, 6, 10, .92);
 }
 
+.car-card-name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
 .car-card-name a:hover {
   color: var(--acc-ink);
 }
 
 .car-card-en {
+  position: relative;
+  z-index: 5;
   margin: 3px 0 0;
   font-size: 11.5px;
   color: var(--ink-3);
@@ -1286,21 +1469,28 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
 }
 
 .car-card-tags {
+  position: relative;
+  z-index: 2;
+  width: max-content;
+  max-width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  flex-wrap: nowrap;
+  gap: 4px;
   margin-top: 10px;
 }
 
 .car-card-tags .badge {
-  padding: 2px 8px;
+  padding: 2px 7px;
   font-size: 11px;
+  white-space: nowrap;
+  flex: none;
   backdrop-filter: blur(8px);
 }
 
 .car-card-mid {
   position: relative;
-  z-index: 3;
+  z-index: 2;
+  pointer-events: none;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1349,13 +1539,15 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
 
 .car-card-actions {
   position: relative;
-  z-index: 3;
+  z-index: 6;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
 .car-card-actions a {
+  position: relative;
+  z-index: 6;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1624,16 +1816,16 @@ body[data-quality="common"] .seo-car-stage::after {
 /* ---------- 详情页快捷导航、标签胶囊与词条高亮 ---------- */
 .car-quick-nav {
   position: sticky;
-  top: 64px;
+  top: 56px;
   z-index: 30;
   margin-top: 16px;
   padding: 8px;
   border-radius: var(--r-lg);
-  background: rgba(18, 20, 26, .82);
-  border: 1px solid var(--surface-edge);
-  box-shadow: inset 0 1px 0 var(--surface-rim), 0 10px 26px -16px rgba(0, 0, 0, .82);
-  backdrop-filter: blur(18px) saturate(1.5);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  background: rgba(20, 23, 32, .36);
+  border: 1px solid rgba(255, 255, 255, .11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55);
+  backdrop-filter: blur(24px) saturate(1.75);
+  -webkit-backdrop-filter: blur(24px) saturate(1.75);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1701,6 +1893,11 @@ button.wiki-tip {
   cursor: pointer;
 }
 
+.wiki-kw {
+  color: var(--acc-ink);
+  font-weight: 700;
+}
+
 button.wiki-tip:hover,
 button.wiki-tip.is-active {
   background: color-mix(in oklab, var(--acc) 16%, transparent);
@@ -1716,18 +1913,43 @@ button.car-tag-chip:focus-visible {
   position: fixed;
   z-index: 90;
   width: max-content;
-  max-width: min(330px, calc(100vw - 24px));
-  padding: 11px 13px 12px;
-  border-radius: var(--r-md);
-  background: rgba(16, 18, 25, .94);
-  border: 1px solid color-mix(in oklab, var(--acc) 36%, rgba(255, 255, 255, .16));
-  box-shadow: inset 0 1px 0 var(--surface-rim), 0 18px 40px -10px rgba(0, 0, 0, .82);
-  backdrop-filter: blur(18px) saturate(1.5);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  max-width: min(296px, calc(100vw - 24px));
+  max-height: calc(100vh - 28px);
+  overflow-y: auto;
+  padding: 9px 12px 10px;
+  border-radius: 12px;
+  color: var(--ink);
+  background: rgba(24, 26, 33, .62);
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 16px 36px -12px rgba(0, 0, 0, .65);
+  backdrop-filter: blur(28px) saturate(1.75);
+  -webkit-backdrop-filter: blur(28px) saturate(1.75);
   opacity: 0;
   transform: translateY(4px) scale(.97);
-  transition: opacity .18s var(--ease-out), transform .18s var(--ease-out);
+  transition: opacity .16s var(--ease-out), transform .16s var(--ease-out);
   pointer-events: auto;
+}
+
+.seo-tip-popover::before {
+  content: "";
+  position: absolute;
+  left: var(--tip-arrow-x, 50%);
+  width: 9px;
+  height: 9px;
+  background: rgba(24, 26, 33, .72);
+  border-right: 1px solid rgba(255, 255, 255, .14);
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.seo-tip-popover:not(.is-below)::before {
+  bottom: -5px;
+}
+
+.seo-tip-popover.is-below::before {
+  top: -5px;
+  transform: translateX(-50%) rotate(-135deg);
 }
 
 .seo-tip-popover.is-open {
@@ -1739,24 +1961,27 @@ button.car-tag-chip:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 5px;
+  gap: 8px;
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
 }
 
 .seo-tip-title {
-  font-family: var(--round);
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--acc-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--ink);
 }
 
 .seo-tip-close {
-  width: 22px;
-  height: 22px;
+  position: relative;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, .07);
+  border-radius: 999px;
+  background: transparent;
   color: var(--ink-3);
   font-size: 15px;
   line-height: 1;
@@ -1764,16 +1989,23 @@ button.car-tag-chip:focus-visible {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: color .15s ease, background-color .15s ease;
+}
+
+.seo-tip-close::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
 }
 
 .seo-tip-close:hover {
   color: var(--ink);
-  background: rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .1);
 }
 
 .seo-tip-body {
-  font-size: 12.6px;
-  line-height: 1.66;
+  font-size: 12.5px;
+  line-height: 1.62;
   color: var(--ink-2);
   white-space: pre-line;
 }
@@ -2042,6 +2274,63 @@ button.car-tag-chip:focus-visible {
   gap: 8px;
 }
 
+.car-acquire-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.car-acquire-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(255, 255, 255, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 4px 12px -8px rgba(0, 0, 0, .45);
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.acquire-pill-ico {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex: none;
+  opacity: .92;
+  filter: brightness(0) invert(1);
+}
+
+button.car-acquire-pill {
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.car-acquire-pill:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, .09);
+    border-color: color-mix(in oklab, var(--acc) 38%, rgba(255, 255, 255, .14));
+  }
+}
+
+.car-acquire-pill.is-active {
+  color: var(--acc-ink);
+  background: color-mix(in oklab, var(--acc) 14%, rgba(255, 255, 255, .05));
+  border-color: color-mix(in oklab, var(--acc) 52%, transparent);
+}
+
+button.car-acquire-pill:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
 .specs-grid {
   align-items: stretch;
 }
@@ -2250,15 +2539,15 @@ button.car-tag-chip:focus-visible {
     --lg-sheen-rim-tint: color-mix(in srgb, var(--acc) 48%, transparent);
   }
 
-  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card) {
+  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card, .balance-origin-bar, .balance-stage) {
     position: relative;
     --lg-scroll: none;
   }
-  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .skill-card) > * {
+  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .skill-card, .balance-origin-bar, .balance-stage) > * {
     position: relative;
   }
 
-  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card)::before {
+  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card, .balance-origin-bar, .balance-stage)::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -2274,7 +2563,7 @@ button.car-tag-chip:focus-visible {
     transition: opacity 280ms var(--lg-spring);
   }
 
-  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card)::after {
+  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card, .balance-origin-bar, .balance-stage)::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -2319,11 +2608,355 @@ button.car-tag-chip:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card)::before,
-  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card)::after {
+  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card, .balance-origin-bar, .balance-stage)::before,
+  :where(.hero, .card, .item-card, .dir-toolbar, .cta-band, .car-card, .skill-card, .balance-origin-bar, .balance-stage)::after {
     content: none !important;
     display: none !important;
   }
+}
+
+/* ---------- 历史平衡性调整：起点车台与蛇形演进流 ---------- */
+.balance-origin-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 20px 10px 10px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--surface-edge);
+  box-shadow: inset 0 1px 0 var(--surface-rim), 0 14px 32px -24px rgba(0, 0, 0, .78);
+  overflow: hidden;
+}
+
+.balance-origin-stage {
+  position: relative;
+  flex: none;
+  width: 168px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.balance-origin-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 88%;
+  height: 30%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--acc) 26%, rgba(0, 0, 0, .55)), transparent 72%);
+  opacity: .82;
+  pointer-events: none;
+}
+
+.balance-origin-stage::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .12), transparent);
+  pointer-events: none;
+}
+
+.balance-origin-car {
+  position: relative;
+  z-index: 1;
+  width: 168px;
+  max-height: 104px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .52));
+}
+
+.balance-origin-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.balance-origin-count {
+  font-family: var(--round);
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.balance-origin-span {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-flow {
+  position: relative;
+  padding-top: 48px;
+}
+
+.balance-flow-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.balance-link {
+  fill: none;
+  stroke: rgba(236, 241, 248, .72);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.balance-link.is-accent {
+  stroke: var(--acc);
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 7px color-mix(in oklab, var(--acc) 70%, transparent));
+}
+
+.bal-marker-neutral {
+  fill: rgba(242, 246, 252, .92);
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .55));
+}
+
+.bal-marker-acc {
+  fill: var(--acc);
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--acc) 75%, transparent));
+}
+
+.bal-origin-dot {
+  fill: rgba(242, 246, 252, .88);
+}
+
+.bal-origin-dot.is-accent {
+  fill: var(--acc);
+  filter: drop-shadow(0 0 5px color-mix(in oklab, var(--acc) 68%, transparent));
+}
+
+.balance-stage {
+  position: relative;
+  z-index: 2;
+  width: calc(50% - 56px);
+  padding: 15px 17px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--surface-edge);
+  box-shadow: inset 0 1px 0 var(--surface-rim), 0 14px 32px -22px rgba(0, 0, 0, .78);
+  overflow: hidden;
+}
+
+.balance-stage + .balance-stage {
+  margin-top: 28px;
+}
+
+.balance-stage.is-left {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.balance-stage.is-right {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.balance-stage.is-latest {
+  border-color: color-mix(in oklab, var(--acc) 34%, var(--surface-edge));
+  background-image: radial-gradient(85% 110% at 100% 0%, color-mix(in oklab, var(--acc) 10%, transparent), transparent 72%);
+}
+
+html.seo-js-ready .balance-origin-bar[data-reveal],
+html.seo-js-ready .balance-stage[data-reveal] {
+  transition: opacity .56s var(--ease-out), transform .6s var(--ease-out);
+}
+
+.balance-stage-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 11px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+
+.balance-stage.is-latest .balance-stage-head {
+  padding-right: 0;
+}
+
+.balance-stage-meta {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  min-width: 0;
+}
+
+.balance-stage-no {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  background: color-mix(in oklab, var(--acc) 12%, rgba(255, 255, 255, .05));
+  border: 1px solid color-mix(in oklab, var(--acc) 24%, rgba(255, 255, 255, .08));
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: var(--acc-ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-date {
+  font-family: var(--round);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.balance-version {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.balance-stage-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.balance-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-sm);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-3);
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .075);
+  white-space: nowrap;
+  flex: none;
+}
+
+.balance-tag.is-latest {
+  color: var(--acc-ink);
+  background: color-mix(in oklab, var(--acc) 12%, rgba(255, 255, 255, .03));
+  border-color: color-mix(in oklab, var(--acc) 32%, transparent);
+}
+
+.balance-groups {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.balance-group {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.balance-group + .balance-group {
+  padding-top: 11px;
+  border-top: 1px solid rgba(255, 255, 255, .055);
+}
+
+.balance-group-label {
+  padding-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  color: var(--ink-3);
+}
+
+.balance-group-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.balance-group-lines li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 13.2px;
+  line-height: 1.68;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.balance-group-lines li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: .78em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .24);
+}
+
+.bal-prefix {
+  color: var(--ink-2);
+}
+
+.bal-old {
+  color: var(--ink-2);
+}
+
+.bal-new {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.bal-arrow {
+  display: inline-block;
+  margin: 0 5px;
+  color: color-mix(in oklab, var(--acc-ink) 62%, var(--ink-3));
+  font-weight: 700;
+}
+
+.balance-empty {
+  padding: 16px 20px;
+}
+
+.balance-empty p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
 }
 
 /* ---------- 页脚 ---------- */
@@ -2369,9 +3002,19 @@ button.car-tag-chip:focus-visible {
 }
 
 /* ---------- 断点自适应 ---------- */
+@media (max-width: 1024px) {
+  .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .car-card-ghost {
+    top: -8px;
+    right: -102px;
+    width: clamp(268px, 38vw, 356px);
+    height: clamp(144px, 20vw, 178px);
+  }
+  .car-card-top { padding-right: 40%; }
+}
+
 @media (max-width: 980px) {
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .car-detail-hero {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -2383,6 +3026,8 @@ button.car-tag-chip:focus-visible {
     padding: 20px 0 8px;
     overflow: hidden;
   }
+  .car-grade-emblem { right: 20px; bottom: 14px; }
+  .car-grade-img { height: 44px; }
   .seo-car-render {
     --car-scale: 1.15;
     width: 100%;
@@ -2405,25 +3050,65 @@ button.car-tag-chip:focus-visible {
 }
 
 @media (max-width: 760px) {
+  html { scroll-padding-top: 112px; }
   .wrap { padding: 14px 14px 48px; }
   .seo-topbar-inner { padding: 8px 14px; gap: 8px; }
+  .seo-topbar-left { gap: 6px; }
+  .seo-drawer-btn { width: 34px; height: 34px; }
   .seo-brand span { font-size: 14px; }
   .seo-nav { gap: 4px; }
-  .seo-nav a { min-height: 34px; padding: 0 10px; font-size: 12px; }
+  .seo-nav a { min-height: 34px; padding: 0 9px; font-size: 12px; }
   .hero { padding: 20px 18px; }
-  .grid-3, .grid-2, .chip-grid, .talent-grid, .car-grid, .restraint-car-grid { grid-template-columns: 1fr; }
+  .grid-3, .grid-2, .chip-grid, .talent-grid, .restraint-car-grid { grid-template-columns: 1fr; }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guide-toc,
-  .car-quick-nav { top: 58px; margin-top: 12px; padding: 6px; }
+  .car-quick-nav { top: 50px; margin-top: 12px; padding: 6px; }
+  .car-grade-emblem { right: 16px; bottom: 12px; }
+  .car-grade-img { height: 40px; }
   .seo-car-stage { margin: 0 -14px; min-height: 256px; }
   .car-detail-info { padding: 4px 0 6px; }
   .cta-row { flex-direction: column; }
   .cta-btn { width: 100%; }
-  .car-card-ghost { right: -16%; width: 68%; height: 136px; }
-  .car-card-top { padding-right: 36%; }
   .story-hero-head { gap: 14px; margin-bottom: 14px; }
   .story-emblem { min-width: 44px; height: 48px; }
   .story-brand-logo { max-width: 104px; height: 46px; }
+  .hero-showcase { min-height: 0; }
+  .hero-showcase .hero-bg-photo { opacity: .36; object-position: 68% center; }
+  .hero-showcase .hero-bg-scrim {
+    background:
+      linear-gradient(180deg, rgba(8, 10, 15, .9) 0%, rgba(8, 10, 15, .8) 54%, rgba(8, 10, 15, .94) 100%),
+      linear-gradient(90deg, rgba(8, 10, 15, .55) 0%, rgba(8, 10, 15, .08) 100%);
+  }
+  .seo-global-corner-img { width: 136px; }
+  .balance-origin-bar { gap: 12px; padding: 8px 14px 8px 6px; }
+  .balance-origin-stage { width: 118px; height: 76px; }
+  .balance-origin-stage::before { bottom: 6px; }
+  .balance-origin-stage::after { display: none; }
+  .balance-origin-car { width: 118px; max-height: 80px; }
+  .balance-origin-count { font-size: 14.5px; }
+  .balance-origin-span { font-size: 11.5px; }
+  .balance-flow { padding-top: 38px; }
+  .balance-stage { width: 82%; padding: 14px; }
+  .balance-stage + .balance-stage { margin-top: 38px; }
+  .balance-stage.is-latest .balance-stage-head { padding-right: 0; }
+  .balance-stage-head { margin-bottom: 10px; padding-bottom: 10px; }
+  .balance-group { grid-template-columns: 1fr; gap: 4px; }
+  .balance-group-label { padding-top: 0; color: var(--ink-2); }
+}
+
+@media (max-width: 599px) {
+  .car-grid { grid-template-columns: 1fr; }
+  .car-card-ghost {
+    top: -10px;
+    right: -106px;
+    width: clamp(296px, 78vw, 368px);
+    height: clamp(160px, 41vw, 188px);
+  }
+  .car-card-top { padding-right: 42%; }
+}
+
+@media (max-width: 420px) {
+  .seo-brand span { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

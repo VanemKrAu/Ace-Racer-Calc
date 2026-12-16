@@ -608,12 +608,14 @@
     var activeCard = null, frame = null, pointer = null;
     var cachedRect = null, rectDirty = false;
     var cutFrames = new Map();
+    var cardResizeObserver = null;
 
     function canSheen() {
       return !mobileDevice && finePointerMQ.matches && !reducedMotionMQ.matches && !document.body.classList.contains('performance-mode');
     }
     function deactivate() {
       if (activeCard) activeCard.classList.remove('lg-sheen-on');
+      if (cardResizeObserver) cardResizeObserver.disconnect();
       activeCard = null;
       cachedRect = null;
       rectDirty = false;
@@ -633,7 +635,9 @@
       cutFrames.forEach(function (_, card) { clearCut(card); });
     }
     function cardAt(target) {
-      if (!target || !target.closest || target.closest('.pv-export, .lt-snap-body')) return null;
+      if (!target || !target.closest) return null;
+      if (document.body.classList.contains('site-drawer-open')) return null;
+      if (target.closest('.pv-export, .lt-snap-body, .site-drawer, .site-drawer-backdrop, .sd-author-menu')) return null;
       var card = target.closest(LG_SHEEN_SEL);
       return card && document.body.contains(card) ? card : null;
     }
@@ -681,6 +685,17 @@
       clearCut(card);
       activeCard = card;
       activeCard.classList.add('lg-sheen-on');
+      if (typeof ResizeObserver === 'function') {
+        if (!cardResizeObserver) {
+          cardResizeObserver = new ResizeObserver(function () {
+            if (!activeCard || !pointer) return;
+            rectDirty = true;
+            schedule();
+          });
+        }
+        cardResizeObserver.disconnect();
+        cardResizeObserver.observe(activeCard);
+      }
     }
     function update() {
       frame = null;
@@ -717,6 +732,7 @@
       schedule();
     }
     document.addEventListener('scroll', recheckPointer, { passive: true, capture: true });
+    document.addEventListener('transitionend', recheckPointer, { passive: true, capture: true });
     window.addEventListener('resize', recheckPointer, { passive: true });
     window.addEventListener('blur', reset);
     function onMediaChange() {
@@ -728,6 +744,7 @@
     });
     return reset;
   })();
+  window.__resetCardSheen = resetCardSheen;
 
   // ---------- 菜单里的「动画效果」开关 ----------
   // 完全由用户手动控制，不再做任何自动判断（原来那套按帧率自动降级的逻辑已删，

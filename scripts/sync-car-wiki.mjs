@@ -1,6 +1,6 @@
 /**
  * 王牌竞速计算器 · 车辆百科数据同步脚本
- * 用法：node scripts/sync-car-wiki.mjs [--from <车辆 JSON 目录>]
+ * 用法：node scripts/sync-car-wiki.mjs [--from <车辆 JSON 目录>] [--balance <平衡性调整 JSON>]
  *
  * 只处理 car-database.js 中 CAR_DATABASE 的正式上线车辆；
  * 严格在 const UPCOMING_CARS 之前截断源码，绝不读取或写入任何预告车 / 未公开 ID。
@@ -13,7 +13,9 @@ import vm from 'node:vm';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_PRIMARY_DIR = 'E:\\AceRacer\\RECA-private\\deploy\\community-export\\26-12-11_29949296_android\\full\\vehicles\\vehicles';
+const DEFAULT_BALANCE_FILE = 'E:\\AceRacer\\RECA-private\\deploy\\community-export\\26-12-11_29949296_android\\full\\balance\\balance.json';
 const DEFAULT_IMAGES_DIR = 'E:\\AceRacer\\RECA-private\\deploy\\community-export\\26-12-11_29949296_android\\full\\vehicles\\images';
+const DEFAULT_VEHICLES_FILE = 'E:\\AceRacer\\RECA-private\\deploy\\community-export\\26-12-11_29949296_android\\full\\vehicles\\vehicles.json';
 const FALLBACK_DIR = join(ROOT, 'data', '26-07-15_29734784_android', 'full', 'vehicles');
 const FALLBACK_ASSETS_DIR = join(ROOT, 'data', '26-07-15_29734784_android', 'full');
 const ICON_ROOT = join(ROOT, 'data', 'icon');
@@ -22,16 +24,45 @@ const OUT_FILE = join(ROOT, 'data', 'car-wiki.json');
 const PANEL_KEYS = ['ultimate', 'sp', 'passive', 'other'];
 const REPORT_SKIP_LABELS = new Set(['检测车辆', '定位', '赛道专精', '扩展芯片类型']);
 const REPORT_SKIP_VALUES = new Set(['未选装', '工作正常', '合格', '已获取', '合格，可参加速度节赛事']);
+const BALANCE_GROUP_DEFS = [
+  ['content', '综合调整'],
+  ['particular_skill_change', '大招调整'],
+  ['sp_skill_change', 'SP 技能'],
+  ['passive_skill_change', '被动技能']
+];
+const OBTAIN_TAG_LABELS = {
+  item_tag_icon_14: '首发限定',
+  item_tag_icon_heijin: '黑金会员',
+  item_tag_icon_manghe: '盲盒限定',
+  item_tag_icon_xishizhenbao: '稀世珍宝',
+  item_tag_icon_pinpaihaoche: '品牌豪车',
+  item_tag_icon_gongfanghaoche: '工坊豪车',
+  item_tag_icon_xinyuan: '心愿专属',
+  item_tag_icon_17: '耀世',
+  item_tag_icon_35: '俱乐部专属',
+  item_tag_icon_34: '马年限定',
+  item_tag_icon_hunianxianding: '虎年限定',
+  item_tag_icon_tunianxianding: '兔年限定',
+  item_tag_icon_12: '龙年限定',
+  item_tag_icon_16: '蛇年限定'
+};
 
 function parseArgs(argv) {
   let from = DEFAULT_PRIMARY_DIR;
+  let balance = '';
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--from' && argv[i + 1]) {
       from = argv[i + 1];
       i += 1;
+    } else if (argv[i] === '--balance' && argv[i + 1]) {
+      balance = argv[i + 1];
+      i += 1;
     }
   }
-  return { from: resolve(from) };
+  return {
+    from: resolve(from),
+    balance: balance ? resolve(balance) : ''
+  };
 }
 
 function loadOfficialCars() {
@@ -89,9 +120,201 @@ function cleanPlain(raw) {
     .replace(/\r\n?/g, '\n')
     .replace(/#tips(?:noicon)?\[([^\]]+)\]/g, '$1')
     .replace(/#desc\[\d+\]/g, '')
-    .replace(/#[0-9a-fA-F]{6,8}/g, '')
+    .replace(/#[0-9a-fA-F]{6}/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function resolveVehiclesFile(from) {
+  const candidates = [];
+  if (from) {
+    candidates.push(join(from, 'vehicles.json'));
+    candidates.push(join(from, '..', 'vehicles.json'));
+    candidates.push(join(from, '..', '..', 'vehicles.json'));
+  }
+  candidates.push(DEFAULT_VEHICLES_FILE);
+  candidates.push(join(FALLBACK_ASSETS_DIR, 'vehicles', 'vehicles.json'));
+  for (const file of candidates) {
+    if (existsSync(file)) return file;
+  }
+  return '';
+}
+
+function formatReleaseDate(raw) {
+  const text = String(raw ?? '').trim();
+  if (!text) return '';
+  if (text === '已上线') return '开服首发';
+  const m = text.match(/(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})/);
+  if (!m) return '';
+  return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+}
+
+function loadReleaseData(vehiclesFile) {
+  if (!vehiclesFile) {
+    console.warn('[sync-car-wiki] warning: vehicles.json not found; releaseDate/releaseTimestamp will be null/0');
+    return new Map();
+  }
+  try {
+    const parsed = JSON.parse(readFileSync(vehiclesFile, 'utf8'));
+    const items = Array.isArray(parsed?.items) ? parsed.items : [];
+    const map = new Map();
+    for (const item of items) {
+      const id = Number(item?.id);
+      if (!Number.isFinite(id)) continue;
+      const publication = item?.publication || {};
+      const releaseDate = formatReleaseDate(publication.releaseText);
+      const rawTimestamp = Number(publication.releaseTimestamp);
+      map.set(id, {
+        releaseDate: releaseDate || null,
+        releaseTimestamp: Number.isFinite(rawTimestamp) && rawTimestamp > 0 ? rawTimestamp : 0
+      });
+    }
+    return map;
+  } catch (err) {
+    console.warn(`[sync-car-wiki] warning: failed to read vehicles.json (${err.message}); releaseDate/releaseTimestamp will be null/0`);
+    return new Map();
+  }
+}
+
+function resolveBalanceFile(balanceArg, from) {
+  if (balanceArg) return existsSync(balanceArg) ? balanceArg : '';
+  const candidates = [];
+  candidates.push(DEFAULT_BALANCE_FILE);
+  if (from) {
+    candidates.push(join(from, 'balance', 'balance.json'));
+    candidates.push(join(from, '..', 'balance', 'balance.json'));
+    candidates.push(join(from, '..', '..', 'balance', 'balance.json'));
+  }
+  candidates.push(join(FALLBACK_ASSETS_DIR, 'balance', 'balance.json'));
+  for (const file of candidates) {
+    if (existsSync(file)) return file;
+  }
+  return '';
+}
+
+function balanceRawText(value) {
+  if (!value) return '';
+  if (typeof value === 'string') return value;
+  if (typeof value === 'object') {
+    if (typeof value.text === 'string' && value.text.trim()) return value.text;
+    if (typeof value.html === 'string' && value.html.trim()) return value.html;
+    if (typeof value.raw === 'string') return value.raw;
+  }
+  return '';
+}
+
+function cleanBalanceLines(rawValue) {
+  const raw = balanceRawText(rawValue);
+  if (!raw) return [];
+  return raw
+    .replace(/\r\n?/g, '\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/?[a-zA-Z][^>]*>/g, '')
+    .replace(/#tips(?:noicon)?\[([^\]]+)\]/g, '$1')
+    .replace(/#desc\[\d+\]/g, '')
+    .replace(/#[0-9a-fA-F]{6}/g, '')
+    .split('\n')
+    .map((line) => line.replace(/[ \t\u3000]+/g, ' ').trim())
+    .filter((line) => line && /[A-Za-z0-9\u4e00-\u9fff]/.test(line));
+}
+
+function extractBalanceGroups(change) {
+  const groups = [];
+  for (const [key, label] of BALANCE_GROUP_DEFS) {
+    const raw = key === 'content' ? change?.content : change?.details?.[key];
+    const lines = cleanBalanceLines(raw);
+    if (lines.length) groups.push({ label, lines });
+  }
+  return groups;
+}
+
+function parseBalanceDate(label) {
+  const m = String(label || '').match(/(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})/);
+  if (!m) return '';
+  return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+}
+
+function balanceTimestamp(item, date) {
+  const ts = Number(item?.beginTime?.timestamp);
+  if (Number.isFinite(ts) && ts > 0) return ts;
+  if (date) {
+    const parsed = Date.parse(`${date}T00:00:00Z`);
+    if (Number.isFinite(parsed)) return Math.floor(parsed / 1000);
+  }
+  return Number(item?.id) || 0;
+}
+
+function balanceTitle(item, date) {
+  const entries = item?.sumChange?.entries;
+  if (Array.isArray(entries)) {
+    for (const entry of entries) {
+      const title = cleanPlain(entry?.title || '');
+      if (title) return title;
+    }
+  }
+  return `${date ? date.replace(/-/g, '.') : ''}平衡性调整公告`;
+}
+
+function loadBalanceData(balanceFile) {
+  if (!balanceFile) {
+    console.warn('[sync-car-wiki] warning: balance.json not found; every car gets an empty balanceHistory');
+    return { items: [] };
+  }
+  try {
+    const parsed = JSON.parse(readFileSync(balanceFile, 'utf8'));
+    const items = Array.isArray(parsed?.items) ? parsed.items : [];
+    return { items };
+  } catch (err) {
+    console.warn(`[sync-car-wiki] warning: failed to read balance.json (${err.message}); every car gets an empty balanceHistory`);
+    return { items: [] };
+  }
+}
+
+function buildBalanceHistory(officialIds, balanceData) {
+  const byCar = new Map();
+  const items = Array.isArray(balanceData?.items) ? balanceData.items : [];
+  for (const item of items) {
+    const version = cleanPlain(item?.showId);
+    const date = parseBalanceDate(item?.beginTime?.label);
+    const timestamp = balanceTimestamp(item, date);
+    const title = balanceTitle(item, date);
+    for (const change of item?.carChanges || []) {
+      const carId = Number(change?.vehicleId);
+      if (!Number.isFinite(carId) || !officialIds.has(carId)) continue;
+      const groups = extractBalanceGroups(change);
+      const isNew = Boolean(change?.isNew);
+      if (!groups.length && !isNew) continue;
+      if (!byCar.has(carId)) byCar.set(carId, []);
+      byCar.get(carId).push({
+        id: Number.isFinite(Number(change?.id)) ? Number(change.id) : null,
+        version,
+        date,
+        timestamp,
+        title,
+        isNew,
+        groups,
+        sortId: Number(change?.id) || 0
+      });
+    }
+  }
+  const result = new Map();
+  for (const [carId, list] of byCar) {
+    list.sort((a, b) => (a.timestamp - b.timestamp) || (a.sortId - b.sortId));
+    list.forEach((entry, index) => {
+      entry.seq = index + 1;
+    });
+    result.set(carId, list.slice().reverse().map((entry) => ({
+      id: entry.id,
+      seq: entry.seq,
+      version: entry.version,
+      date: entry.date,
+      timestamp: entry.timestamp,
+      title: entry.title,
+      isNew: entry.isNew,
+      groups: entry.groups
+    })));
+  }
+  return result;
 }
 
 function buildPanelResolver(item) {
@@ -183,9 +406,20 @@ function extractObtain(item) {
     const label = cleanPlain(entry?.label);
     if (!label || seen.has(label)) continue;
     seen.add(label);
-    out.push({ label, desc: cleanPlain(entry?.desc) });
+    out.push({ label, desc: cleanPlain(entry?.desc), icon: cleanPlain(entry?.icon) || '' });
   }
   return out;
+}
+
+function extractObtainTag(item) {
+  const raw = item.obtain?.tag_img;
+  if (!raw) return null;
+  const img = cleanPlain(raw);
+  if (!img) return null;
+  return {
+    img,
+    label: OBTAIN_TAG_LABELS[raw] || cleanPlain(raw)
+  };
 }
 
 function filterRestraintIds(list, officialIds) {
@@ -344,7 +578,7 @@ function extractStory(item, panelMap) {
   };
 }
 
-function buildWikiEntry(car, item, officialIds, imageDirMap, iconStats) {
+function buildWikiEntry(car, item, officialIds, imageDirMap, iconStats, releaseInfo) {
   const panelMap = buildPanelResolver(item);
   const levels = Array.isArray(item.levels) ? item.levels : [];
   const lvFirst = levels[0]?.rich_text || {};
@@ -355,6 +589,8 @@ function buildWikiEntry(car, item, officialIds, imageDirMap, iconStats) {
     id: car.id,
     manufacturer: cleanPlain(item.manufacturer),
     season: item.seasonCode ? cleanPlain(item.seasonCode) : null,
+    releaseDate: releaseInfo?.releaseDate ?? null,
+    releaseTimestamp: releaseInfo?.releaseTimestamp ?? 0,
     summary: cleanPlain(item.summary),
     maxDurability: item.maxDurability ?? null,
     speedLimit: round1(item.stats?.speed_limit),
@@ -366,6 +602,7 @@ function buildWikiEntry(car, item, officialIds, imageDirMap, iconStats) {
     panels: extractPanels(item, panelMap),
     report: extractReport(item),
     obtain: extractObtain(item),
+    obtainTag: extractObtainTag(item),
     restraints: {
       match: filterRestraintIds(restraints.match, officialIds),
       beRestraint: filterRestraintIds(restraints.be_restraint, officialIds)
@@ -375,14 +612,21 @@ function buildWikiEntry(car, item, officialIds, imageDirMap, iconStats) {
 }
 
 function main() {
-  const { from } = parseArgs(process.argv.slice(2));
+  const { from, balance } = parseArgs(process.argv.slice(2));
   const cars = loadOfficialCars();
   const officialIds = new Set(cars.map((car) => car.id));
+  const balanceFile = resolveBalanceFile(balance, from);
+  const balanceData = loadBalanceData(balanceFile);
+  const balanceByCar = buildBalanceHistory(officialIds, balanceData);
+  const vehiclesFile = resolveVehiclesFile(from);
+  const releaseByCar = loadReleaseData(vehiclesFile);
   const imageDirMap = buildImageDirMap(DEFAULT_IMAGES_DIR);
   const iconStats = { copied: 0, seen: new Set() };
   const wiki = {};
   const fallbackUsed = [];
   let spCount = 0;
+  let balanceCarCount = 0;
+  let balanceRecordCount = 0;
 
   for (const car of cars) {
     const sourceFile = findSourceFile(car.id, from);
@@ -392,7 +636,13 @@ function main() {
     if (!item || Number(item.id) !== car.id) {
       throw new Error(`数据源车辆记录异常：期望 ${car.id}，实际 ${item?.id}`);
     }
-    const entry = buildWikiEntry(car, item, officialIds, imageDirMap, iconStats);
+    const entry = buildWikiEntry(car, item, officialIds, imageDirMap, iconStats, releaseByCar.get(car.id));
+    const history = balanceByCar.get(car.id) || [];
+    entry.balanceHistory = history;
+    if (history.length) {
+      balanceCarCount += 1;
+      balanceRecordCount += history.length;
+    }
     if (entry.sp) spCount += 1;
     wiki[String(car.id)] = entry;
   }
@@ -410,6 +660,12 @@ function main() {
   console.log(`[sync-car-wiki] icons referenced: ${iconStats.seen.size}, newly copied to data/icon/skills/: ${iconStats.copied}`);
   console.log(`[sync-car-wiki] fallback used (${fallbackUsed.length}): ${fallbackUsed.join(', ') || 'none'}`);
   console.log(`[sync-car-wiki] SP cars: ${spCount}`);
+  console.log(`[sync-car-wiki] balance source: ${balanceFile || 'none'}, balance histories: ${balanceCarCount} cars / ${balanceRecordCount} entries (total official ${cars.length})`);
+  console.log(`[sync-car-wiki] release source: ${vehiclesFile || 'none'}, release dates: ${Object.values(sorted).filter((entry) => entry.releaseDate).length} cars (launch: ${Object.values(sorted).filter((entry) => entry.releaseDate === '开服首发').length})`);
+  const obtainCars = Object.values(sorted).filter((entry) => Array.isArray(entry.obtain) && entry.obtain.length).length;
+  const obtainTagCars = Object.values(sorted).filter((entry) => entry.obtainTag?.img).length;
+  const obtainIconEntries = Object.values(sorted).reduce((sum, entry) => sum + (Array.isArray(entry.obtain) ? entry.obtain.filter((item) => item.icon).length : 0), 0);
+  console.log(`[sync-car-wiki] obtain: ${obtainCars} cars, obtain tags: ${obtainTagCars} cars, obtain icons: ${obtainIconEntries} entries`);
 }
 
 main();

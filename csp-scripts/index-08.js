@@ -402,10 +402,10 @@
             msgHtml += _('<br><span style="color:var(--warning);font-weight:bold;">' + _WARN_ICO + '该车大招连发：大招时长已按两段累计填入</span>',
                 '<br><span style="color:var(--warning);font-weight:bold;">' + _WARN_ICO + 'Ult chain: ult duration filled as two stacked ults.</span>');
         }
-        var _wikiHref = car.comingSoon ? 'cars/' : ('cars/' + car.id + '.html');
+        var _wikiHref = car.comingSoon ? 'cars/index.html' : ('cars/' + car.id + '.html');
         var _wikiLabel = car.comingSoon
             ? _('本站赛车百科目录', 'Car Wiki Directory')
-            : _('本站《' + _n(car) + '》技能与参数百科', _n(car) + ' Wiki & Skills');
+            : _('本站“' + _n(car) + '”技能与参数百科', _n(car) + ' Wiki & Skills');
         msgHtml += _('<br>\u8BE6\u7EC6\u8F66\u8F86\u6280\u80FD\u8BF7\u53C2\u8003 \u2192', '<br>Details \u2192') + ' <a href=\"' + _wikiHref + '\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--primary);text-decoration:underline;font-weight:bold;\">' + _wikiLabel + '</a>';
         if (window._morphInlineBox) window._morphInlineBox(autoEl, '<span class="pv-box-in">' + msgHtml + '</span>'); else autoEl.innerHTML = msgHtml;
         var chipInfo = document.getElementById('carPreviewChips');

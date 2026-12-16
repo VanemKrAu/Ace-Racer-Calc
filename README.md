@@ -64,7 +64,8 @@
 - 收录 200 辆正式车辆数据（含奥迪 RS e-tron GT、兰博基尼 Urus、终焉梦魇、丰田 GR SUPRA、炎龙驹等近年新车），按游戏排期 `release_at` 优先、加入网站时间 `added_at` 次之、车辆 ID 兜底降序自动靠前排序；支持即将上线车辆以脱敏占位形式预告（不可选中且不泄露未公开数值，在「团魂获能」等排除模式下亦可正常浏览占位）；
 - 收录**真实芯片孔型槽位（`chip_slots`）**、品质、定位、专精、基础双充、大招与氮气时长；
 - 支持中英文名搜索、别名及拼音首字母模糊检索（如输入 `ylj` 搜索炎龙驹、`lc` 搜索罗刹、`XY` 搜索逍遥）；
-- 选中赛车一键自动填充基础参数（大招阈值、起步与氮气基础充能、氮气/大招时长及对应自充数值等）。
+- 选中赛车一键自动填充基础参数（大招阈值、起步与氮气基础充能、氮气/大招时长及对应自充数值等）；
+- 每辆正式车同步生成独立静态详情页（`cars/<id>.html`），收录出厂日期与 S 型平衡性调整历史、官方品级标签角标、带图标获取途径胶囊，以及全量原技能、等级成长、SP/被动、内嵌面板与车厂故事。
 
 ### 🧩 深度芯片装配与特殊芯片系统
 - **动态孔型匹配**：按车辆真实 `chip_slots` 渲染圆形、三角形、菱形、V 型等槽位图标；
@@ -83,6 +84,7 @@
 
 ### 🎨 现代化交互与全端排版美学
 - **玻璃拟态与双端一致性**：卡片、面板、输入框、按钮、徽标与弹窗统一采用系统玻璃质感与主题变量，底部结果胶囊采用 SaltUI 风格高通透玻璃（45° 棱镜高光环 + Chromium 曲面边缘折射，保留性能模式/减弱透明度/快照降级），兼容 PC 双列对称布局与移动端单列触控体验；
+- **全站左侧玻璃抽屉导航**：主站与静态百科/车型页共用左上角滑出抽屉（「偏好与链接」置顶卡片 + 计算器直达 + 赛车目录搜索筛选 + 使用指南章节），支持 PC 指针柔光与 1.5px 镜面边框高光；
 - **图片双层加载兜底**：车辆与图标优先从 B 站图床 CDN 加载，若遇到防盗链或网络异常自动无缝回退仓库本地静态资源；
 - **全站统一 Web Animations API 高度过渡**：卡片折叠与展开统一由 `window.__pvMorph` 驱动，顺滑贝塞尔高度插值与直接子项渐入淡出；
 - **移动端舒适折叠流**：手机模式下全赋能列表限制最大舒适高度（400px）并支持原生触控滑动；
@@ -101,8 +103,8 @@
 *(建议收藏到手机桌面或浏览器书签，支持 PWA 离线运行)*
 
 ### 📚 在线攻略与车型目录
-- [王牌竞速计算器使用指南、大招能量公式与全芯片/赋能百科](https://aceracercalc.top/guide.html)（由 `scripts/build-seo-pages.mjs` 从正式车数据与赋能数据同源生成）
-- [王牌竞速全赛车芯片槽位与出厂充能参数目录（200 辆）](https://aceracercalc.top/cars/)
+- [王牌竞速计算器使用指南、大招能量公式与全芯片/赋能百科](https://aceracercalc.top/guide.html)（由 `scripts/build-seo-pages.mjs` 从正式车数据、赋能数据与静态百科同源生成）
+- [王牌竞速全赛车芯片槽位与出厂充能参数目录（200 辆）](https://aceracercalc.top/cars/)（每辆车直达独立详情页，含出厂日期、S 型平衡调整历史、获取方式与官方品级徽章、全量原技能/面板/车厂故事）
 - 直达任意车型参数：`https://aceracercalc.top/?car=<车辆ID>`（将 `<车辆ID>` 替换为车辆数字 ID，例如 `https://aceracercalc.top/?car=12104`）
 - 站点地图：[sitemap.xml](https://aceracercalc.top/sitemap.xml)
 - 面向搜索引擎与 AI 助手的站点概览：[llms.txt](https://aceracercalc.top/llms.txt)
@@ -111,7 +113,7 @@
 ### 💻 本地运行
 1. 克隆或下载本仓库代码到本地；
 2. 使用本地任意静态 HTTP 服务器（例如 `npx serve .`）或现代浏览器打开 `index.html` 即可运行核心计算器与本地方案管理（无外部依赖即可离线计算；在线社区方案库需部署配套同源 `/api` 接口后启用）；
-3. 如需在本地重新生成 `guide.html`、`cars/` 与 `sitemap.xml`，可运行 `npm run build:seo`（或 `node scripts/build-seo-pages.mjs`）；车辆数据与 CDN 更新流程见 [`.agents/skills/ace-racer-update/SKILL.md`](.agents/skills/ace-racer-update/SKILL.md)。
+3. 如需在本地重新生成 `guide.html`、`cars/`、`sitemap.xml` 与 `data/drawer-cars.js`，可运行 `npm run build:seo`（或 `node scripts/build-seo-pages.mjs`）；车辆数据、全量包差分更新与 CDN 流程见 [`.agents/skills/ace-racer-update/SKILL.md`](.agents/skills/ace-racer-update/SKILL.md)。
 
 ### 📺 视频教程
 - Bilibili 官方使用指南：[王牌竞速芯片计算器使用教程](https://www.bilibili.com/video/BV14XEc6hEcz)
