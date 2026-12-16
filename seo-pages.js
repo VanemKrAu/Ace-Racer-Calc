@@ -288,10 +288,62 @@
     if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
   }
 
+  // 6. 详情页环境光画布（复刻主站 view.js ambient：200px 缩略模糊 + 1.7 倍饱和度）
+  function initAmbient() {
+    var cv = document.getElementById('seoAmbientCanvas');
+    var heroImg = document.querySelector('.seo-car-render');
+    if (!cv || !heroImg || !cv.getContext || prefersReduced) return;
+
+    function paint() {
+      var nw = heroImg.naturalWidth;
+      var nh = heroImg.naturalHeight;
+      if (!nw || !nh) return;
+      var W = 200;
+      var H = Math.max(1, Math.round(W * nh / nw));
+      if (cv.width !== W) cv.width = W;
+      if (cv.height !== H) cv.height = H;
+      var ctx = cv.getContext('2d');
+      if (!ctx) return;
+      ctx.clearRect(0, 0, W, H);
+      var ok = false;
+      if ('filter' in ctx) {
+        try {
+          ctx.filter = 'blur(' + (34 * W / 1120).toFixed(2) + 'px) saturate(1.7)';
+          ctx.drawImage(heroImg, 0, 0, W, H);
+          ctx.filter = 'none';
+          ok = true;
+        } catch (_) {
+          ok = false;
+        }
+      }
+      if (!ok) {
+        ctx.clearRect(0, 0, W, H);
+        var tmp = document.createElement('canvas');
+        tmp.width = 20;
+        tmp.height = Math.max(1, Math.round(20 * H / W));
+        tmp.getContext('2d').drawImage(heroImg, 0, 0, tmp.width, tmp.height);
+        ctx.imageSmoothingEnabled = true;
+        try { ctx.imageSmoothingQuality = 'high'; } catch (_) {}
+        ctx.drawImage(tmp, 0, 0, W, H);
+      }
+      cv.classList.add('is-on');
+    }
+
+    heroImg.addEventListener('load', paint);
+    if (heroImg.complete && heroImg.naturalWidth > 0) paint();
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && heroImg.complete && heroImg.naturalWidth > 0) paint();
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted && heroImg.complete && heroImg.naturalWidth > 0) paint();
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initReveals();
     initAccordions();
     initGuideToc();
     initDirectoryFilter();
+    initAmbient();
   });
 })();

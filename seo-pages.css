@@ -31,29 +31,29 @@
   --r-sm: 10px;
 }
 
-/* 品质主题色板（与主站 style.css 完全一致） */
+/* 品质主题色板（与主站 style.css 深色模式 100% 一致） */
 [data-quality="legend"] {
-  --acc: #f5c451;
-  --acc-ink: #ffd975;
-  --acc-glow: rgba(245, 196, 81, .28);
+  --acc: #ffbf2e;
+  --acc-ink: #ffc94d;
+  --acc-glow: rgba(255, 191, 46, .22);
   --on-acc: #111114;
 }
 [data-quality="epic"] {
-  --acc: #a78bfa;
-  --acc-ink: #c4b5fd;
-  --acc-glow: rgba(167, 139, 250, .28);
+  --acc: #b77bff;
+  --acc-ink: #c99bff;
+  --acc-glow: rgba(183, 123, 255, .22);
   --on-acc: #111114;
 }
 [data-quality="rare"] {
-  --acc: #38bdf8;
-  --acc-ink: #7dd3fc;
-  --acc-glow: rgba(56, 189, 248, .26);
+  --acc: #4aaeff;
+  --acc-ink: #6fbfff;
+  --acc-glow: rgba(74, 174, 255, .22);
   --on-acc: #111114;
 }
 [data-quality="common"] {
-  --acc: #4ade80;
-  --acc-ink: #86efac;
-  --acc-glow: rgba(74, 222, 128, .24);
+  --acc: #3ccf84;
+  --acc-ink: #5edc9b;
+  --acc-glow: rgba(60, 207, 132, .22);
   --on-acc: #111114;
 }
 
@@ -90,6 +90,57 @@ body {
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* 车辆详情页：直接复用主站选车后的整页 Obsidian 纯黑底 + 车辆模糊氛围光画布 */
+body[data-quality] {
+  --surface: rgba(28, 28, 30, .62);
+  --surface-strong: rgba(28, 28, 30, .82);
+  background-color: #000000;
+  background-image: none;
+}
+
+.seo-ambient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  min-height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 42% at 50% -6%, color-mix(in oklab, var(--acc) 26%, transparent), transparent 72%),
+    radial-gradient(55% 40% at 108% 30%, color-mix(in oklab, var(--acc) 12%, transparent), transparent 70%),
+    #000000;
+}
+
+.seo-ambient canvas {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 1120px;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%) scale(2.6);
+  opacity: 0;
+  transition: opacity .9s ease;
+}
+
+.seo-ambient canvas.is-on {
+  opacity: .62;
+}
+
+.seo-ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .07;
+  background-size: 170px 170px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 a {
@@ -1074,13 +1125,22 @@ html.seo-js-ready [data-reveal].is-revealed {
   }
 }
 
-/* 右上角前半车身半透明浮现区域 */
+/* 右上角前半车身浮现区域：保留真实鲜明车漆色，只在左侧与底边柔和溶入暗面 */
+.car-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(16, 19, 27, .9) 0%, rgba(16, 19, 27, .62) 44%, transparent 74%);
+  pointer-events: none;
+  z-index: 2;
+}
+
 .car-card-ghost {
   position: absolute;
   top: -8px;
   right: -21%;
-  width: 76%;
-  height: 144px;
+  width: 78%;
+  height: 148px;
   pointer-events: none;
   z-index: 1;
 }
@@ -1088,10 +1148,10 @@ html.seo-js-ready [data-reveal].is-revealed {
 .car-card-ghost::before {
   content: "";
   position: absolute;
-  inset: 8px 18% 12% 10%;
+  inset: 6px 14% 12% 12%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, var(--acc-glow), transparent);
-  opacity: .72;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--acc) 32%, transparent), transparent);
+  opacity: .84;
   transition: opacity .28s var(--ease-out);
 }
 
@@ -1100,17 +1160,18 @@ html.seo-js-ready [data-reveal].is-revealed {
   height: 100%;
   object-fit: contain;
   object-position: left center;
-  opacity: .44;
+  opacity: .9;
+  filter: saturate(1.1) contrast(1.03);
   transform: scale(1.04);
   -webkit-mask-image:
-    linear-gradient(252deg, rgba(0, 0, 0, .96) 10%, rgba(0, 0, 0, .58) 54%, transparent 94%),
-    linear-gradient(180deg, rgba(0, 0, 0, .96) 0%, rgba(0, 0, 0, .65) 62%, transparent 98%);
+    linear-gradient(252deg, #000 0%, #000 44%, rgba(0, 0, 0, .58) 70%, transparent 94%),
+    linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(252deg, rgba(0, 0, 0, .96) 10%, rgba(0, 0, 0, .58) 54%, transparent 94%),
-    linear-gradient(180deg, rgba(0, 0, 0, .96) 0%, rgba(0, 0, 0, .65) 62%, transparent 98%);
+    linear-gradient(252deg, #000 0%, #000 44%, rgba(0, 0, 0, .58) 70%, transparent 94%),
+    linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
   mask-composite: intersect;
-  transition: opacity .32s var(--ease-out), transform .36s var(--ease-out);
+  transition: opacity .32s var(--ease-out), transform .36s var(--ease-out), filter .32s var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1118,7 +1179,8 @@ html.seo-js-ready [data-reveal].is-revealed {
     opacity: 1;
   }
   .car-card:hover .car-card-ghost-img {
-    opacity: .74;
+    opacity: 1;
+    filter: saturate(1.18) contrast(1.05);
     transform: translateX(-6px) scale(1.08);
   }
 }
@@ -1126,8 +1188,8 @@ html.seo-js-ready [data-reveal].is-revealed {
 /* 左侧文字底衬微暗化，保证车辆浅色车漆下标题对比度 */
 .car-card-top {
   position: relative;
-  z-index: 2;
-  padding-right: 34%;
+  z-index: 3;
+  padding-right: 36%;
 }
 
 .car-card-name {
@@ -1168,7 +1230,7 @@ html.seo-js-ready [data-reveal].is-revealed {
 
 .car-card-mid {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1217,7 +1279,7 @@ html.seo-js-ready [data-reveal].is-revealed {
 
 .car-card-actions {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
@@ -1262,9 +1324,9 @@ html.seo-js-ready [data-reveal].is-revealed {
   position: relative;
   overflow: hidden;
   border-radius: var(--r-lg);
-  background: var(--surface);
-  border: 1px solid color-mix(in oklab, var(--acc) 24%, var(--surface-edge));
-  box-shadow: inset 0 1px 0 var(--surface-rim), 0 20px 44px -24px rgba(0, 0, 0, .86);
+  background: radial-gradient(72% 36% at 50% 38%, var(--acc-glow), transparent 100%), var(--surface);
+  border: 1px solid color-mix(in oklab, var(--acc) 22%, var(--surface-edge));
+  box-shadow: inset 0 1px 0 var(--surface-rim), 0 20px 44px -24px rgba(0, 0, 0, .72);
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
   align-items: stretch;
@@ -1280,10 +1342,7 @@ html.seo-js-ready [data-reveal].is-revealed {
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(84% 58% at 50% 42%, var(--acc-glow), transparent 74%),
-    linear-gradient(135deg, rgba(14, 17, 25, .94) 0%, rgba(10, 12, 18, .88) 100%);
-  border-right: 1px solid var(--surface-edge);
+  background: radial-gradient(72% 46% at 50% 42%, var(--acc-glow), transparent 76%);
 }
 
 /* 主站同款地面聚光 */
@@ -1542,9 +1601,10 @@ body[data-quality="common"] .seo-car-stage::after {
   .car-detail-hero { grid-template-columns: 1fr; }
   .seo-car-stage {
     min-height: 240px;
-    border-right: 0;
-    border-bottom: 1px solid var(--surface-edge);
   }
+  .seo-ambient { height: calc(100% + env(safe-area-inset-bottom, 0px) + 72px); }
+  .seo-ambient canvas { top: 48%; }
+  .seo-ambient canvas.is-on { opacity: .72; }
   .seo-car-stage::after { font-size: clamp(54px, 16vw, 96px); }
   body[data-quality="common"] .seo-car-stage::after { font-size: clamp(44px, 13.5vw, 80px); }
   .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
