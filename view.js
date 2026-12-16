@@ -820,7 +820,35 @@
   }
   function schedule() { if (!queued) { queued = true; requestAnimationFrame(sync); } }
 
-  var mo = new MutationObserver(schedule);
+  var lastPreviewNameDisplay = $('carPreviewName') ? $('carPreviewName').style.display : '';
+  var lastPreviewPhDisplay = $('carPreviewPlaceholder') ? $('carPreviewPlaceholder').style.display : '';
+  var mo = new MutationObserver(function (mutations) {
+    var shouldSchedule = false;
+    for (var i = 0; i < mutations.length; i++) {
+      var m = mutations[i];
+      if (m.type === 'attributes' && m.attributeName === 'style' && m.target) {
+        if (m.target.id === 'carPreviewName') {
+          var nextNameDisp = m.target.style.display;
+          if (nextNameDisp !== lastPreviewNameDisplay) {
+            lastPreviewNameDisplay = nextNameDisp;
+            shouldSchedule = true;
+          }
+          continue;
+        }
+        if (m.target.id === 'carPreviewPlaceholder') {
+          var nextPhDisp = m.target.style.display;
+          if (nextPhDisp !== lastPreviewPhDisplay) {
+            lastPreviewPhDisplay = nextPhDisp;
+            shouldSchedule = true;
+          }
+          continue;
+        }
+      }
+      shouldSchedule = true;
+      break;
+    }
+    if (shouldSchedule) schedule();
+  });
   ['resultValueFirst', 'resultValueLoop', 'formulaDisplayFirst', 'formulaDisplayLoop', 'themeIcon', 'carPreviewName', 'langBtnText'].forEach(function (id) {
     if ($(id)) mo.observe($(id), { childList: true, characterData: true, subtree: true });
   });

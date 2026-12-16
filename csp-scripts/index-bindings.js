@@ -149,6 +149,9 @@
     var calcHeroCar = document.getElementById('carImage');
     var calcHeroName = document.getElementById('carPreviewName');
     var calcHeroWrap = document.getElementById('carPreview');
+    var calcHeroStage = calcHeroWrap ? calcHeroWrap.querySelector('.car-stage') : null;
+    var calcHeroMeta = calcHeroWrap ? calcHeroWrap.querySelector('.car-meta') : null;
+    var appContainer = document.querySelector('.app-container');
     var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     var calcCarMQ = window.matchMedia ? window.matchMedia('(min-width: 860px)') : null;
     var scrolled = false;
@@ -157,6 +160,7 @@
     var metrics = null;
     var carMetrics = null;
     var hasCalcCar = false;
+    var calcAnimSettled = true;
     var MORPH_DIST = 84;
     var didScrolledDropIn = false;
 
@@ -215,6 +219,11 @@
         return;
       }
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (y > 4 && !calcAnimSettled) {
+        calcAnimSettled = true;
+        if (calcHeroCar) calcHeroCar.style.animation = 'none';
+        if (calcHeroName) calcHeroName.style.animation = 'none';
+      }
       var prevMarkTf = heroMark ? heroMark.style.transform : '';
       var prevTitleTf = heroTitle ? heroTitle.style.transform : '';
       var prevCarTf = calcHeroCar ? calcHeroCar.style.transform : '';
@@ -498,21 +507,37 @@
       } else {
         bar.classList.toggle('is-scrolled', scrolled);
         document.body.classList.toggle('top-bar-scrolled', scrolled);
+        if (y > 4 && !calcAnimSettled) {
+          calcAnimSettled = true;
+          if (calcHeroCar) calcHeroCar.style.animation = 'none';
+          if (calcHeroName) calcHeroName.style.animation = 'none';
+          measureMorph();
+        }
         applyHeroMorph(y);
         applyCalcCarMorph(y);
       }
     }
 
+    var lastSyncY = -1;
     function sync() {
       ticking = false;
+      var curY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (curY === lastSyncY) return;
+      lastSyncY = curY;
       applyState(false, false);
     }
 
     function onScroll() {
       userScrolled = true;
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(sync);
+      var curY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (curY !== lastSyncY) {
+        lastSyncY = curY;
+        applyState(false, false);
+      }
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(sync);
+      }
     }
 
     if (shouldForceTop && !userInteractedScroll) {
@@ -538,13 +563,41 @@
       applyCalcCarMorph(y);
     }
 
+    function onHeroMorphSettle() {
+      calcAnimSettled = true;
+      scheduleCarMorphSync();
+    }
+
+    function getHeroSourceKey() {
+      var phNode = document.getElementById('carPreviewPlaceholder');
+      return [
+        calcHeroCar ? (calcHeroCar.getAttribute('src') || '') : '',
+        calcHeroCar ? calcHeroCar.style.display : '',
+        calcHeroName ? calcHeroName.style.display : '',
+        calcHeroName ? (calcHeroName.textContent || '').trim() : '',
+        phNode ? phNode.style.display : ''
+      ].join('|');
+    }
+
+    var lastHeroSourceKey = getHeroSourceKey();
     var carSyncRaf = 0;
     function scheduleCarMorphSync() {
       if (carSyncRaf) return;
       carSyncRaf = window.requestAnimationFrame(function () {
         carSyncRaf = 0;
+        lastHeroSourceKey = getHeroSourceKey();
         remeasureAndApply();
       });
+    }
+
+    function onHeroSourceMutation() {
+      var nextKey = getHeroSourceKey();
+      if (nextKey === lastHeroSourceKey) return;
+      lastHeroSourceKey = nextKey;
+      calcAnimSettled = false;
+      if (calcHeroCar && calcHeroCar.style.animation === 'none') calcHeroCar.style.animation = '';
+      if (calcHeroName && calcHeroName.style.animation === 'none') calcHeroName.style.animation = '';
+      scheduleCarMorphSync();
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -563,21 +616,29 @@
     }
     if (calcHeroCar) {
       calcHeroCar.addEventListener('load', scheduleCarMorphSync);
+      calcHeroCar.addEventListener('animationend', onHeroMorphSettle);
+    }
+    if (calcHeroName) {
+      calcHeroName.addEventListener('animationend', onHeroMorphSettle);
     }
     var tutDetails = document.querySelector('.tutorial-details');
     if (tutDetails) {
       tutDetails.addEventListener('toggle', scheduleCarMorphSync);
     }
     if (typeof MutationObserver === 'function' && (calcHeroCar || calcHeroName)) {
-      var carMo = new MutationObserver(scheduleCarMorphSync);
+      var carMo = new MutationObserver(onHeroSourceMutation);
       if (calcHeroCar) carMo.observe(calcHeroCar, { attributes: true, attributeFilter: ['src', 'style'] });
       if (calcHeroName) carMo.observe(calcHeroName, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] });
       var phEl = document.getElementById('carPreviewPlaceholder');
       if (phEl) carMo.observe(phEl, { attributes: true, attributeFilter: ['style'] });
     }
-    if (typeof ResizeObserver === 'function' && calcHeroWrap) {
+    if (typeof ResizeObserver === 'function' && (calcHeroWrap || appContainer)) {
       var carRo = new ResizeObserver(scheduleCarMorphSync);
-      carRo.observe(calcHeroWrap);
+      if (calcHeroWrap) carRo.observe(calcHeroWrap);
+      if (calcHeroStage) carRo.observe(calcHeroStage);
+      if (calcHeroMeta) carRo.observe(calcHeroMeta);
+      if (tutDetails) carRo.observe(tutDetails);
+      if (appContainer) carRo.observe(appContainer);
     }
     applyState(true, true);
 

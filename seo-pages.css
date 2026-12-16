@@ -330,7 +330,7 @@ img {
     border-radius: 999px;
     background: transparent;
     color: var(--ink);
-    font: 700 13.5px/1.2 var(--sans);
+    font: 800 13.5px/1.2 var(--round);
     cursor: pointer;
     pointer-events: none;
     transition: background-color .18s var(--ease-out), transform .14s var(--ease-out);
@@ -383,6 +383,7 @@ img {
   body.seo-has-car-morph .car-detail-info h1 {
     position: relative;
     z-index: 1;
+    line-height: 1.2;
     transform-origin: top left;
     will-change: transform, opacity;
   }

@@ -605,6 +605,17 @@
 - 涉及文件：`site-drawer.js`、`site-drawer.css`、`seo-pages.css`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 对主站计算器页点击 `#siteDrawerBackdrop` 实测抽屉关闭位移与首帧同步响应、对 `guide.html`/`cars/index.html`/`cars/12095.html` 与 `index.html` 在 `375px`、`680px`、`1440px` 测量顶部按钮 `w === h` 正圆、`node --check site-drawer.js sw.js`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
 
+## 2026-12-16 全站一镜到底车名/标题与车身飞入动效消抖对齐（SW v158）
+
+- 改动：
+  1. 消除主站计算器页车名交接垂直错位与双影（`style.css`）：为 `.ds-c #carPreviewName` 显式补齐 `line-height: 1.2` 与 `letter-spacing: -.01em`，使其与顶栏 `.top-car-name`（`13.5px / 1.2`）缩放比完全等价，消除此前 `line-height: 1.5` 导致的 `2.0px` 偏高悬停及终点跳变；
+  2. 修复 `MutationObserver` 自激重测循环与入场动画基准漂移（`csp-scripts/index-bindings.js`、`view.js`）：`carMo` 与 `view.js` 的 `mo` 均改为仅在 `src`、文本或 `style.display` 切换时响应，过滤滚动期 `transform`/`opacity`/`visibility` 样式改写（单轮滚动 `style` 回调从 184 次清零）；扩展 `ResizeObserver` 同步覆盖 `.car-stage`、`.car-meta`、`.tutorial-details` 与 `.app-container` 并监听 `animationend` 锁稳 `pvMetaEnter`（若用户 340ms 内提前开滚则即时锁定入场动画并重测稳态高度），消除旧版提前测量偏移 `71.3px` 的隐患；
+  3. 全站所有一镜到底滚动同步去滞后（`csp-scripts/index-bindings.js`、`seo-pages.js`）：`onScroll` / `schedule` 在 `scrollY` 变化时立即同步更新（辅以 `rAF` 尾帧去重校验），不再延后一帧，彻底消除滚轮连续下滚时的 `-Δy` 瞬间上蹿回弹闪烁；
+  4. 同类详情页一致化校准（`seo-pages.css`、`seo-pages.js`）：详情页 `.seo-top-car` 对齐 `.car-detail-info h1` 的 `var(--round)` 字体与 `800` 字重、`h1` 统一 `line-height: 1.2`，`applyCarMorph` 超过 `MORPH_START` 锁定入场动效时无条件重测，并将车身图缩放改为 `Math.min(ew/sw, eh/sh)` 双轴 `contain` 居中；
+  5. 同步递增 `sw.js` 至 `calc-shell-v158`，更新 `AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
+- 涉及文件：`style.css`、`csp-scripts/index-bindings.js`、`view.js`、`seo-pages.css`、`seo-pages.js`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 针对主站（`1440×900` 兰博基尼 Urus、`1024×768` 梅赛德斯-AMG C 63 S Coupe 及选车后 20ms 立即开滚）与详情页（`1440×900` 12050、`1024×768` 10000）全流程滚轮+阶梯校验（主站车名交接 `nTop === tnTop === 27.9`、`nH === tnH === 16.2`、`wheel_dips_above_target: []`，详情页 `h1Top === tnTop === 26.9`、`h1H === tnH === 16.2`），并完成全量回归与密钥扫描。
+
 ## 2026-12-16 放大详情页顶栏车身缩略图至 84×44px（SW v154）
 
 - 改动：
