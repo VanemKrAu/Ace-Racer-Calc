@@ -959,6 +959,54 @@
     }
   }
 
+  // 10. 顶部栏滚动收拢悬浮胶囊（滞后阈值避免抖动 + 首屏定位无闪跳）
+  function initTopbarFloat() {
+    var topbar = document.querySelector('.seo-topbar');
+    if (!topbar) return;
+    var rafId = 0;
+    var scrolled = false;
+    var userScrolled = false;
+
+    function applyState(instant) {
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (instant) scrolled = y > 44;
+      else if (!scrolled && y > 44) scrolled = true;
+      else if (scrolled && y < 20) scrolled = false;
+      if (instant) {
+        topbar.classList.add('is-instant');
+        topbar.classList.toggle('is-scrolled', scrolled);
+        void topbar.offsetHeight;
+        requestAnimationFrame(function () {
+          topbar.classList.remove('is-instant');
+        });
+      } else {
+        topbar.classList.toggle('is-scrolled', scrolled);
+      }
+    }
+
+    function sync() {
+      rafId = 0;
+      applyState(false);
+    }
+
+    function schedule() {
+      userScrolled = true;
+      if (rafId) return;
+      rafId = requestAnimationFrame(sync);
+    }
+
+    function onInitialLanding() {
+      if (!userScrolled) applyState(true);
+    }
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', function () { applyState(true); }, { passive: true });
+    window.addEventListener('load', onInitialLanding, { once: true });
+    window.addEventListener('pageshow', onInitialLanding);
+    window.addEventListener('hashchange', function () { applyState(true); });
+    applyState(true);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initReveals();
     initAccordions();
@@ -969,5 +1017,6 @@
     initCardSheen();
     initTipPopover();
     initBalanceFlow();
+    initTopbarFloat();
   });
 })();

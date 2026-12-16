@@ -518,3 +518,12 @@
   4. 同步递增 `sw.js` 至 `calc-shell-v147`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
 - 涉及文件：`index.html`、`style.css`、`site-drawer.js`、`site-drawer.css`、`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 1440×900 / 820×1024 / 375×812 多端实景截图与交互核验（`#profileBtn` 弹窗聚焦与昵称同步、语言切换、`24px` 平板获取图标、平板 3 列与手机 2 列配合克制布局）、`node --check`、`test-ace-core.py`、`test-identity-sync.py` 与 `gitleaks` 均通过。
+
+## 2026-12-16 全站滚动悬浮胶囊顶栏、网站 Logo 替换与手机两字精简（SW v148）
+
+- 改动：
+  1. 主站计算器顶栏（`index.html`、`style.css`、`csp-scripts/index-bindings.js`）：参考 DeepSeek 官网实现 `position: fixed` 固定渐进顶栏；顶部未滚动时无横条背景且右侧 3 枚工具保持 `38×38px` 圆形纯图标，`.app-container` 补齐顶部内边距（桌面 62px / 移动 58px）；向下滚动（`>44px` 开启 / `<20px` 关闭滞回防抖）后 `.top-bar-inner` 以 `.34s` 缓出曲线收敛为居中毛玻璃悬浮胶囊（`720px`，将毛玻璃层移入 `::before` 伪元素作 `opacity: 0 → 1` 渐隐消闪，暗色 `rgba(20, 23, 32, .36)` + `blur(24px) saturate(1.75)` 与下方吸顶条同通透度，浅色 `.44` 白透），左侧（`≥680px`）通过 `grid-template-columns: 0fr → 1fr` 与位移淡出站点圆角 Logo 一键回顶按钮（`#topLogoBtn`：「王牌竞速计算器 / Ace Racer Calc」），右侧「使用指南」「赛车目录」以 `.3s` 平滑展开文字（手机 `≤640px` 显示两字「指南」「目录」），`#themeBtn` 全端始终保留纯图标圆钮；以 `.is-instant` 消除带锚点/`pageshow` 进入的首帧重播闪跳；
+  2. 静态使用指南与赛车目录（`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`）：左上角 `.seo-brand` 计算器图标替换为真实圆角网站 Logo `.seo-brand-logo`（CDN + `icon-192.png` 本地兜底）；取消 `.seo-topbar` 顶部全宽横条底框，在顶部仅呈全透明分布与右侧 3 枚 `38×38px`（移动 `36×36px`）圆形 SVG 纯图标；滚动后以 `.34s` 收敛为居中 `780px` 悬浮毛玻璃胶囊（`::before` `rgba(20, 23, 32, .36)` 与下方 `.guide-toc`/`.car-quick-nav` 一致）并以 `.3s` 展开说明文字（手机 `≤640px` 显示两字「计算」「指南」「目录」），保持呼吸留白及锚点首屏 `.is-instant` 防跳变；
+  3. 重建全站 `guide.html`、`cars/index.html`、200 张 `cars/*.html`、`sitemap.xml` 与 `data/drawer-cars.js`，递增 `sw.js` 至 `calc-shell-v148`，同步更新 `UI-SPEC.md`、`AGENTS.md`、`SKILL.md` 及镜像、本日志。
+- 涉及文件：`index.html`、`style.css`、`csp-scripts/index-bindings.js`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml`、`data/drawer-cars.js`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 1440×900（深/浅色）与 375×812 多端顶部态/滚动悬浮态 11 张截图实测、`#topLogoBtn` 点击平滑回顶、`node --check`、`test-ace-core.py`、`test-identity-sync.py` 与 `gitleaks` 全部通过。
