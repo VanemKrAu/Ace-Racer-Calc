@@ -291,6 +291,9 @@
       +   '</div>'
       + '</div>'
       + '<div class="sd-body" id="siteDrawerBody">'
+      +   '<section class="sd-section sd-profile" id="sdProfileSection" hidden>'
+      +     '<div class="sd-profile-slot" id="siteDrawerProfileSlot"></div>'
+      +   '</section>'
       +   '<section class="sd-section sd-tools" id="sdToolsSection" hidden>'
       +     '<div class="sd-tools-title"><span aria-hidden="true">' + ICON_SLIDERS + '</span><span><span class="sd-zh">偏好与链接</span><span class="sd-en">Preferences &amp; Links</span></span></div>'
       +     '<div class="sd-tools-slot" id="siteDrawerToolsSlot"></div>'
@@ -343,6 +346,9 @@
       +     '</div>'
       +   '</section>'
       +   '<div class="sd-search-empty" id="sdSearchEmpty" hidden>未找到匹配结果</div>'
+      + '</div>'
+      + '<div class="sd-foot" id="siteDrawerFoot" hidden>'
+      +   '<div class="sd-section sd-foot-card" id="siteDrawerLangSlot"></div>'
       + '</div>';
 
     document.body.appendChild(backdrop);
@@ -351,6 +357,10 @@
     els.backdrop = backdrop;
     els.drawer = drawer;
     els.body = drawer.querySelector('#siteDrawerBody');
+    els.profileSection = drawer.querySelector('#sdProfileSection');
+    els.profileSlot = drawer.querySelector('#siteDrawerProfileSlot');
+    els.foot = drawer.querySelector('#siteDrawerFoot');
+    els.langSlot = drawer.querySelector('#siteDrawerLangSlot');
     els.close = drawer.querySelector('#siteDrawerClose');
     els.search = drawer.querySelector('#siteDrawerSearch');
     els.searchClear = drawer.querySelector('#siteDrawerSearchClear');
@@ -409,6 +419,124 @@
       if (!opt) return;
       setTimeout(function () { closeDrawer(); }, 0);
     });
+  }
+
+  function refreshProfileMeta() {
+    var sub = document.getElementById('sdProfileSub');
+    if (!sub) return;
+    var name = '';
+    try {
+      if (window.ArcProfile && typeof window.ArcProfile.getNickname === 'function') {
+        name = String(window.ArcProfile.getNickname() || '').trim();
+      }
+    } catch (e) {}
+    sub.textContent = '';
+    if (name) {
+      sub.textContent = name;
+      return;
+    }
+    var zh = document.createElement('span');
+    zh.className = 'sd-zh';
+    zh.textContent = '未设置昵称 · 点击配置';
+    var en = document.createElement('span');
+    en.className = 'sd-en';
+    en.textContent = 'Tap to set nickname';
+    sub.appendChild(zh);
+    sub.appendChild(en);
+  }
+
+  function mountHeaderControls() {
+    var profileBtn = document.getElementById('profileBtn');
+    if (profileBtn && els.profileSlot) {
+      var notifDot = document.getElementById('notifDot');
+      var profileIcon = profileBtn.querySelector('svg.ico');
+      while (profileBtn.firstChild) profileBtn.removeChild(profileBtn.firstChild);
+      profileBtn.classList.remove('nav-btn');
+      profileBtn.classList.add('sd-profile-btn');
+
+      var avatar = document.createElement('span');
+      avatar.className = 'sd-profile-avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      if (profileIcon) avatar.appendChild(profileIcon);
+
+      var meta = document.createElement('span');
+      meta.className = 'sd-profile-meta';
+      var title = document.createElement('span');
+      title.className = 'sd-profile-title';
+      title.innerHTML = '<span class="sd-zh">个人信息</span><span class="sd-en">Profile</span>';
+      var sub = document.createElement('span');
+      sub.className = 'sd-profile-sub';
+      sub.id = 'sdProfileSub';
+      meta.appendChild(title);
+      meta.appendChild(sub);
+
+      var go = document.createElement('span');
+      go.className = 'sd-profile-go';
+      go.setAttribute('aria-hidden', 'true');
+      go.innerHTML = ICON_CHEV;
+
+      profileBtn.appendChild(avatar);
+      profileBtn.appendChild(meta);
+      if (notifDot) profileBtn.appendChild(notifDot);
+      profileBtn.appendChild(go);
+
+      els.profileSlot.appendChild(profileBtn);
+      els.profileSection.hidden = false;
+      refreshProfileMeta();
+
+      var authorBtn = document.getElementById('authorBtn');
+      var syncDot = function () {
+        if (notifDot && authorBtn) authorBtn.classList.toggle('has-notif', !notifDot.hidden);
+        refreshProfileMeta();
+      };
+      if (notifDot && window.MutationObserver) {
+        var dotObserver = new MutationObserver(syncDot);
+        dotObserver.observe(notifDot, { attributes: true, attributeFilter: ['hidden'] });
+      }
+      syncDot();
+
+      if (window.MutationObserver) {
+        var bodyObserver = new MutationObserver(function () { refreshProfileMeta(); });
+        bodyObserver.observe(document.body, { childList: true });
+      }
+    }
+
+    var langBtn = document.getElementById('langToggleBtn');
+    var langText = document.getElementById('langBtnText');
+    if (langBtn && langText && els.langSlot) {
+      var langIcon = langBtn.querySelector('svg.ico');
+      while (langBtn.firstChild) langBtn.removeChild(langBtn.firstChild);
+      langBtn.classList.remove('nav-btn', 'lang-btn');
+      langBtn.classList.add('sd-lang-btn');
+
+      var langLeft = document.createElement('span');
+      langLeft.className = 'sd-lang-left';
+      if (langIcon) langLeft.appendChild(langIcon);
+      var langLabel = document.createElement('span');
+      langLabel.className = 'sd-lang-label';
+      langLabel.innerHTML = '<span class="sd-zh">界面语言</span><span class="sd-en">Language</span>';
+      langLeft.appendChild(langLabel);
+
+      langText.className = 'sd-lang-pill';
+      langBtn.appendChild(langLeft);
+      langBtn.appendChild(langText);
+
+      els.langSlot.appendChild(langBtn);
+      els.foot.hidden = false;
+    }
+
+    var staging = document.getElementById('sdStagingSlot');
+    if (staging) {
+      var wrappers = staging.querySelectorAll('.lang-toggle-wrapper, .profile-toggle-wrapper');
+      for (var i = 0; i < wrappers.length; i++) {
+        if (wrappers[i].parentNode && !wrappers[i].children.length) {
+          wrappers[i].parentNode.removeChild(wrappers[i]);
+        }
+      }
+      if (!staging.children.length && staging.parentNode) {
+        staging.parentNode.removeChild(staging);
+      }
+    }
   }
 
   function renderCars() {
@@ -890,6 +1018,7 @@
     ensureCars();
     syncCurrentCar();
     updateModePills();
+    refreshProfileMeta();
     state.isOpen = true;
     state.lastFocus = trigger || document.activeElement;
     setInert(els.drawer, false);
@@ -901,16 +1030,25 @@
     document.addEventListener('wheel', onDocumentWheel, { passive: false });
     document.addEventListener('touchstart', onDocumentTouchStart, { passive: true });
     document.addEventListener('touchmove', onDocumentTouchMove, { passive: false });
+    if (els.body) els.body.scrollTop = 0;
     var cur = els.carList ? els.carList.querySelector('.sd-car-item.is-current') : null;
-    if (cur && cur.offsetParent !== null) {
-      try { cur.scrollIntoView({ block: 'nearest' }); } catch (e1) {}
+    if (cur && els.carList && els.carList.scrollHeight > els.carList.clientHeight + 1 && cur.offsetParent !== null) {
+      var listRect = els.carList.getBoundingClientRect();
+      var curRect = cur.getBoundingClientRect();
+      if (curRect.top < listRect.top) {
+        els.carList.scrollTop += (curRect.top - listRect.top);
+      } else if (curRect.bottom > listRect.bottom) {
+        els.carList.scrollTop += (curRect.bottom - listRect.bottom);
+      }
     }
     var focusTarget = (canAutoFocusSearch() && els.search && els.search.offsetParent !== null) ? els.search : els.drawer;
     try { focusTarget.focus({ preventScroll: true }); } catch (e2) { try { focusTarget.focus(); } catch (e3) {} }
+    if (els.body) els.body.scrollTop = 0;
   }
 
-  function closeDrawer() {
+  function closeDrawer(opts) {
     if (!state.isOpen) return;
+    var skipRestore = !!(opts && opts.restoreFocus === false);
     state.isOpen = false;
     if (drawerSheenReset) drawerSheenReset();
     if (typeof window.__resetCardSheen === 'function') window.__resetCardSheen();
@@ -929,7 +1067,7 @@
     applyFilter();
     var lf = state.lastFocus;
     state.lastFocus = null;
-    if (lf && lf.focus && document.contains(lf)) {
+    if (!skipRestore && lf && lf.focus && document.contains(lf)) {
       try { lf.focus({ preventScroll: true }); } catch (e) {}
     }
   }
@@ -942,6 +1080,11 @@
   function onDrawerClick(e) {
     var t = e.target;
     if (!t || !t.closest) return;
+
+    if (t.closest('#profileBtn')) {
+      closeDrawer({ restoreFocus: false });
+      return;
+    }
 
     var guideLink = t.closest('.sd-guide-item');
     if (guideLink) {
@@ -1294,6 +1437,7 @@
 
     buildDrawer();
     mountAuthorMenu();
+    mountHeaderControls();
     bindEvents();
     initDrawerSheen();
     refreshLinks();

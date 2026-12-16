@@ -954,6 +954,183 @@ body.performance-mode .site-drawer {
   outline-offset: 2px;
 }
 
+/* 顶部：个人信息入口（原顶栏 #profileBtn 移入抽屉） */
+.sd-profile {
+  padding: 0;
+}
+
+.site-drawer #profileBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: auto;
+  padding: 11px 13px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--sd-ink);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color .16s ease;
+}
+
+.site-drawer #profileBtn:hover {
+  background: var(--sd-surface-hover);
+}
+
+.sd-profile-avatar {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--sd-acc-ink);
+  background: var(--sd-acc-soft);
+  border: 1px solid color-mix(in oklab, var(--sd-acc) 34%, var(--sd-edge));
+  box-shadow: inset 0 1px 0 var(--sd-rim);
+}
+
+.sd-profile-avatar .ico {
+  width: 18px;
+  height: 18px;
+}
+
+.sd-profile-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sd-profile-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--sd-ink);
+}
+
+.sd-profile-sub {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--sd-ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-drawer #profileBtn .notif-dot {
+  display: block;
+  position: static;
+  flex: none;
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fail);
+  box-shadow: none;
+}
+
+.sd-profile-go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  color: var(--sd-ink-3);
+  transform: rotate(-90deg);
+}
+
+.sd-profile-go .ico {
+  width: 15px;
+  height: 15px;
+}
+
+/* 底部：界面语言（原顶栏 #langToggleBtn 移入抽屉） */
+.sd-foot {
+  flex: none;
+  position: relative;
+  z-index: 2;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--sd-edge);
+  background: linear-gradient(0deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0));
+}
+
+.ds-c.light-mode .sd-foot {
+  border-top-color: var(--sd-edge);
+  background: linear-gradient(0deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0));
+  box-shadow: inset 0 1px 0 var(--sd-rim);
+}
+
+.sd-foot-card {
+  padding: 0;
+}
+
+.site-drawer #langToggleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  color: var(--sd-ink);
+  cursor: pointer;
+  box-shadow: none;
+  font: 600 13.5px var(--sd-sans);
+  text-align: left;
+  transition: background-color .16s ease;
+}
+
+.site-drawer #langToggleBtn:hover {
+  background: var(--sd-surface-hover);
+}
+
+.sd-lang-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.sd-lang-left .ico {
+  width: 17px;
+  height: 17px;
+  color: var(--sd-ink-2);
+}
+
+.sd-lang-label {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.sd-lang-pill {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sd-surface);
+  border: 1px solid var(--sd-edge);
+  color: var(--sd-ink-2);
+  white-space: nowrap;
+}
+
+.site-drawer #sdProfileSection[hidden],
+.site-drawer #siteDrawerFoot[hidden] {
+  display: none !important;
+}
+
 /* 移动端窄屏 */
 @media (max-width: 849px) {
   .site-drawer {
