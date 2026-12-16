@@ -95,8 +95,13 @@
   }
 
   // ---------- 结果速览 dock ----------
+  var _dockItemsCache = null;
+  function getDockItems() {
+    if (!_dockItemsCache) _dockItemsCache = document.querySelectorAll('.ds-dock-item');
+    return _dockItemsCache;
+  }
   function renderDock(res) {
-    var items = document.querySelectorAll('.ds-dock-item');
+    var items = getDockItems();
     for (var i = 0; i < items.length; i++) {
       // 用专门的 data-gauge 判定这是「首发」还是「循环」。
       // 别再拿 data-target 判断：那个属性是给「跳转」用的（后来从 resultCard* 改成了 calcArea*），
@@ -206,11 +211,17 @@
   onScroll();
 
   // ---------- 滑块填充 / 主题 / 车辆品质 ----------
+  var _rangeInputsCache = null;
   function syncSliders() {
-    var rs = document.querySelectorAll('input[type="range"]');
+    if (!_rangeInputsCache) _rangeInputsCache = document.querySelectorAll('input[type="range"]');
+    var rs = _rangeInputsCache;
     for (var i = 0; i < rs.length; i++) {
       var r = rs[i], min = +r.min || 0, max = +r.max || 100;
-      r.style.setProperty('--fill', ((+r.value - min) / (max - min) * 100).toFixed(2) + '%');
+      var nextFill = ((+r.value - min) / (max - min) * 100).toFixed(2) + '%';
+      if (r.__pvFill !== nextFill) {
+        r.__pvFill = nextFill;
+        r.style.setProperty('--fill', nextFill);
+      }
     }
   }
   document.addEventListener('input', function (e) { if (e.target.type === 'range') syncSliders(); });
@@ -781,6 +792,7 @@
 
   // ---------- 汇总刷新 ----------
   var queued = false;
+  var tmSlotsReady = false;
   function sync() {
     queued = false;
     // 团魂获能 / 辅助供能那两张蓝卡的 270° 仪表，是业务脚本里 renderTeamPanels() → _tmGauge() 建出来的，
@@ -788,14 +800,20 @@
     // 于是空态下这两张卡只剩一个空的 .tm-ring-slot 占位，仪表盘整个不见。首发 / 循环那两张卡有 renderGauge
     // 的兜底（gaugeSkeleton），所以不受影响 —— 这里给蓝卡补一次同一层级的兜底：只管把骨架建出来，
     // 数值仍旧交给 _tmGauge() 后续更新。
-    [].forEach.call(document.querySelectorAll('.tm-gauge'), function (g) {
-      var slot = g.querySelector('.tm-ring-slot');
-      if (!slot || !window.__pvRingSvg || !window.__pvRing) return;   // 骨架已建过 → 别插手，免得把算好的状态又按回空态
-      slot.outerHTML = window.__pvRingSvg();
-      window.__pvRing(g, NaN, NaN);
-      var card = g.closest('.tm-result');
-      if (card) card.classList.add('is-idle');   // 空态：状态胶囊跟着变灰，别留一个空的蓝色胶囊
-    });
+    if (!tmSlotsReady && window.__pvRingSvg && window.__pvRing) {
+      var gauges = document.querySelectorAll('.tm-gauge');
+      var allInit = gauges.length > 0;
+      [].forEach.call(gauges, function (g) {
+        var slot = g.querySelector('.tm-ring-slot');
+        if (!slot) return;
+        allInit = false;
+        slot.outerHTML = window.__pvRingSvg();
+        window.__pvRing(g, NaN, NaN);
+        var card = g.closest('.tm-result');
+        if (card) card.classList.add('is-idle');
+      });
+      if (allInit) tmSlotsReady = true;
+    }
     var res = { first: renderGauge('first'), loop: renderGauge('loop') };
     stripLeadEmoji($('resultDetailFirst')); stripLeadEmoji($('resultDetailLoop'));
     renderDock(res); syncSliders(); syncTheme(); syncQuality(); syncAmbient(); zgSchedule();

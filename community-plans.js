@@ -1073,21 +1073,35 @@
       return fp;
     },
     initFingerprintAsync: function () {
-      var raw = Utils._collectFpRaw();
-      if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-        try {
-          var buf = new TextEncoder().encode(raw);
-          window.crypto.subtle.digest('SHA-256', buf).then(function (hashBuf) {
-            var arr = Array.from(new Uint8Array(hashBuf));
-            var hex = arr.map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
-            if (/^[a-f0-9]{64}$/.test(hex)) {
-              state.deviceFp = hex;
-              try { localStorage.setItem(STORAGE_KEYS.DEVICE_FP, hex); } catch (_) {}
-            }
-          }).catch(function () {});
-        } catch (_) {}
+      try {
+        var cached = localStorage.getItem(STORAGE_KEYS.DEVICE_FP);
+        if (cached && /^[a-f0-9]{64}$/i.test(cached)) {
+          state.deviceFp = cached.toLowerCase();
+          return state.deviceFp;
+        }
+      } catch (_) {}
+      var scheduleUpgrade = function () {
+        var raw = Utils._collectFpRaw();
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+          try {
+            var buf = new TextEncoder().encode(raw);
+            window.crypto.subtle.digest('SHA-256', buf).then(function (hashBuf) {
+              var arr = Array.from(new Uint8Array(hashBuf));
+              var hex = arr.map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+              if (/^[a-f0-9]{64}$/.test(hex)) {
+                state.deviceFp = hex;
+                try { localStorage.setItem(STORAGE_KEYS.DEVICE_FP, hex); } catch (_) {}
+              }
+            }).catch(function () {});
+          } catch (_) {}
+        }
+      };
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(scheduleUpgrade, { timeout: 1500 });
+      } else {
+        setTimeout(scheduleUpgrade, 350);
       }
-      return Utils.getDeviceFingerprint();
+      return state.deviceFp || '';
     },
     getApiHeaders: function (includeJson) {
       var h = {
@@ -1689,16 +1703,17 @@
 
       if (!window.__cpStatusSyncBound) {
         window.__cpStatusSyncBound = true;
-        document.addEventListener('visibilitychange', function () {
-          if (!document.hidden) {
-            CommunityPlans.syncOwnedPlans();
-            CommunityPlans.syncPendingPlanStatuses();
-          }
-        });
-        window.addEventListener('focus', function () {
+        var resumeSync = function () {
+          var now = Date.now();
+          if (state._lastResumeSyncAt && now - state._lastResumeSyncAt < 30000) return;
+          state._lastResumeSyncAt = now;
           CommunityPlans.syncOwnedPlans();
           CommunityPlans.syncPendingPlanStatuses();
+        };
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) resumeSync();
         });
+        window.addEventListener('focus', resumeSync);
         window.addEventListener('storage', function (event) {
           if (event.key !== 'arc_user_identity_v1' && event.key !== null) return;
           if (event.key && event.oldValue === event.newValue) return;
@@ -2645,9 +2660,14 @@
 
       if (!window.__cpResizeSegBound) {
         window.__cpResizeSegBound = true;
+        var segResizeRaf = 0;
         window.addEventListener('resize', function () {
-          CommunityPlans._syncControlsBar(undefined, false);
-        });
+          if (segResizeRaf) return;
+          segResizeRaf = requestAnimationFrame(function () {
+            segResizeRaf = 0;
+            CommunityPlans._syncControlsBar(undefined, false);
+          });
+        }, { passive: true });
       }
     },
 
@@ -3180,7 +3200,6 @@
       CommunityPlans.toggleCollapse(Boolean(state.userCollapsed), !container.__cpRenderedOnce);
       CommunityPlans._syncControlsBar(!isInitialCarLoading, !isInitialCarLoading);
       CommunityPlans._layoutTreeLines();
-      CommunityPlans._scheduleTreeLayout();
       CommunityPlans._bindTreeResizeObserver();
       container.__cpRenderedOnce = true;
     },
@@ -6310,7 +6329,7 @@
       if (!viewport) return;
       if (!state._treeResizeBound) {
         state._treeResizeBound = true;
-        window.addEventListener('resize', CommunityPlans._scheduleTreeLayout);
+        window.addEventListener('resize', CommunityPlans._scheduleTreeLayout, { passive: true });
       }
       if (typeof ResizeObserver === 'function') {
         if (state._treeRo) state._treeRo.disconnect();

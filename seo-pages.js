@@ -2,6 +2,60 @@
 (function () {
   'use strict';
 
+  // 区分「短时刷新」与「常规打开/长间隔重载」：5 分钟内刷新停留在原位置，常规打开及长间隔重载一律回顶
+  var SHORT_RELOAD_MS = 5 * 60 * 1000;
+  var SCROLL_STATE_KEY = 'arc_scroll_leave_v1:' + window.location.pathname + window.location.search;
+  var navType = 'navigate';
+  try {
+    var navEntries = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation');
+    if (navEntries && navEntries.length && navEntries[0].type) navType = navEntries[0].type;
+    else if (window.performance && performance.navigation && performance.navigation.type === 1) navType = 'reload';
+  } catch (_) {}
+
+  var lastLeaveTs = 0;
+  try {
+    var rawLeave = sessionStorage.getItem(SCROLL_STATE_KEY);
+    if (rawLeave) {
+      var parsedLeave = JSON.parse(rawLeave);
+      if (parsedLeave && typeof parsedLeave.ts === 'number') lastLeaveTs = parsedLeave.ts;
+    }
+  } catch (_) {}
+
+  var isShortReload = navType === 'reload' && (!lastLeaveTs || (Date.now() - lastLeaveTs) <= SHORT_RELOAD_MS);
+  var shouldForceTop = !isShortReload && navType !== 'back_forward' && (navType === 'reload' || !window.location.hash);
+  var userInteractedScroll = false;
+
+  if (shouldForceTop) {
+    if ('scrollRestoration' in history) {
+      try { history.scrollRestoration = 'manual'; } catch (_) {}
+    }
+    if (navType === 'reload' && window.location.hash && history.replaceState) {
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
+    }
+    try { window.scrollTo(0, 0); } catch (_) {}
+  } else if ('scrollRestoration' in history) {
+    try { history.scrollRestoration = 'auto'; } catch (_) {}
+  }
+
+  var _lastActivitySave = 0;
+  function recordActiveTs(force) {
+    var now = Date.now();
+    if (!force && now - _lastActivitySave < 1500) return;
+    _lastActivitySave = now;
+    try {
+      sessionStorage.setItem(SCROLL_STATE_KEY, JSON.stringify({ ts: now }));
+    } catch (_) {}
+  }
+  if (!shouldForceTop) {
+    recordActiveTs(true);
+  }
+  ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (evName) {
+    window.addEventListener(evName, function () {
+      if (evName !== 'scroll') userInteractedScroll = true;
+      recordActiveTs(false);
+    }, { passive: true });
+  });
+
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var BOX = ['height', 'paddingTop', 'paddingBottom'];
 
@@ -17,6 +71,15 @@
   document.addEventListener('error', function (e) {
     applyImageFallback(e.target);
   }, true);
+
+  [].forEach.call(document.querySelectorAll('link[data-async-font]'), function (lnk) {
+    if (lnk.media === 'all') return;
+    var flip = function () { if (lnk.media !== 'all') lnk.media = 'all'; };
+    if (lnk.sheet) { flip(); return; }
+    lnk.addEventListener('load', flip, { once: true });
+    lnk.addEventListener('error', flip, { once: true });
+    setTimeout(flip, 2500);
+  });
 
   [].forEach.call(document.querySelectorAll('img[data-local-src]'), function (img) {
     if (img.complete && img.naturalWidth === 0) applyImageFallback(img);
@@ -360,18 +423,23 @@
 
     if (searchInput) {
       var composing = false;
+      var inputRaf = 0;
+      function flushSearch() {
+        inputRaf = 0;
+        state.q = searchInput.value || '';
+        applyFilter();
+      }
       searchInput.addEventListener('compositionstart', function () {
         composing = true;
       });
       searchInput.addEventListener('compositionend', function () {
         composing = false;
-        state.q = searchInput.value || '';
-        applyFilter();
+        if (inputRaf) cancelAnimationFrame(inputRaf);
+        flushSearch();
       });
       searchInput.addEventListener('input', function () {
-        if (composing) return;
-        state.q = searchInput.value || '';
-        applyFilter();
+        if (composing || inputRaf) return;
+        inputRaf = requestAnimationFrame(flushSearch);
       });
     }
 
@@ -966,8 +1034,20 @@
     var rafId = 0;
     var scrolled = false;
     var userScrolled = false;
+    var didScrolledDropIn = false;
 
-    function applyState(instant) {
+    function playDropIn() {
+      if (prefersReduced || didScrolledDropIn) return;
+      didScrolledDropIn = true;
+      topbar.classList.remove('is-drop-in');
+      void topbar.offsetWidth;
+      topbar.classList.add('is-drop-in');
+      setTimeout(function () {
+        topbar.classList.remove('is-drop-in');
+      }, 420);
+    }
+
+    function applyState(instant, allowDropIn) {
       var y = window.scrollY || window.pageYOffset || 0;
       if (instant) scrolled = y > 44;
       else if (!scrolled && y > 44) scrolled = true;
@@ -976,6 +1056,7 @@
         topbar.classList.add('is-instant');
         topbar.classList.toggle('is-scrolled', scrolled);
         void topbar.offsetHeight;
+        if (allowDropIn && scrolled) playDropIn();
         requestAnimationFrame(function () {
           topbar.classList.remove('is-instant');
         });
@@ -986,7 +1067,7 @@
 
     function sync() {
       rafId = 0;
-      applyState(false);
+      applyState(false, false);
     }
 
     function schedule() {
@@ -995,16 +1076,28 @@
       rafId = requestAnimationFrame(sync);
     }
 
-    function onInitialLanding() {
-      if (!userScrolled) applyState(true);
+    if (shouldForceTop && !userInteractedScroll) {
+      try { window.scrollTo(0, 0); } catch (_) {}
+      if ('scrollRestoration' in history) {
+        setTimeout(function () {
+          try { history.scrollRestoration = 'auto'; } catch (_) {}
+        }, 120);
+      }
+    }
+
+    function onInitialLanding(ev) {
+      if (ev && ev.persisted && shouldForceTop && !userInteractedScroll) {
+        try { window.scrollTo(0, 0); } catch (_) {}
+      }
+      if (!userScrolled) applyState(true, true);
     }
 
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', function () { applyState(true); }, { passive: true });
+    window.addEventListener('resize', function () { applyState(true, false); }, { passive: true });
     window.addEventListener('load', onInitialLanding, { once: true });
     window.addEventListener('pageshow', onInitialLanding);
-    window.addEventListener('hashchange', function () { applyState(true); });
-    applyState(true);
+    window.addEventListener('hashchange', function () { applyState(true, false); });
+    applyState(true, true);
   }
 
   document.addEventListener('DOMContentLoaded', function () {

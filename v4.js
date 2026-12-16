@@ -668,6 +668,7 @@
     home.f = filters.parentNode; home.fNext = filters.nextSibling;
     document.body.classList.add('pv-sheet-open');          // 面板立刻开始滑入，和收缩同时进行
     var move = function () {
+      decorateList();
       toolsHost.appendChild(filters);
       filters.style.height = ''; filters.style.overflow = '';
       listHost.appendChild(dd);
@@ -744,6 +745,7 @@
     var origToggle = window.toggleCarDropdown;
     window.toggleCarDropdown = function () {
       if (isMobile()) { openSheet(); return; }
+      decorateList();
       var r = origToggle.apply(this, arguments);
       // 桌面：打开时把已选车辆滚到列表中间，不用每次从头翻
       var dd = $('carDropdown');
@@ -770,12 +772,21 @@
     // 选中一辆车后自动收起
     var origPick = window.pickCar;
     window.pickCar = function () { var r = origPick.apply(this, arguments); closeSheet(); refreshCollapse(true); return r; };
-    // 列表重建时补车图、套品质筛选
+    // 列表重建时（仅当已装饰过）补车图、套品质筛选
     var origPop = window.populateCarGrid;
-    window.populateCarGrid = function () { var r = origPop.apply(this, arguments); decorateList(); return r; };
+    window.populateCarGrid = function () {
+      var r = origPop.apply(this, arguments);
+      var ddEl = $('carDropdown');
+      if (ddEl && ddEl.__decorated) decorateList();
+      return r;
+    };
     var origFilter = window.filterCarList;
     window.filterCarList = function () { var r = origFilter.apply(this, arguments); applyQual(); fixCount(); return r; };
-    decorateList();
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(decorateList, { timeout: 1500 });
+    } else {
+      setTimeout(decorateList, 800);
+    }
 
     // ---------- 拖拽收起面板 ----------
     // 两种起手方式，但底层事件必须分开用：

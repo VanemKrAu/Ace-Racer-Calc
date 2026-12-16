@@ -884,9 +884,16 @@ function renderPage({
   <meta name="theme-color" content="${themeColor}">
   <link rel="shortcut icon" href="${root}favicon.ico">
   <link rel="icon" type="image/png" href="${root}icon.png">
-  <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/400.css">
-  <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/500.css">
-  <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/700.css">
+  <link rel="preconnect" href="https://registry.npmmirror.com" crossorigin>
+  <link rel="preconnect" href="https://i0.hdslb.com" crossorigin>
+  <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/400.css" media="print" data-async-font>
+  <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/500.css" media="print" data-async-font>
+  <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/700.css" media="print" data-async-font>
+  <noscript>
+    <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/400.css">
+    <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/500.css">
+    <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/700.css">
+  </noscript>
   <link rel="stylesheet" href="${root}seo-pages.css">
   <link rel="stylesheet" href="${root}site-drawer.css">
   <script defer src="${root}seo-pages.js"></script>
@@ -1154,7 +1161,7 @@ const SPECIAL_CHIPS = [
 ];
 
 function buildGuidePage(cars, talents) {
-  const title = '王牌竞速计算器使用指南、大招能量公式与全赋能/特殊芯片百科';
+  const title = '使用指南与全量百科 - 王牌竞速计算器大招公式、芯片与赋能说明';
   const description = `王牌竞速计算器完整使用指南：详解三轨测算（首发一大、后续大招循环、三大连发）、先机汇能/团魂获能/辅助供能三种模式、每次开大固定清空 100% 能量口径、六种氮气规格换算、10 颗已实装特殊芯片与 ${talents.length} 项赋能矩阵。`;
   const canonical = `${SITE}/guide.html`;
   const keywords = '王牌竞速计算器,王牌竞速计算器使用指南,大招能量公式,先机汇能,团魂获能,辅助供能,特殊芯片,赋能矩阵,Ace Racer Calc';
@@ -1437,7 +1444,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 }
 
 function buildCarsIndexPage(cars, carWiki = {}) {
-  const title = `王牌竞速全赛车芯片槽位与出厂充能参数目录（${cars.length} 辆） - 王牌竞速芯片计算器`;
+  const title = `全赛车目录（${cars.length} 辆） - 王牌竞速芯片槽位与出厂充能参数`;
   const description = `王牌竞速全部 ${cars.length} 辆正式上线赛车的芯片槽位、品质、定位、专精与出厂充能参数目录：涵盖竞速位、辅助位、干扰位、天平位，可直达每辆车的独立参数页与在线芯片计算器。`;
   const canonical = `${SITE}/cars/`;
   const keywords = '王牌竞速赛车目录,王牌竞速全车辆,芯片槽位,赛车参数,王牌竞速芯片计算器,竞速位,辅助位,干扰位,天平位,Ace Racer Calc';
@@ -1614,7 +1621,7 @@ function buildCarPage(car, allCars, wikiData, carById, globalTagMap, carWiki = {
     : '';
   const obtain = Array.isArray(wiki.obtain) ? wiki.obtain : [];
   const m = carMetrics(car);
-  const title = `王牌竞速${car.name}芯片计算与大招能量参数 - 王牌竞速芯片计算器`;
+  const title = `${car.name} - 王牌竞速芯片计算与大招能量参数`;
   const description = `王牌竞速${car.name}（${car.name_en || car.id}）芯片计算与大招能量参数：${car.quality}${car.position}，${car.specialization}专精，芯片槽 ${car.chip_slots || '—'}，大招阈值 ${pct(car.ult_threshold)}，起步充能 ${m.startCharge}，单次氮气充能 ${m.nitroCharge}，氮气时长 ${sec(car.nitro_duration)}，大招时长 ${sec(car.ult_duration)}。`;
   const canonical = `${SITE}/cars/${car.id}.html`;
   const keywords = `王牌竞速${car.name},${car.name}芯片,${car.name}大招能量,${car.name}芯片槽,王牌竞速芯片计算器,${car.position},${car.quality},${car.specialization}`;
@@ -1699,7 +1706,7 @@ function buildCarPage(car, allCars, wikiData, carById, globalTagMap, carWiki = {
   const specKey = SPEC_ICON_KEY[car.specialization];
 
   const html = `
-${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目录', href: 'index.html' }, { name: `王牌竞速${car.name}` }])}
+${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目录', href: 'index.html' }, { name: car.name }])}
 <section class="car-detail-hero">
   <div class="seo-car-stage">
     ${wiki.obtainTag?.img ? `<span class="car-grade-emblem" title="${esc(wiki.obtainTag.label)}">${iconImgHtml(`obtain/${wiki.obtainTag.img}.png`, { root: '../', cls: 'car-grade-img', alt: wiki.obtainTag.label, eager: true, decorative: false })}</span>` : ''}
@@ -1782,7 +1789,7 @@ ${buildBalanceHistorySection(car, wiki)}
 
 <section id="sec-faq" class="section" data-reveal>
   <div class="section-head">
-    <h2>王牌竞速${esc(car.name)} 常见问题</h2>
+    <h2>${esc(car.name)} 常见问题</h2>
   </div>
   <div class="card">
     ${faqListHtml(faqs)}
