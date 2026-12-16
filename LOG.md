@@ -576,3 +576,11 @@
   2. 同步递增 `sw.js` 至 `calc-shell-v153`，更新 `AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
 - 涉及文件：`seo-pages.css`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 针对《梅赛德斯-AMG C 63 S Coupe》（`12037`）与《布加迪 Bolide》（`12095`）在 `y=260` / `y=295` / `y=325` 飞行交叉截图及层叠上下文实测（`isolation: auto`、`overflow: visible`、`carZ: 60` 且视觉明确位于胶囊前景上方）、多端 `verify_detail_morph.py`、`node --check sw.js`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
+
+## 2026-12-16 放大详情页顶栏车身缩略图至 84×44px（SW v154）
+
+- 改动：
+  1. 放大顶栏车身图（`seo-pages.css`）：将 `.seo-top-car-img` 由 `54×28px` 放大至 `84×44px`（配合 `margin: -4px 0` 及 `.seo-top-car-slot { overflow: visible; }` 避免透明边距占高并保持 `36px` 按钮与 `48px` 外胶囊总高度不变），自动同步给 `measureCarMorph()` 重新计算终点缩放比，使车辆主体与左侧 28px Logo 及右侧导航按钮体积协调统一；
+  2. 同步递增 `sw.js` 至 `calc-shell-v154`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
+- 涉及文件：`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 针对《梅赛德斯-AMG C 63 S Coupe》（`12037`）、《布加迪 Bolide》（`12095`）、《法拉利 SF90 XX Stradale》（`12050`）与《宾利 Flying Spur Mulliner》（`12075`）在 1440px 桌面及 900px 平板横屏多端截屏实测（`nameTruncated: false`、`navStableAfterMid: true`、`overflow: false`、`animAnomalies: []`）、`node --check sw.js`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。

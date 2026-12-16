@@ -316,7 +316,7 @@ img {
     align-items: center;
     flex: 1 1 auto;
     min-width: 0;
-    overflow: hidden;
+    overflow: visible;
   }
   body.seo-has-car-morph .seo-top-car {
     display: inline-flex;
@@ -324,8 +324,8 @@ img {
     gap: 8px;
     max-width: 100%;
     min-width: 0;
-    height: 34px;
-    padding: 0 11px 0 6px;
+    height: 36px;
+    padding: 0 12px 0 6px;
     border: 0;
     border-radius: 999px;
     background: transparent;
@@ -339,8 +339,9 @@ img {
     pointer-events: auto;
   }
   body.seo-has-car-morph .seo-top-car-img {
-    width: 54px;
-    height: 28px;
+    width: 84px;
+    height: 44px;
+    margin: -4px 0;
     object-fit: contain;
     flex: none;
     opacity: var(--seo-img-op, 0);
