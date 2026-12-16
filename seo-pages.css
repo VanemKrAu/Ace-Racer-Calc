@@ -395,11 +395,15 @@ img {
 }
 
 .seo-nav-label-wrap {
-  display: inline-grid;
-  grid-template-columns: 0fr;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 0;
   opacity: 0;
   margin-left: 0;
-  transition: grid-template-columns .3s var(--ease-out), opacity .22s ease, margin-left .3s var(--ease-out);
+  transform: translateX(-4px);
+  transition: max-width .28s var(--ease-out), opacity .2s ease, transform .28s var(--ease-out), margin-left .28s var(--ease-out);
 }
 
 .seo-nav-label {
@@ -451,6 +455,15 @@ img {
   transition: none !important;
 }
 
+@keyframes seoTopbarDropIn {
+  from { opacity: 0; transform: translate3d(0, -14px, 0) scale(.975); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.seo-topbar.is-drop-in .seo-topbar-inner {
+  animation: seoTopbarDropIn .36s cubic-bezier(.22, 1, .36, 1) both;
+}
+
 .seo-topbar.is-scrolled .seo-drawer-btn {
   width: 34px;
   height: 34px;
@@ -479,9 +492,10 @@ img {
 }
 
 .seo-topbar.is-scrolled .seo-nav-label-wrap {
-  grid-template-columns: 1fr;
+  max-width: 5em;
   opacity: 1;
   margin-left: 6px;
+  transform: translateX(0);
 }
 
 /* ---------- 面包屑 ---------- */
@@ -1499,6 +1513,8 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
 .car-card {
   position: relative;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 296px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -3227,20 +3243,20 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .seo-topbar { padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 0; }
   .seo-topbar-inner { gap: 8px; }
   .seo-topbar-left { gap: 6px; }
-  .seo-drawer-btn { width: 36px; height: 36px; }
-  .seo-brand { gap: 8px; font-size: 14px; }
-  .seo-brand-logo { width: 26px; height: 26px; }
+  .seo-drawer-btn { width: 34px; height: 34px; }
+  .seo-brand { gap: 6px; font-size: 13px; }
+  .seo-brand-logo { width: 24px; height: 24px; border-radius: 7px; }
   .seo-nav { gap: 6px; }
-  .seo-nav a { height: 36px; min-width: 36px; padding: 0 9px; font-size: 12px; }
-  .seo-nav a .ico { width: 17px; height: 17px; }
+  .seo-nav a { height: 34px; min-width: 34px; padding: 0 9px; font-size: 12px; }
+  .seo-nav a .ico { width: 16px; height: 16px; }
   .seo-topbar.is-scrolled .seo-topbar-inner { padding: 5px 7px; gap: 6px; }
-  .seo-topbar.is-scrolled .seo-drawer-btn { width: 32px; height: 32px; }
-  .seo-topbar.is-scrolled .seo-brand { font-size: 12px; }
+  .seo-topbar.is-scrolled .seo-drawer-btn { width: 34px; height: 34px; }
+  .seo-topbar.is-scrolled .seo-brand { font-size: 13px; }
   .seo-topbar.is-scrolled .seo-brand-clip { gap: 5px; }
   .seo-topbar.is-scrolled .seo-brand-logo { width: 24px; height: 24px; border-radius: 7px; }
   .seo-topbar.is-scrolled .seo-nav { gap: 4px; }
   .seo-topbar.is-scrolled .seo-nav a { height: 34px; min-width: 34px; padding: 0 7px; font-size: 11.5px; }
-  .seo-topbar.is-scrolled .seo-nav a .ico { width: 14px; height: 14px; }
+  .seo-topbar.is-scrolled .seo-nav a .ico { width: 15px; height: 15px; }
   .seo-topbar.is-scrolled .seo-nav-label-wrap { margin-left: 4px; }
   .hero { padding: 20px 18px; }
   .grid-3, .grid-2, .chip-grid, .talent-grid { grid-template-columns: 1fr; }
@@ -3288,6 +3304,24 @@ html.seo-js-ready .balance-stage[data-reveal] {
 @media (max-width: 640px) {
   .seo-label-full { display: none; }
   .seo-label-short { display: inline; }
+  /* 手机端保持顶栏外框尺寸与按钮高度一致，避免与 backdrop-filter 同帧改宽窄导致抽动 */
+  .seo-topbar { padding: calc(4px + env(safe-area-inset-top, 0px)) 5px 0; }
+  .seo-topbar-inner,
+  .seo-topbar.is-scrolled .seo-topbar-inner { padding: 5px 6px; gap: 6px; transition: none; }
+  .seo-topbar-left { gap: 5px; }
+  .seo-drawer-btn,
+  .seo-topbar.is-scrolled .seo-drawer-btn { width: 32px; height: 32px; }
+  .seo-brand,
+  .seo-topbar.is-scrolled .seo-brand { font-size: 12px; }
+  .seo-brand-clip,
+  .seo-topbar.is-scrolled .seo-brand-clip { gap: 5px; }
+  .seo-nav,
+  .seo-topbar.is-scrolled .seo-nav { gap: 4px; }
+  .seo-nav a,
+  .seo-topbar.is-scrolled .seo-nav a { height: 34px; min-width: 34px; padding: 0 7px; font-size: 11.5px; transition: background-color .2s var(--ease-out), color .2s var(--ease-out), border-color .2s var(--ease-out), transform .14s var(--ease-out); }
+  .seo-nav a .ico,
+  .seo-topbar.is-scrolled .seo-nav a .ico { width: 14px; height: 14px; }
+  .seo-topbar.is-scrolled .seo-nav-label-wrap { max-width: 2.3em; margin-left: 4px; }
   .restraint-car-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
@@ -3326,7 +3360,23 @@ html.seo-js-ready .balance-stage[data-reveal] {
 }
 
 @media (max-width: 559px) {
-  .seo-topbar.is-scrolled .seo-brand-mid { display: none; }
+  .seo-brand-mid {
+    display: inline-block;
+    vertical-align: bottom;
+    line-height: inherit;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 2.2em;
+    opacity: 1;
+    visibility: visible;
+    transition: max-width .26s var(--ease-out), opacity .18s ease, visibility 0s linear 0s;
+  }
+  .seo-topbar.is-scrolled .seo-brand-mid {
+    max-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-width .26s var(--ease-out), opacity .18s ease, visibility 0s linear .26s;
+  }
 }
 
 @media (max-width: 344px) {

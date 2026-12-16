@@ -1,15 +1,14 @@
-// 王牌竞速芯片计算器 · Service Worker (calc-shell-v149)
+// 王牌竞速芯片计算器 · Service Worker (calc-shell-v150)
 //
 // 核心策略：
 // 1) install 时预缓存首页核心骨架、图标与静态数据脚本，确保 PWA 离线首屏可用；
-// 2) 运行时采用「网络优先 + 成功回写 + 离线缓存回退」策略，并忽略静态资源查询串（如 manifest.json?v=5）；
+// 2) HTML 导航采用「网络优先 + 离线回退」，本地 JS/CSS/图片/数据资产采用「Stale-While-Revalidate」（秒出缓存并后台刷新）；
 // 3) 社区动态 /api/* 与统计 /_vercel/* 绝不落入 SW 缓存桶；升级 CACHE_NAME 时在 activate 整体淘汰旧桶。
 
-const CACHE_NAME = 'calc-shell-v149';
+const CACHE_NAME = 'calc-shell-v150';
 
-// 离线真正要用到的核心骨架与静态资源。html2canvas 只在导出长图时用，走运行时缓存即可。
+// 离线真正要用到的核心骨架与静态资源。静态百科资源与 html2canvas 按需在访问时进入运行时缓存即可。
 const PRECACHE = [
-    '/',
     '/index.html',
     '/csp-scripts/index-bindings.js',
     '/csp-scripts/index-01.js',
@@ -27,8 +26,6 @@ const PRECACHE = [
     '/csp-scripts/index-13.js',
     '/csp-scripts/index-14.js',
     '/style.css',
-    '/seo-pages.css',
-    '/seo-pages.js',
     '/cdn-icons.js',
     '/v4.js',
     '/view.js',
@@ -153,34 +150,61 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
+    const cacheKey = (url.pathname === '/' || url.pathname === '/index.html') && url.search
+        ? new Request(url.origin + '/index.html')
+        : request;
+    const isHtmlDoc = request.mode === 'navigate'
+        || url.pathname === '/'
+        || /\.html$/i.test(url.pathname);
+
+    if (isHtmlDoc) {
+        event.respondWith(
+            fetch(request).then((response) => {
+                if (response && response.status === 200 && response.type === 'basic') {
+                    const copy = response.clone();
+                    event.waitUntil(
+                        caches.open(CACHE_NAME)
+                            .then((cache) => cache.put(cacheKey, copy))
+                            .catch(() => {})
+                    );
+                }
+                return response;
+            }).catch(() => {
+                return caches.match(cacheKey, { ignoreSearch: true }).then((cached) => {
+                    if (cached) return cached;
+                    if (request.mode === 'navigate') {
+                        return caches.match('/index.html').then((shell) => {
+                            return shell || new Response(OFFLINE_HTML, {
+                                status: 200,
+                                headers: { 'Content-Type': 'text/html; charset=utf-8' }
+                            });
+                        });
+                    }
+                    return Response.error();
+                });
+            })
+        );
+        return;
+    }
+
+    // 静态资产（CSS / JS / 图标 / 数据脚本）：先读缓存秒开，同时后台静默刷新保持最新（sw.js 自身除外）
+    const isSwSelf = url.pathname === '/sw.js';
+    if (isSwSelf) return;
+
     event.respondWith(
-        fetch(request).then((response) => {
-            if (response && response.status === 200 && response.type === 'basic') {
-                const copy = response.clone();
-                const cacheKey = (url.pathname === '/' || url.pathname === '/index.html') && url.search ? new Request(url.origin + url.pathname) : request;
-                event.waitUntil(
-                    caches.open(CACHE_NAME)
-                        .then((cache) => cache.put(cacheKey, copy))
-                        .catch(() => { /* 配额满或响应不可缓存，忽略 */ })
-                );
-            }
-            return response;
-        }).catch(() => {
-            return caches.match(request, { ignoreSearch: true }).then((cached) => {
+        caches.open(CACHE_NAME).then((cache) => {
+            return cache.match(cacheKey, { ignoreSearch: true }).then((cached) => {
+                const netFetch = fetch(request).then((response) => {
+                    if (response && response.status === 200 && response.type === 'basic') {
+                        cache.put(cacheKey, response.clone()).catch(() => {});
+                    }
+                    return response;
+                }).catch(() => cached || Response.error());
                 if (cached) {
+                    event.waitUntil(netFetch);
                     return cached;
                 }
-                // 导航请求回退到首页骨架。绝不能返回 undefined ——
-                // respondWith(undefined) 会让浏览器直接报 net::ERR_FAILED，页面全白。
-                if (request.mode === 'navigate') {
-                    return caches.match('/index.html').then((shell) => {
-                        return shell || new Response(OFFLINE_HTML, {
-                            status: 200,
-                            headers: { 'Content-Type': 'text/html; charset=utf-8' }
-                        });
-                    });
-                }
-                return Response.error();
+                return netFetch;
             });
         })
     );

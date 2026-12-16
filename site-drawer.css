@@ -540,38 +540,23 @@ body.performance-mode .site-drawer {
   text-overflow: ellipsis;
 }
 
-/* 可折叠板块头部 */
-.sd-sec-head {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  padding: 0;
-  transition: background-color .16s ease;
-}
-
-.sd-sec-head:hover {
-  background: var(--sd-surface-hover);
-}
-
-.sd-sec-head:has(.sd-sec-link:hover) {
-  background: transparent;
-}
-
-.sd-sec-toggle {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 46px;
-  padding: 0 8px 0 12px;
+/* 板块头部：整行可点击跳转到对应页面 + 右侧朝右小三角提示 */
+.sd-sec-linkhead {
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 0;
-  border-radius: 0;
-  background: transparent !important;
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
   color: var(--sd-ink);
   font: 600 14px var(--sd-sans);
-  text-align: left;
+  text-decoration: none;
   cursor: pointer;
+  transition: background-color .16s ease;
+}
+
+.sd-sec-linkhead:hover {
+  background: var(--sd-surface-hover);
 }
 
 .sd-sec-ico {
@@ -592,77 +577,122 @@ body.performance-mode .site-drawer {
 }
 
 .sd-sec-title {
+  flex: 1 1 auto;
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.sd-chev {
-  margin-left: auto;
+.sd-sec-go {
   flex: none;
-  display: inline-flex;
-  color: var(--sd-ink-3);
-  transition: transform .25s cubic-bezier(.22, 1, .36, 1);
-}
-
-.sd-section.is-open .sd-chev {
-  transform: rotate(180deg);
-}
-
-.sd-sec-link {
-  flex: none;
-  height: 30px;
-  margin-right: 8px;
-  padding: 0 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
-  border: 1px solid var(--sd-edge);
-  background: var(--sd-surface);
-  color: var(--sd-ink-2);
-  font: 600 11.5px var(--sd-sans);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+  color: var(--sd-ink-3);
+  transition: color .16s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
 }
 
-.sd-sec-link:hover {
-  background: var(--sd-acc-soft);
-  border-color: color-mix(in oklab, var(--sd-acc) 45%, var(--sd-edge));
-  color: var(--sd-ink);
+.sd-sec-go .sd-tri-ico {
+  width: 12px;
+  height: 12px;
+}
+
+.sd-sec-linkhead:hover .sd-sec-go {
+  color: var(--sd-acc-ink);
+  transform: translateX(2px);
 }
 
 .sd-sec-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  min-height: 0;
-  overflow: hidden;
-  transition: grid-template-rows .3s cubic-bezier(.22, 1, .36, 1);
-}
-
-.sd-section.is-open .sd-sec-body {
-  grid-template-rows: 1fr;
-}
-
-.sd-sec-inner {
-  min-height: 0;
-  overflow: hidden;
-  padding: 0;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .2s ease, visibility 0s linear .3s;
-}
-
-.sd-section.is-open .sd-sec-inner {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity .22s ease .04s, visibility 0s;
+  display: block;
 }
 
 .sd-sec-pad {
   padding: 4px 10px 10px;
+}
+
+/* 赛车目录专属搜索框 */
+.sd-car-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.sd-car-search-ico {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  color: var(--sd-ink-3);
+  pointer-events: none;
+}
+
+.sd-car-search-ico .ico {
+  width: 14px;
+  height: 14px;
+}
+
+.sd-car-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 32px 0 30px;
+  border-radius: 10px;
+  border: 1px solid var(--sd-edge);
+  background: var(--sd-surface);
+  color: var(--sd-ink);
+  font: 500 13px/1 var(--sd-sans);
+  box-shadow: inset 0 1px 0 var(--sd-rim);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+.sd-car-search-input::placeholder {
+  color: var(--sd-ink-3);
+}
+
+.sd-car-search-input:focus {
+  border-color: color-mix(in oklab, var(--sd-acc) 68%, var(--sd-edge));
+  background: var(--sd-surface-hover);
+  box-shadow: inset 0 1px 0 var(--sd-rim), 0 0 0 2.5px color-mix(in oklab, var(--sd-acc) 16%, transparent);
+}
+
+.sd-car-search-input::-webkit-search-cancel-button,
+.sd-car-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  display: none;
+}
+
+.sd-car-search-clear {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sd-surface);
+  color: var(--sd-ink-2);
+  cursor: pointer;
+  transition: background-color .16s ease, color .16s ease;
+}
+
+.sd-car-search-clear:hover {
+  background: var(--sd-surface-hover);
+  color: var(--sd-ink);
+}
+
+.sd-car-search-clear .ico {
+  width: 13px;
+  height: 13px;
 }
 
 /* 定位筛选胶囊 */

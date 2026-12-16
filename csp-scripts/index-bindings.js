@@ -2,6 +2,60 @@
 (function () {
   'use strict';
 
+  // 区分「短时刷新」与「常规打开/长间隔重载」：5 分钟内刷新保留原位，常规打开及长间隔重载一律回顶
+  var SHORT_RELOAD_MS = 5 * 60 * 1000;
+  var SCROLL_STATE_KEY = 'arc_scroll_leave_v1:' + window.location.pathname + window.location.search;
+  var navType = 'navigate';
+  try {
+    var navEntries = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation');
+    if (navEntries && navEntries.length && navEntries[0].type) navType = navEntries[0].type;
+    else if (window.performance && performance.navigation && performance.navigation.type === 1) navType = 'reload';
+  } catch (_) {}
+
+  var lastLeaveTs = 0;
+  try {
+    var rawLeave = sessionStorage.getItem(SCROLL_STATE_KEY);
+    if (rawLeave) {
+      var parsedLeave = JSON.parse(rawLeave);
+      if (parsedLeave && typeof parsedLeave.ts === 'number') lastLeaveTs = parsedLeave.ts;
+    }
+  } catch (_) {}
+
+  var isShortReload = navType === 'reload' && (!lastLeaveTs || (Date.now() - lastLeaveTs) <= SHORT_RELOAD_MS);
+  var shouldForceTop = !isShortReload && navType !== 'back_forward' && (navType === 'reload' || !window.location.hash);
+  var userInteractedScroll = false;
+
+  if (shouldForceTop) {
+    if ('scrollRestoration' in history) {
+      try { history.scrollRestoration = 'manual'; } catch (_) {}
+    }
+    if (navType === 'reload' && window.location.hash && history.replaceState) {
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
+    }
+    try { window.scrollTo(0, 0); } catch (_) {}
+  } else if ('scrollRestoration' in history) {
+    try { history.scrollRestoration = 'auto'; } catch (_) {}
+  }
+
+  var _lastActivitySave = 0;
+  function recordActiveTs(force) {
+    var now = Date.now();
+    if (!force && now - _lastActivitySave < 1500) return;
+    _lastActivitySave = now;
+    try {
+      sessionStorage.setItem(SCROLL_STATE_KEY, JSON.stringify({ ts: now }));
+    } catch (_) {}
+  }
+  if (!shouldForceTop) {
+    recordActiveTs(true);
+  }
+  ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (evName) {
+    window.addEventListener(evName, function () {
+      if (evName !== 'scroll') userInteractedScroll = true;
+      recordActiveTs(false);
+    }, { passive: true });
+  });
+
   var DEV_IMG_FALLBACKS = [
     { sel: '.brand-mark', fallback: 'icon.png' },
     { sel: '#dev_item_loop .dev-ico', fallback: 'data/icon/racer_icon_buff_9.png' },
@@ -95,6 +149,7 @@
     var userScrolled = false;
     var metrics = null;
     var MORPH_DIST = 62;
+    var didScrolledDropIn = false;
 
     function measureMorph() {
       if (!heroMark || !heroTitle || !targetIco || !targetName || (mq && mq.matches)) {
@@ -118,6 +173,7 @@
       var endNameR = targetName.getBoundingClientRect();
 
       if (!wasScrolled) bar.classList.remove('is-scrolled');
+      void bar.offsetHeight;
       if (!wasInstant) bar.classList.remove('is-instant');
       void bar.offsetHeight;
 
@@ -215,7 +271,18 @@
       }
     }
 
-    function applyState(instant) {
+    function playDropIn() {
+      if ((mq && mq.matches) || didScrolledDropIn) return;
+      didScrolledDropIn = true;
+      bar.classList.remove('is-drop-in');
+      void bar.offsetWidth;
+      bar.classList.add('is-drop-in');
+      setTimeout(function () {
+        bar.classList.remove('is-drop-in');
+      }, 420);
+    }
+
+    function applyState(instant, allowDropIn) {
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
       if (instant) scrolled = y > 44;
       else if (!scrolled && y > 44) scrolled = true;
@@ -227,6 +294,7 @@
         measureMorph();
         applyHeroMorph(y);
         void bar.offsetHeight;
+        if (allowDropIn && scrolled) playDropIn();
         window.requestAnimationFrame(function () {
           bar.classList.remove('is-instant');
         });
@@ -239,7 +307,7 @@
 
     function sync() {
       ticking = false;
-      applyState(false);
+      applyState(false, false);
     }
 
     function onScroll() {
@@ -249,8 +317,20 @@
       window.requestAnimationFrame(sync);
     }
 
-    function onInitialLanding() {
-      if (!userScrolled) applyState(true);
+    if (shouldForceTop && !userInteractedScroll) {
+      try { window.scrollTo(0, 0); } catch (_) {}
+      if ('scrollRestoration' in history) {
+        setTimeout(function () {
+          try { history.scrollRestoration = 'auto'; } catch (_) {}
+        }, 120);
+      }
+    }
+
+    function onInitialLanding(ev) {
+      if (ev && ev.persisted && shouldForceTop && !userInteractedScroll) {
+        try { window.scrollTo(0, 0); } catch (_) {}
+      }
+      if (!userScrolled) applyState(true, true);
     }
 
     function remeasureAndApply() {
@@ -260,10 +340,10 @@
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', function () { applyState(true); }, { passive: true });
+    window.addEventListener('resize', function () { applyState(true, false); }, { passive: true });
     window.addEventListener('load', onInitialLanding, { once: true });
     window.addEventListener('pageshow', onInitialLanding);
-    window.addEventListener('hashchange', function () { applyState(true); });
+    window.addEventListener('hashchange', function () { applyState(true, false); });
     if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
       document.fonts.ready.then(remeasureAndApply);
     }
@@ -273,7 +353,7 @@
         window.requestAnimationFrame(remeasureAndApply);
       });
     }
-    applyState(true);
+    applyState(true, true);
 
     if (logoBtn) {
       logoBtn.addEventListener('click', function () {
@@ -418,8 +498,26 @@
     on('.share-btn.btn-link', 'click', function () { exportConfigLink(this); });
   }
 
+  function activateAsyncFonts() {
+    var links = document.querySelectorAll('link[data-async-font]');
+    for (var i = 0; i < links.length; i++) {
+      (function (lnk) {
+        if (lnk.media === 'all') return;
+        var flip = function () { if (lnk.media !== 'all') lnk.media = 'all'; };
+        if (lnk.sheet) { flip(); return; }
+        lnk.addEventListener('load', flip, { once: true });
+        lnk.addEventListener('error', flip, { once: true });
+        setTimeout(flip, 2500);
+      })(links[i]);
+    }
+  }
+  activateAsyncFonts();
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bindStaticControls, { once: true });
+    document.addEventListener('DOMContentLoaded', function () {
+      activateAsyncFonts();
+      bindStaticControls();
+    }, { once: true });
   } else {
     bindStaticControls();
   }

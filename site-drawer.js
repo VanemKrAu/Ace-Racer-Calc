@@ -77,6 +77,7 @@
   var ICON_CAR = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>';
   var ICON_BOOK = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>';
   var ICON_CHEV = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  var ICON_TRI_RIGHT = '<svg class="ico sd-tri-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.5 3.2L11.8 8l-6.3 4.8V3.2z"/></svg>';
   var ICON_SLIDERS = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>';
 
   var state = {
@@ -84,14 +85,12 @@
     root: './',
     isCalcPage: false,
     isGuidePage: false,
+    isCarsIndexPage: false,
     currentPageCarId: 0,
     cars: [],
     posFilter: 'all',
     query: '',
-    queryCarsOpen: null,
-    queryGuideOpen: null,
-    manualCarsOpen: true,
-    manualGuideOpen: true,
+    carQuery: '',
     isOpen: false,
     lastFocus: null,
     inertRecords: []
@@ -308,40 +307,35 @@
       +     '</a>'
       +     '<div class="sd-mode-pills" id="sdModePills" role="group" aria-label="计算模式直达">' + modePills + '</div>'
       +   '</section>'
-      +   '<section class="sd-section sd-collapsible is-open" data-sd-section="cars">'
-      +     '<div class="sd-sec-head">'
-      +       '<button type="button" class="sd-sec-toggle" data-sd-toggle="cars" aria-expanded="true" aria-controls="sdCarsBody">'
-      +         '<span class="sd-sec-ico" aria-hidden="true">' + ICON_CAR + '</span>'
-      +         '<span class="sd-sec-title"><span class="sd-zh">赛车目录</span><span class="sd-en">Cars Directory</span></span>'
-      +         '<span class="sd-chev" aria-hidden="true">' + ICON_CHEV + '</span>'
-      +       '</button>'
-      +       '<a class="sd-sec-link" href="' + root + 'cars/index.html" data-sd-href="cars/index.html" target="_self"><span class="sd-zh">全部</span><span class="sd-en">All</span></a>'
-      +     '</div>'
+      +   '<section class="sd-section" data-sd-section="cars">'
+      +     '<a class="sd-sec-linkhead" id="sdCarsLink" href="' + root + 'cars/index.html" data-sd-href="cars/index.html" target="_self" aria-label="前往赛车目录完整页面 / Open Cars Directory">'
+      +       '<span class="sd-sec-ico" aria-hidden="true">' + ICON_CAR + '</span>'
+      +       '<span class="sd-sec-title"><span class="sd-zh">赛车目录</span><span class="sd-en">Cars Directory</span></span>'
+      +       '<span class="sd-sec-go" aria-hidden="true">' + ICON_TRI_RIGHT + '</span>'
+      +     '</a>'
       +     '<div class="sd-sec-body" id="sdCarsBody">'
-      +       '<div class="sd-sec-inner">'
-      +         '<div class="sd-sec-pad">'
-      +           '<div class="sd-pos-pills" id="sdPosPills" role="tablist" aria-label="按定位筛选">' + posPills + '</div>'
-      +           '<div class="sd-car-list" id="sdCarList"></div>'
-      +           '<div class="sd-empty" id="sdCarEmpty" hidden>未找到匹配的赛车</div>'
+      +       '<div class="sd-sec-pad">'
+      +         '<div class="sd-car-search">'
+      +           '<span class="sd-car-search-ico" aria-hidden="true">' + ICON_SEARCH + '</span>'
+      +           '<input type="search" id="sdCarSearch" class="sd-car-search-input" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="搜索车辆" aria-label="在赛车目录中搜索车辆">'
+      +           '<button type="button" class="sd-car-search-clear" id="sdCarSearchClear" aria-label="清空车辆搜索" hidden>' + ICON_X + '</button>'
       +         '</div>'
+      +         '<div class="sd-pos-pills" id="sdPosPills" role="tablist" aria-label="按定位筛选">' + posPills + '</div>'
+      +         '<div class="sd-car-list" id="sdCarList"></div>'
+      +         '<div class="sd-empty" id="sdCarEmpty" hidden>未找到匹配的赛车</div>'
       +       '</div>'
       +     '</div>'
       +   '</section>'
-      +   '<section class="sd-section sd-collapsible is-open" data-sd-section="guide">'
-      +     '<div class="sd-sec-head">'
-      +       '<button type="button" class="sd-sec-toggle" data-sd-toggle="guide" aria-expanded="true" aria-controls="sdGuideBody">'
-      +         '<span class="sd-sec-ico" aria-hidden="true">' + ICON_BOOK + '</span>'
-      +         '<span class="sd-sec-title"><span class="sd-zh">使用指南</span><span class="sd-en">Guide</span></span>'
-      +         '<span class="sd-chev" aria-hidden="true">' + ICON_CHEV + '</span>'
-      +       '</button>'
-      +       '<a class="sd-sec-link" href="' + root + 'guide.html" data-sd-href="guide.html" target="_self"><span class="sd-zh">全文</span><span class="sd-en">Full</span></a>'
-      +     '</div>'
+      +   '<section class="sd-section" data-sd-section="guide">'
+      +     '<a class="sd-sec-linkhead" id="sdGuideLink" href="' + root + 'guide.html" data-sd-href="guide.html" target="_self" aria-label="前往使用指南完整页面 / Open Guide">'
+      +       '<span class="sd-sec-ico" aria-hidden="true">' + ICON_BOOK + '</span>'
+      +       '<span class="sd-sec-title"><span class="sd-zh">使用指南</span><span class="sd-en">Guide</span></span>'
+      +       '<span class="sd-sec-go" aria-hidden="true">' + ICON_TRI_RIGHT + '</span>'
+      +     '</a>'
       +     '<div class="sd-sec-body" id="sdGuideBody">'
-      +       '<div class="sd-sec-inner">'
-      +         '<div class="sd-sec-pad">'
-      +           '<div class="sd-guide-list" id="sdGuideList">' + guideItems + '</div>'
-      +           '<div class="sd-empty" id="sdGuideEmpty" hidden>未找到匹配的指南章节</div>'
-      +         '</div>'
+      +       '<div class="sd-sec-pad">'
+      +         '<div class="sd-guide-list" id="sdGuideList">' + guideItems + '</div>'
+      +         '<div class="sd-empty" id="sdGuideEmpty" hidden>未找到匹配的指南章节</div>'
       +       '</div>'
       +     '</div>'
       +   '</section>'
@@ -366,8 +360,10 @@
     els.searchClear = drawer.querySelector('#siteDrawerSearchClear');
     els.carsSection = drawer.querySelector('[data-sd-section="cars"]');
     els.guideSection = drawer.querySelector('[data-sd-section="guide"]');
-    els.carsToggle = drawer.querySelector('[data-sd-toggle="cars"]');
-    els.guideToggle = drawer.querySelector('[data-sd-toggle="guide"]');
+    els.carsLink = drawer.querySelector('#sdCarsLink');
+    els.guideLink = drawer.querySelector('#sdGuideLink');
+    els.carSearch = drawer.querySelector('#sdCarSearch');
+    els.carSearchClear = drawer.querySelector('#sdCarSearchClear');
     els.carList = drawer.querySelector('#sdCarList');
     els.carEmpty = drawer.querySelector('#sdCarEmpty');
     els.guideList = drawer.querySelector('#sdGuideList');
@@ -380,8 +376,6 @@
     els.posPills = drawer.querySelector('#sdPosPills');
 
     setInert(els.drawer, true);
-    setSectionOpen('cars', state.manualCarsOpen);
-    setSectionOpen('guide', state.manualGuideOpen);
   }
 
   function mountAuthorMenu() {
@@ -622,32 +616,20 @@
     }
   }
 
-  function setSectionOpen(kind, open) {
-    var section = kind === 'cars' ? els.carsSection : els.guideSection;
-    var toggle = kind === 'cars' ? els.carsToggle : els.guideToggle;
-    if (!section) return;
-    open = !!open;
-    section.classList.toggle('is-open', open);
-    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    var body = section.querySelector('.sd-sec-body');
-    if (body) setInert(body, !open);
+  function setSearchQuery(next) {
+    state.query = String(next || '').trim().toLowerCase();
   }
 
-  function setSearchQuery(next) {
-    next = String(next || '').trim().toLowerCase();
-    if (next !== state.query) {
-      state.queryCarsOpen = null;
-      state.queryGuideOpen = null;
-    }
-    state.query = next;
+  function setCarSearchQuery(next) {
+    state.carQuery = String(next || '').trim().toLowerCase();
   }
 
   function resetSearchState() {
     state.query = '';
-    state.queryCarsOpen = null;
-    state.queryGuideOpen = null;
+    state.carQuery = '';
     searchComposing = false;
     if (els.search) els.search.value = '';
+    if (els.carSearch) els.carSearch.value = '';
   }
 
   function syncTriggerExpanded(open) {
@@ -685,6 +667,7 @@
   function applyFilter() {
     if (!els.drawer) return;
     var q = state.query;
+    var cq = state.carQuery;
     var matchedCars = 0;
     var matchedGuide = 0;
     var carsLoaded = state.cars.length > 0;
@@ -695,7 +678,7 @@
         var item = items[i];
         var hay = (item.getAttribute('data-search') || '').toLowerCase();
         var pos = item.getAttribute('data-pos') || '';
-        var match = !q || hay.indexOf(q) >= 0;
+        var match = (!q || hay.indexOf(q) >= 0) && (!cq || hay.indexOf(cq) >= 0);
         if (match && state.posFilter !== 'all') match = pos === state.posFilter;
         item.classList.toggle('is-hidden', !match);
         if (match) matchedCars++;
@@ -717,18 +700,7 @@
     if (els.guideEmpty) els.guideEmpty.hidden = matchedGuide > 0;
     if (els.searchEmpty) els.searchEmpty.hidden = !q || (matchedCars + matchedGuide > 0);
     if (els.searchClear) els.searchClear.hidden = !(els.search && els.search.value.length > 0);
-
-    if (q) {
-      var carsOpen = state.queryCarsOpen !== null ? state.queryCarsOpen : matchedCars > 0;
-      var guideOpen = state.queryGuideOpen !== null ? state.queryGuideOpen : matchedGuide > 0;
-      setSectionOpen('cars', carsOpen);
-      setSectionOpen('guide', guideOpen);
-    } else {
-      state.queryCarsOpen = null;
-      state.queryGuideOpen = null;
-      setSectionOpen('cars', state.manualCarsOpen);
-      setSectionOpen('guide', state.manualGuideOpen);
-    }
+    if (els.carSearchClear) els.carSearchClear.hidden = !(els.carSearch && els.carSearch.value.length > 0);
   }
 
   function activatePosFilter(nextPos) {
@@ -1114,6 +1086,32 @@
       return;
     }
 
+    var clearCarBtn = t.closest('#sdCarSearchClear');
+    if (clearCarBtn) {
+      e.preventDefault();
+      state.carQuery = '';
+      if (els.carSearch) els.carSearch.value = '';
+      applyFilter();
+      if (els.carSearch) {
+        try { els.carSearch.focus({ preventScroll: true }); } catch (err3) { try { els.carSearch.focus(); } catch (err4) {} }
+      }
+      return;
+    }
+
+    var carsHeadLink = t.closest('#sdCarsLink');
+    if (carsHeadLink && state.isCarsIndexPage) {
+      e.preventDefault();
+      closeDrawer();
+      return;
+    }
+
+    var guideHeadLink = t.closest('#sdGuideLink');
+    if (guideHeadLink && state.isGuidePage) {
+      e.preventDefault();
+      closeDrawer();
+      return;
+    }
+
     var modeBtn = t.closest('.sd-mode-pill');
     if (modeBtn) {
       var mode = modeBtn.getAttribute('data-mode');
@@ -1141,23 +1139,6 @@
       activatePosFilter(posBtn.getAttribute('data-pos') || 'all');
       return;
     }
-
-    var secToggle = t.closest('[data-sd-toggle]');
-    if (secToggle) {
-      var kind = secToggle.getAttribute('data-sd-toggle');
-      var section = kind === 'cars' ? els.carsSection : els.guideSection;
-      if (!section) return;
-      var nextOpen = !section.classList.contains('is-open');
-      if (state.query) {
-        if (kind === 'cars') state.queryCarsOpen = nextOpen;
-        else state.queryGuideOpen = nextOpen;
-      } else {
-        if (kind === 'cars') state.manualCarsOpen = nextOpen;
-        else state.manualGuideOpen = nextOpen;
-      }
-      setSectionOpen(kind, nextOpen);
-      return;
-    }
   }
 
   function bindEvents() {
@@ -1165,18 +1146,25 @@
     els.drawer.addEventListener('click', onDrawerClick);
 
     if (els.search) {
+      var searchRaf = 0;
+      var runDrawerSearch = function (val) {
+        searchRaf = 0;
+        setSearchQuery(val);
+        applyFilter();
+      };
       els.search.addEventListener('compositionstart', function () {
         searchComposing = true;
       });
       els.search.addEventListener('compositionend', function () {
         searchComposing = false;
-        setSearchQuery(this.value);
-        applyFilter();
+        if (searchRaf) cancelAnimationFrame(searchRaf);
+        runDrawerSearch(this.value);
       });
       els.search.addEventListener('input', function (e) {
         if (isComposingEvent(e)) return;
-        setSearchQuery(this.value);
-        applyFilter();
+        var val = this.value;
+        if (searchRaf) cancelAnimationFrame(searchRaf);
+        searchRaf = requestAnimationFrame(function () { runDrawerSearch(val); });
       });
       els.search.addEventListener('keydown', function (e) {
         if (isComposingEvent(e)) return;
@@ -1191,6 +1179,42 @@
           } else {
             var anchor = hit.el.getAttribute('data-hash');
             if (anchor) goGuide(anchor);
+          }
+        }
+      });
+    }
+
+    if (els.carSearch) {
+      var carSearchRaf = 0;
+      var carComposing = false;
+      var runCarSearch = function (val) {
+        carSearchRaf = 0;
+        setCarSearchQuery(val);
+        if (els.carList) els.carList.scrollTop = 0;
+        applyFilter();
+      };
+      els.carSearch.addEventListener('compositionstart', function () {
+        carComposing = true;
+      });
+      els.carSearch.addEventListener('compositionend', function () {
+        carComposing = false;
+        if (carSearchRaf) cancelAnimationFrame(carSearchRaf);
+        runCarSearch(this.value);
+      });
+      els.carSearch.addEventListener('input', function (e) {
+        if (carComposing || (e && e.isComposing)) return;
+        var val = this.value;
+        if (carSearchRaf) cancelAnimationFrame(carSearchRaf);
+        carSearchRaf = requestAnimationFrame(function () { runCarSearch(val); });
+      });
+      els.carSearch.addEventListener('keydown', function (e) {
+        if (carComposing || (e && e.isComposing)) return;
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          var firstCar = els.carList ? els.carList.querySelector('.sd-car-item:not(.is-hidden)') : null;
+          if (firstCar) {
+            var href = firstCar.getAttribute('href');
+            if (href) window.location.href = href;
           }
         }
       });
@@ -1432,6 +1456,7 @@
       return isNaN(id) ? 0 : id;
     })();
     state.isGuidePage = isGuidePageNow();
+    state.isCarsIndexPage = /\/cars(?:\/(?:index\.html)?)?$/i.test(path);
     state.isCalcPage = !!(document.getElementById('authorBtn') || document.body.classList.contains('ds-c'));
     state.root = readRootFromDom();
 
