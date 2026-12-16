@@ -973,8 +973,18 @@
     }
   }
 
+  var closeTimer = 0;
+
+  function clearDeferredClose() {
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = 0;
+    }
+  }
+
   function openDrawer(trigger) {
     if (state.isOpen) return;
+    clearDeferredClose();
     if (drawerSheenReset) drawerSheenReset();
     if (typeof window.__resetCardSheen === 'function') window.__resetCardSheen();
     syncRootFromDom();
@@ -1010,6 +1020,7 @@
 
   function closeDrawer(opts) {
     if (!state.isOpen) return;
+    clearDeferredClose();
     var skipRestore = !!(opts && opts.restoreFocus === false);
     state.isOpen = false;
     if (drawerSheenReset) drawerSheenReset();
@@ -1018,19 +1029,40 @@
     document.removeEventListener('wheel', onDocumentWheel);
     document.removeEventListener('touchstart', onDocumentTouchStart);
     document.removeEventListener('touchmove', onDocumentTouchMove);
+    // 首帧仅卸除展开类立即让 GPU 起步退场，绝不在此帧内重排 200+ 节点或全树拆 inert
     document.body.classList.remove('site-drawer-open');
     if (els.drawer) {
       els.drawer.setAttribute('aria-hidden', 'true');
-      setInert(els.drawer, true);
     }
-    unlockPageSiblings();
     syncTriggerExpanded(false);
-    resetSearchState();
-    applyFilter();
+
     var lf = state.lastFocus;
     state.lastFocus = null;
-    if (!skipRestore && lf && lf.focus && document.contains(lf)) {
-      try { lf.focus({ preventScroll: true }); } catch (e) {}
+    var hadSearchQuery = Boolean(state.query || state.carQuery);
+
+    var unlockAndFocus = function () {
+      if (state.isOpen) return;
+      if (els.drawer) setInert(els.drawer, true);
+      unlockPageSiblings();
+      if (!skipRestore && lf && lf.focus && document.contains(lf)) {
+        try { lf.focus({ preventScroll: true }); } catch (e) {}
+      }
+    };
+    if (typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(unlockAndFocus);
+      });
+    } else {
+      unlockAndFocus();
+    }
+
+    if (hadSearchQuery) {
+      closeTimer = setTimeout(function () {
+        closeTimer = 0;
+        if (state.isOpen) return;
+        resetSearchState();
+        applyFilter();
+      }, 240);
     }
   }
 

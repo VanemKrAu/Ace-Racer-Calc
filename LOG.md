@@ -595,6 +595,16 @@
 - 涉及文件：`style.css`、`seo-pages.css`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 测量主站与静态详情页悬浮胶囊右端圆弧/上下边距像素级等距（桌面均差 `0px`，`topGap === bottomGap === rightGap === 7px` 含 1px 边线），重跑 `verify_detail_morph.py`、`verify_v155_bundle.py`、`node --check sw.js`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
 
+## 2026-12-16 消除点击侧边栏外部收起卡顿与延迟，修复顶部圆形按钮正圆对齐（SW v157）
+
+- 改动：
+  1. 移除 `closeDrawer()` 首帧阻塞重排（`site-drawer.js`）：点击遮罩触发关闭时，首帧仅卸载 `site-drawer-open` 类与更新 `aria-expanded` 让 GPU 立刻启动退场动画；将移除 `inert`（`unlockPageSiblings()` / `setInert(els.drawer, true)`）与焦点归还延后到双 `requestAnimationFrame`（首帧渲染已送出后），并仅在真实存在搜索词时于抽屉彻底滑出不可见后（`240ms`）再静默复位 `applyFilter()`；
+  2. 加速抽屉退场曲线（`site-drawer.css`）：保持展开曲线 `.28s cubic-bezier(.22, 1, .36, 1)`，将收起动画调为干脆利落的 `.20s cubic-bezier(.32, .72, 0, 1)`，遮罩淡出缩短至 `.18s ease`；
+  3. 校准全站顶部未滚动状态下导航按钮正圆比例（`seo-pages.css`）：修复此前 `@media (max-width: 760px)` / `@media (max-width: 640px)` 下 `.seo-nav a` 被多处替换误合并导致的宽度溢出，并按边框与图标精确校准水平内边距（桌面 `padding: 0 9px` 得 `38×38px`、`≤760px` `padding: 0 8px` 得 `34×34px`、`≤640px` `padding: 0 9px` 得 `34×34px`，滚动态维持 `padding: 0 7px` 展开胶囊），消除指南/目录/详情页顶部图标按钮变成椭圆的问题；
+  4. 同步递增 `sw.js` 至 `calc-shell-v157`，更新 `AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
+- 涉及文件：`site-drawer.js`、`site-drawer.css`、`seo-pages.css`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 对主站计算器页点击 `#siteDrawerBackdrop` 实测抽屉关闭位移与首帧同步响应、对 `guide.html`/`cars/index.html`/`cars/12095.html` 与 `index.html` 在 `375px`、`680px`、`1440px` 测量顶部按钮 `w === h` 正圆、`node --check site-drawer.js sw.js`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
+
 ## 2026-12-16 放大详情页顶栏车身缩略图至 84×44px（SW v154）
 
 - 改动：
