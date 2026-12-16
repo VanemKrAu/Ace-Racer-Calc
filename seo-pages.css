@@ -72,7 +72,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 122px;
+  scroll-padding-top: 130px;
   scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
 }
@@ -624,7 +624,7 @@ h3 {
 /* ---------- 指南吸顶目录条 ---------- */
 .guide-toc {
   position: sticky;
-  top: 56px;
+  top: 65px;
   z-index: 30;
   margin-top: 16px;
   padding: 8px;
@@ -1816,7 +1816,7 @@ body[data-quality="common"] .seo-car-stage::after {
 /* ---------- 详情页快捷导航、标签胶囊与词条高亮 ---------- */
 .car-quick-nav {
   position: sticky;
-  top: 56px;
+  top: 65px;
   z-index: 30;
   margin-top: 16px;
   padding: 8px;
@@ -3003,6 +3003,16 @@ html.seo-js-ready .balance-stage[data-reveal] {
 
 /* ---------- 断点自适应 ---------- */
 @media (max-width: 1024px) {
+  .hero-showcase .hero-bg-photo,
+  .hero-showcase .hero-bg-photo.is-garage,
+  .hero-showcase .hero-bg-photo.is-carbon {
+    object-position: right center;
+  }
+  .hero-showcase .hero-bg-scrim {
+    background:
+      linear-gradient(90deg, rgba(7, 9, 14, .92) 0%, rgba(7, 9, 14, .78) 38%, rgba(7, 9, 14, .34) 68%, rgba(7, 9, 14, .06) 100%),
+      linear-gradient(180deg, rgba(7, 9, 14, .08) 0%, rgba(5, 6, 10, .46) 100%);
+  }
   .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .car-card-ghost {
     top: -8px;
@@ -3050,7 +3060,7 @@ html.seo-js-ready .balance-stage[data-reveal] {
 }
 
 @media (max-width: 760px) {
-  html { scroll-padding-top: 112px; }
+  html { scroll-padding-top: 118px; }
   .wrap { padding: 14px 14px 48px; }
   .seo-topbar-inner { padding: 8px 14px; gap: 8px; }
   .seo-topbar-left { gap: 6px; }
@@ -3062,7 +3072,7 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .grid-3, .grid-2, .chip-grid, .talent-grid, .restraint-car-grid { grid-template-columns: 1fr; }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guide-toc,
-  .car-quick-nav { top: 50px; margin-top: 12px; padding: 6px; }
+  .car-quick-nav { top: 58px; margin-top: 12px; padding: 6px; }
   .car-grade-emblem { right: 16px; bottom: 12px; }
   .car-grade-img { height: 40px; }
   .seo-car-stage { margin: 0 -14px; min-height: 256px; }
@@ -3073,11 +3083,16 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .story-emblem { min-width: 44px; height: 48px; }
   .story-brand-logo { max-width: 104px; height: 46px; }
   .hero-showcase { min-height: 0; }
-  .hero-showcase .hero-bg-photo { opacity: .36; object-position: 68% center; }
+  .hero-showcase .hero-bg-photo,
+  .hero-showcase .hero-bg-photo.is-garage,
+  .hero-showcase .hero-bg-photo.is-carbon {
+    opacity: .76;
+    object-position: right center;
+  }
   .hero-showcase .hero-bg-scrim {
     background:
-      linear-gradient(180deg, rgba(8, 10, 15, .9) 0%, rgba(8, 10, 15, .8) 54%, rgba(8, 10, 15, .94) 100%),
-      linear-gradient(90deg, rgba(8, 10, 15, .55) 0%, rgba(8, 10, 15, .08) 100%);
+      linear-gradient(180deg, rgba(7, 9, 14, .38) 0%, rgba(7, 9, 14, .54) 56%, rgba(7, 9, 14, .88) 100%),
+      linear-gradient(90deg, rgba(7, 9, 14, .76) 0%, rgba(7, 9, 14, .36) 54%, rgba(7, 9, 14, .06) 100%);
   }
   .seo-global-corner-img { width: 136px; }
   .balance-origin-bar { gap: 12px; padding: 8px 14px 8px 6px; }
