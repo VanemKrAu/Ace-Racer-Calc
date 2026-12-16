@@ -926,8 +926,10 @@
       setupFold();
       setupSheet();
       if (typeof paintAnimFx === "function") paintAnimFx(); else if (typeof window.paintAnimFx === "function") window.paintAnimFx();
-      var tut = document.querySelector('.tutorial-details'), tb = tut && tut.querySelector(':scope > div:last-child');
-      if (tut && tb && tut.animate) { tut.classList.add('pv-js'); animDetails(tut, tb); }
+      [].forEach.call(document.querySelectorAll('.tutorial-details'), function (tut) {
+        var tb = tut && tut.querySelector(':scope > div:last-child');
+        if (tut && tb && tut.animate) { tut.classList.add('pv-js'); animDetails(tut, tb); }
+      });
     }, 0);
   });
 })();

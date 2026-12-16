@@ -575,11 +575,15 @@
     // 同一帧里就把滤镜尺寸跟上（只改属性，很便宜）；胶囊宽度过渡时每一帧都对得上
     new ResizeObserver(function () { buildGlass(); }).observe(document.querySelector('.ds-c .ds-dock'));
   }
-  // 拖动窗口 / DevTools 分隔条时，backdrop-filter: url(#svg) 每帧都要重新光栅化位移贴图，
-  // 是这页最贵的一步（DevTools 打开时更明显）。拖动期间先退回通用的磨砂玻璃层，停下来再重建折射层。
-  var refractPaused = false, resizeTimer = null;
+  // 拖动窗口 / DevTools 分隔条时，backdrop-filter: url(#svg) 每帧都要重新光栅化位移贴图。
+  // 手机 Chrome 上下滑动时地址栏收放会只改变 innerHeight 并触发 resize；若此时撤掉折射层，
+  // 胶囊会瞬间切回 12px 通用 blur 兜底层，出现间歇性的模糊遮罩闪烁。因此仅在视口宽度变化时暂停。
+  var refractPaused = false, resizeTimer = null, lastResizeW = window.innerWidth;
   window.addEventListener('resize', function () {
     if (!isChromium) return;
+    var curW = window.innerWidth;
+    if (curW === lastResizeW) return;
+    lastResizeW = curW;
     if (document.body.classList.contains('ds-lg-refract')) {
       document.body.classList.remove('ds-lg-refract');
       refractPaused = true;
