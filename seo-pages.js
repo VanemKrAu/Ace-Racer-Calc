@@ -1027,7 +1027,7 @@
     }
   }
 
-  // 10. 顶部栏滚动收拢悬浮胶囊
+  // 10. 顶部栏滚动收拢悬浮胶囊 + 详情页车身/车名一镜到底 FLIP 缩放（≥860px）
   function initTopbarFloat() {
     var topbar = document.querySelector('.seo-topbar');
     if (!topbar) return;
@@ -1035,6 +1035,166 @@
     var scrolled = false;
     var userScrolled = false;
     var didScrolledDropIn = false;
+
+    var topCarBtn = document.getElementById('seoTopCarBtn');
+    var targetCarImg = topCarBtn ? topCarBtn.querySelector('.seo-top-car-img') : null;
+    var targetCarName = topCarBtn ? topCarBtn.querySelector('.seo-top-car-name') : null;
+    var detailHero = document.querySelector('.car-detail-hero');
+    var heroCar = detailHero ? detailHero.querySelector('.seo-car-render') : null;
+    var heroCarName = detailHero ? detailHero.querySelector('.car-detail-info h1') : null;
+    var carMorphMQ = window.matchMedia ? window.matchMedia('(min-width: 860px)') : null;
+    var hasCarMorph = Boolean(
+      document.body.classList.contains('seo-has-car-morph') &&
+      topCarBtn && targetCarImg && targetCarName && heroCar && heroCarName
+    );
+    var carMetrics = null;
+    var MORPH_START = 24;
+    var MORPH_END = 220;
+
+    function canCarMorph() {
+      return hasCarMorph && !prefersReduced && (!carMorphMQ || carMorphMQ.matches);
+    }
+
+    function clearCarMorphStyles() {
+      topbar.style.removeProperty('--seo-car-op');
+      document.body.classList.remove('is-seo-car-morphing');
+      if (heroCar) {
+        heroCar.style.transform = '';
+        heroCar.style.opacity = '';
+        heroCar.style.visibility = '';
+        heroCar.style.animation = '';
+      }
+      if (heroCarName) {
+        heroCarName.style.transform = '';
+        heroCarName.style.opacity = '';
+        heroCarName.style.visibility = '';
+      }
+      if (detailHero) detailHero.style.animation = '';
+    }
+
+    function measureCarMorph() {
+      if (!canCarMorph()) {
+        carMetrics = null;
+        return;
+      }
+      var y = window.scrollY || window.pageYOffset || 0;
+      var prevHAnim = detailHero.style.animation;
+      var prevHTf = detailHero.style.transform;
+      var prevCAnim = heroCar.style.animation;
+      var prevCTf = heroCar.style.transform;
+      var prevTTf = heroCarName.style.transform;
+
+      detailHero.style.animation = 'none';
+      detailHero.style.transform = 'none';
+      heroCar.style.animation = 'none';
+      heroCar.style.transform = '';
+      heroCarName.style.transform = '';
+
+      var carR = heroCar.getBoundingClientRect();
+      var titleR = heroCarName.getBoundingClientRect();
+      var srcFs = parseFloat(getComputedStyle(heroCarName).fontSize) || 32;
+
+      var wasScrolled = topbar.classList.contains('is-scrolled');
+      var wasInstant = topbar.classList.contains('is-instant');
+      topbar.classList.add('is-instant', 'is-scrolled');
+      void topbar.offsetHeight;
+      var endCarR = targetCarImg.getBoundingClientRect();
+      var endNameR = targetCarName.getBoundingClientRect();
+      var dstFs = parseFloat(getComputedStyle(targetCarName).fontSize) || 13.5;
+
+      if (!wasScrolled) topbar.classList.remove('is-scrolled');
+      void topbar.offsetHeight;
+      if (!wasInstant) topbar.classList.remove('is-instant');
+      void topbar.offsetHeight;
+
+      detailHero.style.animation = prevHAnim;
+      detailHero.style.transform = prevHTf;
+      heroCar.style.animation = prevCAnim;
+      heroCar.style.transform = prevCTf;
+      heroCarName.style.transform = prevTTf;
+
+      if (!carR.width || !endCarR.width || !titleR.height || !endNameR.height) {
+        carMetrics = null;
+        return;
+      }
+
+      carMetrics = {
+        sxC: carR.left,
+        syC: carR.top + y,
+        swC: carR.width,
+        shC: carR.height,
+        exC: endCarR.left,
+        eyC: endCarR.top,
+        ewC: endCarR.width,
+        ehC: endCarR.height,
+        sxT: titleR.left,
+        syT: titleR.top + y,
+        shT: titleR.height,
+        exT: endNameR.left,
+        eyT: endNameR.top,
+        ehT: endNameR.height,
+        endScaleT: dstFs / srcFs
+      };
+    }
+
+    function applyCarMorph(y) {
+      if (!canCarMorph() || !carMetrics) {
+        clearCarMorphStyles();
+        if (hasCarMorph && scrolled && (prefersReduced || (carMorphMQ && carMorphMQ.matches))) {
+          topbar.style.setProperty('--seo-car-op', '1');
+        }
+        return;
+      }
+      var p = y <= MORPH_START ? 0 : (y >= MORPH_END ? 1 : (y - MORPH_START) / (MORPH_END - MORPH_START));
+      if (p <= 0) {
+        document.body.classList.remove('is-seo-car-morphing');
+        topbar.style.setProperty('--seo-car-op', '0');
+        heroCar.style.transform = '';
+        heroCar.style.opacity = '';
+        heroCar.style.visibility = '';
+        heroCar.style.animation = '';
+        heroCarName.style.transform = '';
+        heroCarName.style.opacity = '';
+        heroCarName.style.visibility = '';
+        detailHero.style.animation = '';
+        return;
+      }
+      if (p >= 1) {
+        document.body.classList.remove('is-seo-car-morphing');
+        topbar.style.setProperty('--seo-car-op', '1');
+        heroCar.style.opacity = '0';
+        heroCar.style.visibility = 'hidden';
+        heroCarName.style.opacity = '0';
+        heroCarName.style.visibility = 'hidden';
+        return;
+      }
+
+      document.body.classList.add('is-seo-car-morphing');
+      detailHero.style.animation = 'none';
+      heroCar.style.animation = 'none';
+
+      var m = carMetrics;
+      var endScaleC = m.ewC / m.swC;
+      var sC = 1 + (endScaleC - 1) * p;
+      var targetTopC = m.eyC + (m.ehC - m.shC * endScaleC) * 0.5;
+      var txC = (m.exC - m.sxC) * p;
+      var tyC = (targetTopC - (m.syC - y)) * p;
+      heroCar.style.visibility = 'visible';
+      heroCar.style.transform = 'translate3d(' + txC.toFixed(2) + 'px,' + tyC.toFixed(2) + 'px,0) scale(' + sC.toFixed(4) + ')';
+
+      var sT = 1 + (m.endScaleT - 1) * p;
+      var targetTopT = m.eyT + (m.ehT - m.shT * m.endScaleT) * 0.5;
+      var txT = (m.exT - m.sxT) * p;
+      var tyT = (targetTopT - (m.syT - y)) * p;
+      heroCarName.style.visibility = 'visible';
+      heroCarName.style.transform = 'translate3d(' + txT.toFixed(2) + 'px,' + tyT.toFixed(2) + 'px,0) scale(' + sT.toFixed(4) + ')';
+
+      var handoff = p < 0.80 ? 0 : (p - 0.80) / 0.20;
+      var heroOp = (1 - handoff).toFixed(3);
+      heroCar.style.opacity = heroOp;
+      heroCarName.style.opacity = heroOp;
+      topbar.style.setProperty('--seo-car-op', handoff.toFixed(3));
+    }
 
     function playDropIn() {
       if (prefersReduced || didScrolledDropIn) return;
@@ -1055,6 +1215,8 @@
       if (instant) {
         topbar.classList.add('is-instant');
         topbar.classList.toggle('is-scrolled', scrolled);
+        measureCarMorph();
+        applyCarMorph(y);
         void topbar.offsetHeight;
         if (allowDropIn && scrolled) playDropIn();
         requestAnimationFrame(function () {
@@ -1062,6 +1224,7 @@
         });
       } else {
         topbar.classList.toggle('is-scrolled', scrolled);
+        applyCarMorph(y);
       }
     }
 
@@ -1090,6 +1253,23 @@
         try { window.scrollTo(0, 0); } catch (_) {}
       }
       if (!userScrolled) applyState(true, true);
+    }
+
+    function remeasureCar() {
+      measureCarMorph();
+      applyCarMorph(window.scrollY || window.pageYOffset || 0);
+    }
+
+    if (topCarBtn) {
+      topCarBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      });
+    }
+    if (heroCar) {
+      heroCar.addEventListener('load', remeasureCar);
+    }
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+      document.fonts.ready.then(remeasureCar);
     }
 
     window.addEventListener('scroll', schedule, { passive: true });

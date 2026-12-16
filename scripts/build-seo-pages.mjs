@@ -839,6 +839,7 @@ function renderPage({
   quality = '',
   navActive = '',
   root = '',
+  topCar = null,
   body
 }) {
   const homeHref = `${root}index.html`;
@@ -849,7 +850,12 @@ function renderPage({
     { key: 'guide', href: guideHref, label: '使用指南', shortLabel: '指南', icon: ICONS.book },
     { key: 'cars', href: carsHref, label: '赛车目录', shortLabel: '目录', icon: ICONS.car }
   ];
-  const bodyAttr = quality ? ` data-quality="${esc(quality)}"` : '';
+  const hasCarMorph = Boolean(topCar);
+  const bodyClasses = [hasCarMorph ? 'seo-has-car-morph' : ''].filter(Boolean).join(' ');
+  const bodyAttr = (quality ? ` data-quality="${esc(quality)}"` : '') + (bodyClasses ? ` class="${bodyClasses}"` : '');
+  const topCarHtml = topCar
+    ? `<span class="seo-top-divider" aria-hidden="true"></span><div class="seo-top-car-slot"><button type="button" id="seoTopCarBtn" class="seo-top-car" aria-label="点击回到顶部 · ${esc(topCar.name)}" title="点击回到顶部">${carRenderImgHtml(topCar, { root, cls: 'seo-top-car-img', eager: true, decorative: true })}<span class="seo-top-car-name">${esc(topCar.name)}</span></button></div>`
+    : '';
   const themeColor = quality ? '#000000' : '#05060a';
   const ambientHtml = quality ? '\n  <div class="seo-ambient" aria-hidden="true"><canvas id="seoAmbientCanvas"></canvas></div>' : '';
   const globalBgHtml = quality
@@ -907,6 +913,7 @@ ${body.jsonLd}
       <div class="seo-topbar-left">
         <button id="seoDrawerBtn" class="seo-drawer-btn" type="button" data-drawer-trigger data-root="${esc(root || './')}" data-current-car="${quality && navActive === 'cars' ? '1' : ''}" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteDrawer">${ICONS.menu}</button>
         <a class="seo-brand" href="${homeHref}"><span class="seo-brand-clip"><img class="seo-brand-logo" src="https://i0.hdslb.com/bfs/openplatform/98b8c12bc7177aa56b9b3c75b3a5b1cda3fad086.jpg" data-local-src="${root}icon-192.png" alt="" width="28" height="28"><span class="seo-brand-text">王牌<span class="seo-brand-mid">竞速</span>计算器</span></span></a>
+        ${topCarHtml}
       </div>
       <nav class="seo-nav" aria-label="站内导航">
         ${navItems.map((item) => `<a href="${item.href}"${item.key === navActive ? ' aria-current="page"' : ''} aria-label="${esc(item.label)}" title="${esc(item.label)}">${item.icon}<span class="seo-nav-label-wrap"><span class="seo-nav-label"><span class="seo-label-full">${esc(item.label)}</span><span class="seo-label-short">${esc(item.shortLabel)}</span></span></span></a>`).join('\n        ')}
@@ -1825,6 +1832,7 @@ ${samePos.length ? `<section class="section" data-reveal>
     quality: qualityClass(car.quality),
     navActive: 'cars',
     root: '../',
+    topCar: car,
     body: { jsonLd, html }
   });
 }

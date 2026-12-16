@@ -549,3 +549,12 @@
   6. 侧边导航栏常驻展开与目录专属搜索（`site-drawer.js`、`site-drawer.css`）：移除「赛车目录」和「使用指南」的收起/折叠开关保持常驻展开，两板块头部整体转为可点击直达页面链接（`#sdCarsLink` / `#sdGuideLink`）并于右侧增设朝右实心小三角 `.sd-sec-go` 提示跳转，同时在「赛车目录」板块内部定位胶囊上方新增目录专属搜车框 `#sdCarSearch`（含 rAF 防抖、清除按钮与回车直达），同步补充 `.is-drop-in` 滚动态短时刷新悬浮栏轻柔下落淡入动画，并将指南页、目录页与车型详情页 `<title>` 统一重命名为主题/车名置顶加横杠清晰格式（同时优化详页车名面包屑与常见问题抬头）。
 - 涉及文件：`index.html`、`style.css`、`csp-scripts/index-bindings.js`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`site-drawer.js`、`site-drawer.css`、`v4.js`、`view.js`、`community-plans.js`、`sw.js`、`guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 桌面/平板/手机多端顶部态、中程收缩与滚动态截图实测零视觉退化、移动端顶栏切换零按钮位置跳变、`node --check` 全量、核心回归 `test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
+
+## 2026-12-16 详情页宽屏车身/车名一镜到底悬浮栏与全端禁用抽屉自动聚焦（SW v151）
+
+- 改动：
+  1. 车辆详情页宽屏（`≥860px` 平板横屏及桌面端）车身图与车名实时一镜到底 FLIP 飞入悬浮工具栏（`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`）：为详情页顶栏增加 1px 渐变竖线分隔符 `.seo-top-divider` 与弹性占位槽 `.seo-top-car-slot`（放宽滚动态胶囊最大宽度至 `960px`，内部 `#seoTopCarBtn` 展示 `54×28px` 透明车身缩略图 + 车名，`flex: none` 锁定左右导航按钮坐标，超长车名按弹性槽剩余宽度自动单行省略号以实现全程 0 推挤、0 抖动）；车辆主图 `.seo-car-render` 与 `h1` 车名在 `scrollY ∈ [24, 220]` 区间随滚动进度实时缩放平移动画（支持停在半空与随时打断回拉，`p ∈ [0.80, 1.0]` 与顶栏交叉淡入淡出交接），点击 `#seoTopCarBtn` 平滑回滚到页面顶部；重建 200 辆车静态页面；
+  2. 全端禁止打开侧边栏自动选中搜索框（`site-drawer.js`）：移除 `canAutoFocusSearch()` 条件分支，`openDrawer()` 在全部桌面、平板横竖屏及手机设备上统一只聚焦抽屉外框 `#siteDrawer`，彻底消除误弹输入法软键盘；
+  3. 同步递增 `sw.js` 至 `calc-shell-v151`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
+- 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`site-drawer.js`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 1440×900 桌面（`12050` 法拉利 & `12075` 宾利超长车名）、900×640 平板横屏、820×1024 竖屏多端实测（半程 FLIP 停驻与中断回退、右栏导航按钮全程 `dx === 0px` 无抖动、点击 `#seoTopCarBtn` 平滑回顶及抽屉 `activeElement === 'siteDrawer'`）、全量 `node --check`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
