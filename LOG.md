@@ -451,3 +451,11 @@
   2. 车辆详情页整页复用计算器选车背景：在 `scripts/build-seo-pages.mjs` 为带 `quality` 属性的车页注入 `<div class="seo-ambient"><canvas id="seoAmbientCanvas">`，[seo-pages.css](seo-pages.css) 对齐 `style.css` 深色模式纯黑 `#000000` 基底、质感噪点层、品质十六进制强调色（`#ffbf2e` / `#b77bff` / `#4aaeff` / `#3ccf84`）与半透玻璃舞台面板，[seo-pages.js](seo-pages.js) 复刻 `view.js` 同源 200px 缩略模糊 + 1.7× 饱和度环境光画布渲染；
   3. 在 `.agents/skills/ace-racer-update/SKILL.md`（及工作区副本）第 9 节文件表补齐 `seo-pages.css` 与 `seo-pages.js`，并同步递增 `sw.js` 至 `calc-shell-v134`、更新 `UI-SPEC.md` 与 `AGENTS.md`。
 - 涉及文件：`seo-pages.css`、`seo-pages.js`、`scripts/build-seo-pages.mjs`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+
+## 2026-12-16 详情页接入全量技能/被动/档案数据、计算器跳转与目录交互精修（SW v135）
+
+- 改动：
+  1. 新增 `scripts/sync-car-wiki.mjs` 并从 `E:\AceRacer\RECA-private\deploy\community-export\26-12-11_29949296_android`（含本地 `data/26-07-15_29734784_android/full/vehicles/` 对 `10037` 的兜底）为全部 200 辆正式车抽取全量技能、Lv.1→Lv.10 成长、20 辆 SP 技能、被动特性、面板数值（自动将 `参数 XXXX` 条件挂入对应项）、清理后检验报告、获取途径、过滤后的正式车相克互链与车厂故事至 `data/car-wiki.json`（列入 `.vercelignore`，严格排除 `UPCOMING_CARS`）；
+  2. 更新 `scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`：在 `cars/<id>.html` 渲染完整技能/SP/被动/面板/档案/故事结构，并补充 PC 端玻璃卡片指针「手电筒打光 + 1.5px 镜面边框高光」；目录与详情页芯片槽位改用 `v4.js` `CHIP_IMG['1d'~'5d']` 纯形状透明抠图；赛车目录筛选条默认收起并新增平滑展开/计数角标；
+  3. 修改 `csp-scripts/index-08.js` 选车绿色提示框内的「详细车辆技能参考」超链接指向本站 `cars/<id>.html`（未上线预告车回落 `cars/`），同步递增 `sw.js` 至 `calc-shell-v135` 并更新文档。
+- 涉及文件：`scripts/sync-car-wiki.mjs`、`data/car-wiki.json`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`csp-scripts/index-08.js`、`cars/*.html`、`.vercelignore`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
