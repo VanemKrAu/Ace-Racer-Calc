@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { pinyin } from 'pinyin';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://aceracercalc.top';
@@ -62,6 +63,18 @@ function loadTalents() {
   return talents;
 }
 
+function loadMediaManifest() {
+  const src = readFileSync(join(ROOT, 'cdn-icons.js'), 'utf8').replace(/\bconst\s+/g, 'var ');
+  const ctx = {};
+  vm.runInNewContext(src, ctx, { timeout: 1000 });
+  return {
+    icons: ctx._ICONS || {},
+    carImgs: ctx._CAR_IMG || {}
+  };
+}
+
+const MEDIA = loadMediaManifest();
+
 function esc(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -113,6 +126,74 @@ const SLOT_MAP = {
   'V': 'V 型',
   'v': 'V 型'
 };
+
+const SLOT_ICON_NUM = {
+  '○': '1',
+  'V': '2',
+  'v': '2',
+  '◣': '3',
+  '△': '4',
+  '◇': '5'
+};
+
+const POS_ICON_KEY = {
+  '竞速位': 'commonnew_icon_racing1.png',
+  '辅助位': 'commonnew_icon_auxiliary1.png',
+  '干扰位': 'commonnew_icon_interference1.png',
+  '天平位': 'commonnew_icon_auncel1.png'
+};
+
+const SPEC_ICON_KEY = {
+  '山路': 'new_carport_icon_mountainroad.png',
+  '场地': 'new_carport_icon_court.png',
+  '城市': 'new_carport_icon_city.png'
+};
+
+const FACTION_SLUG = {
+  '创造': 'create',
+  '防御': 'defense',
+  '战斗': 'combat',
+  '能量': 'energy'
+};
+
+function iconImgHtml(key, { root = '', cls = '', alt = '', decorative = true } = {}) {
+  const localRel = `${root}data/icon/${key}`;
+  const cdnUrl = MEDIA.icons[key];
+  const primary = cdnUrl || localRel;
+  const fallbackAttr = cdnUrl ? ` data-local-src="${esc(localRel)}"` : '';
+  const altAttr = decorative ? ' alt="" aria-hidden="true"' : ` alt="${esc(alt)}"`;
+  const classAttr = cls ? ` class="${esc(cls)}"` : '';
+  return `<img${classAttr} src="${esc(primary)}"${fallbackAttr}${altAttr} loading="lazy" decoding="async">`;
+}
+
+function carRenderImgHtml(car, { root = '', cls = '', eager = false, decorative = false } = {}) {
+  const placeholderKey = 'icon_mhyck_m.png';
+  const placeholderUrl = MEDIA.icons[placeholderKey] || `${root}data/icon/${placeholderKey}`;
+  const localCarSrc = car.asset_dir
+    ? `${root}data/26-07-15_29734784_android/full/${encodeURI(`${car.asset_dir}/body/${car.id}_m.png`)}`
+    : placeholderUrl;
+  const cdnCarSrc = MEDIA.carImgs[car.id] || '';
+  const primary = cdnCarSrc || localCarSrc;
+  const fallbackAttr = cdnCarSrc ? ` data-local-src="${esc(localCarSrc)}"` : '';
+  const altAttr = decorative ? ' alt="" aria-hidden="true"' : ` alt="王牌竞速 ${esc(car.name)} 外观"`;
+  const loadAttr = eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+  const classAttr = cls ? ` class="${esc(cls)}"` : '';
+  return `<img${classAttr} src="${esc(primary)}"${fallbackAttr}${altAttr} ${loadAttr} decoding="async">`;
+}
+
+function slotIconsHtml(slots, { root = '', cls = 'slot-mini-img', interactive = false } = {}) {
+  return [...String(slots || '')].map((ch) => {
+    const num = SLOT_ICON_NUM[ch] || '1';
+    const label = SLOT_MAP[ch] || ch;
+    const key = `carport_new_skill_chip_none_icon_${num}.png`;
+    return iconImgHtml(key, {
+      root,
+      cls,
+      alt: interactive ? `${label}芯片槽` : '',
+      decorative: !interactive
+    });
+  }).join('');
+}
 
 function slotSummary(slots) {
   const raw = String(slots || '');
@@ -225,7 +306,9 @@ const ICONS = {
   chip: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg>',
   energy: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 4 12.5h4.6L7.6 21 14 11.4H9.4z"/><path d="M15.5 16.5h5.5M18.5 14l2.5 2.5-2.5 2.5"/></svg>',
   check: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg>',
-  shield: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>'
+  shield: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>',
+  search: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  chevron: '<svg class="seo-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 };
 
 function jsonLdScript(data) {
@@ -236,11 +319,11 @@ function jsonLdScript(data) {
 function breadcrumbHtml(items) {
   const parts = [];
   items.forEach((item, index) => {
-    if (index > 0) parts.push('<span class="sep" aria-hidden="true">/</span>');
+    if (index > 0) parts.push('<span class="crumb-sep" aria-hidden="true">/</span>');
     if (item.href) parts.push(`<a href="${esc(item.href)}">${esc(item.name)}</a>`);
     else parts.push(`<span aria-current="page">${esc(item.name)}</span>`);
   });
-  return `<nav class="breadcrumb" aria-label="面包屑导航">${parts.join('')}</nav>`;
+  return `<nav class="crumb" aria-label="面包屑导航">${parts.join('')}</nav>`;
 }
 
 function breadcrumbSchema(items) {
@@ -303,7 +386,11 @@ function renderPage({
   <meta name="theme-color" content="#05060a">
   <link rel="shortcut icon" href="${root}favicon.ico">
   <link rel="icon" type="image/png" href="${root}icon.png">
+  <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/400.css">
+  <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/500.css">
+  <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/700.css">
   <link rel="stylesheet" href="${root}seo-pages.css">
+  <script defer src="${root}seo-pages.js"></script>
 ${body.jsonLd}
 </head>
 <body${bodyAttr}>
@@ -332,12 +419,12 @@ ${body.html}
   </footer>
 </body>
 </html>
-`;
+`.replace(/[ \t]+$/gm, '');
 }
 
-function statTile(label, value) {
+function statTile(label, value, { highlight = false } = {}) {
   const none = value === null || value === undefined || value === '' || value === '—';
-  return `<div class="stat${none ? ' is-none' : ''}"><div class="stat-k">${esc(label)}</div><div class="stat-v">${esc(none ? '—' : value)}</div></div>`;
+  return `<div class="stat${highlight ? ' is-highlight' : ''}"><div class="stat-k">${esc(label)}</div><div class="stat-v">${esc(none ? '—' : value)}</div></div>`;
 }
 
 function qualityClass(quality) {
@@ -363,105 +450,172 @@ function sortCars(cars) {
   });
 }
 
-function carCardHtml(car) {
+function searchTermsForCar(car) {
+  let pyFull = '';
+  let pyInit = '';
+  try {
+    const syllables = pinyin(car.name, { style: pinyin.STYLE_NORMAL }).map((item) => item[0] || '');
+    pyFull = syllables.join('');
+    pyInit = syllables.map((s) => s[0] || '').join('');
+  } catch {
+    pyFull = '';
+    pyInit = '';
+  }
+  return [
+    car.name,
+    car.name_en,
+    car.id,
+    car.position,
+    car.quality,
+    car.specialization,
+    pyFull,
+    pyInit
+  ].filter(Boolean).join(' ').toLowerCase();
+}
+
+function carCardHtml(car, { root = '../' } = {}) {
   const m = carMetrics(car);
-  return `<article class="car-card" data-quality="${esc(qualityClass(car.quality))}">
-  <div class="car-card-name"><a href="/cars/${car.id}.html">${esc(car.name)}</a></div>
-  <p class="car-card-en">${esc(car.name_en || `车辆 ID ${car.id}`)}</p>
-  <div class="car-card-tags">
-    <span class="badge is-acc">${esc(car.quality)}</span>
-    <span class="badge">${esc(car.position)}</span>
-    <span class="badge">${esc(car.specialization)}</span>
+  const vCount = (String(car.chip_slots || '').match(/V/gi) || []).length;
+  const posKey = POS_ICON_KEY[car.position];
+  const specKey = SPEC_ICON_KEY[car.specialization];
+  const qCls = qualityClass(car.quality);
+  return `<article class="car-card" data-quality="${esc(qCls)}" data-pos="${esc(car.position)}" data-spec="${esc(car.specialization)}" data-vcount="${vCount >= 2 ? '2' : '1'}" data-search="${esc(searchTermsForCar(car))}">
+  <div class="car-card-ghost" aria-hidden="true">
+    ${carRenderImgHtml(car, { root, cls: 'car-card-ghost-img', decorative: true })}
   </div>
-  <div><span class="slot-code" title="${esc(slotSummary(car.chip_slots))}">${esc(car.chip_slots || '—')}</span></div>
-  <div class="car-card-stats">
-    <div class="car-stat"><div class="car-stat-k">起步充能</div><div class="car-stat-v">${esc(m.startCharge)}</div></div>
-    <div class="car-stat"><div class="car-stat-k">单次氮气充能</div><div class="car-stat-v">${esc(m.nitroCharge)}</div></div>
-    <div class="car-stat"><div class="car-stat-k">大招阈值</div><div class="car-stat-v">${esc(pct(car.ult_threshold))}</div></div>
-    <div class="car-stat"><div class="car-stat-k">大招时长</div><div class="car-stat-v">${esc(sec(car.ult_duration))}</div></div>
-    <div class="car-stat"><div class="car-stat-k">氮气时长（1×6）</div><div class="car-stat-v">${esc(sec(car.nitro_duration))}</div></div>
-    <div class="car-stat"><div class="car-stat-k">氮气自充能</div><div class="car-stat-v">${esc(plusPct(car.nitro_charge))}</div></div>
+  <div class="car-card-top">
+    <h3 class="car-card-name"><a href="${root}cars/${car.id}.html">${esc(car.name)}</a></h3>
+    <p class="car-card-en">${esc(car.name_en || `车辆 ID ${car.id}`)}</p>
+    <div class="car-card-tags">
+      <span class="badge is-acc">${esc(car.quality)}</span>
+      <span class="badge">${posKey ? iconImgHtml(posKey, { root, cls: 'badge-icon-img' }) : ''}${esc(car.position)}</span>
+      <span class="badge">${specKey ? iconImgHtml(specKey, { root, cls: 'badge-icon-img' }) : ''}${esc(car.specialization)}</span>
+    </div>
+  </div>
+  <div class="car-card-mid">
+    <div class="car-card-slots" title="${esc(slotSummary(car.chip_slots))}" aria-label="芯片槽位 ${esc(car.chip_slots || '—')}">
+      ${slotIconsHtml(car.chip_slots, { root, cls: 'slot-mini-img' })}
+    </div>
+    <div class="car-card-stats">
+      <div class="car-stat"><div class="car-stat-k">起步充能</div><div class="car-stat-v">${esc(m.startCharge)}</div></div>
+      <div class="car-stat"><div class="car-stat-k">单次氮气</div><div class="car-stat-v">${esc(m.nitroCharge)}</div></div>
+      <div class="car-stat"><div class="car-stat-k">大招阈值</div><div class="car-stat-v">${esc(pct(car.ult_threshold))}</div></div>
+      <div class="car-stat"><div class="car-stat-k">大招时长</div><div class="car-stat-v">${esc(sec(car.ult_duration))}</div></div>
+    </div>
   </div>
   <div class="car-card-actions">
-    <a href="/cars/${car.id}.html">车型详情</a>
-    <a class="is-primary" href="../?car=${car.id}">直达测算</a>
+    <a href="${root}cars/${car.id}.html">车型详情</a>
+    <a class="is-primary" href="${root}?car=${car.id}">直达测算</a>
   </div>
 </article>`;
 }
 
 function faqListHtml(faqs) {
-  return `<div class="faq-list">${faqs.map((item) => `<div class="faq-item"><h3>${esc(item.q)}</h3><p>${esc(item.a)}</p></div>`).join('')}</div>`;
+  return `<div class="faq-list">${faqs.map((item, idx) => `<details class="seo-acc"${idx === 0 ? ' open' : ''}>
+    <summary><span>${esc(item.q)}</span>${ICONS.chevron}</summary>
+    <div class="seo-acc-body">${esc(item.a)}</div>
+  </details>`).join('\n  ')}</div>`;
 }
 
 const SPECIAL_CHIPS = [
   {
+    id: 'acecore',
+    icon: 'chip_wphx.png',
     category: '核心芯片',
     name: '王牌核心',
     en: 'Ace Core',
     limit: '独立核心槽',
+    cars: [],
     desc: '每次点击大招时立即结束漂移，并在扣除本次大招能量后获得 5% 大招能量（按 10 级计算，受反制和充能效率影响）。'
   },
   {
+    id: 'hunter',
+    icon: 'chip_hunter.png',
     category: '车姬芯片',
     name: '隐匿猎手之芯',
     en: 'Hidden Hunter Chip',
     limit: '无车辆专属限制',
+    cars: [],
     desc: '极速 +18 km/h，但每次使用涡轮 −0.5 km/h（上限减少 30 次；加速不会被驱散，减速无法净化）。每 2 次使用大招时充能 16%（隐匿猎手装备时同时清空芯片减速）。'
   },
   {
+    id: 'catnap',
+    icon: 'chip_catnap.png',
     category: '车姬芯片',
     name: '猫眠梦之芯',
     en: 'Catnap Dream Chip',
     limit: '无车辆专属限制',
+    cars: [],
     desc: '每 6 秒获得 1200 集气量并恢复 6 点耐久值，大招达到 90% 能量即可使用（猫眠梦装备时改为 66%）。降阈只影响释放门槛，每次开大仍固定清空 100% 能量。'
   },
   {
+    id: 'hardman',
+    icon: 'chip_hardman.png',
     category: '超频芯片',
     name: '超频：硬汉模式',
     en: 'Overclock: Hardman Mode',
     limit: '限战神 / 道奇 SRT 392',
+    cars: [10021, 10065],
     desc: '大招期间不会受到减速或干扰效果影响；大招结束时，若期间未受撞击则回复 45% 大招能量（受反制与充能效率影响）。'
   },
   {
+    id: 'triple',
+    icon: 'chip_triple.png',
     category: '超频芯片',
     name: '超频：三重推进',
     en: 'Overclock: Triple Boost',
     limit: '限神剑号',
+    cars: [10022],
     desc: '使用大招后可额外触发最多 3 次推进；每触发 1 次推进，大招结束时回复 10% 大招能量（满 3 次共 +30%，受反制与充能效率影响）。'
   },
   {
+    id: 'qinglong',
+    icon: 'chip_qinglong.png',
     category: '至尊芯片',
     name: '至尊：翔宇青龙',
     en: 'Supreme: Azure Dragon',
     limit: '限烛龙',
+    cars: [12006],
     desc: '开局获得 13% 大招能量（受反制与充能效率影响），并激活龙魂强化效果。'
   },
   {
+    id: 'aomei',
+    icon: 'chip_aomei.png',
     category: '至尊芯片',
     name: '墨染：傲梅',
     en: 'Ink: Proud Plum',
     limit: '限寒霜冰魄',
+    cars: [10093],
     desc: '满级充能效率提升 5%（直接计入全局充能效率），并强化冰晶增益。'
   },
   {
+    id: 'xiuzhu',
+    icon: 'chip_xiuzhu.png',
     category: '至尊芯片',
     name: '墨染：修竹',
     en: 'Ink: Graceful Bamboo',
     limit: '限先驱者',
+    cars: [10087],
     desc: '满级大招能量达到 80% 即可提前使用（阈值降至 80%，按阈值比例折算大招时长；每次开大仍固定清空 100% 能量）。'
   },
   {
+    id: 'yiju',
+    icon: 'chip_yiju.png',
     category: '至尊芯片',
     name: '墨染：逸菊',
     en: 'Ink: Serene Chrysanthemum',
     limit: '限神剑号',
+    cars: [10022],
     desc: '满级大招期间能量损失和消耗降低 40%（按大招实际时长延长至 1 ÷ 0.6 ≈ 1.67 倍折算循环与自充）。'
   },
   {
+    id: 'xiuhua',
+    icon: 'chip_xiuhua.png',
     category: '至尊芯片',
     name: '至美：羞花',
     en: 'Peerless: Shy Blossom',
     limit: '限隐匿猎手',
+    cars: [10082],
     desc: '满级开局获得 25% 大招能量（受反制与充能效率影响），且大招能量达到 88% 即可使用；降阈不减少每次开大 100% 的能量消耗。'
   }
 ];
@@ -510,6 +664,14 @@ function buildGuidePage(cars, talents) {
     ]
   });
 
+  const formulaRows = [
+    ['每次开大消耗', '固定 100%', '每次释放大招都会清空一整管能量，与阈值无关。'],
+    ['能否释放', '当前能量 ≥ 阈值', '阈值可为 100%、90%、80%、66% 等，取决于车辆、芯片与赋能。'],
+    ['带入下一大的溢出', 'max(0, 攒到的能量 − 100)', '降阈芯片不会把阈值以上未消耗的能量留在手里，因此不会虚增溢出。'],
+    ['大招实际时长', '基础时长 × (阈值 ÷ 100)', '阈值降低时，大招时长按同一比例折算，这是站长确认过的唯一例外口径。'],
+    ['反制干扰', '防御系数 = 1 − 反制%', '可受反制影响的充能量会乘以防御系数；充能效率同样乘入对应充能项。']
+  ];
+
   const nitroRows = [
     ['1×5', '1 × 5 氮气', '1.0', '×1.0', '比例基准，页面默认输入 5.0 秒'],
     ['1×6', '1 × 6 氮气', '1.2', '×1.0', '选车数据中的 nitro_duration 对应此规格'],
@@ -536,6 +698,16 @@ function buildGuidePage(cars, talents) {
     }
   }
 
+  const tocItems = [
+    { href: '#sec-tracks', num: '01', label: '三轨测算' },
+    { href: '#sec-modes', num: '02', label: '三种模式' },
+    { href: '#sec-formula', num: '03', label: '能量公式口径' },
+    { href: '#sec-nitro', num: '04', label: '六种氮气' },
+    { href: '#sec-chips', num: '05', label: '特殊芯片' },
+    { href: '#sec-talents', num: '06', label: '赋能矩阵' },
+    { href: '#sec-faq', num: '07', label: '使用步骤与问答' }
+  ];
+
   const html = `
 ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南与百科' }])}
 <section class="hero">
@@ -554,28 +726,32 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
   </div>
 </section>
 
-<section class="section">
+<nav id="guideToc" class="guide-toc" aria-label="本页章节目录">
+  ${tocItems.map((item, idx) => `<a class="guide-toc-link${idx === 0 ? ' is-active' : ''}" href="${item.href}"><span class="guide-toc-num">${item.num}</span><span>${esc(item.label)}</span></a>`).join('\n  ')}
+</nav>
+
+<section id="sec-tracks" class="section" data-reveal>
   <div class="section-head">
     <h2>一、三轨并行测算原理</h2>
     <p>计算器把一局实战拆成首发、循环、连发三条轨道，分别判断开局爆发与持续续航能力。</p>
   </div>
   <div class="grid-3">
     <article class="card">
-      <div class="card-title-row">${ICONS.energy}<h3>首发一大（开局一大）</h3></div>
+      <div class="card-title-row"><span class="step-badge">01</span><h3>首发一大（开局一大）</h3></div>
       <p>判定<strong>起步固定充能</strong>、首发氮气与各种额外自充能否达到大招释放阈值；先机与汇能可双向联动反算，辅助位、单刷车通用。</p>
     </article>
     <article class="card">
-      <div class="card-title-row">${ICONS.energy}<h3>后续大招循环</h3></div>
+      <div class="card-title-row"><span class="step-badge">02</span><h3>后续大招循环</h3></div>
       <p>判定大招持续期内释放氮气、被动自充与增益产出能否自洽回满。卡片默认开启<strong>带入首发溢出能量</strong>（刷新恢复开启，不做持久化），关闭后可按纯循环从头计算。</p>
     </article>
     <article class="card">
-      <div class="card-title-row">${ICONS.energy}<h3>开局三大连发（三大连发）</h3></div>
+      <div class="card-title-row"><span class="step-badge">03</span><h3>开局三大连发（三大连发）</h3></div>
       <p>一大溢出带进二大、二大溢出带进三大；每大期间产出沿用后续循环设置，并整合特殊芯片在释放大招时的即时产出，用于定位断档点与最少芯片需求。</p>
     </article>
   </div>
 </section>
 
-<section class="section">
+<section id="sec-modes" class="section" data-reveal>
   <div class="section-head">
     <h2>二、三种计算模式的区别</h2>
     <p>页面顶部可一键切换「先机汇能 / 团魂获能 / 辅助供能」，三种模式对应不同实战视角。</p>
@@ -596,21 +772,21 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
   </div>
 </section>
 
-<section class="section">
+<section id="sec-formula" class="section" data-reveal>
   <div class="section-head">
     <h2>三、能量消耗与公式口径：每次开大固定清空 100%</h2>
     <p>这是全站最重要的计算口径：阈值只决定“能不能放”，绝不决定“放完剩多少”。</p>
   </div>
   <div class="card">
     <div class="table-wrap">
-      <table>
+      <table class="data-table table-stack">
         <thead><tr><th>项目</th><th>口径与公式</th><th>说明</th></tr></thead>
         <tbody>
-          <tr><td class="nowrap"><strong>每次开大消耗</strong></td><td class="nowrap">固定 <strong>100%</strong></td><td>每次释放大招都会清空一整管能量，与阈值无关。</td></tr>
-          <tr><td class="nowrap"><strong>能否释放</strong></td><td class="nowrap">当前能量 <strong>≥ 阈值</strong></td><td>阈值可为 100%、90%、80%、66% 等，取决于车辆、芯片与赋能。</td></tr>
-          <tr><td class="nowrap"><strong>带入下一大的溢出</strong></td><td class="nowrap"><strong>max(0, 攒到的能量 − 100)</strong></td><td>降阈芯片不会把阈值以上未消耗的能量留在手里，因此不会虚增溢出。</td></tr>
-          <tr><td class="nowrap"><strong>大招实际时长</strong></td><td class="nowrap">基础时长 ×（阈值 ÷ 100）</td><td>阈值降低时，大招时长按同一比例折算，这是站长确认过的唯一例外口径。</td></tr>
-          <tr><td class="nowrap"><strong>反制干扰</strong></td><td class="nowrap">防御系数 = 1 − 反制%</td><td>可受反制影响的充能量会乘以防御系数；充能效率同样乘入对应充能项。</td></tr>
+          ${formulaRows.map((row) => `<tr>
+            <td data-label="项目"><strong>${esc(row[0])}</strong></td>
+            <td data-label="口径公式"><span class="formula-pill">${esc(row[1])}</span></td>
+            <td data-label="具体说明">${esc(row[2])}</td>
+          </tr>`).join('\n          ')}
         </tbody>
       </table>
     </div>
@@ -618,59 +794,78 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
   </div>
 </section>
 
-<section class="section">
+<section id="sec-nitro" class="section" data-reveal>
   <div class="section-head">
     <h2>四、六种氮气规格换算</h2>
     <p>切换规格时，页面按固定比例同步六种氮气时长，并按规格折算单发氮气能量。选车时数据中的 nitro_duration 对应 1×6 规格。</p>
   </div>
   <div class="card">
     <div class="table-wrap">
-      <table>
-        <thead><tr><th>规格</th><th>页面名称</th><th>时长同步比例</th><th>单发氮气能量折算</th><th>说明</th></tr></thead>
+      <table class="data-table table-stack">
+        <thead><tr><th>规格</th><th>页面名称</th><th>时长比例</th><th>单发能量折算</th><th>说明</th></tr></thead>
         <tbody>
-          ${nitroRows.map((row) => `<tr><td class="nowrap"><strong>${esc(row[0])}</strong></td><td class="nowrap">${esc(row[1])}</td><td class="nowrap">${esc(row[2])}</td><td class="nowrap">${esc(row[3])}</td><td class="muted">${esc(row[4])}</td></tr>`).join('\n          ')}
+          ${nitroRows.map((row) => `<tr>
+            <td data-label="规格"><strong>${esc(row[0])}</strong></td>
+            <td data-label="页面名称">${esc(row[1])}</td>
+            <td data-label="时长比例"><span class="formula-pill">${esc(row[2])}</span></td>
+            <td data-label="能量折算"><span class="formula-pill">${esc(row[3])}</span></td>
+            <td data-label="补充说明" class="muted">${esc(row[4])}</td>
+          </tr>`).join('\n          ')}
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section id="sec-chips" class="section" data-reveal>
   <div class="section-head">
     <h2>五、已实装 ${SPECIAL_CHIPS.length} 颗特殊芯片说明</h2>
     <p>特殊芯片按车辆真实芯片槽位装配：核心芯片独占核心槽，V 型槽数量决定可装配的特殊芯片数量；标注受反制与充能效率影响的效果会按全局系数折算。</p>
   </div>
   <div class="chip-grid">
     ${SPECIAL_CHIPS.map((chip) => `<article class="item-card">
-      <div class="item-head"><h3>${esc(chip.name)}</h3><span class="item-sub">${esc(chip.en)}</span></div>
-      <div class="meta-row"><span class="badge is-acc">${esc(chip.category)}</span><span class="badge">${esc(chip.limit)}</span></div>
-      <p class="item-desc">${esc(chip.desc)}</p>
+      <div class="item-media">
+        ${iconImgHtml(chip.icon, { root: '', cls: 'item-icon-img', alt: `${chip.name} 芯片图标`, decorative: false })}
+      </div>
+      <div class="item-main">
+        <div class="item-head"><h3>${esc(chip.name)}</h3><span class="item-sub">${esc(chip.en)}</span></div>
+        <div class="meta-row"><span class="badge is-acc">${esc(chip.category)}</span><span class="badge">${esc(chip.limit)}</span></div>
+        <p class="item-desc">${esc(chip.desc)}</p>
+      </div>
     </article>`).join('\n    ')}
   </div>
 </section>
 
-<section class="section">
+<section id="sec-talents" class="section" data-reveal>
   <div class="section-head">
     <h2>六、${talents.length} 项赋能矩阵完整列表</h2>
     <p>赋能分为创造、防御、战斗、能量四大派系，支持同时装配 1 个核心赋能与 1 个次要赋能，同系互斥；标记「参与测算」的赋能效果会实时并入能量流计算。</p>
   </div>
-  ${talentGroups.map((group) => `<div class="talent-group">
+  ${talentGroups.map((group) => {
+    const fSlug = FACTION_SLUG[group.type] || 'create';
+    return `<div class="talent-group" data-faction="${esc(fSlug)}">
     <h3 class="talent-group-head">${esc(group.type)}派系 <span class="badge">${group.items.length} 项</span></h3>
     <div class="talent-grid">
-      ${group.items.map((talent) => `<article class="item-card">
-        <div class="item-head"><h3>${esc(talent.name)}</h3><span class="item-sub">${esc(talent.nameEn || '')}</span></div>
-        <div class="meta-row">
-          <span class="badge is-acc">${esc(talent.typeLabel)}</span>
-          ${talent.is_sp ? '<span class="badge is-sp">SP 技能</span>' : ''}
-          ${talent.is_calc ? '<span class="badge is-calc">参与测算</span>' : ''}
+      ${group.items.map((talent) => `<article class="item-card talent-card" data-faction="${esc(fSlug)}">
+        <div class="item-media">
+          ${iconImgHtml(`talents/${talent.icon}.png`, { root: '', cls: 'item-icon-img', alt: `${talent.name} 赋能图标`, decorative: false })}
         </div>
-        <p class="item-desc">${htmlText(talent.desc)}</p>
+        <div class="item-main">
+          <div class="item-head"><h3>${esc(talent.name)}</h3><span class="item-sub">${esc(talent.nameEn || '')}</span></div>
+          <div class="meta-row">
+            <span class="badge">${esc(talent.typeLabel)}</span>
+            ${talent.is_sp ? '<span class="badge is-sp">SP 技能</span>' : ''}
+            ${talent.is_calc ? '<span class="badge is-calc">参与测算</span>' : ''}
+          </div>
+          <p class="item-desc">${htmlText(talent.desc)}</p>
+        </div>
       </article>`).join('\n      ')}
     </div>
-  </div>`).join('\n  ')}
+  </div>`;
+  }).join('\n  ')}
 </section>
 
-<section class="section">
+<section id="sec-faq" class="section" data-reveal>
   <div class="section-head">
     <h2>七、使用步骤与常见问答</h2>
     <p>按以下四步即可完成一次完整测算。</p>
@@ -693,11 +888,10 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 `;
 
   return renderPage({
-    title: `${title} - 王牌竞速芯片计算器`,
+    title,
     description,
     keywords,
     canonical,
-    ogType: 'article',
     navActive: 'guide',
     root: '',
     body: {
@@ -762,7 +956,10 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
   <h1>王牌竞速全赛车芯片槽位与出厂充能参数目录（${cars.length} 辆）</h1>
   <p class="lead">收录《王牌竞速》全部 <strong>${cars.length} 辆正式上线赛车</strong>（不含未上线预告车），按定位分组展示<strong>芯片槽位、品质、专精、起步充能、单次氮气充能、大招阈值与时长</strong>等真实出厂参数。点击任意车辆可查看独立参数页、自带充能特性与专属常见问题，也可一键直达在线计算器测算芯片配装。</p>
   <div class="meta-row">
-    ${groups.map((group) => `<span class="pill">${ICONS.car} ${esc(group.position)} ${group.items.length} 辆</span>`).join('\n    ')}
+    ${groups.map((group) => {
+      const posKey = POS_ICON_KEY[group.position];
+      return `<span class="pill">${posKey ? iconImgHtml(posKey, { root: '../', cls: 'pill-icon-img' }) : ICONS.car} ${esc(group.position)} ${group.items.length} 辆</span>`;
+    }).join('\n    ')}
   </div>
   <div class="cta-row">
     <a class="cta-btn is-primary" href="../index.html">${ICONS.calc}前往王牌竞速计算器</a>
@@ -770,17 +967,77 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
   </div>
 </section>
 
-${groups.map((group) => `<section class="car-group">
-  <div class="car-group-head">
-    <h2>${esc(group.position)}（${group.items.length} 辆）</h2>
-    <span class="pill">按品质与最近入库排序</span>
+<section class="dir-toolbar" aria-label="赛车多维筛选">
+  <div class="dir-search-row">
+    <div class="dir-search-wrap">
+      ${ICONS.search}
+      <input id="dirSearch" class="dir-search-input" type="search" placeholder="搜索车名、英文名、拼音简写或车辆 ID（例如：神剑 / sjh / 10022）" aria-label="搜索赛车">
+    </div>
+    <div class="dir-status-group">
+      <span id="dirCount" class="dir-count">全部 ${cars.length} 辆</span>
+      <button id="dirResetBtn" class="dir-reset-btn" type="button" hidden>重置筛选</button>
+    </div>
   </div>
-  <div class="car-grid">
-    ${group.items.map((car) => carCardHtml(car)).join('\n    ')}
+  <div class="dir-filter-rows">
+    <div class="dir-filter-row">
+      <span class="dir-filter-label">定位</span>
+      <div class="filter-pill-group">
+        <button class="filter-pill is-active" type="button" data-filter-group="pos" data-filter-val="" aria-pressed="true">全部</button>
+        ${CAR_POSITION_ORDER.map((pos) => `<button class="filter-pill" type="button" data-filter-group="pos" data-filter-val="${esc(pos)}" aria-pressed="false">${esc(pos)}</button>`).join('')}
+      </div>
+    </div>
+    <div class="dir-filter-row">
+      <span class="dir-filter-label">品质</span>
+      <div class="filter-pill-group">
+        <button class="filter-pill is-active" type="button" data-filter-group="qual" data-filter-val="" aria-pressed="true">全部</button>
+        <button class="filter-pill" type="button" data-filter-group="qual" data-filter-val="legend" aria-pressed="false">传说</button>
+        <button class="filter-pill" type="button" data-filter-group="qual" data-filter-val="epic" aria-pressed="false">史诗</button>
+        <button class="filter-pill" type="button" data-filter-group="qual" data-filter-val="rare" aria-pressed="false">稀有</button>
+        <button class="filter-pill" type="button" data-filter-group="qual" data-filter-val="common" aria-pressed="false">普通</button>
+      </div>
+    </div>
+    <div class="dir-filter-row">
+      <span class="dir-filter-label">专精</span>
+      <div class="filter-pill-group">
+        <button class="filter-pill is-active" type="button" data-filter-group="spec" data-filter-val="" aria-pressed="true">全部</button>
+        <button class="filter-pill" type="button" data-filter-group="spec" data-filter-val="城市" aria-pressed="false">城市</button>
+        <button class="filter-pill" type="button" data-filter-group="spec" data-filter-val="山路" aria-pressed="false">山路</button>
+        <button class="filter-pill" type="button" data-filter-group="spec" data-filter-val="场地" aria-pressed="false">场地</button>
+      </div>
+    </div>
+    <div class="dir-filter-row">
+      <span class="dir-filter-label">槽位</span>
+      <div class="filter-pill-group">
+        <button class="filter-pill is-active" type="button" data-filter-group="vslot" data-filter-val="" aria-pressed="true">全部</button>
+        <button class="filter-pill" type="button" data-filter-group="vslot" data-filter-val="dual" aria-pressed="false">仅双 V 槽</button>
+      </div>
+    </div>
   </div>
-</section>`).join('\n')}
+</section>
 
-<section class="section">
+<div id="carDirectoryRoot">
+  ${groups.map((group) => {
+    const posKey = POS_ICON_KEY[group.position];
+    return `<section class="car-group">
+    <div class="car-group-head">
+      <div class="car-group-head-left">
+        ${posKey ? iconImgHtml(posKey, { root: '../', cls: 'group-pos-icon' }) : ''}
+        <h2>${esc(group.position)} <span class="pill car-group-count">${group.items.length} 辆</span></h2>
+      </div>
+      <span class="pill">按品质与最近入库排序</span>
+    </div>
+    <div class="car-grid">
+      ${group.items.map((car) => carCardHtml(car, { root: '../' })).join('\n      ')}
+    </div>
+  </section>`;
+  }).join('\n  ')}
+  <div id="dirEmpty" class="dir-empty" hidden>
+    <p>没有找到符合当前筛选条件的正式上线赛车。</p>
+    <button id="dirEmptyResetBtn" class="dir-reset-btn" type="button">清空条件显示全部</button>
+  </div>
+</div>
+
+<section class="section" data-reveal>
   <div class="card">
     <div class="card-title-row">${ICONS.book}<h3>参数口径说明</h3></div>
     <p>起步充能 = min(100, (ace_charge + init_ratio) / 100)，单次氮气充能 = ace_charge / 100，与计算器选车自动填充口径完全一致；大招阈值只决定能否释放，每次开大固定清空 100% 能量。所有车辆数据均读取自仓库正式车辆数据库 car-database.js，不含虚构数值与未上线预告车。</p>
@@ -807,7 +1064,6 @@ function buildCarPage(car, allCars) {
   const keywords = `王牌竞速${car.name},${car.name}芯片,${car.name}大招能量,${car.name}芯片槽,王牌竞速芯片计算器,${car.position},${car.quality},${car.specialization}`;
   const faqs = makeCarFaqs(car);
   const traits = carTraits(car);
-
   const samePos = sortCars(allCars.filter((item) => item.position === car.position && item.id !== car.id)).slice(0, 6);
 
   const jsonLd = jsonLdScript({
@@ -850,7 +1106,7 @@ function buildCarPage(car, allCars) {
   });
 
   const assistValue = car.assist_charge === null || car.assist_charge === undefined
-    ? '—'
+    ? null
     : car.assist_kind === 'full'
       ? '补满一管'
       : car.assist_kind === 'per_sec'
@@ -863,95 +1119,100 @@ function buildCarPage(car, allCars) {
     ? `+${fmt(car.sp_charge)}%`
     : car.has_sp
       ? '自带 SP'
-      : '—';
+      : null;
 
   const customValue = car.custom_charge !== null && car.custom_charge !== undefined
-    ? `${fmt(car.custom_charge)}%${car.custom_charge_every ? `（每 ${car.custom_charge_every} 次记 1 次）` : ''}`
-    : '—';
+    ? `${fmt(car.custom_charge)}%${car.custom_charge_every ? `（每 ${car.custom_charge_every} 次）` : ''}`
+    : null;
+
+  const extraTraitCards = [
+    { label: '起步额外充能', val: car.ult_charge_first !== null && car.ult_charge_first !== undefined ? plusPct(car.ult_charge_first) : null },
+    { label: '氮气自充能', val: car.nitro_charge !== null && car.nitro_charge !== undefined ? plusPct(car.nitro_charge) : null },
+    { label: '大招自充能', val: car.ult_charge_loop !== null && car.ult_charge_loop !== undefined ? plusPct(car.ult_charge_loop) : null },
+    { label: '每秒自充能', val: car.per_sec_charge !== null && car.per_sec_charge !== undefined ? `+${fmt(car.per_sec_charge)}%/s` : null },
+    { label: 'SP 自充能', val: spValue },
+    { label: '条件触发自充能', val: customValue },
+    { label: '辅助给能', val: assistValue }
+  ];
+  const populatedExtras = extraTraitCards.filter((item) => item.val !== null);
+  const emptyExtras = extraTraitCards.filter((item) => item.val === null).map((item) => item.label);
+
+  const vCount = (String(car.chip_slots || '').match(/V/gi) || []).length;
+  const exclusiveChips = SPECIAL_CHIPS.filter((c) => Array.isArray(c.cars) && c.cars.includes(car.id));
+  const posKey = POS_ICON_KEY[car.position];
+  const specKey = SPEC_ICON_KEY[car.specialization];
 
   const html = `
 ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目录', href: './' }, { name: `王牌竞速${car.name}` }])}
-<section class="hero">
-  <div class="eyebrow">${ICONS.car} ${esc(car.position)} · ${esc(car.specialization)} · ${esc(car.quality)}</div>
-  <h1>王牌竞速 ${esc(car.name)} 芯片计算与大招能量参数</h1>
-  <p class="lead"><strong>${esc(car.name)}</strong>${car.name_en ? `（${esc(car.name_en)}）` : ''} 是《王牌竞速》<strong>${esc(car.quality)}品质${esc(car.position)}</strong>赛车，专精为<strong>${esc(car.specialization)}</strong>，芯片槽位为 <strong>${esc(car.chip_slots || '—')}</strong>。本页汇总其出厂充能参数、自带充能特性与常见问题，并可直接带入王牌竞速计算器进行芯片与赋能测算。</p>
-  <div class="meta-row">
-    <span class="pill is-acc">${esc(car.quality)}</span>
-    <span class="pill">${esc(car.position)}</span>
-    <span class="pill">${esc(car.specialization)}</span>
-    <span class="pill">车辆 ID：${car.id}</span>
+<section class="car-detail-hero">
+  <div class="seo-car-stage">
+    ${carRenderImgHtml(car, { root: '../', cls: 'seo-car-render', eager: true, decorative: false })}
   </div>
-  <div class="cta-row">
-    <a class="cta-btn is-primary" href="../?car=${car.id}">${ICONS.calc}在王牌竞速芯片计算器中测算 ${esc(car.name)} →</a>
-    <a class="cta-btn" href="/cars/">${ICONS.car}返回赛车目录</a>
-    <a class="cta-btn" href="../guide.html">${ICONS.book}使用指南与公式</a>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>${esc(car.name)} 定位、品质与芯片槽位</h2>
-    <p>芯片槽位读取自正式车辆数据库，槽位孔型决定可装备的芯片类型。</p>
-  </div>
-  <div class="card">
-    <div class="stat-grid">
-      ${statTile('定位', car.position)}
-      ${statTile('品质', car.quality)}
-      ${statTile('专精', car.specialization)}
-      ${statTile('车辆 ID', String(car.id))}
+  <div class="car-detail-info">
+    <div class="meta-row" style="margin-top:0;margin-bottom:10px;">
+      <span class="pill is-acc">${esc(car.quality)}</span>
+      <span class="pill">${posKey ? iconImgHtml(posKey, { root: '../', cls: 'pill-icon-img' }) : ''}${esc(car.position)}</span>
+      <span class="pill">${specKey ? iconImgHtml(specKey, { root: '../', cls: 'pill-icon-img' }) : ''}${esc(car.specialization)}</span>
+      <span class="pill">ID ${car.id}</span>
     </div>
-    <div class="table-wrap mt-12">
-      <table>
-        <thead><tr><th>芯片槽位</th><th>孔型解析</th><th>特殊芯片槽说明</th></tr></thead>
-        <tbody>
-          <tr>
-            <td class="nowrap"><span class="slot-code">${esc(car.chip_slots || '—')}</span></td>
-            <td>${esc(slotSummary(car.chip_slots))}</td>
-            <td class="muted">${(String(car.chip_slots || '').match(/V/gi) || []).length >= 2 ? '支持同时装配 2 枚 V 型特殊芯片。' : '可装配 1 枚 V 型特殊芯片；核心芯片使用独立核心槽。'}</td>
-          </tr>
-        </tbody>
-      </table>
+    <h1>${esc(car.name)}</h1>
+    ${car.name_en ? `<p class="car-detail-en">${esc(car.name_en)} · 大招能量与芯片槽位参数</p>` : ''}
+    <p class="lead" style="margin-top:10px;"><strong>${esc(car.name)}</strong> 是《王牌竞速》<strong>${esc(car.quality)}品质${esc(car.position)}</strong>赛车，专精<strong>${esc(car.specialization)}</strong>。下方汇总其出厂充能参数与自带自充机制，可直接带入计算器测算芯片与赋能组合。</p>
+    <div class="slot-visual-panel">
+      <div class="slot-visual-head">
+        <span>芯片槽位（${esc(slotSummary(car.chip_slots))}）</span>
+        <span class="badge">${vCount >= 2 ? '双 V 型特殊槽' : '单 V 型特殊槽'}</span>
+      </div>
+      <div class="slot-visual-row" aria-label="芯片槽位图形化示意 ${esc(car.chip_slots || '')}">
+        ${slotIconsHtml(car.chip_slots, { root: '../', cls: 'slot-lg-img', interactive: true })}
+      </div>
+      <div class="slot-visual-note">
+        ${vCount >= 2 ? '可同时装配 2 枚 V 型特殊芯片；核心芯片使用独立核心槽。' : '可装配 1 枚 V 型特殊芯片；核心芯片使用独立核心槽。'}
+        ${exclusiveChips.length ? ` · 专属推荐：<strong>${exclusiveChips.map((c) => esc(c.name)).join('、')}</strong>` : ''}
+      </div>
+    </div>
+    <div class="cta-row">
+      <a class="cta-btn is-primary" href="../?car=${car.id}">${ICONS.calc}在计算器中测算 ${esc(car.name)} →</a>
+      <a class="cta-btn" href="./">${ICONS.car}返回赛车目录</a>
+      <a class="cta-btn" href="../guide.html">${ICONS.book}能量公式与百科</a>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section" data-reveal>
   <div class="section-head">
-    <h2>${esc(car.name)} 出厂充能参数</h2>
-    <p>起步充能 = min(100, (ace_charge + init_ratio) / 100)，单次氮气充能 = ace_charge / 100，与计算器选车自动填充口径一致。</p>
+    <h2>${esc(car.name)} 出厂核心充能参数</h2>
+    <p>起步充能 = min(100, (ace_charge + init_ratio) / 100)，单次氮气充能 = ace_charge / 100，与计算器选车自动填充口径完全一致。</p>
   </div>
   <div class="card">
     <div class="stat-grid">
-      ${statTile('大招阈值', pct(car.ult_threshold))}
+      ${statTile('大招阈值', pct(car.ult_threshold), { highlight: true })}
       ${statTile('起步充能', m.startCharge)}
       ${statTile('单次氮气充能', m.nitroCharge)}
       ${statTile('氮气时长（1×6）', sec(car.nitro_duration))}
       ${statTile('大招时长', sec(car.ult_duration))}
-      ${statTile('起步额外充能', plusPct(car.ult_charge_first))}
-      ${statTile('氮气自充能', plusPct(car.nitro_charge))}
-      ${statTile('大招自充能', plusPct(car.ult_charge_loop))}
-      ${statTile('每秒自充能', car.per_sec_charge !== null && car.per_sec_charge !== undefined ? `+${fmt(car.per_sec_charge)}%/s` : '—')}
-      ${statTile('SP 自充能', spValue)}
-      ${statTile('条件触发自充能', customValue)}
-      ${statTile('辅助给能', assistValue)}
     </div>
-    <div class="note-box"><strong>能量口径：</strong>大招阈值只决定能否释放，每次开大固定清空一整管 100% 能量；带入下一大的溢出为 max(0, 攒到的能量 − 100)；大招时长按「基础时长 × 阈值 / 100」折算。</div>
+    <div class="note-box"><strong>能量口径：</strong>大招阈值只决定能否释放，每次开大固定清空一整管 100% 能量；带入下一大的溢出为 max(0, 攒到的能量 − 100)；大招时长按「基础时长 × 阈值 ÷ 100」折算。</div>
   </div>
 </section>
 
-<section class="section">
+<section class="section" data-reveal>
   <div class="section-head">
-    <h2>${esc(car.name)} 自带充能特性</h2>
-    <p>以下特性均依据正式数据库中该车的真实字段生成，无登记字段时如实留空。</p>
+    <h2>${esc(car.name)} 自带充能特性与特殊机制</h2>
+    <p>依据正式数据库实录字段动态呈现，避免无效空卡片堆砌。</p>
   </div>
   <div class="card">
+    ${populatedExtras.length ? `<div class="stat-grid is-traits-grid" style="margin-bottom:14px;">
+      ${populatedExtras.map((item) => statTile(item.label, item.val, { highlight: true })).join('\n      ')}
+    </div>` : ''}
     <ul class="trait-list">
       ${traits.map((item) => `<li>${ICONS.check}<span>${esc(item)}</span></li>`).join('\n      ')}
     </ul>
+    ${emptyExtras.length ? `<div class="trait-empty-summary">其余未配置机制（当前字段为空）：${esc(emptyExtras.join('、'))}</div>` : ''}
   </div>
 </section>
 
-<section class="section">
+<section class="section" data-reveal>
   <div class="section-head">
     <h2>王牌竞速${esc(car.name)} 常见问题</h2>
     <p>围绕该车定位、芯片槽位与充能参数自动整理的 3 条高频问题。</p>
@@ -961,21 +1222,21 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
   </div>
 </section>
 
-${samePos.length ? `<section class="section">
+${samePos.length ? `<section class="section" data-reveal>
   <div class="section-head">
-    <h2>同定位热门赛车互链（${esc(car.position)}）</h2>
+    <h2>同定位热门赛车对比（${esc(car.position)}）</h2>
     <p>按同定位筛选，优先展示高品质与最近入库车辆，方便横向对比芯片槽位与出厂充能。</p>
   </div>
   <div class="car-grid">
-    ${samePos.map((item) => carCardHtml(item)).join('\n    ')}
+    ${samePos.map((item) => carCardHtml(item, { root: '../' })).join('\n    ')}
   </div>
 </section>` : ''}
 
-<section class="section">
-  <div class="card">
+<section class="section" data-reveal>
+  <div class="cta-band">
     <div class="cta-row">
-      <a class="cta-btn is-primary" href="../?car=${car.id}">${ICONS.calc}在王牌竞速芯片计算器中测算 ${esc(car.name)} →</a>
-      <a class="cta-btn" href="/cars/">${ICONS.car}查看全部 ${allCars.length} 辆赛车</a>
+      <a class="cta-btn is-primary" href="../?car=${car.id}">${ICONS.calc}在计算器中测算 ${esc(car.name)} →</a>
+      <a class="cta-btn" href="./">${ICONS.car}查看全部 ${allCars.length} 辆赛车</a>
       <a class="cta-btn" href="../guide.html">${ICONS.book}大招能量公式与百科</a>
     </div>
   </div>

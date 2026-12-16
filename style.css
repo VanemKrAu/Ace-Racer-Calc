@@ -1134,7 +1134,7 @@ input, select, textarea, button { touch-action: manipulation; }
   mask-composite: exclude; }
 /* Chromium 折射层 */
 body.ds-c.ds-lg-refract .ds-dock { -webkit-backdrop-filter: none; backdrop-filter: none; }
-body.ds-c.ds-lg-refract .ds-dock::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+body.ds-c.ds-lg-refract .ds-dock::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; overflow: hidden; transform: translateZ(0);
   -webkit-backdrop-filter: url(#ds-lg-filter) blur(2.8px) saturate(1.9);
   backdrop-filter: url(#ds-lg-filter) blur(2.8px) saturate(1.9); }
 /* 注：这里原来有一条「滚动期按帧率自动摘掉边缘位移折射」的规则，已移除。
@@ -3343,7 +3343,7 @@ body.en-mode.ds-c .seo-faq-section .section-divider > span::before { content: "G
   flex-direction: column;
   gap: 10px;
 }
-.ds-c .seo-faq-details[open]:not(.closing) > .seo-faq-body {
+.ds-c .seo-faq-details:not(.pv-js)[open]:not(.closing) > .seo-faq-body {
   animation: seoFaqOpen .32s cubic-bezier(.4, 0, .2, 1) forwards;
 }
 @keyframes seoFaqOpen { from { max-height: 0; opacity: 0; } to { max-height: 2600px; opacity: 1; } }

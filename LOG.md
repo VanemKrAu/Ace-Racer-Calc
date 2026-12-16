@@ -433,3 +433,13 @@
 
 - 改动：在保留饱满端帽折射曲率与柱面立体阴影的基础上，将 `style.css` 中 `body.ds-c.ds-lg-refract .ds-dock::before` 的 `backdrop-filter` 从 `blur(5.5px)` 校准为 `blur(2.8px) saturate(1.9)`（通用回退层同步调至 `blur(12px) saturate(1.9)`），兼顾折射纹理可见度与玻璃柔焦厚度；同步更新 `sw.js`（`calc-shell-v132`）、`AGENTS.md`、`UI-SPEC.md`、双端 `SKILL.md`、`LOG.md` 与 `LOG-INDEX.md`。
 - 涉及文件：`style.css`、`sw.js`、`AGENTS.md`、`UI-SPEC.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+
+## 2026-12-16 手机 Chrome Dock 防闪烁、首页 FAQ 动画与百科/赛车目录/详情页重设计（SW v133）
+
+- 改动：
+  1. 修复手机端 Chrome 滚动 Dock 闪现模糊遮罩：`view.js` 的 `resize` 监听仅在 `window.innerWidth` 变化时移出 `ds-lg-refract`（过滤地址栏收展引发的纯高度变化），并在 `style.css` 为 `body.ds-c.ds-lg-refract .ds-dock::before` 增加 `overflow: hidden; transform: translateZ(0)`；
+  2. 修复首页 `.seo-faq-details` 展开/收起动画：`v4.js` 改为遍历全部 `.tutorial-details` 节点并绑定 `__pvMorph`，`style.css` 同步限定无 JS 回退关键帧；
+  3. 全面重设计静态页面与交互（`seo-pages.css`、`seo-pages.js`、`scripts/build-seo-pages.mjs` 并重新生成 `guide.html`、`cars/index.html`、200 辆正式赛车详情页与 `sitemap.xml`）：注入 `@fontsource/noto-sans-sc` 字体、统一按钮圆角为 `14px`（`--r-md`）、将指南三/四节表格改为手机端卡片式栈表（零横向滚动）、为特殊芯片/赋能/槽位/定位/专精与车辆补齐 CDN+本地双层图片、目录卡片改为右上角前半车身柔光浮现、车辆详情页直接复用主站 `.car-hero`/`.car-stage` 描边大字与聚光舞台并收敛空白特性卡片；
+  4. `sw.js` 递增至 `calc-shell-v133`，同步更新 `UI-SPEC.md`、`AGENTS.md`、`LOG.md` 与 `LOG-INDEX.md`。
+- 涉及文件：`view.js`、`v4.js`、`style.css`、`sw.js`、`seo-pages.css`、`seo-pages.js`、`scripts/build-seo-pages.mjs`、`guide.html`、`cars/*.html`、`sitemap.xml`、`UI-SPEC.md`、`AGENTS.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`npm run build:seo` 重建 202 个 HTML 与 `sitemap.xml`（203 条 URL）；202 页静态 HTML / JSON-LD / CSP / 零 `<select>` / 本地资源兜底路径全部 0 错误；`node --check` 与 `scripts/test-ace-core.py`、`scripts/test-identity-sync.py` 通过；Playwright 桌面 1440×900 与手机 375×812 实测 Dock 防抖、FAQ 开合、目录筛选、图片加载及截图复核全部通过。

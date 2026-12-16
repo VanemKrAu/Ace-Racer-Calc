@@ -91,7 +91,7 @@
 
 ### 1. 本地查看、PWA 缓存与静态缓存更新
 - 核心计算器与本地方案模块为无后端依赖的纯静态前端，使用本地任意静态 HTTP 服务（如 `npx serve .`）或现代浏览器打开 `index.html` 即可调试（在线社区库通过同源 `/api/plans`、`/api/vote` 重写到外部服务，本地离线时不启用；CSP 由 `vercel.json` 配置，`script-src` 不含 `'unsafe-inline'`）；
-- 每次修改涉及核心前端资产（`index.html`、`style.css`、`community-plans.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js` 或 `sw.js` 预缓存清单）时，**必须先读取并递增 `sw.js` 当前实际的 `CACHE_NAME`**（当前为 `calc-shell-v132`），避免 PWA 客户端命中旧缓存；
+- 每次修改涉及核心前端资产（`index.html`、`style.css`、`community-plans.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js` 或 `sw.js` 预缓存清单）时，**必须先读取并递增 `sw.js` 当前实际的 `CACHE_NAME`**（当前为 `calc-shell-v133`），避免 PWA 客户端命中旧缓存；
 - **严禁把 200+ 个 `cars/*.html`（以及 `guide.html`、`cars/index.html`）塞进 `sw.js` 的 `PRECACHE`**：`sw.js` 只预缓存核心壳与首屏图标/数据；静态 SEO 页在访问后由运行时缓存按需回写，离线导航回退 `/index.html` / `OFFLINE_HTML`；
 - `vercel.json` 已配置 `/sw.js` 与 `/(robots\.txt|sitemap\.xml|llms\.txt)` 为 `no-cache, must-revalidate`，`/crawler.html` 与 `/v1`、`/v2` 为 `noindex, nofollow`。
 
@@ -100,7 +100,7 @@
   - `llms.txt`：面向搜索引擎与 AI 助手的站点概览（核心能力、入口、FAQ）；
   - `robots.txt`：显式允许主流爬虫并给出 `Sitemap: https://aceracercalc.top/sitemap.xml`；
   - `sitemap.xml`：首页、`guide.html`、`cars/` 与全部正式车 `cars/<id>.html`；
-  - `seo-pages.css`：`guide.html` 与 `cars/` 静态长尾页共享样式（固定深色玻璃 + `body[data-quality]` 品质强调色）；
+  - `seo-pages.css` 与 `seo-pages.js`：`guide.html` 与 `cars/` 静态长尾页共享样式（深色玻璃 + `body[data-quality]` 强调色 + Noto Sans SC 字体 + `--r-md: 14px` 按钮 + `.seo-car-stage` 详情舞台）及无内联 CSP 交互脚本（CDN 失败本地兜底、WAAPI 折叠、Sticky TOC 与目录多维筛选）；
   - `guide.html`、`cars/index.html`、`cars/<id>.html`：由 `scripts/build-seo-pages.mjs` 生成的静态 SEO/GEO 页面；
   - `scripts/build-seo-pages.mjs`（`npm run build:seo`）：只读取 `car-database.js` 的正式车 `CAR_DATABASE` 与 `data/talents-data.js` 的 `window.TALENTS_DATA`，不读取 `UPCOMING_CARS`，并校验车辆定位/品质/专精/芯片槽/充能数值合法性；
   - `scripts/update.mjs` 的 **Step 4.5** 会自动调用 `build-seo-pages.mjs`；新车正式入库或裁决后重跑 `extract-cars.js` 时，必须同步重跑 `build-seo-pages.mjs` 并一并提交生成的 `cars/*.html`、`cars/index.html`、`guide.html`、`sitemap.xml`；
