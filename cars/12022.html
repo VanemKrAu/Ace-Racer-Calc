@@ -142,11 +142,11 @@
     <h1>捷豹 F-TYPE SVR Convertible</h1>
     <p class="car-detail-en">Jaguar F-TYPE SVR Convertible</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气">集气无阈值</span>
-      <span class="car-tag-chip" title="解除持续性的负面效果">净化</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
-      <span class="car-tag-chip" title="起步时获得额外大招充能">初始充能</span>
+      <button type="button" class="car-tag-chip" data-tip="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气" aria-expanded="false">集气无阈值</button>
+      <button type="button" class="car-tag-chip" data-tip="解除持续性的负面效果" aria-expanded="false">净化</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
+      <button type="button" class="car-tag-chip" data-tip="起步时获得额外大招充能" aria-expanded="false">初始充能</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -189,7 +189,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">加速推进，极速提升40km/h，持续8秒。加速期间：<br>·敌方全体每累计使用3次氮气则自身极速+4km/h（上限叠加至40km/h）<br>·友方全体每累计使用3次氮气则自充能8%（CD4秒）。<br><span class="wiki-cond">被动：</span><br>第3次使用氮气后，获得<span class="wiki-tip" title="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气">集气无阈值</span>效果。<br>第6次使用氮气后，本局内极速+10km/h。<br>第9次使用氮气后，每次使用氮气时<span class="wiki-tip" title="解除持续性的负面效果">净化</span>自身。</p>
+      <p class="skill-desc">加速推进，极速提升40km/h，持续8秒。加速期间：<br>·敌方全体每累计使用3次氮气则自身极速+4km/h（上限叠加至40km/h）<br>·友方全体每累计使用3次氮气则自充能8%（CD4秒）。<br><span class="wiki-cond">被动：</span><br>第3次使用氮气后，获得<button type="button" class="wiki-tip" data-tip="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气" aria-expanded="false">集气无阈值</button>效果。<br>第6次使用氮气后，本局内极速+10km/h。<br>第9次使用氮气后，每次使用氮气时<button type="button" class="wiki-tip" data-tip="解除持续性的负面效果" aria-expanded="false">净化</button>自身。</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>氮气任务加速：40公里/小时 → <strong>60公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -283,7 +283,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -304,24 +304,74 @@
         <span class="pill" title="从赛季会员奖励中获取">获取 · 赛季会员</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（5 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12012.html">宙斯</a>
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="10095.html">极狐阿尔法S 全新HI版</a>
-        <a class="restraint-chip" href="10087.html">先驱者</a>
-        <a class="restraint-chip" href="10036.html">催化剂</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（5 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">宙斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10095.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/15dd39cc90a631b5fb4d3de1aa70fd4f1cd3ee14.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9E%81%E7%8B%90%E9%98%BF%E5%B0%94%E6%B3%95S%20%E5%85%A8%E6%96%B0HI%E7%89%88_10095/body/10095_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">极狐阿尔法S 全新HI版</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/14387e969260a0c9ff8f277b1d75a51b85129316.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%88%E9%A9%B1%E8%80%85_10087/body/10087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">先驱者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/316da17c4c5ee00e8acc27716832986452c78010.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%82%AC%E5%8C%96%E5%89%82_10036/body/10036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">催化剂</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10099.html">月宫圣使</a>
-        <a class="restraint-chip" href="10093.html">寒霜冰魄</a>
-        <a class="restraint-chip" href="12012.html">宙斯</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10099.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/effd13ed2a3a6ac0f100dde2f40bfe094cc96412.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%88%E5%AE%AB%E5%9C%A3%E4%BD%BF_10099/body/10099_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">月宫圣使</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10093.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b25f5da7c9cbdbed8ad862780a396848dba17901.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AF%92%E9%9C%9C%E5%86%B0%E9%AD%84_10093/body/10093_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">寒霜冰魄</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">宙斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -333,7 +383,7 @@
     <h2>厂商：捷豹</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">捷豹F-TYPE SVR Convertible，一款狂放不羁的敞篷跑车。它的心脏是一台5.0升机械增压V8发动机，能够爆发出惊人的马力；它的身躯是以碳纤维和铝合金搭建出的骨架，兼具轻盈与坚固；它的灵魂是一种激情四射的驾驶风格，用可变阻尼和碳陶制动把握赛道的每个细节，用可切换排气系统释放每一个音符。</blockquote>
+    <div class="story-text">捷豹F-TYPE SVR Convertible，一款狂放不羁的敞篷跑车。它的心脏是一台5.0升机械增压V8发动机，能够爆发出惊人的马力；它的身躯是以碳纤维和铝合金搭建出的骨架，兼具轻盈与坚固；它的灵魂是一种激情四射的驾驶风格，用可变阻尼和碳陶制动把握赛道的每个细节，用可切换排气系统释放每一个音符。</div>
   </article>
 </section>
 

@@ -142,12 +142,12 @@
     <h1>圣骑士</h1>
     <p class="car-detail-en">Paladin</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="技能提供大量极速加成">高极速</span>
-      <span class="car-tag-chip" title="单人比赛时续航能力强">续航</span>
-      <span class="car-tag-chip" title="解除持续性的负面效果">净化</span>
-      <span class="car-tag-chip" title="技能可恢复自身耐久值">耐久恢复</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
-      <span class="car-tag-chip" title="技能可以自动涡轮">额外涡轮</span>
+      <button type="button" class="car-tag-chip" data-tip="技能提供大量极速加成" aria-expanded="false">高极速</button>
+      <button type="button" class="car-tag-chip" data-tip="单人比赛时续航能力强" aria-expanded="false">续航</button>
+      <button type="button" class="car-tag-chip" data-tip="解除持续性的负面效果" aria-expanded="false">净化</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可恢复自身耐久值" aria-expanded="false">耐久恢复</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动涡轮" aria-expanded="false">额外涡轮</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -283,7 +283,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -304,30 +304,116 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（7 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10063.html">奥迪 TT RS</a>
-        <a class="restraint-chip" href="12003.html">爱玛 晴天</a>
-        <a class="restraint-chip" href="10087.html">先驱者</a>
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="10095.html">极狐阿尔法S 全新HI版</a>
-        <a class="restraint-chip" href="10036.html">催化剂</a>
-        <a class="restraint-chip" href="12081.html">幻海之汐</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（7 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10063.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/da07331ba89d6448b573aba24eb5232a29fadcb7.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20TT%20RS_10063/body/10063_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 TT RS</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12003.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9ae437a9319f99721508222ee548a5a5fb00cd6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%88%B1%E7%8E%9B%20%E6%99%B4%E5%A4%A9_12003/body/12003_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">爱玛 晴天</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/14387e969260a0c9ff8f277b1d75a51b85129316.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%88%E9%A9%B1%E8%80%85_10087/body/10087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">先驱者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10095.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/15dd39cc90a631b5fb4d3de1aa70fd4f1cd3ee14.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9E%81%E7%8B%90%E9%98%BF%E5%B0%94%E6%B3%95S%20%E5%85%A8%E6%96%B0HI%E7%89%88_10095/body/10095_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">极狐阿尔法S 全新HI版</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/316da17c4c5ee00e8acc27716832986452c78010.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%82%AC%E5%8C%96%E5%89%82_10036/body/10036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">催化剂</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12081.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/aadcf95a5060a8a74846ccef77ccdf91fd75d582.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%BB%E6%B5%B7%E4%B9%8B%E6%B1%90_12081/body/12081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">幻海之汐</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（7 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12012.html">宙斯</a>
-        <a class="restraint-chip" href="10044.html">魔鬼鱼</a>
-        <a class="restraint-chip" href="10051.html">小鹏 P7</a>
-        <a class="restraint-chip" href="10025.html">干扰者</a>
-        <a class="restraint-chip" href="10039.html">莲花 GT430</a>
-        <a class="restraint-chip" href="10012.html">领克03 TCR</a>
-        <a class="restraint-chip" href="12031.html">王牌方程式 EVO</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（7 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">宙斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10044.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9cdc1b3789434bf43a6249c0c0e317a321e116bb.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%AD%94%E9%AC%BC%E9%B1%BC_10044/body/10044_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">魔鬼鱼</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10051.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9c24b87bb8fa909721dc84e35339875d5d270b45.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B0%8F%E9%B9%8F%20P7_10051/body/10051_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">小鹏 P7</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10025.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/db26bf9254255a06c72628ff11d33eb8e7550783.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%B2%E6%89%B0%E8%80%85_10025/body/10025_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">干扰者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10039.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b559bc668fcb0a57f84ffcbeb37fba2974be702a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B2%E8%8A%B1%20GT430_10039/body/10039_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">莲花 GT430</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c1254aeea69a2540e1f11c6a8cb40a4becfe68b2.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%A2%86%E5%85%8B03%20TCR_10012/body/10012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">领克03 TCR</span>
+            <span class="restraint-car-meta">干扰位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12031.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6fd9fa1f8312db24553f18d366aeaf113e7d4fa0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8E%8B%E7%89%8C%E6%96%B9%E7%A8%8B%E5%BC%8F%20EVO_12031/body/12031_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">王牌方程式 EVO</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -339,7 +425,7 @@
     <h2>厂商：曙光</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">圣骑士的设计师，徐正义，也是曙光车厂的创始人。他曾在青年时期目睹自己的好友在赛车比赛中被早有勾结的黑暗赛车手们使用干扰技能挤出赛道，受了重伤而遗憾告别赛车。于是，“不再害怕有邪心之人的干扰，勇敢取得胜利”，便是徐正义创造圣骑士的初衷。圣骑士那放射光明的五重圣印，也彰显着这台赛车保护车手的决心与信心。随着圣骑士车姬的诞生、问世，这台车似乎更加闪耀了。</blockquote>
+    <div class="story-text">圣骑士的设计师，徐正义，也是曙光车厂的创始人。他曾在青年时期目睹自己的好友在赛车比赛中被早有勾结的黑暗赛车手们使用干扰技能挤出赛道，受了重伤而遗憾告别赛车。于是，“不再害怕有邪心之人的干扰，勇敢取得胜利”，便是徐正义创造圣骑士的初衷。圣骑士那放射光明的五重圣印，也彰显着这台赛车保护车手的决心与信心。随着圣骑士车姬的诞生、问世，这台车似乎更加闪耀了。</div>
   </article>
 </section>
 

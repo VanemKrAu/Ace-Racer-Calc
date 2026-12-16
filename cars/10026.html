@@ -142,9 +142,9 @@
     <h1>禅</h1>
     <p class="car-detail-en">Zen</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="技能提供大量极速加成">高极速</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
+      <button type="button" class="car-tag-chip" data-tip="技能提供大量极速加成" aria-expanded="false">高极速</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -276,7 +276,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -298,28 +298,102 @@
         <span class="pill" title="参与赛车学院获取">获取 · 赛车学院</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（7 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10057.html">平行巡洋舰</a>
-        <a class="restraint-chip" href="10089.html">AITO 问界 M5 EV</a>
-        <a class="restraint-chip" href="10061.html">逮虾货运</a>
-        <a class="restraint-chip" href="10086.html">梅赛德斯-AMG G 63</a>
-        <a class="restraint-chip" href="10009.html">MINI JCW</a>
-        <a class="restraint-chip" href="12036.html">游龙惊鸿</a>
-        <a class="restraint-chip" href="12049.html">保时捷 Panamera Turbo S</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（7 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10057.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6e154e5bb40b8231e4e0b05d553f3127a146df48.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%B3%E8%A1%8C%E5%B7%A1%E6%B4%8B%E8%88%B0_10057/body/10057_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">平行巡洋舰</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10089.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a461e643c7906f2c60f430198438e0b4b43f1324.png" data-local-src="../data/26-07-15_29734784_android/full/assets/AITO%20%E9%97%AE%E7%95%8C%20M5%20EV_10089/body/10089_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">AITO 问界 M5 EV</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10061.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9f013442e49c959f689a87744d50100fbd7c1112.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%80%AE%E8%99%BE%E8%B4%A7%E8%BF%90_10061/body/10061_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">逮虾货运</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10086.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ee9d910fa8241a58b7540f235ec3ba93a2436a42.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%A2%85%E8%B5%9B%E5%BE%B7%E6%96%AF-AMG%20G%2063_10086/body/10086_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">梅赛德斯-AMG G 63</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10009.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/7aa49684e615a842e2a0880d37ed9edb6387f69b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/MINI%20JCW_10009/body/10009_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">MINI JCW</span>
+            <span class="restraint-car-meta">辅助位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e6113896bff21991694fc8816e773a81dc9b5c8b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B8%B8%E9%BE%99%E6%83%8A%E9%B8%BF_12036/body/12036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">游龙惊鸿</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12049.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/cb54de60f6a898fb4ce4d73f28a746e10768d6b1.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Panamera%20Turbo%20S_12049/body/12049_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Panamera Turbo S</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（5 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10077.html">星际探路者</a>
-        <a class="restraint-chip" href="10061.html">逮虾货运</a>
-        <a class="restraint-chip" href="10062.html">道奇 Charger SRT Hellcat</a>
-        <a class="restraint-chip" href="12019.html">奥迪 R8 Spyder V10</a>
-        <a class="restraint-chip" href="12066.html">地狱火</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（5 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10077.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d224ae0aa4594169dd21ae1c09a84b7a74d9a20b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%98%9F%E9%99%85%E6%8E%A2%E8%B7%AF%E8%80%85_10077/body/10077_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">星际探路者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10061.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9f013442e49c959f689a87744d50100fbd7c1112.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%80%AE%E8%99%BE%E8%B4%A7%E8%BF%90_10061/body/10061_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">逮虾货运</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10062.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ee1d0cdf9e84a3446a7d931060857b8f34dc7469.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%81%93%E5%A5%87%20Charger%20SRT%20Hellcat_10062/body/10062_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">道奇 Charger SRT Hellcat</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12019.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/7a8d65b7f7654a48982fa100231c6f4398efc91a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20R8%20Spyder%20V10_12019/body/12019_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 R8 Spyder V10</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12066.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f9a53fe304d4e3fc4568bb0c79575c4ed16e43c0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9C%B0%E7%8B%B1%E7%81%AB_12066/body/12066_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">地狱火</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -331,7 +405,7 @@
     <h2>厂商：平行世界</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">平行世界车厂的一名试车手休假去了趟印度，返岗后竟实力大涨，分享经验称自己进行了禅修，在开车中有时能够进入一种摒弃外界影响、心境宁静空灵的状态，能够将100%的精神汇聚于驾驶操作。车厂的研究员们对这种状态进行了多方面的研究，将其称为“人车合一”并新设计出了赛车“禅”。禅搭载精神辅助装置，通过在车舱内发射电磁波，帮助车手进入“人车合一”的境界。</blockquote>
+    <div class="story-text">平行世界车厂的一名试车手休假去了趟印度，返岗后竟实力大涨，分享经验称自己进行了禅修，在开车中有时能够进入一种摒弃外界影响、心境宁静空灵的状态，能够将100%的精神汇聚于驾驶操作。车厂的研究员们对这种状态进行了多方面的研究，将其称为“人车合一”并新设计出了赛车“禅”。禅搭载精神辅助装置，通过在车舱内发射电磁波，帮助车手进入“人车合一”的境界。</div>
   </article>
 </section>
 

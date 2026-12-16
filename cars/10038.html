@@ -142,12 +142,12 @@
     <h1>日产 GT-R NISMO</h1>
     <p class="car-detail-en">Nissan GT-R NISMO</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="单人比赛时续航能力强">续航</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
-      <span class="car-tag-chip" title="技能可以自动涡轮">额外涡轮</span>
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
-      <span class="car-tag-chip" title="可以清除可见的放置物">清障</span>
-      <span class="car-tag-chip" title="技能可恢复自身耐久值">耐久恢复</span>
+      <button type="button" class="car-tag-chip" data-tip="单人比赛时续航能力强" aria-expanded="false">续航</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动涡轮" aria-expanded="false">额外涡轮</button>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="可以清除可见的放置物" aria-expanded="false">清障</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可恢复自身耐久值" aria-expanded="false">耐久恢复</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -190,7 +190,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc"><span class="wiki-tip">加速推进</span>并获得5000集气量，并进入持续7.5秒的无尽冲锋状态：<br>·期间极速提升25km/h<br>·每次使用氮气将立即获得一个氮气<br>·每次使用涡轮也将立即获得一个涡轮<br>·若开启大招时已处于氮气加速状态，则额外获得持续7.5秒的22km/h加速和<span class="wiki-tip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>效果</p>
+      <p class="skill-desc"><span class="wiki-tip">加速推进</span>并获得5000集气量，并进入持续7.5秒的无尽冲锋状态：<br>·期间极速提升25km/h<br>·每次使用氮气将立即获得一个氮气<br>·每次使用涡轮也将立即获得一个涡轮<br>·若开启大招时已处于氮气加速状态，则额外获得持续7.5秒的22km/h加速和<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>效果</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>无尽冲锋加速：25公里/小时 → <strong>36公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -280,7 +280,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -301,28 +301,102 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10036.html">催化剂</a>
-        <a class="restraint-chip" href="12036.html">游龙惊鸿</a>
-        <a class="restraint-chip" href="10086.html">梅赛德斯-AMG G 63</a>
-        <a class="restraint-chip" href="12002.html">月宫舞灵</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/316da17c4c5ee00e8acc27716832986452c78010.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%82%AC%E5%8C%96%E5%89%82_10036/body/10036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">催化剂</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e6113896bff21991694fc8816e773a81dc9b5c8b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B8%B8%E9%BE%99%E6%83%8A%E9%B8%BF_12036/body/12036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">游龙惊鸿</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10086.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ee9d910fa8241a58b7540f235ec3ba93a2436a42.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%A2%85%E8%B5%9B%E5%BE%B7%E6%96%AF-AMG%20G%2063_10086/body/10086_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">梅赛德斯-AMG G 63</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12002.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/1487129ec597dc900b3d54cfe7ddcf204b7b56cc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%88%E5%AE%AB%E8%88%9E%E7%81%B5_12002/body/12002_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">月宫舞灵</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（8 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10041.html">路虎卫士</a>
-        <a class="restraint-chip" href="12005.html">路虎 Range Rover Evoque</a>
-        <a class="restraint-chip" href="10016.html">MINI Buggy</a>
-        <a class="restraint-chip" href="10080.html">沙滩漫步者</a>
-        <a class="restraint-chip" href="12001.html">绿箭骑士</a>
-        <a class="restraint-chip" href="12041.html">阿斯顿马丁 Valkyrie AMR Pro</a>
-        <a class="restraint-chip" href="12080.html">保时捷 Taycan Turbo S</a>
-        <a class="restraint-chip" href="12085.html">兰博基尼 Urus</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（8 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10041.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/2a31d2ca06f8835cec64e07f7d758c0798b94684.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%B7%AF%E8%99%8E%E5%8D%AB%E5%A3%AB_10041/body/10041_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">路虎卫士</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12005.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/04f59c6351f94150f65261337eb68a1e2c9776e2.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%B7%AF%E8%99%8E%20Range%20Rover%20Evoque_12005/body/12005_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">路虎 Range Rover Evoque</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10016.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/41ea6a0d90bf24254258182ef1fb6908ea666142.png" data-local-src="../data/26-07-15_29734784_android/full/assets/MINI%20Buggy_10016/body/10016_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">MINI Buggy</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/21c66950228da4f5ff952c0caa0ba96a84cb6b58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B2%99%E6%BB%A9%E6%BC%AB%E6%AD%A5%E8%80%85_10080/body/10080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">沙滩漫步者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12001.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/86396068b9d8820d8a425750bb5ab4a929d52d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%BB%BF%E7%AE%AD%E9%AA%91%E5%A3%AB_12001/body/12001_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">绿箭骑士</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12041.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b03f2a74ae4b41b31e98f6fff2810765fdf7a20b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%98%BF%E6%96%AF%E9%A1%BF%E9%A9%AC%E4%B8%81%20Valkyrie%20AMR%20Pro_12041/body/12041_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">阿斯顿马丁 Valkyrie AMR Pro</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Taycan Turbo S</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12085.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/66e30005556195f25f29ba9bd80e7ff00b38dd00.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Urus_12085/body/12085_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Urus</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -334,7 +408,7 @@
     <h2>厂商：日产</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">有着“战神”之称的日产 GT-R不仅是日产的全球标志，也是日本的国民神车。速度节上亮相的这台GT-R NISMO，搭载独家开发的代号VR38DETT的3.8升双涡轮增压V6引擎，能够输出600匹马力的澎湃动力，配合智能四轮驱动系统，实现了速度和驾控的完美平衡。在2013年，它以7分08秒67的成绩打破了当时的纽北量产车圈速记录。</blockquote>
+    <div class="story-text">有着“战神”之称的日产 GT-R不仅是日产的全球标志，也是日本的国民神车。速度节上亮相的这台GT-R NISMO，搭载独家开发的代号VR38DETT的3.8升双涡轮增压V6引擎，能够输出600匹马力的澎湃动力，配合智能四轮驱动系统，实现了速度和驾控的完美平衡。在2013年，它以7分08秒67的成绩打破了当时的纽北量产车圈速记录。</div>
   </article>
 </section>
 

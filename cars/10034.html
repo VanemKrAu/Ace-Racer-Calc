@@ -142,8 +142,8 @@
     <h1>特异点</h1>
     <p class="car-detail-en">Singularity</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="为友方提供体积缩小效果">友方缩小</span>
-      <span class="car-tag-chip" title="为友方提供持续性辅助充能">持续充能</span>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供体积缩小效果" aria-expanded="false">友方缩小</button>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供持续性辅助充能" aria-expanded="false">持续充能</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -286,7 +286,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -308,19 +308,39 @@
         <span class="pill" title="参与赛车学院获取">获取 · 赛车学院</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12019.html">奥迪 R8 Spyder V10</a>
-        <a class="restraint-chip" href="10065.html">道奇 Challenger SRT 392</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12019.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/7a8d65b7f7654a48982fa100231c6f4398efc91a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20R8%20Spyder%20V10_12019/body/12019_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 R8 Spyder V10</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10065.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6c15c529a93769792e55d697ceaec1351f069537.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%81%93%E5%A5%87%20Challenger%20SRT%20392_10065/body/10065_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">道奇 Challenger SRT 392</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10070.html">机械咆哮虎</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10070.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9dd11a71dcb23b59122d38b5716a3452af8fb58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%BA%E6%A2%B0%E5%92%86%E5%93%AE%E8%99%8E_10070/body/10070_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">机械咆哮虎</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -332,7 +352,7 @@
     <h2>厂商：创世纪</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">特异点最开始是瑞卡集团的千金可塔娜向创世纪车厂订购的赛道玩具。可塔娜在初见这台车时，虽然对其可爱小巧的外表表示满意，但对它的赛场表现有所顾虑，而在实际开过两圈之后，她的疑虑被打消了。这台看上去小小的赛车有着强大的动力，而且因为车身短小，以及应用了创世纪最新的纳米科技，转向也极其灵活。试车过后，可塔娜表示愿意投资，使其量产，让速度节上更多的车手来体验这台神车。</blockquote>
+    <div class="story-text">特异点最开始是瑞卡集团的千金可塔娜向创世纪车厂订购的赛道玩具。可塔娜在初见这台车时，虽然对其可爱小巧的外表表示满意，但对它的赛场表现有所顾虑，而在实际开过两圈之后，她的疑虑被打消了。这台看上去小小的赛车有着强大的动力，而且因为车身短小，以及应用了创世纪最新的纳米科技，转向也极其灵活。试车过后，可塔娜表示愿意投资，使其量产，让速度节上更多的车手来体验这台神车。</div>
   </article>
 </section>
 

@@ -142,11 +142,11 @@
     <h1>波塞冬</h1>
     <p class="car-detail-en">Poseidon</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="·自身或技能效果触碰到敌方时命中 ·不受*混乱*、*反弹*、*闪避*效果影响 ·无法命中具有*隐身*、*无法选中*的敌方">触碰干扰</span>
-      <span class="car-tag-chip" title="强制敌方向后位移">后退</span>
-      <span class="car-tag-chip" title="强制敌方向赛道两侧位移">侧移</span>
-      <span class="car-tag-chip" title="持续锁定场上未处于无法选中状态的车辆，使其无法进入无法选中状态">克制无法选中</span>
-      <span class="car-tag-chip" title="技能提供大量极速加成">高极速</span>
+      <button type="button" class="car-tag-chip" data-tip="·自身或技能效果触碰到敌方时命中&#10;·不受*混乱*、*反弹*、*闪避*效果影响&#10;·无法命中具有*隐身*、*无法选中*的敌方" aria-expanded="false">触碰干扰</button>
+      <button type="button" class="car-tag-chip" data-tip="强制敌方向后位移" aria-expanded="false">后退</button>
+      <button type="button" class="car-tag-chip" data-tip="强制敌方向赛道两侧位移" aria-expanded="false">侧移</button>
+      <button type="button" class="car-tag-chip" data-tip="持续锁定场上未处于无法选中状态的车辆，使其无法进入无法选中状态" aria-expanded="false">克制无法选中</button>
+      <button type="button" class="car-tag-chip" data-tip="技能提供大量极速加成" aria-expanded="false">高极速</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -283,7 +283,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -304,21 +304,53 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12082.html">光天使</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12082.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/743ae50f61b7a22d8d64404049d45d47c7655fbd.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%89%E5%A4%A9%E4%BD%BF_12082/body/12082_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">光天使</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12004.html">玉麒麟</a>
-        <a class="restraint-chip" href="12009.html">鹤羽</a>
-        <a class="restraint-chip" href="10076.html">维纳斯</a>
-        <a class="restraint-chip" href="10087.html">先驱者</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12004.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/1c7e1393f166d82420798e75b0e3742c11432dd3.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8E%89%E9%BA%92%E9%BA%9F_12004/body/12004_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">玉麒麟</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12009.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d05822586c1ae5f73e99f877c1f51db87809c892.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%B9%A4%E7%BE%BD_12009/body/12009_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">鹤羽</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10076.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d98d56819c210e32fada4dd9e22da561fa6641f2.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%BB%B4%E7%BA%B3%E6%96%AF_10076/body/10076_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">维纳斯</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/14387e969260a0c9ff8f277b1d75a51b85129316.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%88%E9%A9%B1%E8%80%85_10087/body/10087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">先驱者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -330,7 +362,7 @@
     <h2>厂商：混沌</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">波塞冬是海洋的化身，充斥着混沌车厂一贯的狂野与神秘。车身犹如海啸般起伏不定，仿佛随时准备吞噬一切阻挡在它面前的障碍。惊涛骇浪远远不断地从车身涌出，整片海洋都被它唤醒。</blockquote>
+    <div class="story-text">波塞冬是海洋的化身，充斥着混沌车厂一贯的狂野与神秘。车身犹如海啸般起伏不定，仿佛随时准备吞噬一切阻挡在它面前的障碍。惊涛骇浪远远不断地从车身涌出，整片海洋都被它唤醒。</div>
   </article>
 </section>
 

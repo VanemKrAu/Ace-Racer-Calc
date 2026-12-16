@@ -142,12 +142,12 @@
     <h1>仰望U8</h1>
     <p class="car-detail-en">Yangwang U8</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="可以进入逆向行驶">原地掉头</span>
-      <span class="car-tag-chip" title="使敌方损失大招能量">能量损失</span>
-      <span class="car-tag-chip" title="瞬移为固定距离的闪现">瞬移</span>
-      <span class="car-tag-chip" title="越野车在特殊地形中获得减速减免和额外集气">越野车</span>
-      <span class="car-tag-chip" title="锁定类、触碰类干扰可以额外命中隐身的敌方">无视隐身</span>
-      <span class="car-tag-chip" title="强制敌方向赛道两侧位移">侧移</span>
+      <button type="button" class="car-tag-chip" data-tip="可以进入逆向行驶" aria-expanded="false">原地掉头</button>
+      <button type="button" class="car-tag-chip" data-tip="使敌方损失大招能量" aria-expanded="false">能量损失</button>
+      <button type="button" class="car-tag-chip" data-tip="瞬移为固定距离的闪现" aria-expanded="false">瞬移</button>
+      <button type="button" class="car-tag-chip" data-tip="越野车在特殊地形中获得减速减免和额外集气" aria-expanded="false">越野车</button>
+      <button type="button" class="car-tag-chip" data-tip="锁定类、触碰类干扰可以额外命中隐身的敌方" aria-expanded="false">无视隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="强制敌方向赛道两侧位移" aria-expanded="false">侧移</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -282,7 +282,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -303,21 +303,53 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12082.html">光天使</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12082.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/743ae50f61b7a22d8d64404049d45d47c7655fbd.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%89%E5%A4%A9%E4%BD%BF_12082/body/12082_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">光天使</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12004.html">玉麒麟</a>
-        <a class="restraint-chip" href="10084.html">梅赛德斯-奔驰 Silver Arrow</a>
-        <a class="restraint-chip" href="12006.html">烛龙</a>
-        <a class="restraint-chip" href="12079.html">兰博基尼 Revuelto</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12004.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/1c7e1393f166d82420798e75b0e3742c11432dd3.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8E%89%E9%BA%92%E9%BA%9F_12004/body/12004_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">玉麒麟</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10084.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b93a33feee0cf1589d196392533e8f6234c0a4cc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%A2%85%E8%B5%9B%E5%BE%B7%E6%96%AF-%E5%A5%94%E9%A9%B0%20Silver%20Arrow_10084/body/10084_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">梅赛德斯-奔驰 Silver Arrow</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12006.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/11010db09e432ba3d55c039d92bbcad961a6ab6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%83%9B%E9%BE%99_12006/body/12006_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">烛龙</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12079.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f0bcf7c9dea1b05dbb5d93fc35772dac63508bbc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Revuelto_12079/body/12079_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Revuelto</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -329,7 +361,7 @@
     <h2>厂商：比亚迪</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">仰望U8以蓄势待发的张力，推开通往璀璨星河的时空之门，将能量、科技、速度、美学融为一体。</blockquote>
+    <div class="story-text">仰望U8以蓄势待发的张力，推开通往璀璨星河的时空之门，将能量、科技、速度、美学融为一体。</div>
   </article>
 </section>
 

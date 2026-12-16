@@ -142,11 +142,11 @@
     <h1>大买特买号</h1>
     <p class="car-detail-en">Shopmania</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="技能可额外提升极速">极速提升</span>
-      <span class="car-tag-chip" title="技能可在赛道中创建放置物">放置物</span>
-      <span class="car-tag-chip" title="起步时获得额外大招充能">初始充能</span>
-      <span class="car-tag-chip" title="技能提供大量极速加成">高极速</span>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可额外提升极速" aria-expanded="false">极速提升</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可在赛道中创建放置物" aria-expanded="false">放置物</button>
+      <button type="button" class="car-tag-chip" data-tip="起步时获得额外大招充能" aria-expanded="false">初始充能</button>
+      <button type="button" class="car-tag-chip" data-tip="技能提供大量极速加成" aria-expanded="false">高极速</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -293,7 +293,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -314,24 +314,66 @@
         <span class="pill" title="前往商城-道具处购买">获取 · 商城-道具</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（7 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">宙斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10093.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b25f5da7c9cbdbed8ad862780a396848dba17901.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AF%92%E9%9C%9C%E5%86%B0%E9%AD%84_10093/body/10093_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">寒霜冰魄</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12001.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/86396068b9d8820d8a425750bb5ab4a929d52d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%BB%BF%E7%AE%AD%E9%AA%91%E5%A3%AB_12001/body/12001_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">绿箭骑士</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/21c66950228da4f5ff952c0caa0ba96a84cb6b58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B2%99%E6%BB%A9%E6%BC%AB%E6%AD%A5%E8%80%85_10080/body/10080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">沙滩漫步者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10055.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ba9e5e81b9f1605ee213f5975140d846f1b6a6ff.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Macan%20S_10055/body/10055_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Macan S</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10065.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6c15c529a93769792e55d697ceaec1351f069537.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%81%93%E5%A5%87%20Challenger%20SRT%20392_10065/body/10065_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">道奇 Challenger SRT 392</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12066.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f9a53fe304d4e3fc4568bb0c79575c4ed16e43c0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9C%B0%E7%8B%B1%E7%81%AB_12066/body/12066_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">地狱火</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（7 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12012.html">宙斯</a>
-        <a class="restraint-chip" href="10093.html">寒霜冰魄</a>
-        <a class="restraint-chip" href="12001.html">绿箭骑士</a>
-        <a class="restraint-chip" href="10080.html">沙滩漫步者</a>
-        <a class="restraint-chip" href="10055.html">保时捷 Macan S</a>
-        <a class="restraint-chip" href="10065.html">道奇 Challenger SRT 392</a>
-        <a class="restraint-chip" href="12066.html">地狱火</a>
         </div>
       </div>
     </article>
@@ -343,7 +385,7 @@
     <h2>厂商：平行世界</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">在平行世界车厂，有一款购物车叫“大买特买号”，这款购物车拥有超大容量，能轻松装下无穷无尽的东西，无论是囤货还是日常采购都毫无压力。它还配备了智能导航系统，能自动帮你找到心仪商品的位置，节省时间。车轮采用静音设计，轻便又安静，有了“大买特买号”，购物就是超绝享受！<br>（ps：大买特买号最喜欢的人是速度节商超内的导购员，如果你要驾驶它参加比赛，记得一定要做好“伪装”）</blockquote>
+    <div class="story-text">在平行世界车厂，有一款购物车叫“大买特买号”，这款购物车拥有超大容量，能轻松装下无穷无尽的东西，无论是囤货还是日常采购都毫无压力。它还配备了智能导航系统，能自动帮你找到心仪商品的位置，节省时间。车轮采用静音设计，轻便又安静，有了“大买特买号”，购物就是超绝享受！<br>（ps：大买特买号最喜欢的人是速度节商超内的导购员，如果你要驾驶它参加比赛，记得一定要做好“伪装”）</div>
   </article>
 </section>
 

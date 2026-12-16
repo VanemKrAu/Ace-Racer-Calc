@@ -142,10 +142,10 @@
     <h1>讴歌 NSX</h1>
     <p class="car-detail-en">Acura NSX</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="召唤在赛道中自动巡航的单位">召唤物</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="单人比赛时续航能力强">续航</span>
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
+      <button type="button" class="car-tag-chip" data-tip="召唤在赛道中自动巡航的单位" aria-expanded="false">召唤物</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="单人比赛时续航能力强" aria-expanded="false">续航</button>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -188,7 +188,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">加速推进，极速提升50km/h并获得<span class="wiki-tip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>效果，大招开始时：<br>·在前方180米处生成赛车光影<br>·光影以180km/h速度自动巡航，持续存在7秒<br>·大招期间超越光影后则大招结束时获得100%大招能量。</p>
+      <p class="skill-desc">加速推进，极速提升50km/h并获得<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>效果，大招开始时：<br>·在前方180米处生成赛车光影<br>·光影以180km/h速度自动巡航，持续存在7秒<br>·大招期间超越光影后则大招结束时获得100%大招能量。</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>追风逐影加速：50公里/小时 → <strong>70公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -279,7 +279,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -300,20 +300,46 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12080.html">保时捷 Taycan Turbo S</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Taycan Turbo S</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12012.html">宙斯</a>
-        <a class="restraint-chip" href="10093.html">寒霜冰魄</a>
-        <a class="restraint-chip" href="12066.html">地狱火</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">宙斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10093.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b25f5da7c9cbdbed8ad862780a396848dba17901.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AF%92%E9%9C%9C%E5%86%B0%E9%AD%84_10093/body/10093_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">寒霜冰魄</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12066.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f9a53fe304d4e3fc4568bb0c79575c4ed16e43c0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9C%B0%E7%8B%B1%E7%81%AB_12066/body/12066_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">地狱火</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -325,7 +351,7 @@
     <h2>厂商：本田</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">讴歌 NSX 是本田精神的极致化身，轻量铝碳骨架下，3.5 升 V6 双涡轮与三电机精准耦合，输出 573 马力却静若忍者， 3 秒破百的爆发力在每一次弯心化作指尖太极，只为真正懂本田信仰的人而生。</blockquote>
+    <div class="story-text">讴歌 NSX 是本田精神的极致化身，轻量铝碳骨架下，3.5 升 V6 双涡轮与三电机精准耦合，输出 573 马力却静若忍者， 3 秒破百的爆发力在每一次弯心化作指尖太极，只为真正懂本田信仰的人而生。</div>
   </article>
 </section>
 

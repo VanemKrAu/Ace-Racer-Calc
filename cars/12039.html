@@ -142,12 +142,12 @@
     <h1>蛋仔出击</h1>
     <p class="car-detail-en">Eggling Strike</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="为友方提供单次辅助充能">单次充能</span>
-      <span class="car-tag-chip" title="技能可在赛道中创建放置物">放置物</span>
-      <span class="car-tag-chip" title="为友方提供隐身效果">友方隐身</span>
-      <span class="car-tag-chip" title="使友方向向前闪现">友方闪现</span>
-      <span class="car-tag-chip" title="提高队友的极速">友方加速</span>
-      <span class="car-tag-chip" title="被击飞的敌人无法漂移">击飞</span>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供单次辅助充能" aria-expanded="false">单次充能</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可在赛道中创建放置物" aria-expanded="false">放置物</button>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供隐身效果" aria-expanded="false">友方隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="使友方向向前闪现" aria-expanded="false">友方闪现</button>
+      <button type="button" class="car-tag-chip" data-tip="提高队友的极速" aria-expanded="false">友方加速</button>
+      <button type="button" class="car-tag-chip" data-tip="被击飞的敌人无法漂移" aria-expanded="false">击飞</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -298,7 +298,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -319,18 +319,24 @@
         <span class="pill" title="从速度节补给箱中获取">获取 · 补给箱</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10075.html">穿梭师</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10075.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/43fe3ea3ee18113bc703e4cb9694dd05723e399b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%A9%BF%E6%A2%AD%E5%B8%88_10075/body/10075_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">穿梭师</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
       </div>
     </article>
@@ -342,7 +348,7 @@
     <h2>厂商：平行世界</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">平行世界车厂为速度节的车手们带来了蛋仔岛上的特有的冒险！来对局中感受这些蛋仔道具给速度节赛场带来的全新竞技体验吧！</blockquote>
+    <div class="story-text">平行世界车厂为速度节的车手们带来了蛋仔岛上的特有的冒险！来对局中感受这些蛋仔道具给速度节赛场带来的全新竞技体验吧！</div>
   </article>
 </section>
 

@@ -142,11 +142,11 @@
     <h1>迈凯伦 600LT</h1>
     <p class="car-detail-en">McLaren 600LT</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
-      <span class="car-tag-chip" title="技能提供大量极速加成">高极速</span>
-      <span class="car-tag-chip" title="提升车辆转向能力">转向提升</span>
-      <span class="car-tag-chip" title="提升赛车的加速能力">动力提升</span>
-      <span class="car-tag-chip" title="提高队友的极速">友方加速</span>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="技能提供大量极速加成" aria-expanded="false">高极速</button>
+      <button type="button" class="car-tag-chip" data-tip="提升车辆转向能力" aria-expanded="false">转向提升</button>
+      <button type="button" class="car-tag-chip" data-tip="提升赛车的加速能力" aria-expanded="false">动力提升</button>
+      <button type="button" class="car-tag-chip" data-tip="提高队友的极速" aria-expanded="false">友方加速</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -189,7 +189,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">获得爆发加速，6秒内极速提升80km/h。加速期间转向能力和动力大幅提升并进入<span class="wiki-tip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>状态。</p>
+      <p class="skill-desc">获得爆发加速，6秒内极速提升80km/h。加速期间转向能力和动力大幅提升并进入<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>状态。</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>势如破竹加速：80公里/小时 → <strong>100公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -286,7 +286,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -309,33 +309,137 @@
         <span class="pill" title="参与赛车学院获取">获取 · 赛车学院</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（7 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12002.html">月宫舞灵</a>
-        <a class="restraint-chip" href="10087.html">先驱者</a>
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="10095.html">极狐阿尔法S 全新HI版</a>
-        <a class="restraint-chip" href="10036.html">催化剂</a>
-        <a class="restraint-chip" href="10081.html">雪佛兰 Camaro ZL1</a>
-        <a class="restraint-chip" href="12080.html">保时捷 Taycan Turbo S</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（7 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12002.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/1487129ec597dc900b3d54cfe7ddcf204b7b56cc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%88%E5%AE%AB%E8%88%9E%E7%81%B5_12002/body/12002_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">月宫舞灵</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/14387e969260a0c9ff8f277b1d75a51b85129316.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%88%E9%A9%B1%E8%80%85_10087/body/10087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">先驱者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10095.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/15dd39cc90a631b5fb4d3de1aa70fd4f1cd3ee14.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9E%81%E7%8B%90%E9%98%BF%E5%B0%94%E6%B3%95S%20%E5%85%A8%E6%96%B0HI%E7%89%88_10095/body/10095_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">极狐阿尔法S 全新HI版</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/316da17c4c5ee00e8acc27716832986452c78010.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%82%AC%E5%8C%96%E5%89%82_10036/body/10036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">催化剂</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10081.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d39ef5023dfb90acd766ea52b8a69ff0c548f03c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Camaro%20ZL1_10081/body/10081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Camaro ZL1</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Taycan Turbo S</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（10 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10078.html">复仇者</a>
-        <a class="restraint-chip" href="10012.html">领克03 TCR</a>
-        <a class="restraint-chip" href="10025.html">干扰者</a>
-        <a class="restraint-chip" href="10039.html">莲花 GT430</a>
-        <a class="restraint-chip" href="10080.html">沙滩漫步者</a>
-        <a class="restraint-chip" href="10044.html">魔鬼鱼</a>
-        <a class="restraint-chip" href="10099.html">月宫圣使</a>
-        <a class="restraint-chip" href="10054.html">坦克 300</a>
-        <a class="restraint-chip" href="12001.html">绿箭骑士</a>
-        <a class="restraint-chip" href="12085.html">兰博基尼 Urus</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（10 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10078.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9069c3021c5c4bd1d8939d157c864e3ce2394b8.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A4%8D%E4%BB%87%E8%80%85_10078/body/10078_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">复仇者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c1254aeea69a2540e1f11c6a8cb40a4becfe68b2.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%A2%86%E5%85%8B03%20TCR_10012/body/10012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">领克03 TCR</span>
+            <span class="restraint-car-meta">干扰位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10025.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/db26bf9254255a06c72628ff11d33eb8e7550783.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%B2%E6%89%B0%E8%80%85_10025/body/10025_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">干扰者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10039.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b559bc668fcb0a57f84ffcbeb37fba2974be702a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B2%E8%8A%B1%20GT430_10039/body/10039_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">莲花 GT430</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/21c66950228da4f5ff952c0caa0ba96a84cb6b58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B2%99%E6%BB%A9%E6%BC%AB%E6%AD%A5%E8%80%85_10080/body/10080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">沙滩漫步者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10044.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9cdc1b3789434bf43a6249c0c0e317a321e116bb.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%AD%94%E9%AC%BC%E9%B1%BC_10044/body/10044_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">魔鬼鱼</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10099.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/effd13ed2a3a6ac0f100dde2f40bfe094cc96412.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%88%E5%AE%AB%E5%9C%A3%E4%BD%BF_10099/body/10099_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">月宫圣使</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10054.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ea45f27aa829506998915ec43324891dd1c94d46.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9D%A6%E5%85%8B%20300_10054/body/10054_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">坦克 300</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12001.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/86396068b9d8820d8a425750bb5ab4a929d52d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%BB%BF%E7%AE%AD%E9%AA%91%E5%A3%AB_12001/body/12001_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">绿箭骑士</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12085.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/66e30005556195f25f29ba9bd80e7ff00b38dd00.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Urus_12085/body/12085_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Urus</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -347,7 +451,7 @@
     <h2>厂商：迈凯伦</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">迈凯伦600LT是来自英国厂商迈凯伦的超级跑车。600LT的名字来自于它可以输出600匹马力的强悍发动机，以及“Long Tail”——“长尾”的特别外形。迈凯伦“长尾”的精髓并不仅仅体现在外形上，也不仅仅是减重和动力的增强。它是迈凯伦最先进工艺的结合，突破了自身界限，将性能和驾驶乐趣提升到新的高度。</blockquote>
+    <div class="story-text">迈凯伦600LT是来自英国厂商迈凯伦的超级跑车。600LT的名字来自于它可以输出600匹马力的强悍发动机，以及“Long Tail”——“长尾”的特别外形。迈凯伦“长尾”的精髓并不仅仅体现在外形上，也不仅仅是减重和动力的增强。它是迈凯伦最先进工艺的结合，突破了自身界限，将性能和驾驶乐趣提升到新的高度。</div>
   </article>
 </section>
 

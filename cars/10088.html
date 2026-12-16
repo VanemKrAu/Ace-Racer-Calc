@@ -142,10 +142,10 @@
     <h1>奥迪 RS7 Sportback</h1>
     <p class="car-detail-en">Audi RS7 Sportback</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="直接获得按键对应的大招/氮气/涡轮">按键刷新</span>
-      <span class="car-tag-chip" title="·无法成为干扰或者辅助效果的目标 ·已经获得的干扰、辅助状态不会被影响">无法选中</span>
-      <span class="car-tag-chip" title="技能提供大量极速加成">高极速</span>
-      <span class="car-tag-chip" title="单人比赛时续航能力强">续航</span>
+      <button type="button" class="car-tag-chip" data-tip="直接获得按键对应的大招/氮气/涡轮" aria-expanded="false">按键刷新</button>
+      <button type="button" class="car-tag-chip" data-tip="·无法成为干扰或者辅助效果的目标&#10;·已经获得的干扰、辅助状态不会被影响" aria-expanded="false">无法选中</button>
+      <button type="button" class="car-tag-chip" data-tip="技能提供大量极速加成" aria-expanded="false">高极速</button>
+      <button type="button" class="car-tag-chip" data-tip="单人比赛时续航能力强" aria-expanded="false">续航</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -188,7 +188,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">获得爆发加速，极速提升50km/h，持续6秒。加速期间车辆<span class="wiki-tip" title="·无法成为干扰或者辅助效果的目标 ·已经获得的干扰、辅助状态不会被影响">无法选中</span>。</p>
+      <p class="skill-desc">获得爆发加速，极速提升50km/h，持续6秒。加速期间车辆<button type="button" class="wiki-tip" data-tip="·无法成为干扰或者辅助效果的目标&#10;·已经获得的干扰、辅助状态不会被影响" aria-expanded="false">无法选中</button>。</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>奔逸绝尘加速：50公里/小时 → <strong>75公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -275,7 +275,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -296,24 +296,74 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10063.html">奥迪 TT RS</a>
-        <a class="restraint-chip" href="12036.html">游龙惊鸿</a>
-        <a class="restraint-chip" href="10086.html">梅赛德斯-AMG G 63</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10063.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/da07331ba89d6448b573aba24eb5232a29fadcb7.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20TT%20RS_10063/body/10063_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 TT RS</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e6113896bff21991694fc8816e773a81dc9b5c8b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B8%B8%E9%BE%99%E6%83%8A%E9%B8%BF_12036/body/12036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">游龙惊鸿</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10086.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ee9d910fa8241a58b7540f235ec3ba93a2436a42.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%A2%85%E8%B5%9B%E5%BE%B7%E6%96%AF-AMG%20G%2063_10086/body/10086_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">梅赛德斯-AMG G 63</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（5 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12001.html">绿箭骑士</a>
-        <a class="restraint-chip" href="10032.html">泰坦</a>
-        <a class="restraint-chip" href="10080.html">沙滩漫步者</a>
-        <a class="restraint-chip" href="12066.html">地狱火</a>
-        <a class="restraint-chip" href="12070.html">波塞冬</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（5 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12001.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/86396068b9d8820d8a425750bb5ab4a929d52d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%BB%BF%E7%AE%AD%E9%AA%91%E5%A3%AB_12001/body/12001_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">绿箭骑士</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10032.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/13319ea49e2162b22171288f50b99ede00dfff82.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B3%B0%E5%9D%A6_10032/body/10032_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">泰坦</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/21c66950228da4f5ff952c0caa0ba96a84cb6b58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B2%99%E6%BB%A9%E6%BC%AB%E6%AD%A5%E8%80%85_10080/body/10080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">沙滩漫步者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12066.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f9a53fe304d4e3fc4568bb0c79575c4ed16e43c0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9C%B0%E7%8B%B1%E7%81%AB_12066/body/12066_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">地狱火</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12070.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/4b879c8c55e34f1b10470388e4b393770b8e043d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B3%A2%E5%A1%9E%E5%86%AC_12070/body/12070_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">波塞冬</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -325,7 +375,7 @@
     <h2>厂商：奥迪</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">奥迪 RS7 是德国汽车制造商奥迪的旗舰轿跑，相比于有着“最美轿跑”之称的奥迪 A7，RS7在颜值和性能上有着进一步的提升。充满运动气息的RS专属套件使它的外形实现了雅致和动感的完美融合，4.0升双涡轮增压发动机赋予它狂暴的动力，可以说，这是一台穿着西装的猛兽。</blockquote>
+    <div class="story-text">奥迪 RS7 是德国汽车制造商奥迪的旗舰轿跑，相比于有着“最美轿跑”之称的奥迪 A7，RS7在颜值和性能上有着进一步的提升。充满运动气息的RS专属套件使它的外形实现了雅致和动感的完美融合，4.0升双涡轮增压发动机赋予它狂暴的动力，可以说，这是一台穿着西装的猛兽。</div>
   </article>
 </section>
 

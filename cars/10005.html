@@ -142,11 +142,11 @@
     <h1>福特 Mustang</h1>
     <p class="car-detail-en">Ford Mustang</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="使敌方的方向键对调">方向对调</span>
-      <span class="car-tag-chip" title="可以击落飞空的敌方">克制飞空</span>
-      <span class="car-tag-chip" title="召唤在赛道中自动巡航的单位">召唤物</span>
-      <span class="car-tag-chip" title="·自动锁定范围内的目标 ·无法命中具有*隐身*、*无法选中*、*闪避*的敌方">锁定干扰</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
+      <button type="button" class="car-tag-chip" data-tip="使敌方的方向键对调" aria-expanded="false">方向对调</button>
+      <button type="button" class="car-tag-chip" data-tip="可以击落飞空的敌方" aria-expanded="false">克制飞空</button>
+      <button type="button" class="car-tag-chip" data-tip="召唤在赛道中自动巡航的单位" aria-expanded="false">召唤物</button>
+      <button type="button" class="car-tag-chip" data-tip="·自动锁定范围内的目标&#10;·无法命中具有*隐身*、*无法选中*、*闪避*的敌方" aria-expanded="false">锁定干扰</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -276,7 +276,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -295,30 +295,116 @@
       </div>
 
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（6 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10028.html">以太</a>
-        <a class="restraint-chip" href="12019.html">奥迪 R8 Spyder V10</a>
-        <a class="restraint-chip" href="12044.html">道奇 Viper ACR</a>
-        <a class="restraint-chip" href="12036.html">游龙惊鸿</a>
-        <a class="restraint-chip" href="10095.html">极狐阿尔法S 全新HI版</a>
-        <a class="restraint-chip" href="12085.html">兰博基尼 Urus</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（6 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10028.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/50c25a1f7375a3769f3289e844a6ec8cc535a5bb.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BB%A5%E5%A4%AA_10028/body/10028_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">以太</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12019.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/7a8d65b7f7654a48982fa100231c6f4398efc91a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20R8%20Spyder%20V10_12019/body/12019_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 R8 Spyder V10</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12044.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/75cf5c4c38d430eb49e3ebb6866d1e57c54aaeca.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%81%93%E5%A5%87%20Viper%20ACR_12044/body/12044_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">道奇 Viper ACR</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e6113896bff21991694fc8816e773a81dc9b5c8b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B8%B8%E9%BE%99%E6%83%8A%E9%B8%BF_12036/body/12036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">游龙惊鸿</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10095.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/15dd39cc90a631b5fb4d3de1aa70fd4f1cd3ee14.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9E%81%E7%8B%90%E9%98%BF%E5%B0%94%E6%B3%95S%20%E5%85%A8%E6%96%B0HI%E7%89%88_10095/body/10095_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">极狐阿尔法S 全新HI版</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12085.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/66e30005556195f25f29ba9bd80e7ff00b38dd00.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Urus_12085/body/12085_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Urus</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（8 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12004.html">玉麒麟</a>
-        <a class="restraint-chip" href="10078.html">复仇者</a>
-        <a class="restraint-chip" href="10033.html">迈凯伦 P1</a>
-        <a class="restraint-chip" href="10028.html">以太</a>
-        <a class="restraint-chip" href="12036.html">游龙惊鸿</a>
-        <a class="restraint-chip" href="10067.html">玛莎拉蒂 Alfieri</a>
-        <a class="restraint-chip" href="12057.html">茶韵行者</a>
-        <a class="restraint-chip" href="12068.html">柯尼塞格 One:1</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（8 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12004.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/1c7e1393f166d82420798e75b0e3742c11432dd3.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8E%89%E9%BA%92%E9%BA%9F_12004/body/12004_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">玉麒麟</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10078.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9069c3021c5c4bd1d8939d157c864e3ce2394b8.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A4%8D%E4%BB%87%E8%80%85_10078/body/10078_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">复仇者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10033.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c726a88c2b94675cd49283f29e83d2ac89c02da0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%BF%88%E5%87%AF%E4%BC%A6%20P1_10033/body/10033_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">迈凯伦 P1</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10028.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/50c25a1f7375a3769f3289e844a6ec8cc535a5bb.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BB%A5%E5%A4%AA_10028/body/10028_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">以太</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e6113896bff21991694fc8816e773a81dc9b5c8b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B8%B8%E9%BE%99%E6%83%8A%E9%B8%BF_12036/body/12036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">游龙惊鸿</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10067.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/cb93e86ef7e142873c500bda6744f5e5b3a58e46.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8E%9B%E8%8E%8E%E6%8B%89%E8%92%82%20Alfieri_10067/body/10067_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">玛莎拉蒂 Alfieri</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12057.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/2b5d3ca1f841c60473b5c54bbb3b3ee5283e8d70.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8C%B6%E9%9F%B5%E8%A1%8C%E8%80%85_12057/body/12057_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">茶韵行者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12068.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a1fbcd7ecc3efa6a9f19912a2e9f21c5a1e6f6ac.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9F%AF%E5%B0%BC%E5%A1%9E%E6%A0%BC%20One_1_12068/body/12068_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">柯尼塞格 One:1</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -330,7 +416,7 @@
     <h2>厂商：福特</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">自从1964年最早的福特 Mustang问世以来，它一直是美国汽车的象征，是美国生活的一部分。动力强劲的发动机、后轮驱动系统、独特的充满车身的线条，让它无愧于“美国肌肉”的称号。如同它的名字一样，它就像一匹驰骋在平原上的野马，给人无尽的力量与速度的遐想。</blockquote>
+    <div class="story-text">自从1964年最早的福特 Mustang问世以来，它一直是美国汽车的象征，是美国生活的一部分。动力强劲的发动机、后轮驱动系统、独特的充满车身的线条，让它无愧于“美国肌肉”的称号。如同它的名字一样，它就像一匹驰骋在平原上的野马，给人无尽的力量与速度的遐想。</div>
   </article>
 </section>
 

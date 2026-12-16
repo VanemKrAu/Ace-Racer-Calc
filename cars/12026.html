@@ -142,12 +142,12 @@
     <h1>莱肯 HyperSport</h1>
     <p class="car-detail-en">Lykan HyperSport</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="开局30秒后使用大招逆转战局">后发制人</span>
-      <span class="car-tag-chip" title="沿赛道预设路线向前快速位移">闪现</span>
-      <span class="car-tag-chip" title="吸取敌方的极速">极速吸取</span>
-      <span class="car-tag-chip" title="被冻结的敌方无法移动">冻结</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="提高队友的极速">友方加速</span>
+      <button type="button" class="car-tag-chip" data-tip="开局30秒后使用大招逆转战局" aria-expanded="false">后发制人</button>
+      <button type="button" class="car-tag-chip" data-tip="沿赛道预设路线向前快速位移" aria-expanded="false">闪现</button>
+      <button type="button" class="car-tag-chip" data-tip="吸取敌方的极速" aria-expanded="false">极速吸取</button>
+      <button type="button" class="car-tag-chip" data-tip="被冻结的敌方无法移动" aria-expanded="false">冻结</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="提高队友的极速" aria-expanded="false">友方加速</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -281,7 +281,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -302,23 +302,67 @@
         <span class="pill" title="参与珍宝阁获取">获取 · 珍宝阁</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12036.html">游龙惊鸿</a>
-        <a class="restraint-chip" href="10057.html">平行巡洋舰</a>
-        <a class="restraint-chip" href="10086.html">梅赛德斯-AMG G 63</a>
-        <a class="restraint-chip" href="10089.html">AITO 问界 M5 EV</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e6113896bff21991694fc8816e773a81dc9b5c8b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B8%B8%E9%BE%99%E6%83%8A%E9%B8%BF_12036/body/12036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">游龙惊鸿</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10057.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6e154e5bb40b8231e4e0b05d553f3127a146df48.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%B3%E8%A1%8C%E5%B7%A1%E6%B4%8B%E8%88%B0_10057/body/10057_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">平行巡洋舰</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10086.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ee9d910fa8241a58b7540f235ec3ba93a2436a42.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%A2%85%E8%B5%9B%E5%BE%B7%E6%96%AF-AMG%20G%2063_10086/body/10086_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">梅赛德斯-AMG G 63</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10089.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a461e643c7906f2c60f430198438e0b4b43f1324.png" data-local-src="../data/26-07-15_29734784_android/full/assets/AITO%20%E9%97%AE%E7%95%8C%20M5%20EV_10089/body/10089_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">AITO 问界 M5 EV</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10078.html">复仇者</a>
-        <a class="restraint-chip" href="10087.html">先驱者</a>
-        <a class="restraint-chip" href="12061.html">竹叶青</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10078.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9069c3021c5c4bd1d8939d157c864e3ce2394b8.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A4%8D%E4%BB%87%E8%80%85_10078/body/10078_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">复仇者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/14387e969260a0c9ff8f277b1d75a51b85129316.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%88%E9%A9%B1%E8%80%85_10087/body/10087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">先驱者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12061.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9b1269920abb772ce37720d7644ac6d2003898ce.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%AB%B9%E5%8F%B6%E9%9D%92_12061/body/12061_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">竹叶青</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -330,7 +374,7 @@
     <h2>厂商：W Motors</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">莱肯 HyperSport是W Motors生产的第一台超级跑车。这台来自中东的跑车由内而外散发着尊贵奢华的气息，使用大量钛合金和碳纤维材料构成的车身、金线缝制的座椅，以及由220颗钻石组成的前大灯，令人不得不感叹：有钱人玩得真花啊！当然在性能方面，它的实力也不逊色于老牌超跑，385km/h的最高速和2.8秒的百公里加速将会给速度节带来足够的速度与激情。</blockquote>
+    <div class="story-text">莱肯 HyperSport是W Motors生产的第一台超级跑车。这台来自中东的跑车由内而外散发着尊贵奢华的气息，使用大量钛合金和碳纤维材料构成的车身、金线缝制的座椅，以及由220颗钻石组成的前大灯，令人不得不感叹：有钱人玩得真花啊！当然在性能方面，它的实力也不逊色于老牌超跑，385km/h的最高速和2.8秒的百公里加速将会给速度节带来足够的速度与激情。</div>
   </article>
 </section>
 

@@ -142,11 +142,11 @@
     <h1>迈凯伦 720S</h1>
     <p class="car-detail-en">McLaren 720S</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="拥有多套不同的技能效果">多重形态</span>
-      <span class="car-tag-chip" title="技能提供大量极速加成">高极速</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
-      <span class="car-tag-chip" title="解除持续性的负面效果">净化</span>
+      <button type="button" class="car-tag-chip" data-tip="拥有多套不同的技能效果" aria-expanded="false">多重形态</button>
+      <button type="button" class="car-tag-chip" data-tip="技能提供大量极速加成" aria-expanded="false">高极速</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="解除持续性的负面效果" aria-expanded="false">净化</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -189,7 +189,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">加速推进，6秒内极速提升30km/h，开启大招时若处于冲锋形态：<br>·6秒内额外获得50km/h的极速提升<br>·期间每次使用氮气将永久提升5km/h极速（上限叠加至50km/h）<br>开启大招时若处于迅捷形态：<br>·额外获得6秒大招时间<br>·获得持续12秒的<span class="wiki-tip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>状态并大幅提升动力<br><span class="wiki-cond">被动：开局时，若极速大于等于耐久值的2倍，进入冲锋形态；若极速小于耐久值的2倍，进入迅捷形态。</span></p>
+      <p class="skill-desc">加速推进，6秒内极速提升30km/h，开启大招时若处于冲锋形态：<br>·6秒内额外获得50km/h的极速提升<br>·期间每次使用氮气将永久提升5km/h极速（上限叠加至50km/h）<br>开启大招时若处于迅捷形态：<br>·额外获得6秒大招时间<br>·获得持续12秒的<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>状态并大幅提升动力<br><span class="wiki-cond">被动：开局时，若极速大于等于耐久值的2倍，进入冲锋形态；若极速小于耐久值的2倍，进入迅捷形态。</span></p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>双重形态加速：30公里/小时 → <strong>50公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -262,7 +262,7 @@
           </div>
         </div>
       </div>
-      <p class="skill-desc">处于冲锋形态时，每次使用氮气50%概率立即获得5000集气量<br>处于迅捷形态时，每次撞墙<span class="wiki-tip" title="解除持续性的负面效果">净化</span>自身负面效果</p>
+      <p class="skill-desc">处于冲锋形态时，每次使用氮气50%概率立即获得5000集气量<br>处于迅捷形态时，每次撞墙<button type="button" class="wiki-tip" data-tip="解除持续性的负面效果" aria-expanded="false">净化</button>自身负面效果</p>
       <div class="extra-passives-row"><span class="badge">封禁尾流</span><span class="badge">一招两用-判断形态</span></div>
 
 
@@ -299,7 +299,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -320,29 +320,109 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（5 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="12003.html">爱玛 晴天</a>
-        <a class="restraint-chip" href="10081.html">雪佛兰 Camaro ZL1</a>
-        <a class="restraint-chip" href="12058.html">奥迪 RS 6 Avant</a>
-        <a class="restraint-chip" href="12080.html">保时捷 Taycan Turbo S</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（5 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12003.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9ae437a9319f99721508222ee548a5a5fb00cd6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%88%B1%E7%8E%9B%20%E6%99%B4%E5%A4%A9_12003/body/12003_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">爱玛 晴天</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10081.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d39ef5023dfb90acd766ea52b8a69ff0c548f03c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Camaro%20ZL1_10081/body/10081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Camaro ZL1</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12058.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/4dfa2d18067f84683e2c81a43c9f44cb239c54ba.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20RS%206%20Avant_12058/body/12058_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 RS 6 Avant</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Taycan Turbo S</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（8 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10093.html">寒霜冰魄</a>
-        <a class="restraint-chip" href="12012.html">宙斯</a>
-        <a class="restraint-chip" href="12021.html">梅赛德斯-奔驰 Biome</a>
-        <a class="restraint-chip" href="10078.html">复仇者</a>
-        <a class="restraint-chip" href="12066.html">地狱火</a>
-        <a class="restraint-chip" href="12080.html">保时捷 Taycan Turbo S</a>
-        <a class="restraint-chip" href="12097.html">清规·浩然</a>
-        <a class="restraint-chip" href="12089.html">狻猊</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（8 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10093.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b25f5da7c9cbdbed8ad862780a396848dba17901.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AF%92%E9%9C%9C%E5%86%B0%E9%AD%84_10093/body/10093_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">寒霜冰魄</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">宙斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12021.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/534b250c5c662cf320f6fe71d38fe92ad50d44fb.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%A2%85%E8%B5%9B%E5%BE%B7%E6%96%AF-%E5%A5%94%E9%A9%B0%20Biome_12021/body/12021_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">梅赛德斯-奔驰 Biome</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10078.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9069c3021c5c4bd1d8939d157c864e3ce2394b8.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A4%8D%E4%BB%87%E8%80%85_10078/body/10078_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">复仇者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12066.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f9a53fe304d4e3fc4568bb0c79575c4ed16e43c0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9C%B0%E7%8B%B1%E7%81%AB_12066/body/12066_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">地狱火</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Taycan Turbo S</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12097.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/696af623761fbcdafa1be64291695806df2f205b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B8%85%E8%A7%84%C2%B7%E6%B5%A9%E7%84%B6_12097/body/12097_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">清规·浩然</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12089.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/1e7569e7be17159432db57440c377a71c8c52a1c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8B%BB%E7%8C%8A_12089/body/12089_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">狻猊</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -354,7 +434,7 @@
     <h2>厂商：迈凯伦</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">要总结这台迈凯伦720S的特点，那就是：动力澎湃、姿态优雅。从注重空气动力学的车身外壳，到内部驾驶舱的现代舒适，它处处彰显着奢华的质感与精密的加工。迈凯伦4.0升双涡轮增压V8发动机更是锦上添花的一笔，将驾驶员与跑车完美结合。</blockquote>
+    <div class="story-text">要总结这台迈凯伦720S的特点，那就是：动力澎湃、姿态优雅。从注重空气动力学的车身外壳，到内部驾驶舱的现代舒适，它处处彰显着奢华的质感与精密的加工。迈凯伦4.0升双涡轮增压V8发动机更是锦上添花的一笔，将驾驶员与跑车完美结合。</div>
   </article>
 </section>
 

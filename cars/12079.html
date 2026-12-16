@@ -142,12 +142,12 @@
     <h1>兰博基尼 Revuelto</h1>
     <p class="car-detail-en">Lamborghini Revuelto</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="能量不足时可提前使用大招，偿还能量前隐藏大招按键">能量预支</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="技能可恢复自身耐久值">耐久恢复</span>
-      <span class="car-tag-chip" title="·无法成为干扰或者辅助效果的目标 ·已经获得的干扰、辅助状态不会被影响">无法选中</span>
-      <span class="car-tag-chip" title="技能可额外提升极速">极速提升</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
+      <button type="button" class="car-tag-chip" data-tip="能量不足时可提前使用大招，偿还能量前隐藏大招按键" aria-expanded="false">能量预支</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可恢复自身耐久值" aria-expanded="false">耐久恢复</button>
+      <button type="button" class="car-tag-chip" data-tip="·无法成为干扰或者辅助效果的目标&#10;·已经获得的干扰、辅助状态不会被影响" aria-expanded="false">无法选中</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可额外提升极速" aria-expanded="false">极速提升</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -246,7 +246,7 @@
           </div>
         </div>
       </div>
-      <p class="skill-desc">开局10秒内<span class="wiki-tip" title="·无法成为干扰或者辅助效果的目标 ·已经获得的干扰、辅助状态不会被影响">无法选中</span>，开局10秒后收到的辅助能量加成20%且每次被干扰和辅助时和每次使用大招时本局内极速+7km/h（上限叠加至35km/h）</p>
+      <p class="skill-desc">开局10秒内<button type="button" class="wiki-tip" data-tip="·无法成为干扰或者辅助效果的目标&#10;·已经获得的干扰、辅助状态不会被影响" aria-expanded="false">无法选中</button>，开局10秒后收到的辅助能量加成20%且每次被干扰和辅助时和每次使用大招时本局内极速+7km/h（上限叠加至35km/h）</p>
       <div class="extra-passives-row"><span class="badge">封禁尾流</span><span class="badge">超越未来-大招被动</span></div>
       <div class="skill-panels-wrap">
       <h4 class="skill-panels-title">被动面板数值</h4>
@@ -293,7 +293,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -314,19 +314,31 @@
         <span class="pill" title="参与珍宝阁获取">获取 · 珍宝阁</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12072.html">坚盾</a>
-        <a class="restraint-chip" href="12057.html">茶韵行者</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12072.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/0134c0f96bad73c042b9cca75d40d9025ff743ec.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9D%9A%E7%9B%BE_12072/body/12072_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">坚盾</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12057.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/2b5d3ca1f841c60473b5c54bbb3b3ee5283e8d70.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8C%B6%E9%9F%B5%E8%A1%8C%E8%80%85_12057/body/12057_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">茶韵行者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
       </div>
     </article>
@@ -338,7 +350,7 @@
     <h2>厂商：兰博基尼</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">兰博基尼 Revuelto，作为品牌首款插电式混合动力超级跑车，搭载6.5升V12发动机与三台电动机，总功率1015马力，0-100km/h加速仅需2.5秒，极速可达350km/h。采用四轮驱动系统，配备碳纤维一体式车架，车身设计极具未来感与攻击性。内饰豪华，科技配置先进，提供13种驾驶模式，适应不同场景。Revuelto不仅性能卓越，更展现了兰博基尼在电动化领域的创新与突破。</blockquote>
+    <div class="story-text">兰博基尼 Revuelto，作为品牌首款插电式混合动力超级跑车，搭载6.5升V12发动机与三台电动机，总功率1015马力，0-100km/h加速仅需2.5秒，极速可达350km/h。采用四轮驱动系统，配备碳纤维一体式车架，车身设计极具未来感与攻击性。内饰豪华，科技配置先进，提供13种驾驶模式，适应不同场景。Revuelto不仅性能卓越，更展现了兰博基尼在电动化领域的创新与突破。</div>
   </article>
 </section>
 

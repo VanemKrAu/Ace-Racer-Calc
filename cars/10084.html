@@ -142,10 +142,10 @@
     <h1>梅赛德斯-奔驰 Silver Arrow</h1>
     <p class="car-detail-en">Mercedes-Benz Silver Arrow</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="长距离闪现">长闪现</span>
-      <span class="car-tag-chip" title="·无法成为干扰或者辅助效果的目标 ·已经获得的干扰、辅助状态不会被影响">无法选中</span>
-      <span class="car-tag-chip" title="落后时有额外技能效果">后追</span>
-      <span class="car-tag-chip" title="瞬移为固定距离的闪现">瞬移</span>
+      <button type="button" class="car-tag-chip" data-tip="长距离闪现" aria-expanded="false">长闪现</button>
+      <button type="button" class="car-tag-chip" data-tip="·无法成为干扰或者辅助效果的目标&#10;·已经获得的干扰、辅助状态不会被影响" aria-expanded="false">无法选中</button>
+      <button type="button" class="car-tag-chip" data-tip="落后时有额外技能效果" aria-expanded="false">后追</button>
+      <button type="button" class="car-tag-chip" data-tip="瞬移为固定距离的闪现" aria-expanded="false">瞬移</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -239,7 +239,7 @@
           </div>
         </div>
       </div>
-      <p class="skill-desc">起步时获得10000集气量，开局前15秒进入<span class="wiki-tip" title="·无法成为干扰或者辅助效果的目标 ·已经获得的干扰、辅助状态不会被影响">无法选中</span>状态</p>
+      <p class="skill-desc">起步时获得10000集气量，开局前15秒进入<button type="button" class="wiki-tip" data-tip="·无法成为干扰或者辅助效果的目标&#10;·已经获得的干扰、辅助状态不会被影响" aria-expanded="false">无法选中</button>状态</p>
       <div class="extra-passives-row"><span class="badge">封禁尾流</span></div>
 
 
@@ -276,7 +276,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -297,25 +297,81 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（6 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10068.html">空间漫游虎</a>
-        <a class="restraint-chip" href="10030.html">阿斯顿马丁 Vanquish</a>
-        <a class="restraint-chip" href="12006.html">烛龙</a>
-        <a class="restraint-chip" href="12014.html">萌星凯蒂</a>
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="12058.html">奥迪 RS 6 Avant</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（6 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10068.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/2468e9e0ce20ca3fc07fc91977c3bf99e8ee7e0d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%A9%BA%E9%97%B4%E6%BC%AB%E6%B8%B8%E8%99%8E_10068/body/10068_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">空间漫游虎</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10030.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/98f5b0705685e4e4810c8547a2f95b444185f51b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%98%BF%E6%96%AF%E9%A1%BF%E9%A9%AC%E4%B8%81%20Vanquish_10030/body/10030_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">阿斯顿马丁 Vanquish</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12006.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/11010db09e432ba3d55c039d92bbcad961a6ab6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%83%9B%E9%BE%99_12006/body/12006_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">烛龙</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12014.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f8598c1ed28c681275f5b1a38de7965e6aad73ef.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%90%8C%E6%98%9F%E5%87%AF%E8%92%82_12014/body/12014_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">萌星凯蒂</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12058.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/4dfa2d18067f84683e2c81a43c9f44cb239c54ba.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20RS%206%20Avant_12058/body/12058_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 RS 6 Avant</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12006.html">烛龙</a>
-        <a class="restraint-chip" href="12026.html">莱肯 HyperSport</a>
-        <a class="restraint-chip" href="10060.html">哈迪斯</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12006.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/11010db09e432ba3d55c039d92bbcad961a6ab6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%83%9B%E9%BE%99_12006/body/12006_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">烛龙</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12026.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/fda57b6ce6f3e82d08b16dc9de77b15401d704f6.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B1%E8%82%AF%20HyperSport_12026/body/12026_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">莱肯 HyperSport</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10060.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d88d7b4fab0462f0ad6b060c7cf8a20080f9f85a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%93%88%E8%BF%AA%E6%96%AF_10060/body/10060_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">哈迪斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -327,7 +383,7 @@
     <h2>厂商：梅赛德斯-奔驰</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">Silver Arrow是由奔驰推出的概念跑车，通体银色、细长扁平的车身，让它看起来像是一支贴地飞行的银箭，无轮毂的四个车轮分布在车体四角，设计十分前卫大胆，表现了奔驰设计师对未来感的理解。这辆车还在好莱坞电影《银色闪电》中出场，成为大家关注的焦点。</blockquote>
+    <div class="story-text">Silver Arrow是由奔驰推出的概念跑车，通体银色、细长扁平的车身，让它看起来像是一支贴地飞行的银箭，无轮毂的四个车轮分布在车体四角，设计十分前卫大胆，表现了奔驰设计师对未来感的理解。这辆车还在好莱坞电影《银色闪电》中出场，成为大家关注的焦点。</div>
   </article>
 </section>
 

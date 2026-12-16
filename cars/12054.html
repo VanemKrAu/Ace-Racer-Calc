@@ -142,10 +142,10 @@
     <h1>筋斗云</h1>
     <p class="car-detail-en">Jin Dou Yun</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="·沿预设路线自动行驶 ·通过弯道时会失速 ·不会脱离预设路线">自动巡航</span>
-      <span class="car-tag-chip" title="为友方提供多段辅助充能">多段充能</span>
-      <span class="car-tag-chip" title="大招期间会飞到空中">飞空</span>
-      <span class="car-tag-chip" title="有几率直接冲线完成比赛">瞬间冲线</span>
+      <button type="button" class="car-tag-chip" data-tip="·沿预设路线自动行驶&#10;·通过弯道时会失速&#10;·不会脱离预设路线" aria-expanded="false">自动巡航</button>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供多段辅助充能" aria-expanded="false">多段充能</button>
+      <button type="button" class="car-tag-chip" data-tip="大招期间会飞到空中" aria-expanded="false">飞空</button>
+      <button type="button" class="car-tag-chip" data-tip="有几率直接冲线完成比赛" aria-expanded="false">瞬间冲线</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -188,7 +188,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">腾云飞行，极速提升20km/h并<span class="wiki-tip" title="·沿预设路线自动行驶 ·通过弯道时会失速 ·不会脱离预设路线">自动巡航</span>，持续7秒。开启大招时:<br>·为1000米范围内非辅助位队友提供25%大招能量<br>·收到辅助能量的队友在下一次腾空时额外获得15%大招能量。</p>
+      <p class="skill-desc">腾云飞行，极速提升20km/h并<button type="button" class="wiki-tip" data-tip="·沿预设路线自动行驶&#10;·通过弯道时会失速&#10;·不会脱离预设路线" aria-expanded="false">自动巡航</button>，持续7秒。开启大招时:<br>·为1000米范围内非辅助位队友提供25%大招能量<br>·收到辅助能量的队友在下一次腾空时额外获得15%大招能量。</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>腾云驾雾加速：20公里/小时 → <strong>33公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -280,7 +280,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -301,19 +301,39 @@
         <span class="pill" title="在商城购买">获取 · 商城购买</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12030.html">醒觉之羽</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12030.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/257cf348aed76f0201460deeccf103da528527d9.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%86%92%E8%A7%89%E4%B9%8B%E7%BE%BD_12030/body/12030_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">醒觉之羽</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10005.html">福特 Mustang</a>
-        <a class="restraint-chip" href="12017.html">超音速</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10005.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/13b60f4ca833fc3c53536837e68905e17a8c88f3.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%A6%8F%E7%89%B9%20Mustang_10005/body/10005_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">福特 Mustang</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12017.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9b1c5b1823a9d58e18dc27676994d269de7db59a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%B6%85%E9%9F%B3%E9%80%9F_12017/body/12017_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">超音速</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -325,7 +345,7 @@
     <h2>厂商：混沌</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">一个筋斗十万八千里？速度节赛场中的筋斗云自然也具备这个传说中的能力，它能够自由地穿梭于天地之间。无论是直线冲刺还是连续弯道，筋斗云都能轻松征服。</blockquote>
+    <div class="story-text">一个筋斗十万八千里？速度节赛场中的筋斗云自然也具备这个传说中的能力，它能够自由地穿梭于天地之间。无论是直线冲刺还是连续弯道，筋斗云都能轻松征服。</div>
   </article>
 </section>
 

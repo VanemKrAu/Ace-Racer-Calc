@@ -142,11 +142,11 @@
     <h1>踏雪白驹</h1>
     <p class="car-detail-en">Snow Steed</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="技能提供大量极速加成">高极速</span>
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
-      <span class="car-tag-chip" title="开局时会提前其他玩家发车">提前起步</span>
-      <span class="car-tag-chip" title="起步时获得额外大招充能">初始充能</span>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="技能提供大量极速加成" aria-expanded="false">高极速</button>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="开局时会提前其他玩家发车" aria-expanded="false">提前起步</button>
+      <button type="button" class="car-tag-chip" data-tip="起步时获得额外大招充能" aria-expanded="false">初始充能</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -243,7 +243,7 @@
           </div>
         </div>
       </div>
-      <p class="skill-desc">开局提前起步2秒，起步3秒内<span class="wiki-tip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span></p>
+      <p class="skill-desc">开局提前起步2秒，起步3秒内<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button></p>
       <div class="extra-passives-row"><span class="badge">封禁尾流</span><span class="badge">踏雪无痕-隐身</span></div>
 
 
@@ -280,7 +280,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -301,21 +301,45 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12051.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/3c6d91c87f37021db7164c2a5b7055e870b30577.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Veneno_12051/body/12051_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Veneno</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12042.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/0da76837507eab7fb16eaf01c7163333a5c3e308.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%BF%88%E5%87%AF%E4%BC%A6%20Senna_12042/body/12042_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">迈凯伦 Senna</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12073.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/393eb1079d5f20e207218bcfb7b47e5d53fb2df6.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B3%95%E6%8B%89%E5%88%A9%20LaFerrari_12073/body/12073_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">法拉利 LaFerrari</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12079.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f0bcf7c9dea1b05dbb5d93fc35772dac63508bbc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Revuelto_12079/body/12079_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Revuelto</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12051.html">兰博基尼 Veneno</a>
-        <a class="restraint-chip" href="12042.html">迈凯伦 Senna</a>
-        <a class="restraint-chip" href="12073.html">法拉利 LaFerrari</a>
-        <a class="restraint-chip" href="12079.html">兰博基尼 Revuelto</a>
         </div>
       </div>
     </article>
@@ -327,7 +351,7 @@
     <h2>厂商：进化</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">进化车厂开年力作，它以中国古代名马“乌云踏雪”为灵感，融合了现代科技与古典美学。不仅在外观上继承了名马的神韵，更在性能上达到了极致，搭载先进的动力系统，使其在赛道上如风驰电掣，无人能及。</blockquote>
+    <div class="story-text">进化车厂开年力作，它以中国古代名马“乌云踏雪”为灵感，融合了现代科技与古典美学。不仅在外观上继承了名马的神韵，更在性能上达到了极致，搭载先进的动力系统，使其在赛道上如风驰电掣，无人能及。</div>
   </article>
 </section>
 

@@ -142,10 +142,10 @@
     <h1>保时捷 911 GT2 RS</h1>
     <p class="car-detail-en">Porsche 911 GT2 RS</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="技能效果会延长氮气时间">氮气延长</span>
-      <span class="car-tag-chip" title="·沿预设路线自动行驶 ·通过弯道时会失速 ·不会脱离预设路线">自动巡航</span>
-      <span class="car-tag-chip" title="巡航通过弯道时速度损失极小">高速过弯</span>
-      <span class="car-tag-chip" title="大招期间会飞到空中">飞空</span>
+      <button type="button" class="car-tag-chip" data-tip="技能效果会延长氮气时间" aria-expanded="false">氮气延长</button>
+      <button type="button" class="car-tag-chip" data-tip="·沿预设路线自动行驶&#10;·通过弯道时会失速&#10;·不会脱离预设路线" aria-expanded="false">自动巡航</button>
+      <button type="button" class="car-tag-chip" data-tip="巡航通过弯道时速度损失极小" aria-expanded="false">高速过弯</button>
+      <button type="button" class="car-tag-chip" data-tip="大招期间会飞到空中" aria-expanded="false">飞空</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -188,7 +188,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">跃起一段高度并在空中旋转，伴随周边生成的龙卷风加速前进:<br>·期间极速提升60km/h<br>·保持<span class="wiki-tip" title="·沿预设路线自动行驶 ·通过弯道时会失速 ·不会脱离预设路线">自动巡航</span><br>·滞空时间与腾空高度有关<br>落地后加速效果变为60km/h，并延长下一次氮气，落地加速时长和氮气延时与滞空期间车辆旋转的圈数有关。<br><br><span class="wiki-cond">“能够打败保时捷的，只有保时捷自己”</span></p>
+      <p class="skill-desc">跃起一段高度并在空中旋转，伴随周边生成的龙卷风加速前进:<br>·期间极速提升60km/h<br>·保持<button type="button" class="wiki-tip" data-tip="·沿预设路线自动行驶&#10;·通过弯道时会失速&#10;·不会脱离预设路线" aria-expanded="false">自动巡航</button><br>·滞空时间与腾空高度有关<br>落地后加速效果变为60km/h，并延长下一次氮气，落地加速时长和氮气延时与滞空期间车辆旋转的圈数有关。<br><br><span class="wiki-cond">“能够打败保时捷的，只有保时捷自己”</span></p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>龙卷冲锋加速：60公里/小时 → <strong>80公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -275,7 +275,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -298,27 +298,95 @@
         <span class="pill" title="参与赛车学院获取">获取 · 赛车学院</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10072.html">摇尾萌萌虎</a>
-        <a class="restraint-chip" href="10087.html">先驱者</a>
-        <a class="restraint-chip" href="10036.html">催化剂</a>
-        <a class="restraint-chip" href="10099.html">月宫圣使</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10072.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/462d5a842ba97c8e024af766e04485f906d8ddee.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%91%87%E5%B0%BE%E8%90%8C%E8%90%8C%E8%99%8E_10072/body/10072_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">摇尾萌萌虎</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/14387e969260a0c9ff8f277b1d75a51b85129316.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%88%E9%A9%B1%E8%80%85_10087/body/10087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">先驱者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/316da17c4c5ee00e8acc27716832986452c78010.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%82%AC%E5%8C%96%E5%89%82_10036/body/10036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">催化剂</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10099.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/effd13ed2a3a6ac0f100dde2f40bfe094cc96412.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%88%E5%AE%AB%E5%9C%A3%E4%BD%BF_10099/body/10099_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">月宫圣使</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（7 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10054.html">坦克 300</a>
-        <a class="restraint-chip" href="10078.html">复仇者</a>
-        <a class="restraint-chip" href="12017.html">超音速</a>
-        <a class="restraint-chip" href="10060.html">哈迪斯</a>
-        <a class="restraint-chip" href="10099.html">月宫圣使</a>
-        <a class="restraint-chip" href="10094.html">洛基</a>
-        <a class="restraint-chip" href="10005.html">福特 Mustang</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（7 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10054.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ea45f27aa829506998915ec43324891dd1c94d46.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9D%A6%E5%85%8B%20300_10054/body/10054_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">坦克 300</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10078.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9069c3021c5c4bd1d8939d157c864e3ce2394b8.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A4%8D%E4%BB%87%E8%80%85_10078/body/10078_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">复仇者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12017.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9b1c5b1823a9d58e18dc27676994d269de7db59a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%B6%85%E9%9F%B3%E9%80%9F_12017/body/12017_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">超音速</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10060.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d88d7b4fab0462f0ad6b060c7cf8a20080f9f85a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%93%88%E8%BF%AA%E6%96%AF_10060/body/10060_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">哈迪斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10099.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/effd13ed2a3a6ac0f100dde2f40bfe094cc96412.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%88%E5%AE%AB%E5%9C%A3%E4%BD%BF_10099/body/10099_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">月宫圣使</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10094.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e5019af7ae38786e97668481218a8a9266c4c6a0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B4%9B%E5%9F%BA_10094/body/10094_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">洛基</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10005.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/13b60f4ca833fc3c53536837e68905e17a8c88f3.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%A6%8F%E7%89%B9%20Mustang_10005/body/10005_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">福特 Mustang</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -330,7 +398,7 @@
     <h2>厂商：保时捷</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">保时捷 911是德国保时捷的传奇车系，它拥有着独特的外型、极佳的耐用性和悠久的历史。在速度节登场的这台保时捷 911 GT2 RS有着“蛙王”之称，是保时捷911系列中最顶尖的车型，采用3.8升水平对卧六缸双涡轮引擎，可以输出700PS的最大功率，在它诞生的2017年，以6分43秒300的成绩一举打破了纽北赛道量产车圈速记录！</blockquote>
+    <div class="story-text">保时捷 911是德国保时捷的传奇车系，它拥有着独特的外型、极佳的耐用性和悠久的历史。在速度节登场的这台保时捷 911 GT2 RS有着“蛙王”之称，是保时捷911系列中最顶尖的车型，采用3.8升水平对卧六缸双涡轮引擎，可以输出700PS的最大功率，在它诞生的2017年，以6分43秒300的成绩一举打破了纽北赛道量产车圈速记录！</div>
   </article>
 </section>
 

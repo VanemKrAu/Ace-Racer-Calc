@@ -142,10 +142,10 @@
     <h1>货拉拉多拉</h1>
     <p class="car-detail-en">Huo La La Duo La</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="有几率直接冲线完成比赛">瞬间冲线</span>
-      <span class="car-tag-chip" title="实体放置物会阻挡敌方前进，即使敌方处于无法选中状态">实体放置物</span>
-      <span class="car-tag-chip" title="障碍物会阻挡经过的敌方">障碍阻挡</span>
-      <span class="car-tag-chip" title="大招期间可以多次点击触发额外效果">多段释放</span>
+      <button type="button" class="car-tag-chip" data-tip="有几率直接冲线完成比赛" aria-expanded="false">瞬间冲线</button>
+      <button type="button" class="car-tag-chip" data-tip="实体放置物会阻挡敌方前进，即使敌方处于无法选中状态" aria-expanded="false">实体放置物</button>
+      <button type="button" class="car-tag-chip" data-tip="障碍物会阻挡经过的敌方" aria-expanded="false">障碍阻挡</button>
+      <button type="button" class="car-tag-chip" data-tip="大招期间可以多次点击触发额外效果" aria-expanded="false">多段释放</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -275,7 +275,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -296,22 +296,52 @@
         <span class="pill" title="参与限时活动获取">获取 · 限时活动</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（5 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10021.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d9c345cd8ff48e6279470f6389c8632a29665f2d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%88%98%E7%A5%9E_10021/body/10021_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">战神</span>
+            <span class="restraint-car-meta">干扰位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10065.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6c15c529a93769792e55d697ceaec1351f069537.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%81%93%E5%A5%87%20Challenger%20SRT%20392_10065/body/10065_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">道奇 Challenger SRT 392</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10077.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d224ae0aa4594169dd21ae1c09a84b7a74d9a20b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%98%9F%E9%99%85%E6%8E%A2%E8%B7%AF%E8%80%85_10077/body/10077_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">星际探路者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10038.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/20fd57002e18eb926d57a879ed1c1380abf4b4df.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%97%A5%E4%BA%A7%20GT-R%20NISMO_10038/body/10038_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">日产 GT-R NISMO</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10045.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/df6d82f9be3c4d9da6dc54bc28a9d49e2cb53d19.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8B%B1%E8%8F%B2%E5%B0%BC%E8%BF%AA%20Prototype_10045/body/10045_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">英菲尼迪 Prototype</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（5 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10021.html">战神</a>
-        <a class="restraint-chip" href="10065.html">道奇 Challenger SRT 392</a>
-        <a class="restraint-chip" href="10077.html">星际探路者</a>
-        <a class="restraint-chip" href="10038.html">日产 GT-R NISMO</a>
-        <a class="restraint-chip" href="10045.html">英菲尼迪 Prototype</a>
         </div>
       </div>
     </article>
@@ -323,7 +353,7 @@
     <h2>厂商：平行世界</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">货拉拉多拉是平行世界车厂与货拉拉跨界联名打造的超级小货车，堪称&quot;最快搬家神器&quot;。车厢尾门自带氮气喷射特效，漂移过弯时货物纹丝不动。被动&quot;准时到达&quot;完美诠释了&quot;拉货也能拉风，送达即是冠军&quot;的浪漫。</blockquote>
+    <div class="story-text">货拉拉多拉是平行世界车厂与货拉拉跨界联名打造的超级小货车，堪称&quot;最快搬家神器&quot;。车厢尾门自带氮气喷射特效，漂移过弯时货物纹丝不动。被动&quot;准时到达&quot;完美诠释了&quot;拉货也能拉风，送达即是冠军&quot;的浪漫。</div>
   </article>
 </section>
 

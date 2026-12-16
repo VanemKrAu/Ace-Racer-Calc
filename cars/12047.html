@@ -142,8 +142,8 @@
     <h1>混沌</h1>
     <p class="car-detail-en">Chaos</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="随机变形为一辆其他车辆">随机变形</span>
-      <span class="car-tag-chip" title="变形的车辆会适应阵容、地图">适应阵容</span>
+      <button type="button" class="car-tag-chip" data-tip="随机变形为一辆其他车辆" aria-expanded="false">随机变形</button>
+      <button type="button" class="car-tag-chip" data-tip="变形的车辆会适应阵容、地图" aria-expanded="false">适应阵容</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -290,7 +290,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -311,18 +311,24 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12014.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f8598c1ed28c681275f5b1a38de7965e6aad73ef.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%90%8C%E6%98%9F%E5%87%AF%E8%92%82_12014/body/12014_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">萌星凯蒂</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12014.html">萌星凯蒂</a>
         </div>
       </div>
     </article>
@@ -334,7 +340,7 @@
     <h2>厂商：混沌</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">这台名为“混沌”的神奇赛车由混沌车厂的天才工程师莉莉亚发明，拥有能够根据赛道环境随时改变形态的独特能力。混沌的核心技术是一种先进的纳米技术材料，这种材料不仅坚韧无比，还具有自我修复和变形的功能。混沌在每一次变形中都展现出卓越的适应能力，无论面对何种极端环境，都能从容应对。</blockquote>
+    <div class="story-text">这台名为“混沌”的神奇赛车由混沌车厂的天才工程师莉莉亚发明，拥有能够根据赛道环境随时改变形态的独特能力。混沌的核心技术是一种先进的纳米技术材料，这种材料不仅坚韧无比，还具有自我修复和变形的功能。混沌在每一次变形中都展现出卓越的适应能力，无论面对何种极端环境，都能从容应对。</div>
   </article>
 </section>
 

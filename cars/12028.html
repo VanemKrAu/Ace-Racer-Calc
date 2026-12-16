@@ -142,9 +142,9 @@
     <h1>爱玛 造梦师</h1>
     <p class="car-detail-en">Ai Ma   Zao Meng Shi</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="为队友净化负面效果">友方净化</span>
-      <span class="car-tag-chip" title="为友方提供单次辅助充能">单次充能</span>
-      <span class="car-tag-chip" title="·沿预设路线自动行驶 ·通过弯道时会失速 ·不会脱离预设路线">自动巡航</span>
+      <button type="button" class="car-tag-chip" data-tip="为队友净化负面效果" aria-expanded="false">友方净化</button>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供单次辅助充能" aria-expanded="false">单次充能</button>
+      <button type="button" class="car-tag-chip" data-tip="·沿预设路线自动行驶&#10;·通过弯道时会失速&#10;·不会脱离预设路线" aria-expanded="false">自动巡航</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -187,7 +187,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 70%</span>
       </div>
-      <p class="skill-desc">立即<span class="wiki-tip">净化</span>范围内非辅助位队友，并为其提供31%大招充能。自身进入最多持续10秒的梦境状态：<br>·极速提升25km/h<br>·保持<span class="wiki-tip" title="·沿预设路线自动行驶 ·通过弯道时会失速 ·不会脱离预设路线">自动巡航</span><br>·每秒获得500集气<br>·每秒恢复5点耐久</p>
+      <p class="skill-desc">立即<span class="wiki-tip">净化</span>范围内非辅助位队友，并为其提供31%大招充能。自身进入最多持续10秒的梦境状态：<br>·极速提升25km/h<br>·保持<button type="button" class="wiki-tip" data-tip="·沿预设路线自动行驶&#10;·通过弯道时会失速&#10;·不会脱离预设路线" aria-expanded="false">自动巡航</button><br>·每秒获得500集气<br>·每秒恢复5点耐久</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>乍梦乍回辅助范围：600米 → <strong>1000米</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -280,7 +280,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -301,22 +301,60 @@
         <span class="pill" title="从速度节补给箱中获取">获取 · 补给箱</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12013.html">赵云</a>
-        <a class="restraint-chip" href="10064.html">布加迪 Divo</a>
-        <a class="restraint-chip" href="12024.html">丰田 Corolla Sprinter Trueno GT Apex</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12013.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8fe537925b06192c02c2242fca9e856432c9c5d4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%B5%B5%E4%BA%91_12013/body/12013_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">赵云</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10064.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/fa83515c15919f72bdcfeff1c62ad145c0080788.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B8%83%E5%8A%A0%E8%BF%AA%20Divo_10064/body/10064_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">布加迪 Divo</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12024.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6378930bf72f09fe4216b3cefbeafd2eb6950301.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%B8%B0%E7%94%B0%20Corolla%20Sprinter%20Trueno%20GT%20Apex_12024/body/12024_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">丰田 Corolla Sprinter Trueno GT Apex</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10065.html">道奇 Challenger SRT 392</a>
-        <a class="restraint-chip" href="12000.html">雪佛兰 Corvette ZR1</a>
-        <a class="restraint-chip" href="12017.html">超音速</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10065.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6c15c529a93769792e55d697ceaec1351f069537.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%81%93%E5%A5%87%20Challenger%20SRT%20392_10065/body/10065_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">道奇 Challenger SRT 392</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12000.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/fda70e876279275c9cf460217712c8ca2a4c276d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Corvette%20ZR1_12000/body/12000_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Corvette ZR1</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12017.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9b1c5b1823a9d58e18dc27676994d269de7db59a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%B6%85%E9%9F%B3%E9%80%9F_12017/body/12017_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">超音速</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -328,7 +366,7 @@
     <h2>厂商：爱玛</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">你以为爱玛的车就只有靓丽可爱吗？非也，机车造型的爱玛造梦师让你感受什么叫做潮酷！硬朗的车身线条加上炫彩氛围灯，力量与美学完美结合，青春气息扑面而来。2500W的超强电机带来的强悍动力，令其加速瞬间宛若猛兽出笼；碟刹加大，轮胎加大，让车手将速度紧紧掌握在手中。“年轻人的第一台电摩”，闪耀速度节！</blockquote>
+    <div class="story-text">你以为爱玛的车就只有靓丽可爱吗？非也，机车造型的爱玛造梦师让你感受什么叫做潮酷！硬朗的车身线条加上炫彩氛围灯，力量与美学完美结合，青春气息扑面而来。2500W的超强电机带来的强悍动力，令其加速瞬间宛若猛兽出笼；碟刹加大，轮胎加大，让车手将速度紧紧掌握在手中。“年轻人的第一台电摩”，闪耀速度节！</div>
   </article>
 </section>
 

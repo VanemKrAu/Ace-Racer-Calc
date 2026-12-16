@@ -112,6 +112,10 @@ function normalizeAttrText(value) {
   return String(value ?? '').replace(/\s+/g, ' ').trim();
 }
 
+function formatTipAttr(value) {
+  return esc(String(value ?? '').replace(/\r\n?/g, '\n').trim()).replace(/\n/g, '&#10;');
+}
+
 function wikiRichHtml(raw, tagMap) {
   const source = String(raw ?? '').replace(/\r\n?/g, '\n');
   if (!source) return '';
@@ -122,8 +126,8 @@ function wikiRichHtml(raw, tagMap) {
   }
   html = html.replace(/#tips(?:noicon)?\[([^\]]+)\]/g, (_, word) => {
     const desc = lookup[word];
-    const titleAttr = desc ? ` title="${esc(normalizeAttrText(desc))}"` : '';
-    return `<span class="wiki-tip"${titleAttr}>${word}</span>`;
+    if (!desc) return `<span class="wiki-tip">${word}</span>`;
+    return `<button type="button" class="wiki-tip" data-tip="${formatTipAttr(desc)}" aria-expanded="false">${word}</button>`;
   });
   function renderLine(line) {
     let out = '';
@@ -273,10 +277,18 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
   const matchIds = (Array.isArray(restraints.match) ? restraints.match : []).filter((id) => carById.has(id));
   const beIds = (Array.isArray(restraints.beRestraint) ? restraints.beRestraint : []).filter((id) => carById.has(id));
   const linksHtml = (ids) => (ids.length
-    ? ids.map((id) => {
+    ? `<div class="restraint-car-grid">
+        ${ids.map((id) => {
       const target = carById.get(id);
-      return `<a class="restraint-chip" href="${id}.html">${esc(target?.name || `车辆 ${id}`)}</a>`;
-    }).join('\n        ')
+      return `<a class="restraint-car-card" href="${id}.html">
+          ${carRenderImgHtml(target, { root: '../', cls: 'restraint-car-img', eager: false, decorative: true })}
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">${esc(target?.name || `车辆 ${id}`)}</span>
+            <span class="restraint-car-meta">${esc(target?.position || '')}${target?.quality ? ` · ${esc(target.quality)}` : ''}</span>
+          </div>
+        </a>`;
+    }).join('\n        ')}
+      </div>`
     : '<span class="muted">暂无记录</span>');
   const chassisTiles = [
     kvTileHtml('基础极速', wiki.speedLimit !== null && wiki.speedLimit !== undefined ? esc(`${fmt(wiki.speedLimit)} km/h`) : '—'),
@@ -294,7 +306,7 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row">${ICONS.search}<h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -302,18 +314,16 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
       </div>
       ${obtainHtml}
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row">${ICONS.shield}<h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（${matchIds.length} 辆）</div>
-        <div class="restraint-links">
-        ${linksHtml(matchIds)}
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（${matchIds.length} 辆）</div>
+          ${linksHtml(matchIds)}
         </div>
-      </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（${beIds.length} 辆）</div>
-        <div class="restraint-links">
-        ${linksHtml(beIds)}
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（${beIds.length} 辆）</div>
+          ${linksHtml(beIds)}
         </div>
       </div>
     </article>
@@ -329,7 +339,7 @@ function buildStorySection(car, wiki, tagMap) {
     <h2>${esc(story.title || `${car.name} 车厂背景故事`)}</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">${wikiRichHtml(story.content, tagMap)}</blockquote>
+    <div class="story-text">${wikiRichHtml(story.content, tagMap)}</div>
   </article>
 </section>`;
 }
@@ -1421,7 +1431,9 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
     <h1>${esc(car.name)}</h1>
     ${car.name_en ? `<p class="car-detail-en">${esc(car.name_en)}</p>` : ''}
     ${tags.length ? `<div class="car-tag-row">
-      ${tags.map((tag) => `<span class="car-tag-chip" title="${esc(normalizeAttrText(tag.desc))}">${esc(tag.text)}</span>`).join('\n      ')}
+      ${tags.map((tag) => (tag.desc
+        ? `<button type="button" class="car-tag-chip" data-tip="${formatTipAttr(tag.desc)}" aria-expanded="false">${esc(tag.text)}</button>`
+        : `<span class="car-tag-chip">${esc(tag.text)}</span>`)).join('\n      ')}
     </div>` : ''}
     <div class="slot-visual-panel">
       <div class="slot-visual-head">

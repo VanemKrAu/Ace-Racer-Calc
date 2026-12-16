@@ -142,12 +142,12 @@
     <h1>蔚来ET9</h1>
     <p class="car-detail-en">Wei Lai ET9</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="为友方提供多段辅助充能">多段充能</span>
-      <span class="car-tag-chip" title="技能可在赛道中创建放置物">放置物</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
-      <span class="car-tag-chip" title="技能可恢复自身耐久值">耐久恢复</span>
-      <span class="car-tag-chip" title="碰撞时不会损失集气量">碰撞保护</span>
-      <span class="car-tag-chip" title="大招能量不满100%时也可使用">提前放大</span>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供多段辅助充能" aria-expanded="false">多段充能</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可在赛道中创建放置物" aria-expanded="false">放置物</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可恢复自身耐久值" aria-expanded="false">耐久恢复</button>
+      <button type="button" class="car-tag-chip" data-tip="碰撞时不会损失集气量" aria-expanded="false">碰撞保护</button>
+      <button type="button" class="car-tag-chip" data-tip="大招能量不满100%时也可使用" aria-expanded="false">提前放大</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -285,7 +285,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -306,20 +306,38 @@
         <span class="pill" title="从赛季会员奖励中获取">获取 · 赛季会员</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12076.html">魔王</a>
-        <a class="restraint-chip" href="12087.html">逍遥</a>
-        <a class="restraint-chip" href="12086.html">奥迪 RS e-tron GT</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12076.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/716663133287ceb867dc47be7e72ca5d2149f60d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%AD%94%E7%8E%8B_12076/body/12076_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">魔王</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/0adfcb35e285b1c42f50c41977c0377339578f8a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%80%8D%E9%81%A5_12087/body/12087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">逍遥</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12086.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c047d034017822fb3c73e956acbb6acaac7b625d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20RS%20e-tron%20GT_12086/body/12086_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 RS e-tron GT</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
       </div>
     </article>
@@ -331,7 +349,7 @@
     <h2>厂商：蔚来</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">蔚来ET9是蔚来汽车旗下的高端豪华轿车，以其卓越的性能和智能科技引领未来出行。搭载高性能电动动力系统，提供强劲动力和超长续航，0-100km/h加速仅需3.8秒，续航里程可达600公里。内饰采用高品质材料，配备大尺寸中控屏和智能驾驶辅助系统，提供豪华舒适的驾乘体验。ET9不仅展现了蔚来在电动汽车领域的技术实力，更重新定义了豪华轿车的标杆。</blockquote>
+    <div class="story-text">蔚来ET9是蔚来汽车旗下的高端豪华轿车，以其卓越的性能和智能科技引领未来出行。搭载高性能电动动力系统，提供强劲动力和超长续航，0-100km/h加速仅需3.8秒，续航里程可达600公里。内饰采用高品质材料，配备大尺寸中控屏和智能驾驶辅助系统，提供豪华舒适的驾乘体验。ET9不仅展现了蔚来在电动汽车领域的技术实力，更重新定义了豪华轿车的标杆。</div>
   </article>
 </section>
 

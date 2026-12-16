@@ -142,10 +142,10 @@
     <h1>终焉梦魇</h1>
     <p class="car-detail-en">Zhong Yan Meng Yan</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="·自动锁定范围内的目标 ·无法命中具有*隐身*、*无法选中*、*闪避*的敌方">锁定干扰</span>
-      <span class="car-tag-chip" title="使敌方的按键消失">按键消失</span>
-      <span class="car-tag-chip" title="瞬移为固定距离的闪现">瞬移</span>
-      <span class="car-tag-chip" title="·使原命中类型必定命中目标 ·不受*无法选中*、*隐身*、*闪避*、*反弹*、*转移干扰*效果影响 ·仍会被*混乱*、*嘲讽*修改命中目标">必定命中</span>
+      <button type="button" class="car-tag-chip" data-tip="·自动锁定范围内的目标&#10;·无法命中具有*隐身*、*无法选中*、*闪避*的敌方" aria-expanded="false">锁定干扰</button>
+      <button type="button" class="car-tag-chip" data-tip="使敌方的按键消失" aria-expanded="false">按键消失</button>
+      <button type="button" class="car-tag-chip" data-tip="瞬移为固定距离的闪现" aria-expanded="false">瞬移</button>
+      <button type="button" class="car-tag-chip" data-tip="·使原命中类型必定命中目标&#10;·不受*无法选中*、*隐身*、*闪避*、*反弹*、*转移干扰*效果影响&#10;·仍会被*混乱*、*嘲讽*修改命中目标" aria-expanded="false">必定命中</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -306,7 +306,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -327,18 +327,24 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12104.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/91cc4888705d98530f64a17dd24d6677ad09ca7f.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%82%8E%E9%BE%99%E9%A9%B9_12104/body/12104_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">炎龙驹</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12104.html">炎龙驹</a>
         </div>
       </div>
     </article>
@@ -350,7 +356,7 @@
     <h2>厂商：深渊</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">终焉梦魇，深渊车厂最黑暗的造物，以无数噩梦凝聚的恐惧之力铸就。车身表面流动着梦魇纹路，似有无数惊恐面孔在其中浮沉。一旦发动，周遭光线黯淡扭曲，对手如坠梦境——恍惚、迟疑、失速。它从不超越你，而是如影随形地尾随，以绝望侵蚀你的心智，直至你亲手葬送自己。终焉之名，便是一切希望的尽头。</blockquote>
+    <div class="story-text">终焉梦魇，深渊车厂最黑暗的造物，以无数噩梦凝聚的恐惧之力铸就。车身表面流动着梦魇纹路，似有无数惊恐面孔在其中浮沉。一旦发动，周遭光线黯淡扭曲，对手如坠梦境——恍惚、迟疑、失速。它从不超越你，而是如影随形地尾随，以绝望侵蚀你的心智，直至你亲手葬送自己。终焉之名，便是一切希望的尽头。</div>
   </article>
 </section>
 

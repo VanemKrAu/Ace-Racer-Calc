@@ -142,12 +142,12 @@
     <h1>炎龙驹</h1>
     <p class="car-detail-en">Yan Long Ju</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="使敌方的SP按键消失">SP消失</span>
-      <span class="car-tag-chip" title="更改车辆的基础极速">极速变更</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
-      <span class="car-tag-chip" title="锁定类、触碰类干扰可以额外命中隐身的敌方">无视隐身</span>
-      <span class="car-tag-chip" title="·自动锁定范围内的目标 ·无法命中具有*隐身*、*无法选中*、*闪避*的敌方">锁定干扰</span>
-      <span class="car-tag-chip" title="增加敌方的SP冷却时间">增加冷却</span>
+      <button type="button" class="car-tag-chip" data-tip="使敌方的SP按键消失" aria-expanded="false">SP消失</button>
+      <button type="button" class="car-tag-chip" data-tip="更改车辆的基础极速" aria-expanded="false">极速变更</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
+      <button type="button" class="car-tag-chip" data-tip="锁定类、触碰类干扰可以额外命中隐身的敌方" aria-expanded="false">无视隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="·自动锁定范围内的目标&#10;·无法命中具有*隐身*、*无法选中*、*闪避*的敌方" aria-expanded="false">锁定干扰</button>
+      <button type="button" class="car-tag-chip" data-tip="增加敌方的SP冷却时间" aria-expanded="false">增加冷却</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -290,7 +290,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -311,18 +311,16 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
-      </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
       </div>
     </article>
@@ -334,7 +332,7 @@
     <h2>厂商：平行世界</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">炎龙驹是《铠甲勇士》系列中炎龙铠甲的专属战斗坐骑，外形融合了骏马与火龙的元素，通体赤红，周身环绕烈焰气息，极具视觉冲击力。它由铠甲能量驱动，可在战场上高速奔驰，协助炎龙侠进行机动作战与追击敌人。炎龙驹不仅具备强大的移动能力，还能配合铠甲勇士释放火属性攻击，是炎龙侠不可或缺的战斗伙伴，象征着力量与忠诚。</blockquote>
+    <div class="story-text">炎龙驹是《铠甲勇士》系列中炎龙铠甲的专属战斗坐骑，外形融合了骏马与火龙的元素，通体赤红，周身环绕烈焰气息，极具视觉冲击力。它由铠甲能量驱动，可在战场上高速奔驰，协助炎龙侠进行机动作战与追击敌人。炎龙驹不仅具备强大的移动能力，还能配合铠甲勇士释放火属性攻击，是炎龙侠不可或缺的战斗伙伴，象征着力量与忠诚。</div>
   </article>
 </section>
 

@@ -142,10 +142,10 @@
     <h1>坚盾</h1>
     <p class="car-detail-en">Iron Shield</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="为友方提供单次辅助充能">单次充能</span>
-      <span class="car-tag-chip" title="大招可以将队友的目标能量管直接充满">充满能量</span>
-      <span class="car-tag-chip" title="开局前12秒隐藏自己的大招按键">慢启动</span>
-      <span class="car-tag-chip" title="为队友提供大招充能">友方充能</span>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供单次辅助充能" aria-expanded="false">单次充能</button>
+      <button type="button" class="car-tag-chip" data-tip="大招可以将队友的目标能量管直接充满" aria-expanded="false">充满能量</button>
+      <button type="button" class="car-tag-chip" data-tip="开局前12秒隐藏自己的大招按键" aria-expanded="false">慢启动</button>
+      <button type="button" class="car-tag-chip" data-tip="为队友提供大招充能" aria-expanded="false">友方充能</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -286,7 +286,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -307,20 +307,46 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10064.html">布加迪 Divo</a>
-        <a class="restraint-chip" href="12006.html">烛龙</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10064.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/fa83515c15919f72bdcfeff1c62ad145c0080788.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B8%83%E5%8A%A0%E8%BF%AA%20Divo_10064/body/10064_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">布加迪 Divo</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12006.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/11010db09e432ba3d55c039d92bbcad961a6ab6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%83%9B%E9%BE%99_12006/body/12006_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">烛龙</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12000.html">雪佛兰 Corvette ZR1</a>
-        <a class="restraint-chip" href="12065.html">讴歌 NSX</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12000.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/fda70e876279275c9cf460217712c8ca2a4c276d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Corvette%20ZR1_12000/body/12000_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Corvette ZR1</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12065.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/59848c359a7289afd2cb27454d4e0cb53c338a3c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%AE%B4%E6%AD%8C%20NSX_12065/body/12065_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">讴歌 NSX</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -332,7 +358,7 @@
     <h2>厂商：开拓者</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">坚盾——开拓者车厂的工程师们倾尽心血打造的移动堡垒，它也是荒芜之地中最可靠的后援。它的外观坚固而威严，车身由一种特殊的合金制成，这种合金不仅能够抵御最猛烈的冲击，还能在极端环境下保持稳定，是车手们最可靠的伙伴。</blockquote>
+    <div class="story-text">坚盾——开拓者车厂的工程师们倾尽心血打造的移动堡垒，它也是荒芜之地中最可靠的后援。它的外观坚固而威严，车身由一种特殊的合金制成，这种合金不仅能够抵御最猛烈的冲击，还能在极端环境下保持稳定，是车手们最可靠的伙伴。</div>
   </article>
 </section>
 

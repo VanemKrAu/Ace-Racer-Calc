@@ -142,11 +142,11 @@
     <h1>空间漫游虎</h1>
     <p class="car-detail-en">Space Tiger</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="技能可在赛道中创建放置物">放置物</span>
-      <span class="car-tag-chip" title="使友方向向前闪现">友方闪现</span>
-      <span class="car-tag-chip" title="强制敌方向后位移">后退</span>
-      <span class="car-tag-chip" title="强化后的大招会触发连续闪现">连续闪现</span>
-      <span class="car-tag-chip" title="瞬移为固定距离的闪现">瞬移</span>
+      <button type="button" class="car-tag-chip" data-tip="技能可在赛道中创建放置物" aria-expanded="false">放置物</button>
+      <button type="button" class="car-tag-chip" data-tip="使友方向向前闪现" aria-expanded="false">友方闪现</button>
+      <button type="button" class="car-tag-chip" data-tip="强制敌方向后位移" aria-expanded="false">后退</button>
+      <button type="button" class="car-tag-chip" data-tip="强化后的大招会触发连续闪现" aria-expanded="false">连续闪现</button>
+      <button type="button" class="car-tag-chip" data-tip="瞬移为固定距离的闪现" aria-expanded="false">瞬移</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -189,7 +189,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">大招竞速：在前方50米处制造持续存在4秒的空间漩涡，自身穿过空间漩涡时向前方<span class="wiki-tip">闪现</span>50米。<br>大招辅助：队友穿过空间漩涡后6秒内，首次使用氮气时额外向前闪现30米。<br>大招干扰：敌方穿过空间漩涡后6秒内，首次使用氮气时额外<span class="wiki-tip" title="强制敌方向后位移">后退</span>30米。<br><span class="wiki-cond">被动：干扰和辅助效果对场上其他空间漫游虎不生效。</span></p>
+      <p class="skill-desc">大招竞速：在前方50米处制造持续存在4秒的空间漩涡，自身穿过空间漩涡时向前方<span class="wiki-tip">闪现</span>50米。<br>大招辅助：队友穿过空间漩涡后6秒内，首次使用氮气时额外向前闪现30米。<br>大招干扰：敌方穿过空间漩涡后6秒内，首次使用氮气时额外<button type="button" class="wiki-tip" data-tip="强制敌方向后位移" aria-expanded="false">后退</button>30米。<br><span class="wiki-cond">被动：干扰和辅助效果对场上其他空间漫游虎不生效。</span></p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>自身穿过空间漩涡向前闪现的距离：50米 → <strong>70米</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -305,7 +305,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -326,32 +326,130 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（7 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10081.html">雪佛兰 Camaro ZL1</a>
-        <a class="restraint-chip" href="12009.html">鹤羽</a>
-        <a class="restraint-chip" href="10047.html">闪灵</a>
-        <a class="restraint-chip" href="10035.html">刹那</a>
-        <a class="restraint-chip" href="10044.html">魔鬼鱼</a>
-        <a class="restraint-chip" href="12058.html">奥迪 RS 6 Avant</a>
-        <a class="restraint-chip" href="12082.html">光天使</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（7 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10081.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d39ef5023dfb90acd766ea52b8a69ff0c548f03c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Camaro%20ZL1_10081/body/10081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Camaro ZL1</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12009.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d05822586c1ae5f73e99f877c1f51db87809c892.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%B9%A4%E7%BE%BD_12009/body/12009_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">鹤羽</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10047.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/971e4a5aa8053bf5ede56d5be7c6314ce4e0148b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%97%AA%E7%81%B5_10047/body/10047_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">闪灵</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10035.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/57626804e6d723095a117a8d2417dcca5c59c8ab.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%88%B9%E9%82%A3_10035/body/10035_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">刹那</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10044.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9cdc1b3789434bf43a6249c0c0e317a321e116bb.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%AD%94%E9%AC%BC%E9%B1%BC_10044/body/10044_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">魔鬼鱼</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12058.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/4dfa2d18067f84683e2c81a43c9f44cb239c54ba.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20RS%206%20Avant_12058/body/12058_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 RS 6 Avant</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12082.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/743ae50f61b7a22d8d64404049d45d47c7655fbd.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%89%E5%A4%A9%E4%BD%BF_12082/body/12082_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">光天使</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（9 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12004.html">玉麒麟</a>
-        <a class="restraint-chip" href="10021.html">战神</a>
-        <a class="restraint-chip" href="10065.html">道奇 Challenger SRT 392</a>
-        <a class="restraint-chip" href="10077.html">星际探路者</a>
-        <a class="restraint-chip" href="10038.html">日产 GT-R NISMO</a>
-        <a class="restraint-chip" href="10045.html">英菲尼迪 Prototype</a>
-        <a class="restraint-chip" href="10087.html">先驱者</a>
-        <a class="restraint-chip" href="12009.html">鹤羽</a>
-        <a class="restraint-chip" href="12062.html">狄安娜</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（9 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12004.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/1c7e1393f166d82420798e75b0e3742c11432dd3.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8E%89%E9%BA%92%E9%BA%9F_12004/body/12004_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">玉麒麟</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10021.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d9c345cd8ff48e6279470f6389c8632a29665f2d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%88%98%E7%A5%9E_10021/body/10021_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">战神</span>
+            <span class="restraint-car-meta">干扰位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10065.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6c15c529a93769792e55d697ceaec1351f069537.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%81%93%E5%A5%87%20Challenger%20SRT%20392_10065/body/10065_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">道奇 Challenger SRT 392</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10077.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d224ae0aa4594169dd21ae1c09a84b7a74d9a20b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%98%9F%E9%99%85%E6%8E%A2%E8%B7%AF%E8%80%85_10077/body/10077_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">星际探路者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10038.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/20fd57002e18eb926d57a879ed1c1380abf4b4df.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%97%A5%E4%BA%A7%20GT-R%20NISMO_10038/body/10038_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">日产 GT-R NISMO</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10045.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/df6d82f9be3c4d9da6dc54bc28a9d49e2cb53d19.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8B%B1%E8%8F%B2%E5%B0%BC%E8%BF%AA%20Prototype_10045/body/10045_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">英菲尼迪 Prototype</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/14387e969260a0c9ff8f277b1d75a51b85129316.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%88%E9%A9%B1%E8%80%85_10087/body/10087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">先驱者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12009.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d05822586c1ae5f73e99f877c1f51db87809c892.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%B9%A4%E7%BE%BD_12009/body/12009_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">鹤羽</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12062.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f9155a1bf79c25552c69331d8299f0061050e63e.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8B%84%E5%AE%89%E5%A8%9C_12062/body/12062_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">狄安娜</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -363,7 +461,7 @@
     <h2>厂商：未知空间</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">未知空间的真正目标是探索外太空，赛车不过是其试验技术以及获得经费的方式。空间漫游虎那科技感十足的车身和未知空间最新的空间穿梭装置一经亮相便获得了一大票粉丝。虽然在车辆本身的动力和调校方面，它与传统大厂的赛车仍有一定差距，但它在空间穿梭方面的效果强度和稳定性上，恐怕无出其右。正如与空间漫游虎一起出现的车厂发言人所说：“各位前辈当心，我们要弯道超车了！”</blockquote>
+    <div class="story-text">未知空间的真正目标是探索外太空，赛车不过是其试验技术以及获得经费的方式。空间漫游虎那科技感十足的车身和未知空间最新的空间穿梭装置一经亮相便获得了一大票粉丝。虽然在车辆本身的动力和调校方面，它与传统大厂的赛车仍有一定差距，但它在空间穿梭方面的效果强度和稳定性上，恐怕无出其右。正如与空间漫游虎一起出现的车厂发言人所说：“各位前辈当心，我们要弯道超车了！”</div>
   </article>
 </section>
 
