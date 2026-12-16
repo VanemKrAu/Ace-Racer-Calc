@@ -973,15 +973,6 @@
     }
   }
 
-  function canAutoFocusSearch() {
-    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return false;
-    var isTouchUA = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent) ||
-      (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    if (isTouchUA) return false;
-    if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return false;
-    return true;
-  }
-
   function openDrawer(trigger) {
     if (state.isOpen) return;
     if (drawerSheenReset) drawerSheenReset();
@@ -1013,8 +1004,7 @@
         els.carList.scrollTop += (curRect.bottom - listRect.bottom);
       }
     }
-    var focusTarget = (canAutoFocusSearch() && els.search && els.search.offsetParent !== null) ? els.search : els.drawer;
-    try { focusTarget.focus({ preventScroll: true }); } catch (e2) { try { focusTarget.focus(); } catch (e3) {} }
+    try { els.drawer.focus({ preventScroll: true }); } catch (e2) { try { els.drawer.focus(); } catch (e3) {} }
     if (els.body) els.body.scrollTop = 0;
   }
 
