@@ -4,7 +4,7 @@
   position: fixed;
   inset: 0;
   z-index: 9990;
-  background: rgba(4, 6, 10, .54);
+  background: rgba(4, 6, 12, .28);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -26,15 +26,15 @@ body.site-drawer-open .site-drawer-backdrop {
 
 .site-drawer {
   --sd-w: 340px;
-  --sd-bg: rgba(22, 23, 29, .86);
+  --sd-bg: rgba(20, 23, 32, .40);
   --sd-solid: #17181f;
-  --sd-surface: rgba(255, 255, 255, .055);
-  --sd-surface-hover: rgba(255, 255, 255, .095);
-  --sd-edge: var(--surface-edge, rgba(255, 255, 255, .08));
-  --sd-rim: var(--surface-rim, rgba(255, 255, 255, .12));
+  --sd-surface: rgba(255, 255, 255, .045);
+  --sd-surface-hover: rgba(255, 255, 255, .09);
+  --sd-edge: rgba(255, 255, 255, .11);
+  --sd-rim: rgba(255, 255, 255, .13);
   --sd-ink: #f5f5f7;
-  --sd-ink-2: #a3a3aa;
-  --sd-ink-3: rgba(255, 255, 255, .54);
+  --sd-ink-2: #b4b6c0;
+  --sd-ink-3: rgba(255, 255, 255, .56);
   --sd-acc: var(--acc, #8e8e93);
   --sd-acc-ink: var(--acc-ink, #f5f5f7);
   --sd-acc-soft: rgba(142, 142, 147, .16);
@@ -59,11 +59,11 @@ body.site-drawer-open .site-drawer-backdrop {
   font-size: 14px;
   line-height: 1.45;
   background-color: var(--sd-bg);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .02) 120px, rgba(255, 255, 255, 0) 240px);
-  -webkit-backdrop-filter: blur(26px) saturate(1.65);
-  backdrop-filter: blur(26px) saturate(1.65);
+  background-image: none;
+  -webkit-backdrop-filter: blur(24px) saturate(1.75);
+  backdrop-filter: blur(24px) saturate(1.75);
   border-right: 1px solid var(--sd-edge);
-  box-shadow: inset 0 1px 0 var(--sd-rim), inset -1px 0 0 var(--sd-rim), 18px 0 52px rgba(0, 0, 0, .42);
+  box-shadow: inset 0 1px 0 var(--sd-rim), 16px 0 42px -14px rgba(0, 0, 0, .52);
   transform: translate3d(-100%, 0, 0);
   visibility: hidden;
   pointer-events: none;
@@ -111,21 +111,21 @@ body.en-mode .site-drawer .sd-en { display: inline !important; }
 
 /* 浅色主题（主站 body.ds-c.light-mode） */
 .ds-c.light-mode .site-drawer {
-  --sd-bg: rgba(248, 250, 253, .88);
+  --sd-bg: rgba(255, 255, 255, .44);
   --sd-solid: #f8fafd;
-  --sd-surface: rgba(17, 24, 39, .058);
-  --sd-surface-hover: rgba(17, 24, 39, .095);
-  --sd-edge: var(--surface-edge, rgba(20, 24, 40, .08));
-  --sd-rim: var(--surface-rim, rgba(255, 255, 255, .94));
+  --sd-surface: rgba(255, 255, 255, .36);
+  --sd-surface-hover: rgba(255, 255, 255, .58);
+  --sd-edge: rgba(255, 255, 255, .68);
+  --sd-rim: rgba(255, 255, 255, .90);
   --sd-ink: #111114;
-  --sd-ink-2: #5f5f67;
-  --sd-ink-3: #62626b;
-  background-image: linear-gradient(160deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .12) 54%, rgba(255, 255, 255, .28) 100%);
-  box-shadow: inset 0 1px 0 var(--sd-rim), inset -1px 0 0 rgba(255, 255, 255, .7), 0 0 0 1px rgba(17, 24, 39, .05), 18px 0 46px -12px rgba(24, 32, 56, .2);
+  --sd-ink-2: #4b4f58;
+  --sd-ink-3: #646872;
+  background-image: none;
+  box-shadow: inset 0 1px 0 var(--sd-rim), 16px 0 42px -14px rgba(24, 32, 56, .18);
 }
 
 .ds-c.light-mode .site-drawer-backdrop {
-  background: rgba(24, 32, 56, .34);
+  background: rgba(24, 32, 56, .16);
 }
 
 /* 降级：不支持模糊 / 性能模式 / 减弱透明度 */
@@ -164,8 +164,8 @@ body.performance-mode .site-drawer {
   position: relative;
   z-index: 2;
   padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 12px;
-  border-bottom: 1px solid var(--sd-edge);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0));
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  background: transparent;
 }
 
 .sd-head {
@@ -183,22 +183,22 @@ body.performance-mode .site-drawer {
 }
 
 .sd-head-badge {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 11px;
-  color: var(--sd-acc-ink);
-  background: var(--sd-acc-soft);
-  border: 1px solid color-mix(in oklab, var(--sd-acc) 38%, var(--sd-edge));
-  box-shadow: inset 0 1px 0 var(--sd-rim);
+  border-radius: 14px;
+  color: var(--sd-ink-2);
+  background: var(--sd-surface);
+  border: 0;
+  box-shadow: none;
 }
 
 .sd-head-badge .ico {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
 }
 
 .sd-head-title {
@@ -221,10 +221,10 @@ body.performance-mode .site-drawer {
   align-items: center;
   justify-content: center;
   border-radius: 14px;
-  border: 1px solid var(--sd-edge);
+  border: 0;
   background: var(--sd-surface);
   color: var(--sd-ink-2);
-  box-shadow: inset 0 1px 0 var(--sd-rim);
+  box-shadow: none;
   cursor: pointer;
   transition: background-color .16s ease, color .16s ease, transform .12s ease;
 }
@@ -264,7 +264,7 @@ body.performance-mode .site-drawer {
   background: var(--sd-surface);
   color: var(--sd-ink);
   font: 500 14px/1 var(--sd-sans);
-  box-shadow: inset 0 1px 0 var(--sd-rim);
+  box-shadow: none;
   outline: none;
   -webkit-appearance: none;
   appearance: none;
@@ -350,7 +350,7 @@ body.performance-mode .site-drawer {
   border-radius: 16px;
   background: var(--sd-surface);
   border: 1px solid var(--sd-edge);
-  box-shadow: inset 0 1px 0 var(--sd-rim);
+  box-shadow: none;
   overflow: hidden;
   --sd-scroll: none;
   --sd-ease: cubic-bezier(.22, 1, .36, 1);
@@ -451,9 +451,9 @@ body.performance-mode .site-drawer {
 .sd-calc-link {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border-radius: 0;
   color: var(--sd-ink);
   text-decoration: none;
@@ -465,16 +465,22 @@ body.performance-mode .site-drawer {
 }
 
 .sd-calc-ico {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 11px;
-  color: var(--sd-acc-ink);
-  background: var(--sd-acc-soft);
-  border: 1px solid color-mix(in oklab, var(--sd-acc) 34%, var(--sd-edge));
+  border-radius: 9px;
+  background: var(--sd-surface);
+  color: var(--sd-ink-2);
+  border: 0;
+  box-shadow: none;
+}
+
+.sd-calc-ico .ico {
+  width: 16px;
+  height: 16px;
 }
 
 .sd-calc-txt {
@@ -1012,17 +1018,17 @@ body.performance-mode .site-drawer {
 }
 
 .sd-profile-avatar {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  color: var(--sd-acc-ink);
-  background: var(--sd-acc-soft);
-  border: 1px solid color-mix(in oklab, var(--sd-acc) 34%, var(--sd-edge));
-  box-shadow: inset 0 1px 0 var(--sd-rim);
+  border-radius: 11px;
+  color: var(--sd-ink-2);
+  background: var(--sd-surface);
+  border: 0;
+  box-shadow: none;
 }
 
 .sd-profile-avatar .ico {
@@ -1088,14 +1094,14 @@ body.performance-mode .site-drawer {
   position: relative;
   z-index: 2;
   padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--sd-edge);
-  background: linear-gradient(0deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0));
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  background: transparent;
 }
 
 .ds-c.light-mode .sd-foot {
-  border-top-color: var(--sd-edge);
-  background: linear-gradient(0deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0));
-  box-shadow: inset 0 1px 0 var(--sd-rim);
+  border-top-color: rgba(20, 24, 40, .08);
+  background: transparent;
+  box-shadow: none;
 }
 
 .sd-foot-card {

@@ -339,9 +339,9 @@ img {
     pointer-events: auto;
   }
   body.seo-has-car-morph .seo-top-car-img {
-    width: 84px;
-    height: 44px;
-    margin: -4px 0;
+    width: 72px;
+    height: 38px;
+    margin: -1px 0;
     object-fit: contain;
     flex: none;
     opacity: var(--seo-img-op, 0);
@@ -577,9 +577,16 @@ img {
 .seo-topbar.is-scrolled .seo-drawer-btn {
   width: 34px;
   height: 34px;
-  background: rgba(255, 255, 255, .05);
+  background: transparent;
   border-color: transparent;
   box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .seo-topbar.is-scrolled .seo-drawer-btn:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, .09);
+  }
 }
 
 .seo-topbar.is-scrolled .seo-nav a {
@@ -1363,7 +1370,7 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
 
 .dir-search-wrap {
   position: relative;
-  flex: 1 1 260px;
+  flex: 1 1 220px;
   min-width: 0;
 }
 
@@ -3438,6 +3445,54 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .seo-nav a .ico,
   .seo-topbar.is-scrolled .seo-nav a .ico { width: 14px; height: 14px; }
   .seo-topbar.is-scrolled .seo-nav-label-wrap { max-width: 2.3em; margin-left: 4px; }
+  .dir-toolbar {
+    margin-top: 16px;
+    padding: 9px 10px;
+    gap: 10px;
+  }
+  .dir-search-row {
+    flex-wrap: nowrap;
+    gap: 7px;
+  }
+  .dir-search-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .dir-search-wrap .ico {
+    left: 11px;
+    width: 15px;
+    height: 15px;
+  }
+  .dir-search-input {
+    height: 38px;
+    padding: 0 10px 0 33px;
+    border-radius: 11px;
+    font-size: 13px;
+  }
+  .dir-status-group {
+    flex: none;
+    gap: 6px;
+  }
+  .dir-count {
+    display: none;
+  }
+  .dir-filter-toggle {
+    height: 38px;
+    padding: 0 11px;
+    gap: 5px;
+    border-radius: 11px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    flex: none;
+  }
+  .dir-reset-btn {
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 11px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex: none;
+  }
   .restraint-car-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 7px;
