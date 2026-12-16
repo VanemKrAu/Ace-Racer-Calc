@@ -93,7 +93,7 @@ user-invocable: true
      ```
      说明：`sync-car-wiki.mjs --from <全量包full目录>/vehicles` 会读取 `vehicles.json` 的出厂时间，并自动向上查找 `../balance/balance.json`（也可显式加 `--balance <全量包full目录>/balance/balance.json`）；`build-seo-pages.mjs` 会重建 `guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml` 与 `data/drawer-cars.js`；
    - 若 `sync-car-wiki.mjs` 本次新增或更新了图标文件，完成后再补跑一次 `node scripts/upload-bili.mjs` 与 `node scripts/update.mjs --cdn-only`，确保新图写入 `cdn-icons.js`；
-   - 按本次改动影响面读取并递增 `sw.js` 的 `CACHE_NAME`（当前最新为 `calc-shell-v145`），并完成第 8 节 Git 3 项核查。
+   - 按本次改动影响面读取并递增 `sw.js` 的 `CACHE_NAME`（当前最新为 `calc-shell-v146`），并完成第 8 节 Git 3 项核查。
 
 > 本节与第 1~6 节的 `single-*` 增量流程兼容；只提供单辆车的 `single-*` 目录时，仍直接走第 1 节。
 

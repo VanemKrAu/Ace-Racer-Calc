@@ -945,12 +945,13 @@ function recentValue(car) {
 
 function sortCars(cars) {
   return [...cars].sort((a, b) => {
-    const qRank = { '传说': 4, '史诗': 3, '稀有': 2, '普通': 1 };
-    const diff = (qRank[b.quality] || 0) - (qRank[a.quality] || 0);
-    if (diff !== 0) return diff;
-    const recent = recentValue(b) - recentValue(a);
-    if (recent !== 0) return recent;
-    return b.id - a.id;
+    const ra = a.release_at || 0;
+    const rb = b.release_at || 0;
+    if (ra !== rb) return rb - ra;
+    const ta = a.added_at || 0;
+    const tb = b.added_at || 0;
+    if (ta !== tb) return tb - ta;
+    return (b.id || 0) - (a.id || 0);
   });
 }
 
@@ -1441,15 +1442,16 @@ function buildCarsIndexPage(cars, carWiki = {}) {
   const canonical = `${SITE}/cars/`;
   const keywords = '王牌竞速赛车目录,王牌竞速全车辆,芯片槽位,赛车参数,王牌竞速芯片计算器,竞速位,辅助位,干扰位,天平位,Ace Racer Calc';
 
-  const groups = [];
+  const orderedCars = sortCars(cars);
+  const posStats = [];
   for (const position of CAR_POSITION_ORDER) {
-    const items = cars.filter((car) => car.position === position);
-    if (items.length) groups.push({ position, items: sortCars(items) });
+    const count = orderedCars.filter((car) => car.position === position).length;
+    if (count) posStats.push({ position, count });
   }
-  for (const car of cars) {
-    if (!CAR_POSITION_ORDER.includes(car.position)) {
-      const items = cars.filter((item) => item.position === car.position);
-      groups.push({ position: car.position || '其他', items: sortCars(items) });
+  for (const car of orderedCars) {
+    if (!CAR_POSITION_ORDER.includes(car.position) && !posStats.some((p) => p.position === car.position)) {
+      const count = orderedCars.filter((item) => item.position === car.position).length;
+      posStats.push({ position: car.position || '其他', count });
       CAR_POSITION_ORDER.push(car.position);
     }
   }
@@ -1471,8 +1473,8 @@ function buildCarsIndexPage(cars, carWiki = {}) {
         isPartOf: { '@type': 'WebSite', name: '王牌竞速计算器', url: `${SITE}/` },
         mainEntity: {
           '@type': 'ItemList',
-          numberOfItems: cars.length,
-          itemListElement: cars.map((car, index) => ({
+          numberOfItems: orderedCars.length,
+          itemListElement: orderedCars.map((car, index) => ({
             '@type': 'ListItem',
             position: index + 1,
             name: `王牌竞速${car.name}芯片计算与大招能量参数`,
@@ -1492,12 +1494,12 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
   </div>
   <div class="hero-inner">
     <div class="eyebrow">${ICONS.car} CARS · 赛车目录</div>
-    <h1>王牌竞速全赛车目录（${cars.length} 辆）</h1>
-    <p class="lead">${cars.length} 辆正式赛车原技能与充能档案</p>
+    <h1>王牌竞速全赛车目录（${orderedCars.length} 辆）</h1>
+    <p class="lead">${orderedCars.length} 辆正式赛车原技能与充能档案</p>
     <div class="meta-row">
-      ${groups.map((group) => {
-        const posKey = POS_ICON_KEY[group.position];
-        return `<span class="pill">${posKey ? iconImgHtml(posKey, { root: '../', cls: 'pill-icon-img' }) : ICONS.car} ${esc(group.position)} ${group.items.length} 辆</span>`;
+      ${posStats.map((stat) => {
+        const posKey = POS_ICON_KEY[stat.position];
+        return `<span class="pill">${posKey ? iconImgHtml(posKey, { root: '../', cls: 'pill-icon-img' }) : ICONS.car} ${esc(stat.position)} ${stat.count} 辆</span>`;
       }).join('\n      ')}
     </div>
     <div class="cta-row">
@@ -1563,20 +1565,17 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
 </section>
 
 <div id="carDirectoryRoot">
-  ${groups.map((group) => {
-    const posKey = POS_ICON_KEY[group.position];
-    return `<section class="car-group">
+  <section class="car-group">
     <div class="car-group-head">
       <div class="car-group-head-left">
-        ${posKey ? iconImgHtml(posKey, { root: '../', cls: 'group-pos-icon' }) : ''}
-        <h2>${esc(group.position)} <span class="pill car-group-count">${group.items.length} 辆</span></h2>
+        <span class="group-pos-icon" aria-hidden="true">${ICONS.car}</span>
+        <h2>全部赛车 <span class="pill car-group-count">${orderedCars.length} 辆</span></h2>
       </div>
     </div>
     <div class="car-grid">
-      ${group.items.map((car) => carCardHtml(car, { root: '../', wiki: carWiki?.[String(car.id)] })).join('\n      ')}
+      ${orderedCars.map((car) => carCardHtml(car, { root: '../', wiki: carWiki?.[String(car.id)] })).join('\n      ')}
     </div>
-  </section>`;
-  }).join('\n  ')}
+  </section>
   <div id="dirEmpty" class="dir-empty" hidden>
     <p>没有找到符合当前筛选条件的正式上线赛车。</p>
     <button id="dirEmptyResetBtn" class="dir-reset-btn" type="button">清空条件显示全部</button>
@@ -1849,6 +1848,7 @@ ${body}
 
 function main() {
   const cars = loadCars();
+  const orderedCars = sortCars(cars);
   const talents = loadTalents();
   const carWiki = loadCarWiki();
   const carById = new Map(cars.map((car) => [car.id, car]));
@@ -1873,8 +1873,8 @@ function main() {
       'utf8'
     );
   }
-  writeFileSync(join(ROOT, 'sitemap.xml'), buildSitemap(cars), 'utf8');
-  writeFileSync(join(ROOT, 'data', 'drawer-cars.js'), buildDrawerCarsScript(cars), 'utf8');
+  writeFileSync(join(ROOT, 'sitemap.xml'), buildSitemap(orderedCars), 'utf8');
+  writeFileSync(join(ROOT, 'data', 'drawer-cars.js'), buildDrawerCarsScript(orderedCars), 'utf8');
 
   console.log(`[build-seo-pages] generated guide.html, cars/index.html, ${cars.length} car pages, sitemap.xml (${LAST_MOD})`);
   console.log(`[build-seo-pages] generated data/drawer-cars.js (${cars.length} cars)`);

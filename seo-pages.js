@@ -201,7 +201,8 @@
         e.preventDefault();
         pinnedBottom = false;
         setActive(a);
-        var top = target.getBoundingClientRect().top + window.scrollY - 122;
+        var offset = window.innerWidth <= 760 ? 118 : 130;
+        var top = target.getBoundingClientRect().top + window.scrollY - offset;
         window.scrollTo({ top: Math.max(0, top), behavior: prefersReduced ? 'auto' : 'smooth' });
         if (history.replaceState) history.replaceState(null, '', '#' + id);
       });

@@ -1333,9 +1333,27 @@ body[data-quality] .note-box strong { color: var(--acc-ink); }
 }
 
 .group-pos-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
   width: 24px;
   height: 24px;
   object-fit: contain;
+  color: var(--ink-2);
+}
+
+.group-pos-icon .ico {
+  width: 20px;
+  height: 20px;
+}
+
+.car-group-head h2 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
 }
 
 .car-grid {

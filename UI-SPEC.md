@@ -305,7 +305,7 @@ if (shouldShut) {
 
 ### 2. 静态页顶栏与吸顶导航清透毛玻璃参数
 - `.seo-topbar`（吸顶 `top: 0`）：`background: rgba(12, 15, 22, .42)`、`border-bottom: 1px solid rgba(255, 255, 255, .10)`，`backdrop-filter: blur(26px) saturate(1.75)`。
-- `.guide-toc` 与 `.car-quick-nav`（吸顶 `top: 56px`，圆角 `var(--r-lg)`）：`background: rgba(20, 23, 32, .36)`、`border: 1px solid rgba(255, 255, 255, .11)`、`box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55)`，`backdrop-filter: blur(24px) saturate(1.75)`，横向滚动隐藏滚动条。
+- `.guide-toc` 与 `.car-quick-nav`（吸顶 `top: 65px`，移动端 `top: 58px`，圆角 `var(--r-lg)`）：`background: rgba(20, 23, 32, .36)`、`border: 1px solid rgba(255, 255, 255, .11)`、`box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55)`，`backdrop-filter: blur(24px) saturate(1.75)`，横向滚动隐藏滚动条。
 - 统一原则：低 alpha 通透底色 + 1px 细边 + 顶部内高光；禁止回退为不透明实色条，移动端保持单行横向滚动。
 
 ### 3. 赛车目录卡片景深层次（`.car-card`）
