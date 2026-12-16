@@ -286,7 +286,7 @@
         var syC = carR.top + y;
         var shC = carR.height;
         var syCT = cNameR.top + y;
-        var startC = Math.max(88, Math.round(syC - 190));
+        var startC = Math.max(120, Math.round(syC - 78));
         var endC = Math.max(startC + 180, Math.round(syC + shC * 0.85 - 52));
         var startCT = Math.max(startC, Math.round(syCT - 270));
         var endCT = Math.max(startCT + 140, Math.round(syCT - endCarNameR.top - 8));

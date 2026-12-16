@@ -616,6 +616,15 @@
 - 涉及文件：`style.css`、`csp-scripts/index-bindings.js`、`view.js`、`seo-pages.css`、`seo-pages.js`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 针对主站（`1440×900` 兰博基尼 Urus、`1024×768` 梅赛德斯-AMG C 63 S Coupe 及选车后 20ms 立即开滚）与详情页（`1440×900` 12050、`1024×768` 10000）全流程滚轮+阶梯校验（主站车名交接 `nTop === tnTop === 27.9`、`nH === tnH === 16.2`、`wheel_dips_above_target: []`，详情页 `h1Top === tnTop === 26.9`、`h1H === tnH === 16.2`），并完成全量回归与密钥扫描。
 
+## 2026-12-17 推迟计算器车身起飞时机并统一侧边栏三个右箭头样式（SW v159）
+
+- 改动：
+  1. 推迟计算器车身图飞入顶栏触发点（`csp-scripts/index-bindings.js`）：将 `startC` 由 `Math.max(88, Math.round(syC - 190))` 调整为 `Math.max(120, Math.round(syC - 78))`，使车身图在卡片展台刚贴近悬浮顶栏下缘（`natTopC ≈ 78px`）时才开始缩小飞入，避免刚下滚约 `160~240px`、车辆仍在展台正中时过早变形漂移；
+  2. 统一侧边抽屉全部入口右箭头（`site-drawer.js`、`site-drawer.css`）：将「赛车目录」(`sdCarsLink`) 与「使用指南」(`sdGuideLink`) 右侧原本使用的实心小三角 `ICON_TRI_RIGHT`（`.sd-tri-ico` 12px）替换为与「芯片计算器」(`sdCalcLink`) 完全相同的 `ICON_ARROW`（`18×18px` 线性右箭头 `m9 6 6 6-6 6`），并统一 `.sd-calc-go` 与 `.sd-sec-go` 的 `color: var(--sd-ink-3)` 及 `hover` 位移高亮效果；
+  3. 同步递增 `sw.js` 至 `calc-shell-v159`，更新 `AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
+- 涉及文件：`csp-scripts/index-bindings.js`、`site-drawer.js`、`site-drawer.css`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 针对《布加迪 Veyron》实测 `y = 200px` 时车身图保持原始尺寸未变形（`cTf: ""`）、`y = 260px`（`cTop = 77px`）才起飞；实测侧边栏 3 个入口箭头均精确一致（`18×18px`、`right: 314px`、`d="m9 6 6 6-6 6"`），完成 `node --check`、全量回归、Skill SHA-256 核对与 `gitleaks` 密钥扫描。
+
 ## 2026-12-16 放大详情页顶栏车身缩略图至 84×44px（SW v154）
 
 - 改动：
