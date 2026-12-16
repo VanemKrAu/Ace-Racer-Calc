@@ -1419,9 +1419,10 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
 /* 顶栏滚动后：收拢为居中磨砂玻璃胶囊（与使用指南/详情页吸顶条保持同等通透度） */
 .ds-c .top-bar.is-scrolled .top-bar-inner {
   max-width: min(100%, 720px);
-  padding: 6px 8px;
+  padding: 6px;
   pointer-events: auto;
 }
+.ds-c .top-bar.is-scrolled .top-right { gap: 6px; }
 .ds-c .top-bar.is-scrolled .top-bar-inner::before {
   opacity: 1;
 }
@@ -1468,9 +1469,9 @@ body.ds-c.performance-mode .top-bar .top-bar-inner::before { -webkit-backdrop-fi
   /* 手机端保持顶栏胶囊内外盒高宽前后一致：收缩时不再逐帧改 glass 容器内边距与按钮尺寸，消除按钮抽动与模糊层重采样卡顿 */
   .ds-c .top-bar { padding: calc(6px + var(--app-inset-top, env(safe-area-inset-top, 0px))) calc(8px + var(--app-inset-right, env(safe-area-inset-right, 0px))) 0 calc(8px + var(--app-inset-left, env(safe-area-inset-left, 0px))); }
   .ds-c .top-bar-inner,
-  .ds-c .top-bar.is-scrolled .top-bar-inner { padding: 5px 6px; gap: 6px; transition: none; }
+  .ds-c .top-bar.is-scrolled .top-bar-inner { padding: 5px; gap: 5px; transition: none; }
   .ds-c .top-bar .top-right,
-  .ds-c .top-bar.is-scrolled .top-right { gap: 4px; }
+  .ds-c .top-bar.is-scrolled .top-right { gap: 5px; }
   .ds-c .top-bar #authorBtn,
   .ds-c .top-bar #themeBtn,
   .ds-c .top-bar.is-scrolled #authorBtn,
