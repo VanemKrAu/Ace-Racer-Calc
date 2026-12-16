@@ -142,12 +142,12 @@
     <h1>魔王</h1>
     <p class="car-detail-en">Demon King</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="更换魔王装备的魔器种类">切换魔器</span>
-      <span class="car-tag-chip" title="使敌方损失集气量">集气损失</span>
-      <span class="car-tag-chip" title="使敌方损失大招能量">能量损失</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="·使原命中类型必定命中目标 ·不受*无法选中*、*隐身*、*闪避*、*反弹*、*转移干扰*效果影响 ·仍会被*混乱*、*嘲讽*修改命中目标">必定命中</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
+      <button type="button" class="car-tag-chip" data-tip="更换魔王装备的魔器种类" aria-expanded="false">切换魔器</button>
+      <button type="button" class="car-tag-chip" data-tip="使敌方损失集气量" aria-expanded="false">集气损失</button>
+      <button type="button" class="car-tag-chip" data-tip="使敌方损失大招能量" aria-expanded="false">能量损失</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="·使原命中类型必定命中目标&#10;·不受*无法选中*、*隐身*、*闪避*、*反弹*、*转移干扰*效果影响&#10;·仍会被*混乱*、*嘲讽*修改命中目标" aria-expanded="false">必定命中</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -268,7 +268,7 @@
           </div>
         </div>
       </div>
-      <p class="skill-desc">开局时随机装备一种魔器并获取对应增益效果：<br>·狂魔镰使自身干扰效果<span class="wiki-tip" title="·使原命中类型必定命中目标 ·不受*无法选中*、*隐身*、*闪避*、*反弹*、*转移干扰*效果影响 ·仍会被*混乱*、*嘲讽*修改命中目标">必定命中</span>范围内敌方目标<br>·三叉戟使自身干扰效果可以命中三个敌方目标<br>·瘟疫剑使自身干扰效果翻倍<br>·索魂刀使自身干扰范围翻倍</p>
+      <p class="skill-desc">开局时随机装备一种魔器并获取对应增益效果：<br>·狂魔镰使自身干扰效果<button type="button" class="wiki-tip" data-tip="·使原命中类型必定命中目标&#10;·不受*无法选中*、*隐身*、*闪避*、*反弹*、*转移干扰*效果影响&#10;·仍会被*混乱*、*嘲讽*修改命中目标" aria-expanded="false">必定命中</button>范围内敌方目标<br>·三叉戟使自身干扰效果可以命中三个敌方目标<br>·瘟疫剑使自身干扰效果翻倍<br>·索魂刀使自身干扰范围翻倍</p>
       <div class="extra-passives-row"><span class="badge">封禁尾流</span></div>
 
 
@@ -307,7 +307,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -328,23 +328,67 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（5 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12082.html">光天使</a>
-        <a class="restraint-chip" href="12057.html">茶韵行者</a>
-        <a class="restraint-chip" href="10036.html">催化剂</a>
-        <a class="restraint-chip" href="10072.html">摇尾萌萌虎</a>
-        <a class="restraint-chip" href="12084.html">蔚来ET9</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（5 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12082.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/743ae50f61b7a22d8d64404049d45d47c7655fbd.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%89%E5%A4%A9%E4%BD%BF_12082/body/12082_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">光天使</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12057.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/2b5d3ca1f841c60473b5c54bbb3b3ee5283e8d70.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8C%B6%E9%9F%B5%E8%A1%8C%E8%80%85_12057/body/12057_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">茶韵行者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/316da17c4c5ee00e8acc27716832986452c78010.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%82%AC%E5%8C%96%E5%89%82_10036/body/10036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">催化剂</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10072.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/462d5a842ba97c8e024af766e04485f906d8ddee.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%91%87%E5%B0%BE%E8%90%8C%E8%90%8C%E8%99%8E_10072/body/10072_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">摇尾萌萌虎</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12084.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/83d39f3b8da84c44866c6d1d7daadae01f5aac32.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%94%9A%E6%9D%A5ET9_12084/body/12084_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">蔚来ET9</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12023.html">星穹幻音</a>
-        <a class="restraint-chip" href="10070.html">机械咆哮虎</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12023.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9642c56d035e5ba182cdde3b64938604ed35ac97.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%98%9F%E7%A9%B9%E5%B9%BB%E9%9F%B3_12023/body/12023_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">星穹幻音</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10070.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9dd11a71dcb23b59122d38b5716a3452af8fb58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%BA%E6%A2%B0%E5%92%86%E5%93%AE%E8%99%8E_10070/body/10070_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">机械咆哮虎</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -356,7 +400,7 @@
     <h2>厂商：深渊</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">在深渊车厂的暗黑车间中，诞生了一台令人闻风丧胆的邪恶战车——魔王，一台蕴含着无尽黑暗力量的移动堡垒。<br>魔王最令人畏惧的是它所携带的四把魔器，每一把都拥有强大的力量，足以撕裂一切阻挡在它面前的敌人：<br>狂魔镰：蕴含着黑暗能量，轻而易举将敌人撕成碎片。<br>三叉戟：深渊的象征，三个尖端分别代表着痛苦、恐惧和绝望。<br>瘟疫剑：散发着腐朽的气息，释放出致命的瘟疫，瞬间将敌人化为灰烬。<br>索魂刀：如幽灵般无形，能够精准地切割敌人的灵魂，将敌人的灵魂从身体中抽出。</blockquote>
+    <div class="story-text">在深渊车厂的暗黑车间中，诞生了一台令人闻风丧胆的邪恶战车——魔王，一台蕴含着无尽黑暗力量的移动堡垒。<br>魔王最令人畏惧的是它所携带的四把魔器，每一把都拥有强大的力量，足以撕裂一切阻挡在它面前的敌人：<br>狂魔镰：蕴含着黑暗能量，轻而易举将敌人撕成碎片。<br>三叉戟：深渊的象征，三个尖端分别代表着痛苦、恐惧和绝望。<br>瘟疫剑：散发着腐朽的气息，释放出致命的瘟疫，瞬间将敌人化为灰烬。<br>索魂刀：如幽灵般无形，能够精准地切割敌人的灵魂，将敌人的灵魂从身体中抽出。</div>
   </article>
 </section>
 

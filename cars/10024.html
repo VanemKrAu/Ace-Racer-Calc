@@ -142,11 +142,11 @@
     <h1>燃烧太阳</h1>
     <p class="car-detail-en">Burning Sun</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="·自动锁定范围内的目标 ·无法命中具有*隐身*、*无法选中*、*闪避*的敌方">锁定干扰</span>
-      <span class="car-tag-chip" title="降低敌方的极速">减速</span>
-      <span class="car-tag-chip" title="使敌方失去芯片效果">芯片失效</span>
-      <span class="car-tag-chip" title="·自身或技能效果触碰到敌方时命中 ·不受*混乱*、*反弹*、*闪避*效果影响 ·无法命中具有*隐身*、*无法选中*的敌方">触碰干扰</span>
-      <span class="car-tag-chip" title="长按大招触发额外效果">长按大招</span>
+      <button type="button" class="car-tag-chip" data-tip="·自动锁定范围内的目标&#10;·无法命中具有*隐身*、*无法选中*、*闪避*的敌方" aria-expanded="false">锁定干扰</button>
+      <button type="button" class="car-tag-chip" data-tip="降低敌方的极速" aria-expanded="false">减速</button>
+      <button type="button" class="car-tag-chip" data-tip="使敌方失去芯片效果" aria-expanded="false">芯片失效</button>
+      <button type="button" class="car-tag-chip" data-tip="·自身或技能效果触碰到敌方时命中&#10;·不受*混乱*、*反弹*、*闪避*效果影响&#10;·无法命中具有*隐身*、*无法选中*的敌方" aria-expanded="false">触碰干扰</button>
+      <button type="button" class="car-tag-chip" data-tip="长按大招触发额外效果" aria-expanded="false">长按大招</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -286,7 +286,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -308,22 +308,60 @@
         <span class="pill" title="参与赛车学院获取">获取 · 赛车学院</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10061.html">逮虾货运</a>
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="10081.html">雪佛兰 Camaro ZL1</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10061.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9f013442e49c959f689a87744d50100fbd7c1112.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%80%AE%E8%99%BE%E8%B4%A7%E8%BF%90_10061/body/10061_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">逮虾货运</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10081.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d39ef5023dfb90acd766ea52b8a69ff0c548f03c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Camaro%20ZL1_10081/body/10081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Camaro ZL1</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10058.html">猫眠梦</a>
-        <a class="restraint-chip" href="12057.html">茶韵行者</a>
-        <a class="restraint-chip" href="12079.html">兰博基尼 Revuelto</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10058.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/415b1e35b42f61269a40439cea7e00f7b1a32a0f.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8C%AB%E7%9C%A0%E6%A2%A6_10058/body/10058_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">猫眠梦</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12057.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/2b5d3ca1f841c60473b5c54bbb3b3ee5283e8d70.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8C%B6%E9%9F%B5%E8%A1%8C%E8%80%85_12057/body/12057_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">茶韵行者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12079.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f0bcf7c9dea1b05dbb5d93fc35772dac63508bbc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Revuelto_12079/body/12079_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Revuelto</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -335,7 +373,7 @@
     <h2>厂商：元素</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">火，是一种强大而又危险的元素。将火运用在赛车上，既能给赛车提供强大的动力，又能给对手带来灼烧的阻碍。虽然各大厂商都想到了，但真正将它完美实践的，还是只有精通控制自然元素的元素车厂。一位不愿透露名字的元素工程师透露，他们的新车燃烧太阳之所以能这么持久地喷射火焰，是因为赛车的后部安装了一个小型核聚变装置，这是车厂的一项核心技术。</blockquote>
+    <div class="story-text">火，是一种强大而又危险的元素。将火运用在赛车上，既能给赛车提供强大的动力，又能给对手带来灼烧的阻碍。虽然各大厂商都想到了，但真正将它完美实践的，还是只有精通控制自然元素的元素车厂。一位不愿透露名字的元素工程师透露，他们的新车燃烧太阳之所以能这么持久地喷射火焰，是因为赛车的后部安装了一个小型核聚变装置，这是车厂的一项核心技术。</div>
   </article>
 </section>
 

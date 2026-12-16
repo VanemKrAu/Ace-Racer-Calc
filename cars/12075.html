@@ -142,9 +142,9 @@
     <h1>宾利 Flying Spur Mulliner</h1>
     <p class="car-detail-en">Bentley Flying Spur Mulliner</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="选出完美阵容时获得额外增益">追求完美</span>
-      <span class="car-tag-chip" title="·使原命中类型必定命中目标 ·不受*无法选中*、*隐身*、*闪避*、*反弹*、*转移干扰*效果影响 ·仍会被*混乱*、*嘲讽*修改命中目标">必定命中</span>
-      <span class="car-tag-chip" title="使全队在非专精赛道享受专精加成">友方跨专精</span>
+      <button type="button" class="car-tag-chip" data-tip="选出完美阵容时获得额外增益" aria-expanded="false">追求完美</button>
+      <button type="button" class="car-tag-chip" data-tip="·使原命中类型必定命中目标&#10;·不受*无法选中*、*隐身*、*闪避*、*反弹*、*转移干扰*效果影响&#10;·仍会被*混乱*、*嘲讽*修改命中目标" aria-expanded="false">必定命中</button>
+      <button type="button" class="car-tag-chip" data-tip="使全队在非专精赛道享受专精加成" aria-expanded="false">友方跨专精</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -276,7 +276,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -297,19 +297,31 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="10020.html">大众 ID.R</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10020.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/73af28834e423546b458c1614f1125948c4820e5.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A4%A7%E4%BC%97%20ID.R_10020/body/10020_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">大众 ID.R</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
       </div>
     </article>
@@ -321,7 +333,7 @@
     <h2>厂商：宾利</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">宾利 Flying Spur Mulliner是超豪华轿车的璀璨杰作，搭载4.0升V8双涡轮增压混合动力系统，零百加速仅需3.5秒。外观采用Mulliner专属设计，定制格栅和22英寸双色轮毂彰显非凡气度。内饰采用菱形压纹饰面，搭配三色配色方案，营造极致奢华氛围。</blockquote>
+    <div class="story-text">宾利 Flying Spur Mulliner是超豪华轿车的璀璨杰作，搭载4.0升V8双涡轮增压混合动力系统，零百加速仅需3.5秒。外观采用Mulliner专属设计，定制格栅和22英寸双色轮毂彰显非凡气度。内饰采用菱形压纹饰面，搭配三色配色方案，营造极致奢华氛围。</div>
   </article>
 </section>
 

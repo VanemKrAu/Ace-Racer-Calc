@@ -142,11 +142,11 @@
     <h1>兰博基尼 Aventador J</h1>
     <p class="car-detail-en">Lamborghini Aventador J</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="大招期间友方可与自身合体">队友合体</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="为队友提供自动集气">友方集气</span>
-      <span class="car-tag-chip" title="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气">集气无阈值</span>
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
+      <button type="button" class="car-tag-chip" data-tip="大招期间友方可与自身合体" aria-expanded="false">队友合体</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="为队友提供自动集气" aria-expanded="false">友方集气</button>
+      <button type="button" class="car-tag-chip" data-tip="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气" aria-expanded="false">集气无阈值</button>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -245,7 +245,7 @@
           </div>
         </div>
       </div>
-      <p class="skill-desc">开局3秒后，处于第一名时获得<span class="wiki-tip" title="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气">集气无阈值</span>效果且极速+10km/h，未处于第一名时进入<span class="wiki-tip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>状态</p>
+      <p class="skill-desc">开局3秒后，处于第一名时获得<button type="button" class="wiki-tip" data-tip="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气" aria-expanded="false">集气无阈值</button>效果且极速+10km/h，未处于第一名时进入<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>状态</p>
       <div class="extra-passives-row"><span class="badge">封禁尾流</span></div>
 
 
@@ -282,7 +282,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -303,24 +303,74 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（5 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12008.html">幻蝶</a>
-        <a class="restraint-chip" href="12056.html">泡泡旅行者</a>
-        <a class="restraint-chip" href="10009.html">MINI JCW</a>
-        <a class="restraint-chip" href="12006.html">烛龙</a>
-        <a class="restraint-chip" href="10081.html">雪佛兰 Camaro ZL1</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（5 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12008.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/83ade5d94db1c148b88ee4cbda592952aa3cf0cd.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%BB%E8%9D%B6_12008/body/12008_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">幻蝶</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12056.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/dc3f5c41919ba5844165b9d7fed66ac1327fffa5.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B3%A1%E6%B3%A1%E6%97%85%E8%A1%8C%E8%80%85_12056/body/12056_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">泡泡旅行者</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10009.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/7aa49684e615a842e2a0880d37ed9edb6387f69b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/MINI%20JCW_10009/body/10009_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">MINI JCW</span>
+            <span class="restraint-car-meta">辅助位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12006.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/11010db09e432ba3d55c039d92bbcad961a6ab6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%83%9B%E9%BE%99_12006/body/12006_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">烛龙</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10081.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d39ef5023dfb90acd766ea52b8a69ff0c548f03c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Camaro%20ZL1_10081/body/10081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Camaro ZL1</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10060.html">哈迪斯</a>
-        <a class="restraint-chip" href="12021.html">梅赛德斯-奔驰 Biome</a>
-        <a class="restraint-chip" href="12001.html">绿箭骑士</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10060.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d88d7b4fab0462f0ad6b060c7cf8a20080f9f85a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%93%88%E8%BF%AA%E6%96%AF_10060/body/10060_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">哈迪斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12021.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/534b250c5c662cf320f6fe71d38fe92ad50d44fb.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%A2%85%E8%B5%9B%E5%BE%B7%E6%96%AF-%E5%A5%94%E9%A9%B0%20Biome_12021/body/12021_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">梅赛德斯-奔驰 Biome</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12001.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/86396068b9d8820d8a425750bb5ab4a929d52d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%BB%BF%E7%AE%AD%E9%AA%91%E5%A3%AB_12001/body/12001_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">绿箭骑士</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -332,7 +382,7 @@
     <h2>厂商：兰博基尼</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">兰博基尼 Aventador J是一款极为稀有且独特的超级跑车，旨在突破设计与性能的极限。作为一款无车顶、无侧窗的敞篷跑车，Aventador J展示了兰博基尼对极致驾驶体验的追求。其车身采用轻质碳纤维材料，搭载6.5升V12自然吸气引擎，能够在极短时间内实现惊人的加速。Aventador J不仅在外观上充满未来感和攻击性，还在性能上展现出无与伦比的操控性和速度。每一次驾驶都让人仿佛置身于风驰电掣的赛道，与自然和速度进行一场亲密的对话。这款车不仅是机械工程的杰作，更是速度与激情的化身，象征着兰博基尼品牌对完美的不懈追求。</blockquote>
+    <div class="story-text">兰博基尼 Aventador J是一款极为稀有且独特的超级跑车，旨在突破设计与性能的极限。作为一款无车顶、无侧窗的敞篷跑车，Aventador J展示了兰博基尼对极致驾驶体验的追求。其车身采用轻质碳纤维材料，搭载6.5升V12自然吸气引擎，能够在极短时间内实现惊人的加速。Aventador J不仅在外观上充满未来感和攻击性，还在性能上展现出无与伦比的操控性和速度。每一次驾驶都让人仿佛置身于风驰电掣的赛道，与自然和速度进行一场亲密的对话。这款车不仅是机械工程的杰作，更是速度与激情的化身，象征着兰博基尼品牌对完美的不懈追求。</div>
   </article>
 </section>
 

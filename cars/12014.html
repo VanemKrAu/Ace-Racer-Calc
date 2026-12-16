@@ -142,9 +142,9 @@
     <h1>萌星凯蒂</h1>
     <p class="car-detail-en">Star Kitty</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="提高队友的极速">友方加速</span>
-      <span class="car-tag-chip" title="为队友提供隐身效果">友方隐身</span>
-      <span class="car-tag-chip" title="为队友提供大招充能">友方充能</span>
+      <button type="button" class="car-tag-chip" data-tip="提高队友的极速" aria-expanded="false">友方加速</button>
+      <button type="button" class="car-tag-chip" data-tip="为队友提供隐身效果" aria-expanded="false">友方隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="为队友提供大招充能" aria-expanded="false">友方充能</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -295,7 +295,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -316,21 +316,53 @@
         <span class="pill" title="在乐园商店使用乐园之星兑换">获取 · 乐园商店</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12003.html">爱玛 晴天</a>
-        <a class="restraint-chip" href="10063.html">奥迪 TT RS</a>
-        <a class="restraint-chip" href="12006.html">烛龙</a>
-        <a class="restraint-chip" href="12036.html">游龙惊鸿</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12003.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9ae437a9319f99721508222ee548a5a5fb00cd6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%88%B1%E7%8E%9B%20%E6%99%B4%E5%A4%A9_12003/body/12003_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">爱玛 晴天</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10063.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/da07331ba89d6448b573aba24eb5232a29fadcb7.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20TT%20RS_10063/body/10063_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 TT RS</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12006.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/11010db09e432ba3d55c039d92bbcad961a6ab6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%83%9B%E9%BE%99_12006/body/12006_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">烛龙</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e6113896bff21991694fc8816e773a81dc9b5c8b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B8%B8%E9%BE%99%E6%83%8A%E9%B8%BF_12036/body/12036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">游龙惊鸿</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12006.html">烛龙</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12006.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/11010db09e432ba3d55c039d92bbcad961a6ab6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%83%9B%E9%BE%99_12006/body/12006_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">烛龙</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -342,7 +374,7 @@
     <h2>厂商：平行世界</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">大明星Hello Kitty登陆速度节啦！这台萌星凯蒂有着白粉的配色和标志性的蝴蝶结，一出场就闪耀着萌的光辉。 将手放在它的车身上，似乎能听到它的心声：“想和速度节的大家成为 朋友！”“想给每一位车手和观众都带去微笑！”是的，它的可爱表里如一。 在萌星凯蒂面前，没有哪位车手会拒绝成为它的朋友，一起度过温暖而快乐的赛车时光。</blockquote>
+    <div class="story-text">大明星Hello Kitty登陆速度节啦！这台萌星凯蒂有着白粉的配色和标志性的蝴蝶结，一出场就闪耀着萌的光辉。 将手放在它的车身上，似乎能听到它的心声：“想和速度节的大家成为 朋友！”“想给每一位车手和观众都带去微笑！”是的，它的可爱表里如一。 在萌星凯蒂面前，没有哪位车手会拒绝成为它的朋友，一起度过温暖而快乐的赛车时光。</div>
   </article>
 </section>
 

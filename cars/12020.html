@@ -142,10 +142,10 @@
     <h1>张飞</h1>
     <p class="car-detail-en">Zhang Fei</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="技能提供大量极速加成">高极速</span>
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
-      <span class="car-tag-chip" title="修复用时缩减为1秒">快速修复</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
+      <button type="button" class="car-tag-chip" data-tip="技能提供大量极速加成" aria-expanded="false">高极速</button>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="修复用时缩减为1秒" aria-expanded="false">快速修复</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -188,7 +188,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">加速推进并进入<span class="wiki-tip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>状态，极速提升70km/h，持续8秒。加速开始时损失当前50%耐久值。</p>
+      <p class="skill-desc">加速推进并进入<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>状态，极速提升70km/h，持续8秒。加速开始时损失当前50%耐久值。</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>怒意燃烧加速：70公里/小时 → <strong>90公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -283,7 +283,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -304,22 +304,60 @@
         <span class="pill" title="从赛季会员奖励中获取">获取 · 赛季会员</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="10095.html">极狐阿尔法S 全新HI版</a>
-        <a class="restraint-chip" href="10087.html">先驱者</a>
-        <a class="restraint-chip" href="10036.html">催化剂</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10095.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/15dd39cc90a631b5fb4d3de1aa70fd4f1cd3ee14.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9E%81%E7%8B%90%E9%98%BF%E5%B0%94%E6%B3%95S%20%E5%85%A8%E6%96%B0HI%E7%89%88_10095/body/10095_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">极狐阿尔法S 全新HI版</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/14387e969260a0c9ff8f277b1d75a51b85129316.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%88%E9%A9%B1%E8%80%85_10087/body/10087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">先驱者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/316da17c4c5ee00e8acc27716832986452c78010.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%82%AC%E5%8C%96%E5%89%82_10036/body/10036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">催化剂</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10032.html">泰坦</a>
-        <a class="restraint-chip" href="10013.html">福特 F150</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10032.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/13319ea49e2162b22171288f50b99ede00dfff82.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B3%B0%E5%9D%A6_10032/body/10032_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">泰坦</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10013.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9aa1421521c88ad7a5cf0aa1ac4802c682c8a6b7.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%A6%8F%E7%89%B9%20F150_10013/body/10013_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">福特 F150</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -331,7 +369,7 @@
     <h2>厂商：平行世界</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">张飞乃是三国时期数一数二的悍将，雄壮威猛，万人敌也。平行世界的此台战车承载了张飞的英勇与善战，红色的车身宛如烈焰燃烧整个赛场，轰鸣的引擎声如战吼震退来犯之敌。驾驶此车，仿佛有张飞武魂附体，无所畏惧，直取桂冠。</blockquote>
+    <div class="story-text">张飞乃是三国时期数一数二的悍将，雄壮威猛，万人敌也。平行世界的此台战车承载了张飞的英勇与善战，红色的车身宛如烈焰燃烧整个赛场，轰鸣的引擎声如战吼震退来犯之敌。驾驶此车，仿佛有张飞武魂附体，无所畏惧，直取桂冠。</div>
   </article>
 </section>
 

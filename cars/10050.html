@@ -142,10 +142,10 @@
     <h1>柯尼塞格 Regera</h1>
     <p class="car-detail-en">Koenigsegg Regera</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="沿赛道预设路线向前快速位移">闪现</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
+      <button type="button" class="car-tag-chip" data-tip="沿赛道预设路线向前快速位移" aria-expanded="false">闪现</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -188,7 +188,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">向前<span class="wiki-tip" title="沿赛道预设路线向前快速位移">闪现</span>40米，如果闪现过程中超越其他车辆，立即获得3000集气量并自充能90%。<br><span class="wiki-cond">被动：每次使用大招本局内极速+2km/h（上限叠加至30km/h）但充能效率降低2%。</span></p>
+      <p class="skill-desc">向前<button type="button" class="wiki-tip" data-tip="沿赛道预设路线向前快速位移" aria-expanded="false">闪现</button>40米，如果闪现过程中超越其他车辆，立即获得3000集气量并自充能90%。<br><span class="wiki-cond">被动：每次使用大招本局内极速+2km/h（上限叠加至30km/h）但充能效率降低2%。</span></p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>电光疾闪闪现距离：40米 → <strong>50米</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -281,7 +281,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -302,32 +302,130 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（7 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10002.html">宝马 M4 Racing</a>
-        <a class="restraint-chip" href="10040.html">侧翼刀锋</a>
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="10081.html">雪佛兰 Camaro ZL1</a>
-        <a class="restraint-chip" href="12036.html">游龙惊鸿</a>
-        <a class="restraint-chip" href="12028.html">爱玛 造梦师</a>
-        <a class="restraint-chip" href="12057.html">茶韵行者</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（7 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10002.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e68d2eaee7e7a9b2104b419051c62169dfcad609.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%9D%E9%A9%AC%20M4%20Racing_10002/body/10002_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">宝马 M4 Racing</span>
+            <span class="restraint-car-meta">竞速位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10040.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/70f38fb04a904a08a8e43d826bc5c539d518ba8a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BE%A7%E7%BF%BC%E5%88%80%E9%94%8B_10040/body/10040_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">侧翼刀锋</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10081.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d39ef5023dfb90acd766ea52b8a69ff0c548f03c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Camaro%20ZL1_10081/body/10081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Camaro ZL1</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e6113896bff21991694fc8816e773a81dc9b5c8b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B8%B8%E9%BE%99%E6%83%8A%E9%B8%BF_12036/body/12036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">游龙惊鸿</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12028.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f82293a18071907ae5305397bae72301de47c905.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%88%B1%E7%8E%9B%20%E9%80%A0%E6%A2%A6%E5%B8%88_12028/body/12028_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">爱玛 造梦师</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12057.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/2b5d3ca1f841c60473b5c54bbb3b3ee5283e8d70.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8C%B6%E9%9F%B5%E8%A1%8C%E8%80%85_12057/body/12057_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">茶韵行者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（9 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10041.html">路虎卫士</a>
-        <a class="restraint-chip" href="10016.html">MINI Buggy</a>
-        <a class="restraint-chip" href="12012.html">宙斯</a>
-        <a class="restraint-chip" href="10060.html">哈迪斯</a>
-        <a class="restraint-chip" href="10084.html">梅赛德斯-奔驰 Silver Arrow</a>
-        <a class="restraint-chip" href="12041.html">阿斯顿马丁 Valkyrie AMR Pro</a>
-        <a class="restraint-chip" href="12062.html">狄安娜</a>
-        <a class="restraint-chip" href="12031.html">王牌方程式 EVO</a>
-        <a class="restraint-chip" href="12080.html">保时捷 Taycan Turbo S</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（9 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10041.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/2a31d2ca06f8835cec64e07f7d758c0798b94684.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%B7%AF%E8%99%8E%E5%8D%AB%E5%A3%AB_10041/body/10041_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">路虎卫士</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10016.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/41ea6a0d90bf24254258182ef1fb6908ea666142.png" data-local-src="../data/26-07-15_29734784_android/full/assets/MINI%20Buggy_10016/body/10016_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">MINI Buggy</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">宙斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10060.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d88d7b4fab0462f0ad6b060c7cf8a20080f9f85a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%93%88%E8%BF%AA%E6%96%AF_10060/body/10060_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">哈迪斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10084.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b93a33feee0cf1589d196392533e8f6234c0a4cc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%A2%85%E8%B5%9B%E5%BE%B7%E6%96%AF-%E5%A5%94%E9%A9%B0%20Silver%20Arrow_10084/body/10084_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">梅赛德斯-奔驰 Silver Arrow</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12041.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b03f2a74ae4b41b31e98f6fff2810765fdf7a20b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%98%BF%E6%96%AF%E9%A1%BF%E9%A9%AC%E4%B8%81%20Valkyrie%20AMR%20Pro_12041/body/12041_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">阿斯顿马丁 Valkyrie AMR Pro</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12062.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f9155a1bf79c25552c69331d8299f0061050e63e.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8B%84%E5%AE%89%E5%A8%9C_12062/body/12062_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">狄安娜</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12031.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6fd9fa1f8312db24553f18d366aeaf113e7d4fa0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8E%8B%E7%89%8C%E6%96%B9%E7%A8%8B%E5%BC%8F%20EVO_12031/body/12031_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">王牌方程式 EVO</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Taycan Turbo S</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -339,7 +437,7 @@
     <h2>厂商：柯尼塞格</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">柯尼塞格Regera是瑞典超级跑车制造商柯尼塞格的又一台性能怪物，“Regera”一词来源于瑞典语的“统治”，表达了柯尼塞格想要统治超跑界的庞大野心。在Regera优雅的外表之下，有着一台双涡轮增压发动机和三台电动机，总共能提供千余匹的恐怖马力，让这台超级跑车成为赛道上的一道疾驰而过的闪电。</blockquote>
+    <div class="story-text">柯尼塞格Regera是瑞典超级跑车制造商柯尼塞格的又一台性能怪物，“Regera”一词来源于瑞典语的“统治”，表达了柯尼塞格想要统治超跑界的庞大野心。在Regera优雅的外表之下，有着一台双涡轮增压发动机和三台电动机，总共能提供千余匹的恐怖马力，让这台超级跑车成为赛道上的一道疾驰而过的闪电。</div>
   </article>
 </section>
 

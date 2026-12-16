@@ -142,12 +142,12 @@
     <h1>柯尼塞格 Jesko</h1>
     <p class="car-detail-en">Koenigsegg Jesko</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="拥有额外的退出漂移能力">快速出弯</span>
-      <span class="car-tag-chip" title="技能可以自动涡轮">额外涡轮</span>
-      <span class="car-tag-chip" title="技能效果会延长氮气时间">氮气延长</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
-      <span class="car-tag-chip" title="为队友净化负面效果">友方净化</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
+      <button type="button" class="car-tag-chip" data-tip="拥有额外的退出漂移能力" aria-expanded="false">快速出弯</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动涡轮" aria-expanded="false">额外涡轮</button>
+      <button type="button" class="car-tag-chip" data-tip="技能效果会延长氮气时间" aria-expanded="false">氮气延长</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
+      <button type="button" class="car-tag-chip" data-tip="为队友净化负面效果" aria-expanded="false">友方净化</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -288,7 +288,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -309,28 +309,102 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（7 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10063.html">奥迪 TT RS</a>
-        <a class="restraint-chip" href="12003.html">爱玛 晴天</a>
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="10095.html">极狐阿尔法S 全新HI版</a>
-        <a class="restraint-chip" href="10087.html">先驱者</a>
-        <a class="restraint-chip" href="10036.html">催化剂</a>
-        <a class="restraint-chip" href="10057.html">平行巡洋舰</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（7 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10063.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/da07331ba89d6448b573aba24eb5232a29fadcb7.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20TT%20RS_10063/body/10063_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 TT RS</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12003.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9ae437a9319f99721508222ee548a5a5fb00cd6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%88%B1%E7%8E%9B%20%E6%99%B4%E5%A4%A9_12003/body/12003_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">爱玛 晴天</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10095.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/15dd39cc90a631b5fb4d3de1aa70fd4f1cd3ee14.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9E%81%E7%8B%90%E9%98%BF%E5%B0%94%E6%B3%95S%20%E5%85%A8%E6%96%B0HI%E7%89%88_10095/body/10095_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">极狐阿尔法S 全新HI版</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/14387e969260a0c9ff8f277b1d75a51b85129316.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%88%E9%A9%B1%E8%80%85_10087/body/10087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">先驱者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/316da17c4c5ee00e8acc27716832986452c78010.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%82%AC%E5%8C%96%E5%89%82_10036/body/10036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">催化剂</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10057.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6e154e5bb40b8231e4e0b05d553f3127a146df48.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%B3%E8%A1%8C%E5%B7%A1%E6%B4%8B%E8%88%B0_10057/body/10057_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">平行巡洋舰</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（5 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10094.html">洛基</a>
-        <a class="restraint-chip" href="10078.html">复仇者</a>
-        <a class="restraint-chip" href="12063.html">阿波罗</a>
-        <a class="restraint-chip" href="12080.html">保时捷 Taycan Turbo S</a>
-        <a class="restraint-chip" href="12101.html">丰田 GR SUPRA</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（5 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10094.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e5019af7ae38786e97668481218a8a9266c4c6a0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B4%9B%E5%9F%BA_10094/body/10094_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">洛基</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10078.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9069c3021c5c4bd1d8939d157c864e3ce2394b8.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A4%8D%E4%BB%87%E8%80%85_10078/body/10078_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">复仇者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12063.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/bcf4d21d76309b1392dfcf15c76cff14d4c0e858.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%98%BF%E6%B3%A2%E7%BD%97_12063/body/12063_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">阿波罗</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Taycan Turbo S</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12101.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e29556d54216120d253c307002d4308eab9b29b4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%B8%B0%E7%94%B0%20GR%20SUPRA_12101/body/12101_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">丰田 GR SUPRA</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -342,7 +416,7 @@
     <h2>厂商：柯尼塞格</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">柯尼塞格Jesko是来自瑞典超级跑车制造商柯尼塞格的杰作，Jesko这个名字是为了向柯尼塞格创始人的父亲Jesko致敬。Jesko是一台可以合法上路的赛车，它的一切设计——巨大的下压力、精准的操控性以及令人胆寒的动力与直线速度——都是为了更快的赛道极限成绩。</blockquote>
+    <div class="story-text">柯尼塞格Jesko是来自瑞典超级跑车制造商柯尼塞格的杰作，Jesko这个名字是为了向柯尼塞格创始人的父亲Jesko致敬。Jesko是一台可以合法上路的赛车，它的一切设计——巨大的下压力、精准的操控性以及令人胆寒的动力与直线速度——都是为了更快的赛道极限成绩。</div>
   </article>
 </section>
 

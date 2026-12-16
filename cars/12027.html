@@ -142,8 +142,8 @@
     <h1>招财福鼠</h1>
     <p class="car-detail-en">Fortune Mouse</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="完成比赛时获得礼品点">生财有道</span>
-      <span class="car-tag-chip" title="随机复制场上其他车辆的加速效果">速度复制</span>
+      <button type="button" class="car-tag-chip" data-tip="完成比赛时获得礼品点" aria-expanded="false">生财有道</button>
+      <button type="button" class="car-tag-chip" data-tip="随机复制场上其他车辆的加速效果" aria-expanded="false">速度复制</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -267,7 +267,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -288,25 +288,81 @@
         <span class="pill" title="参与限时活动获取">获取 · 限时活动</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="10095.html">极狐阿尔法S 全新HI版</a>
-        <a class="restraint-chip" href="10087.html">先驱者</a>
-        <a class="restraint-chip" href="10036.html">催化剂</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10095.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/15dd39cc90a631b5fb4d3de1aa70fd4f1cd3ee14.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9E%81%E7%8B%90%E9%98%BF%E5%B0%94%E6%B3%95S%20%E5%85%A8%E6%96%B0HI%E7%89%88_10095/body/10095_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">极狐阿尔法S 全新HI版</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/14387e969260a0c9ff8f277b1d75a51b85129316.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%88%E9%A9%B1%E8%80%85_10087/body/10087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">先驱者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/316da17c4c5ee00e8acc27716832986452c78010.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%82%AC%E5%8C%96%E5%89%82_10036/body/10036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">催化剂</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（5 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10012.html">领克03 TCR</a>
-        <a class="restraint-chip" href="10025.html">干扰者</a>
-        <a class="restraint-chip" href="10039.html">莲花 GT430</a>
-        <a class="restraint-chip" href="10078.html">复仇者</a>
-        <a class="restraint-chip" href="10084.html">梅赛德斯-奔驰 Silver Arrow</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（5 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c1254aeea69a2540e1f11c6a8cb40a4becfe68b2.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%A2%86%E5%85%8B03%20TCR_10012/body/10012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">领克03 TCR</span>
+            <span class="restraint-car-meta">干扰位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10025.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/db26bf9254255a06c72628ff11d33eb8e7550783.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%B2%E6%89%B0%E8%80%85_10025/body/10025_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">干扰者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10039.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b559bc668fcb0a57f84ffcbeb37fba2974be702a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B2%E8%8A%B1%20GT430_10039/body/10039_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">莲花 GT430</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10078.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9069c3021c5c4bd1d8939d157c864e3ce2394b8.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A4%8D%E4%BB%87%E8%80%85_10078/body/10078_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">复仇者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10084.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b93a33feee0cf1589d196392533e8f6234c0a4cc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%A2%85%E8%B5%9B%E5%BE%B7%E6%96%AF-%E5%A5%94%E9%A9%B0%20Silver%20Arrow_10084/body/10084_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">梅赛德斯-奔驰 Silver Arrow</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -318,7 +374,7 @@
     <h2>厂商：进化</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">什么？开上这台招财福鼠就可以薅速度节筹备组的羊毛了？但薅羊毛也要讲究细水长流，千万别被速度节的猫猫警察逮捕了——听说肖老板已经被逮捕，并且被心狠手辣地揍得五体投地......</blockquote>
+    <div class="story-text">什么？开上这台招财福鼠就可以薅速度节筹备组的羊毛了？但薅羊毛也要讲究细水长流，千万别被速度节的猫猫警察逮捕了——听说肖老板已经被逮捕，并且被心狠手辣地揍得五体投地......</div>
   </article>
 </section>
 

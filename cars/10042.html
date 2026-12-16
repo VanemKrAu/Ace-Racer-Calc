@@ -142,11 +142,11 @@
     <h1>帕加尼 Huayra</h1>
     <p class="car-detail-en">Pagani Huayra</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="大招期间可以多次点击触发额外效果">多段释放</span>
-      <span class="car-tag-chip" title="拥有额外的退出漂移能力">快速出弯</span>
-      <span class="car-tag-chip" title="提升赛车的加速能力">动力提升</span>
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
+      <button type="button" class="car-tag-chip" data-tip="大招期间可以多次点击触发额外效果" aria-expanded="false">多段释放</button>
+      <button type="button" class="car-tag-chip" data-tip="拥有额外的退出漂移能力" aria-expanded="false">快速出弯</button>
+      <button type="button" class="car-tag-chip" data-tip="提升赛车的加速能力" aria-expanded="false">动力提升</button>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -242,7 +242,7 @@
           </div>
         </div>
       </div>
-      <p class="skill-desc">涡轮持续时间翻倍且每次使用涡轮获得1.6秒<span class="wiki-tip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>效果</p>
+      <p class="skill-desc">涡轮持续时间翻倍且每次使用涡轮获得1.6秒<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>效果</p>
       <div class="extra-passives-row"><span class="badge">封禁尾流</span><span class="badge">释放涡轮隐身</span></div>
 
 
@@ -271,7 +271,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -292,24 +292,74 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（7 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10041.html">路虎卫士</a>
-        <a class="restraint-chip" href="10016.html">MINI Buggy</a>
-        <a class="restraint-chip" href="10055.html">保时捷 Macan S</a>
-        <a class="restraint-chip" href="12012.html">宙斯</a>
-        <a class="restraint-chip" href="12026.html">莱肯 HyperSport</a>
-        <a class="restraint-chip" href="10060.html">哈迪斯</a>
-        <a class="restraint-chip" href="12080.html">保时捷 Taycan Turbo S</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（7 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10041.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/2a31d2ca06f8835cec64e07f7d758c0798b94684.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%B7%AF%E8%99%8E%E5%8D%AB%E5%A3%AB_10041/body/10041_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">路虎卫士</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10016.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/41ea6a0d90bf24254258182ef1fb6908ea666142.png" data-local-src="../data/26-07-15_29734784_android/full/assets/MINI%20Buggy_10016/body/10016_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">MINI Buggy</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10055.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ba9e5e81b9f1605ee213f5975140d846f1b6a6ff.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Macan%20S_10055/body/10055_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Macan S</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">宙斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12026.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/fda57b6ce6f3e82d08b16dc9de77b15401d704f6.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B1%E8%82%AF%20HyperSport_12026/body/12026_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">莱肯 HyperSport</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10060.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d88d7b4fab0462f0ad6b060c7cf8a20080f9f85a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%93%88%E8%BF%AA%E6%96%AF_10060/body/10060_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">哈迪斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Taycan Turbo S</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -321,7 +371,7 @@
     <h2>厂商：帕加尼</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">帕加尼 Huayra是一款来自意大利制造商帕加尼的中置引擎超级跑车。6.0升双涡轮增压V12发动机以及先进的主动式空气动力学系统，使它极具动感，在赛道上如风般飞驰；另一方面，鸥翼车门、水滴状的玻璃车厢、真皮座椅、全碳纤维的车身以及最顶级的影音系统等配置，又让它散发出一种极致的奢华感。</blockquote>
+    <div class="story-text">帕加尼 Huayra是一款来自意大利制造商帕加尼的中置引擎超级跑车。6.0升双涡轮增压V12发动机以及先进的主动式空气动力学系统，使它极具动感，在赛道上如风般飞驰；另一方面，鸥翼车门、水滴状的玻璃车厢、真皮座椅、全碳纤维的车身以及最顶级的影音系统等配置，又让它散发出一种极致的奢华感。</div>
   </article>
 </section>
 

@@ -142,9 +142,9 @@
     <h1>乐道L60</h1>
     <p class="car-detail-en">Le Dao L60</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="为友方提供多段辅助充能">多段充能</span>
-      <span class="car-tag-chip" title="大招能量不满100%时也可使用">提前放大</span>
-      <span class="car-tag-chip" title="越野车在特殊地形中获得减速减免和额外集气">越野车</span>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供多段辅助充能" aria-expanded="false">多段充能</button>
+      <button type="button" class="car-tag-chip" data-tip="大招能量不满100%时也可使用" aria-expanded="false">提前放大</button>
+      <button type="button" class="car-tag-chip" data-tip="越野车在特殊地形中获得减速减免和额外集气" aria-expanded="false">越野车</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -279,7 +279,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -300,23 +300,67 @@
         <span class="pill" title="参与限时活动获取">获取 · 限时活动</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12034.html">法拉利 812 Competizione</a>
-        <a class="restraint-chip" href="12006.html">烛龙</a>
-        <a class="restraint-chip" href="12091.html">兰博基尼 Sesto Elemento</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12034.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d7a2111c771190b1216a366c96f29d718bf4f64a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B3%95%E6%8B%89%E5%88%A9%20812%20Competizione_12034/body/12034_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">法拉利 812 Competizione</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12006.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/11010db09e432ba3d55c039d92bbcad961a6ab6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%83%9B%E9%BE%99_12006/body/12006_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">烛龙</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12091.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f12b48d09a1f157b284f91f2f6bcbfa996ba7bac.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Sesto%20Elemento_12091/body/12091_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Sesto Elemento</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12001.html">绿箭骑士</a>
-        <a class="restraint-chip" href="10012.html">领克03 TCR</a>
-        <a class="restraint-chip" href="10070.html">机械咆哮虎</a>
-        <a class="restraint-chip" href="12000.html">雪佛兰 Corvette ZR1</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12001.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/86396068b9d8820d8a425750bb5ab4a929d52d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%BB%BF%E7%AE%AD%E9%AA%91%E5%A3%AB_12001/body/12001_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">绿箭骑士</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c1254aeea69a2540e1f11c6a8cb40a4becfe68b2.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%A2%86%E5%85%8B03%20TCR_10012/body/10012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">领克03 TCR</span>
+            <span class="restraint-car-meta">干扰位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10070.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9dd11a71dcb23b59122d38b5716a3452af8fb58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%BA%E6%A2%B0%E5%92%86%E5%93%AE%E8%99%8E_10070/body/10070_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">机械咆哮虎</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12000.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/fda70e876279275c9cf460217712c8ca2a4c276d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Corvette%20ZR1_12000/body/12000_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Corvette ZR1</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -328,7 +372,7 @@
     <h2>厂商：蔚来</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">乐道L60是蔚来旗下首个子品牌的首款车型，是一款中型家用纯电SUV ，于2024年9月19日正式上市。乐道L60首搭NT.Coconut 椰子智能系统，首次全量应用行业唯一整车全域操作系统SkyOS·天枢，实现真正的整车智能。</blockquote>
+    <div class="story-text">乐道L60是蔚来旗下首个子品牌的首款车型，是一款中型家用纯电SUV ，于2024年9月19日正式上市。乐道L60首搭NT.Coconut 椰子智能系统，首次全量应用行业唯一整车全域操作系统SkyOS·天枢，实现真正的整车智能。</div>
   </article>
 </section>
 

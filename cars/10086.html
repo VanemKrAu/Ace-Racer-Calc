@@ -142,11 +142,11 @@
     <h1>梅赛德斯-AMG G 63</h1>
     <p class="car-detail-en">Mercedes-AMG G 63</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="为队友净化负面效果">友方净化</span>
-      <span class="car-tag-chip" title="为友方提供多段辅助充能">多段充能</span>
-      <span class="car-tag-chip" title="为友方提供隐身效果">友方隐身</span>
-      <span class="car-tag-chip" title="越野车在特殊地形中获得减速减免和额外集气">越野车</span>
-      <span class="car-tag-chip" title="提高队友的极速">友方加速</span>
+      <button type="button" class="car-tag-chip" data-tip="为队友净化负面效果" aria-expanded="false">友方净化</button>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供多段辅助充能" aria-expanded="false">多段充能</button>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供隐身效果" aria-expanded="false">友方隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="越野车在特殊地形中获得减速减免和额外集气" aria-expanded="false">越野车</button>
+      <button type="button" class="car-tag-chip" data-tip="提高队友的极速" aria-expanded="false">友方加速</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -283,7 +283,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -304,27 +304,95 @@
         <span class="pill" title="从赛季会员奖励中获取">获取 · 赛季会员</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（7 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12007.html">莲花 Evija</a>
-        <a class="restraint-chip" href="10026.html">禅</a>
-        <a class="restraint-chip" href="10083.html">梅赛德斯-AMG GT Black Series</a>
-        <a class="restraint-chip" href="12024.html">丰田 Corolla Sprinter Trueno GT Apex</a>
-        <a class="restraint-chip" href="10031.html">阿斯顿马丁 DB11</a>
-        <a class="restraint-chip" href="10033.html">迈凯伦 P1</a>
-        <a class="restraint-chip" href="12053.html">黑曼巴</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（7 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12007.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a330f16b0d281723daeada55492204450dd68171.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B2%E8%8A%B1%20Evija_12007/body/12007_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">莲花 Evija</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10026.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/416d7677c72b069cdc53fd2bd618d9f9d5aa13f8.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%A6%85_10026/body/10026_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">禅</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10083.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b6441a377b2b5c7960bba60d01060506f0db0e16.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%A2%85%E8%B5%9B%E5%BE%B7%E6%96%AF-AMG%20GT%20Black%20Series_10083/body/10083_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">梅赛德斯-AMG GT Black Series</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12024.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6378930bf72f09fe4216b3cefbeafd2eb6950301.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%B8%B0%E7%94%B0%20Corolla%20Sprinter%20Trueno%20GT%20Apex_12024/body/12024_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">丰田 Corolla Sprinter Trueno GT Apex</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10031.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9b1c9f7dab721fd3410213aa15ae6a3f229b5ecc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%98%BF%E6%96%AF%E9%A1%BF%E9%A9%AC%E4%B8%81%20DB11_10031/body/10031_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">阿斯顿马丁 DB11</span>
+            <span class="restraint-car-meta">竞速位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10033.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c726a88c2b94675cd49283f29e83d2ac89c02da0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%BF%88%E5%87%AF%E4%BC%A6%20P1_10033/body/10033_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">迈凯伦 P1</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12053.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/77b78bd0a34c2abf860260bf274fb4ebcefc74c6.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%BB%91%E6%9B%BC%E5%B7%B4_12053/body/12053_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">黑曼巴</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10012.html">领克03 TCR</a>
-        <a class="restraint-chip" href="10025.html">干扰者</a>
-        <a class="restraint-chip" href="10039.html">莲花 GT430</a>
-        <a class="restraint-chip" href="10080.html">沙滩漫步者</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c1254aeea69a2540e1f11c6a8cb40a4becfe68b2.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%A2%86%E5%85%8B03%20TCR_10012/body/10012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">领克03 TCR</span>
+            <span class="restraint-car-meta">干扰位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10025.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/db26bf9254255a06c72628ff11d33eb8e7550783.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%B2%E6%89%B0%E8%80%85_10025/body/10025_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">干扰者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10039.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b559bc668fcb0a57f84ffcbeb37fba2974be702a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B2%E8%8A%B1%20GT430_10039/body/10039_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">莲花 GT430</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/21c66950228da4f5ff952c0caa0ba96a84cb6b58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B2%99%E6%BB%A9%E6%BC%AB%E6%AD%A5%E8%80%85_10080/body/10080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">沙滩漫步者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -336,7 +404,7 @@
     <h2>厂商：梅赛德斯-AMG</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">有着“大G”之称的越野车G63是梅赛德斯-AMG的招牌与骄傲。它那霸气的外表、强悍的性能、奢华的内饰，使得它无论出现在何处都会引起人们的敬畏。它那杰出的领袖气质、硬派与优雅的完美平衡，以及澎湃的力量，都能让驾驶者享受与它共处时涌现的激情。</blockquote>
+    <div class="story-text">有着“大G”之称的越野车G63是梅赛德斯-AMG的招牌与骄傲。它那霸气的外表、强悍的性能、奢华的内饰，使得它无论出现在何处都会引起人们的敬畏。它那杰出的领袖气质、硬派与优雅的完美平衡，以及澎湃的力量，都能让驾驶者享受与它共处时涌现的激情。</div>
   </article>
 </section>
 

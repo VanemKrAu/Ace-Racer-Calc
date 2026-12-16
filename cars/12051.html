@@ -142,11 +142,11 @@
     <h1>兰博基尼 Veneno</h1>
     <p class="car-detail-en">Lamborghini Veneno</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="可以躲避敌方的锁定类干扰">闪避</span>
-      <span class="car-tag-chip" title="可以清除可见的放置物">清障</span>
-      <span class="car-tag-chip" title="大招持续时间长">持久</span>
-      <span class="car-tag-chip" title="氮气获得特殊强化效果">氮气增强</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
+      <button type="button" class="car-tag-chip" data-tip="可以躲避敌方的锁定类干扰" aria-expanded="false">闪避</button>
+      <button type="button" class="car-tag-chip" data-tip="可以清除可见的放置物" aria-expanded="false">清障</button>
+      <button type="button" class="car-tag-chip" data-tip="大招持续时间长" aria-expanded="false">持久</button>
+      <button type="button" class="car-tag-chip" data-tip="氮气获得特殊强化效果" aria-expanded="false">氮气增强</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -281,7 +281,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -302,28 +302,102 @@
         <span class="pill" title="参与耀世臻藏获取">获取 · 耀世臻藏</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10086.html">梅赛德斯-AMG G 63</a>
-        <a class="restraint-chip" href="12036.html">游龙惊鸿</a>
-        <a class="restraint-chip" href="12002.html">月宫舞灵</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10086.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ee9d910fa8241a58b7540f235ec3ba93a2436a42.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%A2%85%E8%B5%9B%E5%BE%B7%E6%96%AF-AMG%20G%2063_10086/body/10086_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">梅赛德斯-AMG G 63</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e6113896bff21991694fc8816e773a81dc9b5c8b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B8%B8%E9%BE%99%E6%83%8A%E9%B8%BF_12036/body/12036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">游龙惊鸿</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12002.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/1487129ec597dc900b3d54cfe7ddcf204b7b56cc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%88%E5%AE%AB%E8%88%9E%E7%81%B5_12002/body/12002_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">月宫舞灵</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（9 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12005.html">路虎 Range Rover Evoque</a>
-        <a class="restraint-chip" href="10060.html">哈迪斯</a>
-        <a class="restraint-chip" href="10055.html">保时捷 Macan S</a>
-        <a class="restraint-chip" href="10080.html">沙滩漫步者</a>
-        <a class="restraint-chip" href="10012.html">领克03 TCR</a>
-        <a class="restraint-chip" href="10025.html">干扰者</a>
-        <a class="restraint-chip" href="10039.html">莲花 GT430</a>
-        <a class="restraint-chip" href="12080.html">保时捷 Taycan Turbo S</a>
-        <a class="restraint-chip" href="12086.html">奥迪 RS e-tron GT</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（9 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12005.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/04f59c6351f94150f65261337eb68a1e2c9776e2.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%B7%AF%E8%99%8E%20Range%20Rover%20Evoque_12005/body/12005_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">路虎 Range Rover Evoque</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10060.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d88d7b4fab0462f0ad6b060c7cf8a20080f9f85a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%93%88%E8%BF%AA%E6%96%AF_10060/body/10060_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">哈迪斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10055.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ba9e5e81b9f1605ee213f5975140d846f1b6a6ff.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Macan%20S_10055/body/10055_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Macan S</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/21c66950228da4f5ff952c0caa0ba96a84cb6b58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B2%99%E6%BB%A9%E6%BC%AB%E6%AD%A5%E8%80%85_10080/body/10080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">沙滩漫步者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c1254aeea69a2540e1f11c6a8cb40a4becfe68b2.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%A2%86%E5%85%8B03%20TCR_10012/body/10012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">领克03 TCR</span>
+            <span class="restraint-car-meta">干扰位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10025.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/db26bf9254255a06c72628ff11d33eb8e7550783.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%B2%E6%89%B0%E8%80%85_10025/body/10025_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">干扰者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10039.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b559bc668fcb0a57f84ffcbeb37fba2974be702a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B2%E8%8A%B1%20GT430_10039/body/10039_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">莲花 GT430</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Taycan Turbo S</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12086.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c047d034017822fb3c73e956acbb6acaac7b625d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20RS%20e-tron%20GT_12086/body/12086_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 RS e-tron GT</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -335,7 +409,7 @@
     <h2>厂商：兰博基尼</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">兰博基尼 Veneno不仅以其前卫的外观设计引领着时尚潮流，更以其惊人的性能和卓越的驾驶体验成为超级跑车界的标杆之一。Veneno 代表着兰博基尼品牌的至高荣耀，为驾驶者带来了一种无与伦比的奢华和刺激。</blockquote>
+    <div class="story-text">兰博基尼 Veneno不仅以其前卫的外观设计引领着时尚潮流，更以其惊人的性能和卓越的驾驶体验成为超级跑车界的标杆之一。Veneno 代表着兰博基尼品牌的至高荣耀，为驾驶者带来了一种无与伦比的奢华和刺激。</div>
   </article>
 </section>
 

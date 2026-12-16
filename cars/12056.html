@@ -142,9 +142,9 @@
     <h1>泡泡旅行者</h1>
     <p class="car-detail-en">Bubble Traveler</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="·自动锁定范围内的目标 ·无法命中具有*隐身*、*无法选中*、*闪避*的敌方">锁定干扰</span>
-      <span class="car-tag-chip" title="被击飞的敌人无法漂移">击飞</span>
-      <span class="car-tag-chip" title="使敌方速度清零">速度清空</span>
+      <button type="button" class="car-tag-chip" data-tip="·自动锁定范围内的目标&#10;·无法命中具有*隐身*、*无法选中*、*闪避*的敌方" aria-expanded="false">锁定干扰</button>
+      <button type="button" class="car-tag-chip" data-tip="被击飞的敌人无法漂移" aria-expanded="false">击飞</button>
+      <button type="button" class="car-tag-chip" data-tip="使敌方速度清零" aria-expanded="false">速度清空</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -283,7 +283,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -304,26 +304,88 @@
         <span class="pill" title="在商城购买">获取 · 商城购买</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（5 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10020.html">大众 ID.R</a>
-        <a class="restraint-chip" href="10081.html">雪佛兰 Camaro ZL1</a>
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="12048.html">兰博基尼 Aventador J</a>
-        <a class="restraint-chip" href="12085.html">兰博基尼 Urus</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（5 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10020.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/73af28834e423546b458c1614f1125948c4820e5.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A4%A7%E4%BC%97%20ID.R_10020/body/10020_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">大众 ID.R</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10081.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d39ef5023dfb90acd766ea52b8a69ff0c548f03c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Camaro%20ZL1_10081/body/10081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Camaro ZL1</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12048.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/27e8969da4e1c05e7e23c6e5e9b305c98998934e.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Aventador%20J_12048/body/12048_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Aventador J</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12085.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/66e30005556195f25f29ba9bd80e7ff00b38dd00.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Urus_12085/body/12085_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Urus</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（5 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10078.html">复仇者</a>
-        <a class="restraint-chip" href="12004.html">玉麒麟</a>
-        <a class="restraint-chip" href="12023.html">星穹幻音</a>
-        <a class="restraint-chip" href="10070.html">机械咆哮虎</a>
-        <a class="restraint-chip" href="12087.html">逍遥</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（5 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10078.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9069c3021c5c4bd1d8939d157c864e3ce2394b8.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A4%8D%E4%BB%87%E8%80%85_10078/body/10078_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">复仇者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12004.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/1c7e1393f166d82420798e75b0e3742c11432dd3.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8E%89%E9%BA%92%E9%BA%9F_12004/body/12004_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">玉麒麟</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12023.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9642c56d035e5ba182cdde3b64938604ed35ac97.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%98%9F%E7%A9%B9%E5%B9%BB%E9%9F%B3_12023/body/12023_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">星穹幻音</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10070.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9dd11a71dcb23b59122d38b5716a3452af8fb58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%BA%E6%A2%B0%E5%92%86%E5%93%AE%E8%99%8E_10070/body/10070_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">机械咆哮虎</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/0adfcb35e285b1c42f50c41977c0377339578f8a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%80%8D%E9%81%A5_12087/body/12087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">逍遥</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -335,7 +397,7 @@
     <h2>厂商：开拓者</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">泡泡旅行者，是开拓者车厂特别打造的一款别具一格的赛车。其外形酷似一个巨大的浴缸，让人欲罢不能。泡泡旅行者不仅是一款车，更是一种独特的生活态度。它的出现如同一股清流，给繁忙的生活注入一丝清新与惊喜。驾驶泡泡旅行者，就像是在泡泡中航行，自由自在，尽情享受旅行的乐趣。</blockquote>
+    <div class="story-text">泡泡旅行者，是开拓者车厂特别打造的一款别具一格的赛车。其外形酷似一个巨大的浴缸，让人欲罢不能。泡泡旅行者不仅是一款车，更是一种独特的生活态度。它的出现如同一股清流，给繁忙的生活注入一丝清新与惊喜。驾驶泡泡旅行者，就像是在泡泡中航行，自由自在，尽情享受旅行的乐趣。</div>
   </article>
 </section>
 

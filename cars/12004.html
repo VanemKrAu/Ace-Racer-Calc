@@ -142,9 +142,9 @@
     <h1>玉麒麟</h1>
     <p class="car-detail-en">Jade Qilin</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="·无法成为干扰或者辅助效果的目标 ·已经获得的干扰、辅助状态不会被影响">无法选中</span>
-      <span class="car-tag-chip" title="为友方提供单次辅助充能">单次充能</span>
-      <span class="car-tag-chip" title="·不受放置物影响 ·仍然会受到实体放置物干扰">无视放置物</span>
+      <button type="button" class="car-tag-chip" data-tip="·无法成为干扰或者辅助效果的目标&#10;·已经获得的干扰、辅助状态不会被影响" aria-expanded="false">无法选中</button>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供单次辅助充能" aria-expanded="false">单次充能</button>
+      <button type="button" class="car-tag-chip" data-tip="·不受放置物影响&#10;·仍然会受到实体放置物干扰" aria-expanded="false">无视放置物</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -187,7 +187,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">加速推进并为1000米范围内非辅助位队友带来祥瑞：<br>·使其获得30%大招能量<br>·3秒内<span class="wiki-tip" title="·无法成为干扰或者辅助效果的目标 ·已经获得的干扰、辅助状态不会被影响">无法选中</span>且不受非实体放置物影响</p>
+      <p class="skill-desc">加速推进并为1000米范围内非辅助位队友带来祥瑞：<br>·使其获得30%大招能量<br>·3秒内<button type="button" class="wiki-tip" data-tip="·无法成为干扰或者辅助效果的目标&#10;·已经获得的干扰、辅助状态不会被影响" aria-expanded="false">无法选中</button>且不受非实体放置物影响</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>麒麟献瑞加速：20公里/小时 → <strong>35公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -280,7 +280,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -301,22 +301,60 @@
         <span class="pill" title="从赛季会员奖励中获取">获取 · 赛季会员</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10033.html">迈凯伦 P1</a>
-        <a class="restraint-chip" href="10056.html">保时捷 935</a>
-        <a class="restraint-chip" href="12007.html">莲花 Evija</a>
-        <a class="restraint-chip" href="12041.html">阿斯顿马丁 Valkyrie AMR Pro</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10033.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c726a88c2b94675cd49283f29e83d2ac89c02da0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%BF%88%E5%87%AF%E4%BC%A6%20P1_10033/body/10033_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">迈凯伦 P1</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10056.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/497f72437f32479b369340c1e3669164450db04e.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20935_10056/body/10056_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 935</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12007.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a330f16b0d281723daeada55492204450dd68171.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B2%E8%8A%B1%20Evija_12007/body/12007_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">莲花 Evija</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12041.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b03f2a74ae4b41b31e98f6fff2810765fdf7a20b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%98%BF%E6%96%AF%E9%A1%BF%E9%A9%AC%E4%B8%81%20Valkyrie%20AMR%20Pro_12041/body/12041_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">阿斯顿马丁 Valkyrie AMR Pro</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12066.html">地狱火</a>
-        <a class="restraint-chip" href="12076.html">魔王</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12066.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f9a53fe304d4e3fc4568bb0c79575c4ed16e43c0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9C%B0%E7%8B%B1%E7%81%AB_12066/body/12066_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">地狱火</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12076.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/716663133287ceb867dc47be7e72ca5d2149f60d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%AD%94%E7%8E%8B_12076/body/12076_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">魔王</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -328,7 +366,7 @@
     <h2>厂商：进化</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">麒麟，存在于中国神话中，羊头、狼蹄、龙尾，身有五彩，乃是为人间带来福禄的瑞兽。如同传说中的麒麟驱除邪祟，进化车厂的玉麒麟，也有着保护队友，带来祥和的力量。身着彩衣的它，飞驰在赛道上，为身边的车辆展开一层电磁防护罩，能够避免它们受到任何形式的干扰与破坏。</blockquote>
+    <div class="story-text">麒麟，存在于中国神话中，羊头、狼蹄、龙尾，身有五彩，乃是为人间带来福禄的瑞兽。如同传说中的麒麟驱除邪祟，进化车厂的玉麒麟，也有着保护队友，带来祥和的力量。身着彩衣的它，飞驰在赛道上，为身边的车辆展开一层电磁防护罩，能够避免它们受到任何形式的干扰与破坏。</div>
   </article>
 </section>
 

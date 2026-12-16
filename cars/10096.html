@@ -142,9 +142,9 @@
     <h1>极狐 GT</h1>
     <p class="car-detail-en">Ji Hu  GT</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气">集气无阈值</span>
-      <span class="car-tag-chip" title="·无法成为干扰或者辅助效果的目标 ·已经获得的干扰、辅助状态不会被影响">无法选中</span>
-      <span class="car-tag-chip" title="大招持续时间长">持久</span>
+      <button type="button" class="car-tag-chip" data-tip="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气" aria-expanded="false">集气无阈值</button>
+      <button type="button" class="car-tag-chip" data-tip="·无法成为干扰或者辅助效果的目标&#10;·已经获得的干扰、辅助状态不会被影响" aria-expanded="false">无法选中</button>
+      <button type="button" class="car-tag-chip" data-tip="大招持续时间长" aria-expanded="false">持久</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -187,7 +187,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">加速推进，并进入持续7秒的灵狐形态：<br>·期间极速提升55km/h<br>·获得<span class="wiki-tip" title="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气">集气无阈值</span>效果<br>·每次受敌方干扰或被友方辅助会延长7秒大招时间（CD7秒）</p>
+      <p class="skill-desc">加速推进，并进入持续7秒的灵狐形态：<br>·期间极速提升55km/h<br>·获得<button type="button" class="wiki-tip" data-tip="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气" aria-expanded="false">集气无阈值</button>效果<br>·每次受敌方干扰或被友方辅助会延长7秒大招时间（CD7秒）</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>灵狐形态加速：55公里/小时 → <strong>85公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -240,7 +240,7 @@
           </div>
         </div>
       </div>
-      <p class="skill-desc">开局45秒后，进入<span class="wiki-tip" title="·无法成为干扰或者辅助效果的目标 ·已经获得的干扰、辅助状态不会被影响">无法选中</span>状态且每次使用氮气时额外获得12%大招能量</p>
+      <p class="skill-desc">开局45秒后，进入<button type="button" class="wiki-tip" data-tip="·无法成为干扰或者辅助效果的目标&#10;·已经获得的干扰、辅助状态不会被影响" aria-expanded="false">无法选中</button>状态且每次使用氮气时额外获得12%大招能量</p>
       <div class="extra-passives-row"><span class="badge">封禁尾流</span></div>
       <div class="skill-panels-wrap">
       <h4 class="skill-panels-title">被动面板数值</h4>
@@ -283,7 +283,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -305,26 +305,88 @@
         <span class="pill" title="参与赛车学院获取">获取 · 赛车学院</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10057.html">平行巡洋舰</a>
-        <a class="restraint-chip" href="12036.html">游龙惊鸿</a>
-        <a class="restraint-chip" href="10086.html">梅赛德斯-AMG G 63</a>
-        <a class="restraint-chip" href="12008.html">幻蝶</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10057.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6e154e5bb40b8231e4e0b05d553f3127a146df48.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%B3%E8%A1%8C%E5%B7%A1%E6%B4%8B%E8%88%B0_10057/body/10057_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">平行巡洋舰</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/e6113896bff21991694fc8816e773a81dc9b5c8b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B8%B8%E9%BE%99%E6%83%8A%E9%B8%BF_12036/body/12036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">游龙惊鸿</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10086.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ee9d910fa8241a58b7540f235ec3ba93a2436a42.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%A2%85%E8%B5%9B%E5%BE%B7%E6%96%AF-AMG%20G%2063_10086/body/10086_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">梅赛德斯-AMG G 63</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12008.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/83ade5d94db1c148b88ee4cbda592952aa3cf0cd.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%BB%E8%9D%B6_12008/body/12008_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">幻蝶</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（6 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10093.html">寒霜冰魄</a>
-        <a class="restraint-chip" href="10099.html">月宫圣使</a>
-        <a class="restraint-chip" href="10078.html">复仇者</a>
-        <a class="restraint-chip" href="10080.html">沙滩漫步者</a>
-        <a class="restraint-chip" href="12066.html">地狱火</a>
-        <a class="restraint-chip" href="12070.html">波塞冬</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（6 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10093.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b25f5da7c9cbdbed8ad862780a396848dba17901.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AF%92%E9%9C%9C%E5%86%B0%E9%AD%84_10093/body/10093_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">寒霜冰魄</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10099.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/effd13ed2a3a6ac0f100dde2f40bfe094cc96412.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%88%E5%AE%AB%E5%9C%A3%E4%BD%BF_10099/body/10099_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">月宫圣使</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10078.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9069c3021c5c4bd1d8939d157c864e3ce2394b8.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A4%8D%E4%BB%87%E8%80%85_10078/body/10078_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">复仇者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/21c66950228da4f5ff952c0caa0ba96a84cb6b58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B2%99%E6%BB%A9%E6%BC%AB%E6%AD%A5%E8%80%85_10080/body/10080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">沙滩漫步者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12066.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f9a53fe304d4e3fc4568bb0c79575c4ed16e43c0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9C%B0%E7%8B%B1%E7%81%AB_12066/body/12066_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">地狱火</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12070.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/4b879c8c55e34f1b10470388e4b393770b8e043d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%B3%A2%E5%A1%9E%E5%86%AC_12070/body/12070_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">波塞冬</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -336,7 +398,7 @@
     <h2>厂商：极狐</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">极狐GT是由极狐汽车推出的，全球首款纯电动GT超跑。全碳+蜂窝铝架构的电池框架，使其重量更轻、强度更高，为极狐GT带来重量优势；每个轮子均由独立的电机控制，助其发挥极致的动力与转向性能；主动升降尾翼能够提供充分的下压力，让它纵横赛场。极狐GT会是你心中的电动超跑终极答案吗？</blockquote>
+    <div class="story-text">极狐GT是由极狐汽车推出的，全球首款纯电动GT超跑。全碳+蜂窝铝架构的电池框架，使其重量更轻、强度更高，为极狐GT带来重量优势；每个轮子均由独立的电机控制，助其发挥极致的动力与转向性能；主动升降尾翼能够提供充分的下压力，让它纵横赛场。极狐GT会是你心中的电动超跑终极答案吗？</div>
   </article>
 </section>
 

@@ -142,9 +142,9 @@
     <h1>奥迪 R8 Spyder V10</h1>
     <p class="car-detail-en">Audi R8 Spyder V10</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="更改辅助、干扰效果的命中范围">范围变更</span>
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
-      <span class="car-tag-chip" title="破除对方的隐身效果">破除隐身</span>
+      <button type="button" class="car-tag-chip" data-tip="更改辅助、干扰效果的命中范围" aria-expanded="false">范围变更</button>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="破除对方的隐身效果" aria-expanded="false">破除隐身</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -242,7 +242,7 @@
           </div>
         </div>
       </div>
-      <p class="skill-desc">每8秒获得3秒<span class="wiki-tip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>效果并破除敌方隐身效果</p>
+      <p class="skill-desc">每8秒获得3秒<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>效果并破除敌方隐身效果</p>
       <div class="extra-passives-row"><span class="badge">封禁尾流</span></div>
       <div class="skill-panels-wrap">
       <h4 class="skill-panels-title">被动面板数值</h4>
@@ -277,7 +277,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -298,27 +298,95 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（7 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10009.html">MINI JCW</a>
-        <a class="restraint-chip" href="10053.html">五菱宏光 MINI EV</a>
-        <a class="restraint-chip" href="10034.html">特异点</a>
-        <a class="restraint-chip" href="10023.html">风神</a>
-        <a class="restraint-chip" href="10036.html">催化剂</a>
-        <a class="restraint-chip" href="12008.html">幻蝶</a>
-        <a class="restraint-chip" href="12033.html">团子</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（7 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10009.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/7aa49684e615a842e2a0880d37ed9edb6387f69b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/MINI%20JCW_10009/body/10009_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">MINI JCW</span>
+            <span class="restraint-car-meta">辅助位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10053.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f533403859e2ed0370339ad05873413f9da48924.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BA%94%E8%8F%B1%E5%AE%8F%E5%85%89%20MINI%20EV_10053/body/10053_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">五菱宏光 MINI EV</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10034.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/be8056af456e239e76f54501e3c9bb57702b00db.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%89%B9%E5%BC%82%E7%82%B9_10034/body/10034_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">特异点</span>
+            <span class="restraint-car-meta">辅助位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10023.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/5aa7b55a9192ace0d7be87ef646560b36905c54a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%A3%8E%E7%A5%9E_10023/body/10023_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">风神</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/316da17c4c5ee00e8acc27716832986452c78010.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%82%AC%E5%8C%96%E5%89%82_10036/body/10036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">催化剂</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12008.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/83ade5d94db1c148b88ee4cbda592952aa3cf0cd.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%BB%E8%9D%B6_12008/body/12008_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">幻蝶</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12033.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/1891c36f7cd4a694af066045bc2af45b28fd1426.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9B%A2%E5%AD%90_12033/body/12033_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">团子</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10012.html">领克03 TCR</a>
-        <a class="restraint-chip" href="10025.html">干扰者</a>
-        <a class="restraint-chip" href="10039.html">莲花 GT430</a>
-        <a class="restraint-chip" href="12085.html">兰博基尼 Urus</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c1254aeea69a2540e1f11c6a8cb40a4becfe68b2.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%A2%86%E5%85%8B03%20TCR_10012/body/10012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">领克03 TCR</span>
+            <span class="restraint-car-meta">干扰位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10025.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/db26bf9254255a06c72628ff11d33eb8e7550783.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%B2%E6%89%B0%E8%80%85_10025/body/10025_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">干扰者</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10039.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b559bc668fcb0a57f84ffcbeb37fba2974be702a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B2%E8%8A%B1%20GT430_10039/body/10039_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">莲花 GT430</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12085.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/66e30005556195f25f29ba9bd80e7ff00b38dd00.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Urus_12085/body/12085_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Urus</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -330,7 +398,7 @@
     <h2>厂商：奥迪</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">奥迪R8是德国厂商奥迪量产的首款中置引擎超级跑车，它融合了奥迪在多个赛事中取胜的经验、技术以及突破传统观念的完美设计。奥迪R8采用了自然吸气V10发动机，加上奥迪引以为傲的全时四驱系统，拥有超凡动力的同时，为赛车手提供了无比迷人的驾控感，成为奥迪车型中的性能翘楚与时代传奇。</blockquote>
+    <div class="story-text">奥迪R8是德国厂商奥迪量产的首款中置引擎超级跑车，它融合了奥迪在多个赛事中取胜的经验、技术以及突破传统观念的完美设计。奥迪R8采用了自然吸气V10发动机，加上奥迪引以为傲的全时四驱系统，拥有超凡动力的同时，为赛车手提供了无比迷人的驾控感，成为奥迪车型中的性能翘楚与时代传奇。</div>
   </article>
 </section>
 

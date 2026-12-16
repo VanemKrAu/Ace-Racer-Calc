@@ -142,12 +142,12 @@
     <h1>清规·浩然</h1>
     <p class="car-detail-en">Qinggui Haoran</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="·沿预设路线自动行驶 ·通过弯道时会失速 ·不会脱离预设路线">自动巡航</span>
-      <span class="car-tag-chip" title="·目标触碰到放置物时命中 ·不受*混乱*、*反弹*、*闪避*、*隐身*效果影响 ·无法命中具有*无法选中*的敌方">放置干扰</span>
-      <span class="car-tag-chip" title="干扰敌方的集气获取">干扰集气</span>
-      <span class="car-tag-chip" title="使敌方损失耐久">耐久损失</span>
-      <span class="car-tag-chip" title="降低敌方的闪现距离">削弱闪现</span>
-      <span class="car-tag-chip" title="刷新自身或友方的SP技能冷却时间">刷新SP</span>
+      <button type="button" class="car-tag-chip" data-tip="·沿预设路线自动行驶&#10;·通过弯道时会失速&#10;·不会脱离预设路线" aria-expanded="false">自动巡航</button>
+      <button type="button" class="car-tag-chip" data-tip="·目标触碰到放置物时命中&#10;·不受*混乱*、*反弹*、*闪避*、*隐身*效果影响&#10;·无法命中具有*无法选中*的敌方" aria-expanded="false">放置干扰</button>
+      <button type="button" class="car-tag-chip" data-tip="干扰敌方的集气获取" aria-expanded="false">干扰集气</button>
+      <button type="button" class="car-tag-chip" data-tip="使敌方损失耐久" aria-expanded="false">耐久损失</button>
+      <button type="button" class="car-tag-chip" data-tip="降低敌方的闪现距离" aria-expanded="false">削弱闪现</button>
+      <button type="button" class="car-tag-chip" data-tip="刷新自身或友方的SP技能冷却时间" aria-expanded="false">刷新SP</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -245,7 +245,7 @@
         </div>
       </div>
     </div>
-    <p class="skill-desc"><span class="wiki-cond">冷却时间：15秒</span><br>5秒内极速+40km/h并进入御剑飞行状态<span class="wiki-tip" title="·沿预设路线自动行驶 ·通过弯道时会失速 ·不会脱离预设路线">自动巡航</span>，期间过弯不减速。</p>
+    <p class="skill-desc"><span class="wiki-cond">冷却时间：15秒</span><br>5秒内极速+40km/h并进入御剑飞行状态<button type="button" class="wiki-tip" data-tip="·沿预设路线自动行驶&#10;·通过弯道时会失速&#10;·不会脱离预设路线" aria-expanded="false">自动巡航</button>，期间过弯不减速。</p>
     <div class="skill-panels-wrap">
       <h4 class="skill-panels-title">SP 面板数值</h4>
       <div class="panel-kv-grid">
@@ -303,7 +303,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -324,26 +324,88 @@
         <span class="pill" title="参与限时活动获取">获取 · 限时活动</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10020.html">大众 ID.R</a>
-        <a class="restraint-chip" href="10099.html">月宫圣使</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10020.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/73af28834e423546b458c1614f1125948c4820e5.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A4%A7%E4%BC%97%20ID.R_10020/body/10020_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">大众 ID.R</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10099.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/effd13ed2a3a6ac0f100dde2f40bfe094cc96412.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%88%E5%AE%AB%E5%9C%A3%E4%BD%BF_10099/body/10099_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">月宫圣使</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（8 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10038.html">日产 GT-R NISMO</a>
-        <a class="restraint-chip" href="12051.html">兰博基尼 Veneno</a>
-        <a class="restraint-chip" href="10077.html">星际探路者</a>
-        <a class="restraint-chip" href="10045.html">英菲尼迪 Prototype</a>
-        <a class="restraint-chip" href="10065.html">道奇 Challenger SRT 392</a>
-        <a class="restraint-chip" href="10005.html">福特 Mustang</a>
-        <a class="restraint-chip" href="12009.html">鹤羽</a>
-        <a class="restraint-chip" href="12014.html">萌星凯蒂</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（8 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10038.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/20fd57002e18eb926d57a879ed1c1380abf4b4df.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%97%A5%E4%BA%A7%20GT-R%20NISMO_10038/body/10038_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">日产 GT-R NISMO</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12051.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/3c6d91c87f37021db7164c2a5b7055e870b30577.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Veneno_12051/body/12051_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Veneno</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10077.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d224ae0aa4594169dd21ae1c09a84b7a74d9a20b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%98%9F%E9%99%85%E6%8E%A2%E8%B7%AF%E8%80%85_10077/body/10077_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">星际探路者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10045.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/df6d82f9be3c4d9da6dc54bc28a9d49e2cb53d19.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8B%B1%E8%8F%B2%E5%B0%BC%E8%BF%AA%20Prototype_10045/body/10045_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">英菲尼迪 Prototype</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10065.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6c15c529a93769792e55d697ceaec1351f069537.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%81%93%E5%A5%87%20Challenger%20SRT%20392_10065/body/10065_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">道奇 Challenger SRT 392</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10005.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/13b60f4ca833fc3c53536837e68905e17a8c88f3.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%A6%8F%E7%89%B9%20Mustang_10005/body/10005_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">福特 Mustang</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12009.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d05822586c1ae5f73e99f877c1f51db87809c892.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%B9%A4%E7%BE%BD_12009/body/12009_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">鹤羽</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12014.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f8598c1ed28c681275f5b1a38de7965e6aad73ef.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%90%8C%E6%98%9F%E5%87%AF%E8%92%82_12014/body/12014_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">萌星凯蒂</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -355,7 +417,7 @@
     <h2>厂商：平行世界</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">千年前，铸剑宗师以毕生修为锻一柄飞剑&quot;浩然&quot;，剑成之日惊雷贯天，剑身却坠入时空裂隙，落入平行世界车厂的量子熔炉中。工程师们惊见剑魂未散，遂以剑为骨、以气为引，将浩然之意融入赛车血脉。车身修长如剑脊，尾翼锋锐似剑锷，引擎轰鸣恍若剑吟。每逢全速疾驰，车身泛起淡青剑气，所过之处风雷相随——世人称其为&quot;以道驭速，清规不破&quot;。</blockquote>
+    <div class="story-text">千年前，铸剑宗师以毕生修为锻一柄飞剑&quot;浩然&quot;，剑成之日惊雷贯天，剑身却坠入时空裂隙，落入平行世界车厂的量子熔炉中。工程师们惊见剑魂未散，遂以剑为骨、以气为引，将浩然之意融入赛车血脉。车身修长如剑脊，尾翼锋锐似剑锷，引擎轰鸣恍若剑吟。每逢全速疾驰，车身泛起淡青剑气，所过之处风雷相随——世人称其为&quot;以道驭速，清规不破&quot;。</div>
   </article>
 </section>
 

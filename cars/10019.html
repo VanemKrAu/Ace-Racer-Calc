@@ -142,10 +142,10 @@
     <h1>丰田 86</h1>
     <p class="car-detail-en">Toyota 86</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="使敌方损失耐久">耐久损失</span>
-      <span class="car-tag-chip" title="·自动锁定范围内的目标 ·无法命中具有*隐身*、*无法选中*、*闪避*的敌方">锁定干扰</span>
-      <span class="car-tag-chip" title="使敌方损失大招能量">能量损失</span>
-      <span class="car-tag-chip" title="使敌方车辆必须大招能量100%时才可使用">克制提前放大</span>
+      <button type="button" class="car-tag-chip" data-tip="使敌方损失耐久" aria-expanded="false">耐久损失</button>
+      <button type="button" class="car-tag-chip" data-tip="·自动锁定范围内的目标&#10;·无法命中具有*隐身*、*无法选中*、*闪避*的敌方" aria-expanded="false">锁定干扰</button>
+      <button type="button" class="car-tag-chip" data-tip="使敌方损失大招能量" aria-expanded="false">能量损失</button>
+      <button type="button" class="car-tag-chip" data-tip="使敌方车辆必须大招能量100%时才可使用" aria-expanded="false">克制提前放大</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -289,7 +289,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -310,18 +310,24 @@
         <span class="pill" title="从赛季会员奖励中获取">获取 · 赛季会员</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12085.html">兰博基尼 Urus</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12085.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/66e30005556195f25f29ba9bd80e7ff00b38dd00.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Urus_12085/body/12085_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Urus</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
       </div>
     </article>
@@ -333,7 +339,7 @@
     <h2>厂商：丰田</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">丰田86是一款前置后驱轻量化跑车，与斯巴鲁BRZ共同开发。搭载2.0L水平对置四缸自然吸气发动机，匹配6速手动或自动变速箱，整备质量仅约1250kg，前后配重接近53:47。它不追求暴力马力，而是以低重心、轻车身和精准操控著称，被誉为&quot;驾驶者之车&quot;。凭借亲民的价格和纯粹的驾驶乐趣，86成为漂移玩家和草根赛车爱好者的经典之选。</blockquote>
+    <div class="story-text">丰田86是一款前置后驱轻量化跑车，与斯巴鲁BRZ共同开发。搭载2.0L水平对置四缸自然吸气发动机，匹配6速手动或自动变速箱，整备质量仅约1250kg，前后配重接近53:47。它不追求暴力马力，而是以低重心、轻车身和精准操控著称，被誉为&quot;驾驶者之车&quot;。凭借亲民的价格和纯粹的驾驶乐趣，86成为漂移玩家和草根赛车爱好者的经典之选。</div>
   </article>
 </section>
 

@@ -526,6 +526,128 @@
     });
   }
 
+  // 8. 技能词条与特性标签点击释义气泡
+  function initTipPopover() {
+    var triggers = document.querySelectorAll('[data-tip]');
+    if (!triggers.length) return;
+
+    var pop = document.createElement('div');
+    pop.className = 'seo-tip-popover';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-live', 'polite');
+    pop.hidden = true;
+
+    var head = document.createElement('div');
+    head.className = 'seo-tip-head';
+    var titleEl = document.createElement('strong');
+    titleEl.className = 'seo-tip-title';
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'seo-tip-close';
+    closeBtn.setAttribute('aria-label', '关闭说明');
+    closeBtn.textContent = '×';
+    head.appendChild(titleEl);
+    head.appendChild(closeBtn);
+
+    var bodyEl = document.createElement('div');
+    bodyEl.className = 'seo-tip-body';
+
+    pop.appendChild(head);
+    pop.appendChild(bodyEl);
+    document.body.appendChild(pop);
+
+    var activeTrigger = null;
+    var anchorScrollY = 0;
+
+    function closePopover() {
+      if (pop.hidden) return;
+      pop.classList.remove('is-open');
+      pop.hidden = true;
+      if (activeTrigger) {
+        activeTrigger.classList.remove('is-active');
+        activeTrigger.setAttribute('aria-expanded', 'false');
+        activeTrigger = null;
+      }
+    }
+
+    function positionPopover(btn) {
+      var rect = btn.getBoundingClientRect();
+      var vw = document.documentElement.clientWidth || window.innerWidth;
+      var vh = window.innerHeight || 900;
+      var pad = 12;
+      var gap = 8;
+
+      pop.style.left = '0px';
+      pop.style.top = '0px';
+      pop.hidden = false;
+      var pw = pop.offsetWidth;
+      var ph = pop.offsetHeight;
+
+      var left = rect.left + rect.width / 2 - pw / 2;
+      left = Math.max(pad, Math.min(left, vw - pw - pad));
+
+      var placeBelow = rect.top - ph - gap < 68 && (rect.bottom + ph + gap <= vh - pad);
+      var top = placeBelow ? rect.bottom + gap : Math.max(pad, rect.top - ph - gap);
+
+      pop.style.left = Math.round(left) + 'px';
+      pop.style.top = Math.round(top) + 'px';
+    }
+
+    function openPopover(btn) {
+      var tipText = btn.getAttribute('data-tip') || '';
+      if (!tipText) return;
+      if (activeTrigger === btn && !pop.hidden) {
+        closePopover();
+        return;
+      }
+      if (activeTrigger) {
+        activeTrigger.classList.remove('is-active');
+        activeTrigger.setAttribute('aria-expanded', 'false');
+      }
+      activeTrigger = btn;
+      activeTrigger.classList.add('is-active');
+      activeTrigger.setAttribute('aria-expanded', 'true');
+      titleEl.textContent = btn.textContent.trim();
+      bodyEl.textContent = tipText;
+      anchorScrollY = window.scrollY;
+      positionPopover(btn);
+      requestAnimationFrame(function () {
+        if (!pop.hidden) pop.classList.add('is-open');
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-tip]') : null;
+      if (btn) {
+        e.preventDefault();
+        openPopover(btn);
+        return;
+      }
+      if (e.target === closeBtn || !pop.contains(e.target)) {
+        closePopover();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closePopover();
+    });
+
+    window.addEventListener('scroll', function () {
+      if (pop.hidden || !activeTrigger) return;
+      var r = activeTrigger.getBoundingClientRect();
+      var vh = window.innerHeight || 900;
+      if (r.bottom < 68 || r.top > vh - 16) {
+        closePopover();
+      } else {
+        positionPopover(activeTrigger);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', function () {
+      if (!pop.hidden && activeTrigger) positionPopover(activeTrigger);
+    }, { passive: true });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initReveals();
     initAccordions();
@@ -533,5 +655,6 @@
     initDirectoryFilter();
     initAmbient();
     initCardSheen();
+    initTipPopover();
   });
 })();

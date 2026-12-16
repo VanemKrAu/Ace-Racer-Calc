@@ -142,12 +142,12 @@
     <h1>地狱火</h1>
     <p class="car-detail-en">Hellfire</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="·自动锁定范围内的目标 ·无法命中具有*隐身*、*无法选中*、*闪避*的敌方">锁定干扰</span>
-      <span class="car-tag-chip" title="·使原命中类型必定命中目标 ·不受*无法选中*、*隐身*、*闪避*、*反弹*、*转移干扰*效果影响 ·仍会被*混乱*、*嘲讽*修改命中目标">必定命中</span>
-      <span class="car-tag-chip" title="使敌方损失耐久">耐久损失</span>
-      <span class="car-tag-chip" title="修复用时缩减为1秒">快速修复</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="使敌方失去额外速度和动力增益">驱散</span>
+      <button type="button" class="car-tag-chip" data-tip="·自动锁定范围内的目标&#10;·无法命中具有*隐身*、*无法选中*、*闪避*的敌方" aria-expanded="false">锁定干扰</button>
+      <button type="button" class="car-tag-chip" data-tip="·使原命中类型必定命中目标&#10;·不受*无法选中*、*隐身*、*闪避*、*反弹*、*转移干扰*效果影响&#10;·仍会被*混乱*、*嘲讽*修改命中目标" aria-expanded="false">必定命中</button>
+      <button type="button" class="car-tag-chip" data-tip="使敌方损失耐久" aria-expanded="false">耐久损失</button>
+      <button type="button" class="car-tag-chip" data-tip="修复用时缩减为1秒" aria-expanded="false">快速修复</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="使敌方失去额外速度和动力增益" aria-expanded="false">驱散</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -190,7 +190,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">加速推进，极速提升35km/h，持续7秒。加速开始时释放地狱烈焰灼烧500米范围内敌方：<br>·损失35点耐久值并永久减速3km/h<br>·若敌方在被灼烧后的4秒内经历了修复过程，则修复完成时失去所有额外速度和动力效果并永久降低5%<span class="wiki-tip">充能效率</span><br>·开启大招时若自身耐久值百分比不高于60%，则本次干扰<span class="wiki-tip" title="·使原命中类型必定命中目标 ·不受*无法选中*、*隐身*、*闪避*、*反弹*、*转移干扰*效果影响 ·仍会被*混乱*、*嘲讽*修改命中目标">必定命中</span>范围内的敌方目标。</p>
+      <p class="skill-desc">加速推进，极速提升35km/h，持续7秒。加速开始时释放地狱烈焰灼烧500米范围内敌方：<br>·损失35点耐久值并永久减速3km/h<br>·若敌方在被灼烧后的4秒内经历了修复过程，则修复完成时失去所有额外速度和动力效果并永久降低5%<span class="wiki-tip">充能效率</span><br>·开启大招时若自身耐久值百分比不高于60%，则本次干扰<button type="button" class="wiki-tip" data-tip="·使原命中类型必定命中目标&#10;·不受*无法选中*、*隐身*、*闪避*、*反弹*、*转移干扰*效果影响&#10;·仍会被*混乱*、*嘲讽*修改命中目标" aria-expanded="false">必定命中</button>范围内的敌方目标。</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>地狱烈焰加速：35公里/小时 → <strong>55公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -284,7 +284,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -305,21 +305,53 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12031.html">王牌方程式 EVO</a>
-        <a class="restraint-chip" href="12082.html">光天使</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12031.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6fd9fa1f8312db24553f18d366aeaf113e7d4fa0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8E%8B%E7%89%8C%E6%96%B9%E7%A8%8B%E5%BC%8F%20EVO_12031/body/12031_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">王牌方程式 EVO</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12082.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/743ae50f61b7a22d8d64404049d45d47c7655fbd.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%89%E5%A4%A9%E4%BD%BF_12082/body/12082_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">光天使</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12023.html">星穹幻音</a>
-        <a class="restraint-chip" href="10070.html">机械咆哮虎</a>
-        <a class="restraint-chip" href="10087.html">先驱者</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12023.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9642c56d035e5ba182cdde3b64938604ed35ac97.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%98%9F%E7%A9%B9%E5%B9%BB%E9%9F%B3_12023/body/12023_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">星穹幻音</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10070.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9dd11a71dcb23b59122d38b5716a3452af8fb58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%BA%E6%A2%B0%E5%92%86%E5%93%AE%E8%99%8E_10070/body/10070_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">机械咆哮虎</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/14387e969260a0c9ff8f277b1d75a51b85129316.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%88%E9%A9%B1%E8%80%85_10087/body/10087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">先驱者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -331,7 +363,7 @@
     <h2>厂商：深渊</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">深渊车厂骄傲的杰作，车身燃烧着地狱烈焰，象征着无尽的力量。地狱火在赛道上如同烈火般席卷而过，是速度节赛场上的狂野之兽，让人无法忽视其存在。</blockquote>
+    <div class="story-text">深渊车厂骄傲的杰作，车身燃烧着地狱烈焰，象征着无尽的力量。地狱火在赛道上如同烈火般席卷而过，是速度节赛场上的狂野之兽，让人无法忽视其存在。</div>
   </article>
 </section>
 

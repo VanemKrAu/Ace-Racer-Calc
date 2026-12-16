@@ -142,12 +142,12 @@
     <h1>布加迪 Chiron</h1>
     <p class="car-detail-en">Bugatti Chiron</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气">集气无阈值</span>
-      <span class="car-tag-chip" title="提升赛车的加速能力">动力提升</span>
-      <span class="car-tag-chip" title="技能会额外提升充能效率">充能提升</span>
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
-      <span class="car-tag-chip" title="技能效果会延长氮气时间">氮气延长</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
+      <button type="button" class="car-tag-chip" data-tip="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气" aria-expanded="false">集气无阈值</button>
+      <button type="button" class="car-tag-chip" data-tip="提升赛车的加速能力" aria-expanded="false">动力提升</button>
+      <button type="button" class="car-tag-chip" data-tip="技能会额外提升充能效率" aria-expanded="false">充能提升</button>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="技能效果会延长氮气时间" aria-expanded="false">氮气延长</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -190,7 +190,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">进入持续5秒的<span class="wiki-tip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>状态，并结束当前氮气或消耗一管氮气（未满一管时消耗当前全部集气量）进行压缩强化，使下一次使用的氮气：<br>·动力额外提升<br>·极速额外提升39km/h<br>·持续时间延长5秒<br>·获得500%额外充能<br>从第二次压缩强化开始，每次压缩将额外提升9km/h（上限叠加至45km/h）。</p>
+      <p class="skill-desc">进入持续5秒的<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>状态，并结束当前氮气或消耗一管氮气（未满一管时消耗当前全部集气量）进行压缩强化，使下一次使用的氮气：<br>·动力额外提升<br>·极速额外提升39km/h<br>·持续时间延长5秒<br>·获得500%额外充能<br>从第二次压缩强化开始，每次压缩将额外提升9km/h（上限叠加至45km/h）。</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>下一次使用氮气时额外充能量：5% → <strong>20%</strong></span><span>开局时大招初始能量值：0% → <strong>20%</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -218,7 +218,7 @@
         <img class="skill-sub-icon" src="https://i0.hdslb.com/bfs/openplatform/fc3e06e3e07b66127bf2851633fca84c9d0d832a.png" data-local-src="../data/icon/skills/new_carport_icon_10115.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <div class="skill-sub-main">
           <div class="skill-sub-head"><span class="skill-sub-lv">Lv.8</span><span>RECU 限制解除</span></div>
-          <p class="skill-sub-desc">压缩气体可以充能两次。<br>获得<span class="wiki-tip" title="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气">集气无阈值</span>效果</p>
+          <p class="skill-sub-desc">压缩气体可以充能两次。<br>获得<button type="button" class="wiki-tip" data-tip="在漂移状态下集满一管氮气后，无需退出漂移即可继续集气和使用氮气" aria-expanded="false">集气无阈值</button>效果</p>
         </div>
       </div>
     </div>
@@ -306,7 +306,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -327,25 +327,81 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（6 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="10081.html">雪佛兰 Camaro ZL1</a>
-        <a class="restraint-chip" href="10095.html">极狐阿尔法S 全新HI版</a>
-        <a class="restraint-chip" href="10087.html">先驱者</a>
-        <a class="restraint-chip" href="10036.html">催化剂</a>
-        <a class="restraint-chip" href="12080.html">保时捷 Taycan Turbo S</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（6 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10081.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d39ef5023dfb90acd766ea52b8a69ff0c548f03c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Camaro%20ZL1_10081/body/10081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Camaro ZL1</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10095.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/15dd39cc90a631b5fb4d3de1aa70fd4f1cd3ee14.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9E%81%E7%8B%90%E9%98%BF%E5%B0%94%E6%B3%95S%20%E5%85%A8%E6%96%B0HI%E7%89%88_10095/body/10095_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">极狐阿尔法S 全新HI版</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/14387e969260a0c9ff8f277b1d75a51b85129316.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%88%E9%A9%B1%E8%80%85_10087/body/10087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">先驱者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10036.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/316da17c4c5ee00e8acc27716832986452c78010.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%82%AC%E5%8C%96%E5%89%82_10036/body/10036_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">催化剂</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Taycan Turbo S</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（3 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10055.html">保时捷 Macan S</a>
-        <a class="restraint-chip" href="10060.html">哈迪斯</a>
-        <a class="restraint-chip" href="12014.html">萌星凯蒂</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（3 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10055.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ba9e5e81b9f1605ee213f5975140d846f1b6a6ff.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Macan%20S_10055/body/10055_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Macan S</span>
+            <span class="restraint-car-meta">干扰位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10060.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d88d7b4fab0462f0ad6b060c7cf8a20080f9f85a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%93%88%E8%BF%AA%E6%96%AF_10060/body/10060_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">哈迪斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12014.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f8598c1ed28c681275f5b1a38de7965e6aad73ef.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%90%8C%E6%98%9F%E5%87%AF%E8%92%82_12014/body/12014_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">萌星凯蒂</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -357,7 +413,7 @@
     <h2>厂商：布加迪</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">布加迪 Chiron是由法国布加迪汽车推出的中置引擎超级跑车，其名称是为了纪念传奇车手Louis Chiron。作为Veyron的继任者，Chiron仍旧采用了8.0L的W16四涡轮增压引擎，并对其进行了大幅改进，车身材料上依然使用了大量碳纤维以降低车重，使布加迪Chiron成为这个星球上最顶尖的速度机器之一。</blockquote>
+    <div class="story-text">布加迪 Chiron是由法国布加迪汽车推出的中置引擎超级跑车，其名称是为了纪念传奇车手Louis Chiron。作为Veyron的继任者，Chiron仍旧采用了8.0L的W16四涡轮增压引擎，并对其进行了大幅改进，车身材料上依然使用了大量碳纤维以降低车重，使布加迪Chiron成为这个星球上最顶尖的速度机器之一。</div>
   </article>
 </section>
 

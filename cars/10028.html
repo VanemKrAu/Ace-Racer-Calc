@@ -142,10 +142,10 @@
     <h1>以太</h1>
     <p class="car-detail-en">Aether</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
-      <span class="car-tag-chip" title="为友方提供持续性辅助充能">持续充能</span>
-      <span class="car-tag-chip" title="为队友提供自动集气">友方集气</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供持续性辅助充能" aria-expanded="false">持续充能</button>
+      <button type="button" class="car-tag-chip" data-tip="为队友提供自动集气" aria-expanded="false">友方集气</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -188,7 +188,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">穿越到另一个位面，加速并持续为1000米内全体非辅助位队友每秒补充6%大招充能。<br>加速期间进入<span class="wiki-tip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>状态，如果和其他车辆接触，为队友提供额外5000集气（上限1次）并激活涡轮。</p>
+      <p class="skill-desc">穿越到另一个位面，加速并持续为1000米内全体非辅助位队友每秒补充6%大招充能。<br>加速期间进入<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>状态，如果和其他车辆接触，为队友提供额外5000集气（上限1次）并激活涡轮。</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>未来位面持续时间：5秒 → <strong>6.5秒</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -290,7 +290,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -312,28 +312,102 @@
         <span class="pill" title="参与赛车学院获取">获取 · 赛车学院</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（8 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10026.html">禅</a>
-        <a class="restraint-chip" href="10031.html">阿斯顿马丁 DB11</a>
-        <a class="restraint-chip" href="12024.html">丰田 Corolla Sprinter Trueno GT Apex</a>
-        <a class="restraint-chip" href="12007.html">莲花 Evija</a>
-        <a class="restraint-chip" href="10070.html">机械咆哮虎</a>
-        <a class="restraint-chip" href="10012.html">领克03 TCR</a>
-        <a class="restraint-chip" href="12091.html">兰博基尼 Sesto Elemento</a>
-        <a class="restraint-chip" href="12087.html">逍遥</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（8 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10026.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/416d7677c72b069cdc53fd2bd618d9f9d5aa13f8.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%A6%85_10026/body/10026_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">禅</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10031.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9b1c9f7dab721fd3410213aa15ae6a3f229b5ecc.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%98%BF%E6%96%AF%E9%A1%BF%E9%A9%AC%E4%B8%81%20DB11_10031/body/10031_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">阿斯顿马丁 DB11</span>
+            <span class="restraint-car-meta">竞速位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12024.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6378930bf72f09fe4216b3cefbeafd2eb6950301.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%B8%B0%E7%94%B0%20Corolla%20Sprinter%20Trueno%20GT%20Apex_12024/body/12024_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">丰田 Corolla Sprinter Trueno GT Apex</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12007.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a330f16b0d281723daeada55492204450dd68171.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8E%B2%E8%8A%B1%20Evija_12007/body/12007_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">莲花 Evija</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10070.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/a9dd11a71dcb23b59122d38b5716a3452af8fb58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%BA%E6%A2%B0%E5%92%86%E5%93%AE%E8%99%8E_10070/body/10070_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">机械咆哮虎</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c1254aeea69a2540e1f11c6a8cb40a4becfe68b2.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%A2%86%E5%85%8B03%20TCR_10012/body/10012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">领克03 TCR</span>
+            <span class="restraint-car-meta">干扰位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12091.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f12b48d09a1f157b284f91f2f6bcbfa996ba7bac.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%85%B0%E5%8D%9A%E5%9F%BA%E5%B0%BC%20Sesto%20Elemento_12091/body/12091_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">兰博基尼 Sesto Elemento</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12087.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/0adfcb35e285b1c42f50c41977c0377339578f8a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%80%8D%E9%81%A5_12087/body/12087_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">逍遥</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12012.html">宙斯</a>
-        <a class="restraint-chip" href="10093.html">寒霜冰魄</a>
-        <a class="restraint-chip" href="10099.html">月宫圣使</a>
-        <a class="restraint-chip" href="10054.html">坦克 300</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">宙斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10093.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b25f5da7c9cbdbed8ad862780a396848dba17901.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AF%92%E9%9C%9C%E5%86%B0%E9%AD%84_10093/body/10093_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">寒霜冰魄</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10099.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/effd13ed2a3a6ac0f100dde2f40bfe094cc96412.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%88%E5%AE%AB%E5%9C%A3%E4%BD%BF_10099/body/10099_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">月宫圣使</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10054.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ea45f27aa829506998915ec43324891dd1c94d46.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9D%A6%E5%85%8B%20300_10054/body/10054_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">坦克 300</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -345,7 +419,7 @@
     <h2>厂商：创世纪</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">以太是创世纪车厂的得意之作，它的电机除了负责正常行驶时的车轮驱动，还在启动王牌大招时，通过额外功率输出对车身周围的能量场产生影响，从而将当前所在的空间打开一个缺口，将以太的车体传送至另一个位面。在各家车辆互相干扰的速度节赛事中，能够脱身的以太成为了赛场上的胜负手。</blockquote>
+    <div class="story-text">以太是创世纪车厂的得意之作，它的电机除了负责正常行驶时的车轮驱动，还在启动王牌大招时，通过额外功率输出对车身周围的能量场产生影响，从而将当前所在的空间打开一个缺口，将以太的车体传送至另一个位面。在各家车辆互相干扰的速度节赛事中，能够脱身的以太成为了赛场上的胜负手。</div>
   </article>
 </section>
 

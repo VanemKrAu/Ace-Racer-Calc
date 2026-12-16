@@ -142,10 +142,10 @@
     <h1>奥迪 TT RS</h1>
     <p class="car-detail-en">Audi TT RS</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="为友方提供单次辅助充能">单次充能</span>
-      <span class="car-tag-chip" title="辅助范围覆盖全图">全图辅助</span>
-      <span class="car-tag-chip" title="为友方提供额外涡轮">友方涡轮</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供单次辅助充能" aria-expanded="false">单次充能</button>
+      <button type="button" class="car-tag-chip" data-tip="辅助范围覆盖全图" aria-expanded="false">全图辅助</button>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供额外涡轮" aria-expanded="false">友方涡轮</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -282,7 +282,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -305,24 +305,74 @@
         <span class="pill" title="参与赛车学院获取">获取 · 赛车学院</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（6 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10045.html">英菲尼迪 Prototype</a>
-        <a class="restraint-chip" href="10049.html">火箭狐</a>
-        <a class="restraint-chip" href="10098.html">春风 450SR</a>
-        <a class="restraint-chip" href="10090.html">王牌方程式</a>
-        <a class="restraint-chip" href="10066.html">圣骑士</a>
-        <a class="restraint-chip" href="12016.html">凯蒂号</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（6 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10045.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/df6d82f9be3c4d9da6dc54bc28a9d49e2cb53d19.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8B%B1%E8%8F%B2%E5%B0%BC%E8%BF%AA%20Prototype_10045/body/10045_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">英菲尼迪 Prototype</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10049.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/59a8049032121b24c4702d89f9dc50e526ed4adf.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%81%AB%E7%AE%AD%E7%8B%90_10049/body/10049_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">火箭狐</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10098.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/62daf7c3d88a53faafa7a30d4f79613c1ae8625f.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%98%A5%E9%A3%8E%20450SR_10098/body/10098_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">春风 450SR</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10090.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/76f35d0943b975fd32217e2f6e1f5ca76c32dc49.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%8E%8B%E7%89%8C%E6%96%B9%E7%A8%8B%E5%BC%8F_10090/body/10090_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">王牌方程式</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10066.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/669bebc66538342f9bc351f15f2902c9bb187d3a.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9C%A3%E9%AA%91%E5%A3%AB_10066/body/10066_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">圣骑士</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12016.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9127e9a0b2d3d7af2df2b5d837be3ced3ed96f58.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%87%AF%E8%92%82%E5%8F%B7_12016/body/12016_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">凯蒂号</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10065.html">道奇 Challenger SRT 392</a>
-        <a class="restraint-chip" href="12000.html">雪佛兰 Corvette ZR1</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10065.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6c15c529a93769792e55d697ceaec1351f069537.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%81%93%E5%A5%87%20Challenger%20SRT%20392_10065/body/10065_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">道奇 Challenger SRT 392</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12000.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/fda70e876279275c9cf460217712c8ca2a4c276d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Corvette%20ZR1_12000/body/12000_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Corvette ZR1</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -334,7 +384,7 @@
     <h2>厂商：奥迪</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">奥迪 TT RS是德国汽车制造商奥迪生产的一台高性能跑车。外形方面延续了奥迪一贯的设计语言，富有动感；动力方面，它搭载了一台颇有特色的2.5升L5涡轮增压发动机，可以输出约400匹的马力。此外，它采用了奥迪专属的quattro四驱系统，演绎优异性能的同时，带来安全与自在。</blockquote>
+    <div class="story-text">奥迪 TT RS是德国汽车制造商奥迪生产的一台高性能跑车。外形方面延续了奥迪一贯的设计语言，富有动感；动力方面，它搭载了一台颇有特色的2.5升L5涡轮增压发动机，可以输出约400匹的马力。此外，它采用了奥迪专属的quattro四驱系统，演绎优异性能的同时，带来安全与自在。</div>
   </article>
 </section>
 

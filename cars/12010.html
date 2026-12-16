@@ -142,10 +142,10 @@
     <h1>兰博基尼 Aventador SVJ</h1>
     <p class="car-detail-en">Lamborghini Aventador SVJ</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="技能提供大量极速加成">高极速</span>
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="技能可恢复自身耐久值">耐久恢复</span>
-      <span class="car-tag-chip" title="解除持续性的负面效果">净化</span>
+      <button type="button" class="car-tag-chip" data-tip="技能提供大量极速加成" aria-expanded="false">高极速</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可恢复自身耐久值" aria-expanded="false">耐久恢复</button>
+      <button type="button" class="car-tag-chip" data-tip="解除持续性的负面效果" aria-expanded="false">净化</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -241,7 +241,7 @@
         </div>
       </div>
     </div>
-    <p class="skill-desc"><span class="wiki-cond">冷却时间：5秒</span><br><span class="wiki-tip" title="解除持续性的负面效果">净化</span>自身负面效果，5秒内极速+60km/h并将速度上限变为400km/h。SP技能加速期间内大招的额外加速效果不会因进入漂移而提前停止叠加。</p>
+    <p class="skill-desc"><span class="wiki-cond">冷却时间：5秒</span><br><button type="button" class="wiki-tip" data-tip="解除持续性的负面效果" aria-expanded="false">净化</button>自身负面效果，5秒内极速+60km/h并将速度上限变为400km/h。SP技能加速期间内大招的额外加速效果不会因进入漂移而提前停止叠加。</p>
     <div class="skill-panels-wrap">
       <h4 class="skill-panels-title">SP 面板数值</h4>
       <div class="panel-kv-grid">
@@ -299,7 +299,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -318,23 +318,67 @@
       </div>
 
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（5 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="12003.html">爱玛 晴天</a>
-        <a class="restraint-chip" href="10081.html">雪佛兰 Camaro ZL1</a>
-        <a class="restraint-chip" href="12080.html">保时捷 Taycan Turbo S</a>
-        <a class="restraint-chip" href="12081.html">幻海之汐</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（5 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12003.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/9ae437a9319f99721508222ee548a5a5fb00cd6d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%88%B1%E7%8E%9B%20%E6%99%B4%E5%A4%A9_12003/body/12003_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">爱玛 晴天</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10081.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d39ef5023dfb90acd766ea52b8a69ff0c548f03c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%9B%AA%E4%BD%9B%E5%85%B0%20Camaro%20ZL1_10081/body/10081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">雪佛兰 Camaro ZL1</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12080.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%BF%9D%E6%97%B6%E6%8D%B7%20Taycan%20Turbo%20S_12080/body/12080_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">保时捷 Taycan Turbo S</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12081.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/aadcf95a5060a8a74846ccef77ccdf91fd75d582.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%BB%E6%B5%B7%E4%B9%8B%E6%B1%90_12081/body/12081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">幻海之汐</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10052.html">暗夜魅影</a>
-        <a class="restraint-chip" href="12014.html">萌星凯蒂</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10052.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/89f7ba85602660f106b927f098e5036a2d893ec0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9A%97%E5%A4%9C%E9%AD%85%E5%BD%B1_10052/body/10052_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">暗夜魅影</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12014.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f8598c1ed28c681275f5b1a38de7965e6aad73ef.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%90%8C%E6%98%9F%E5%87%AF%E8%92%82_12014/body/12014_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">萌星凯蒂</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -346,7 +390,7 @@
     <h2>厂商：兰博基尼</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">兰博基尼 Aventador SVJ（Super Veloce Jota）是意大利著名超级跑车品牌兰博基尼的旗舰跑车，它锋利的外表下是兰博基尼尖端的科技武装和一贯的自吸轰鸣。2018年7月，Aventador SVJ以6:44.97的成绩打破了纽北最快量产车的纪录，告知世人，它既有颜值，更有实力。</blockquote>
+    <div class="story-text">兰博基尼 Aventador SVJ（Super Veloce Jota）是意大利著名超级跑车品牌兰博基尼的旗舰跑车，它锋利的外表下是兰博基尼尖端的科技武装和一贯的自吸轰鸣。2018年7月，Aventador SVJ以6:44.97的成绩打破了纽北最快量产车的纪录，告知世人，它既有颜值，更有实力。</div>
   </article>
 </section>
 

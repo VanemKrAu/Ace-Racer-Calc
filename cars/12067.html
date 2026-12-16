@@ -142,10 +142,10 @@
     <h1>奥迪 RS 3</h1>
     <p class="car-detail-en">Audi RS 3</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="为友方提供多段辅助充能">多段充能</span>
-      <span class="car-tag-chip" title="使队友能量50%时也可使用大招">提前放大</span>
-      <span class="car-tag-chip" title="提升车辆转向能力">转向提升</span>
-      <span class="car-tag-chip" title="碰撞时不会损失集气量">碰撞保护</span>
+      <button type="button" class="car-tag-chip" data-tip="为友方提供多段辅助充能" aria-expanded="false">多段充能</button>
+      <button type="button" class="car-tag-chip" data-tip="使队友能量50%时也可使用大招" aria-expanded="false">提前放大</button>
+      <button type="button" class="car-tag-chip" data-tip="提升车辆转向能力" aria-expanded="false">转向提升</button>
+      <button type="button" class="car-tag-chip" data-tip="碰撞时不会损失集气量" aria-expanded="false">碰撞保护</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -282,7 +282,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -303,19 +303,39 @@
         <span class="pill" title="参与限时活动获取">获取 · 限时活动</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12065.html">讴歌 NSX</a>
-        <a class="restraint-chip" href="10026.html">禅</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12065.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/59848c359a7289afd2cb27454d4e0cb53c338a3c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%AE%B4%E6%AD%8C%20NSX_12065/body/12065_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">讴歌 NSX</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10026.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/416d7677c72b069cdc53fd2bd618d9f9d5aa13f8.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%A6%85_10026/body/10026_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">禅</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10019.html">丰田 86</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10019.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/8c5d814b2f76edb79f717ca6e3de04ac0e3c7d80.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E4%B8%B0%E7%94%B0%2086_10019/body/10019_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">丰田 86</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -327,7 +347,7 @@
     <h2>厂商：奥迪</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">奥迪RS3如袖珍战神，五缸心脏低吼即出闪电，quattro利爪紧咬地面，弯道甩尾亦优雅从容。加宽肩线、矩阵灯眸，夜色里锋芒毕露；车内红线缝于运动座椅，点燃驾驶热血。日常通勤温润如绅士，赛道亮刃又成暴烈小兽，一台车，双重灵魂。</blockquote>
+    <div class="story-text">奥迪RS3如袖珍战神，五缸心脏低吼即出闪电，quattro利爪紧咬地面，弯道甩尾亦优雅从容。加宽肩线、矩阵灯眸，夜色里锋芒毕露；车内红线缝于运动座椅，点燃驾驶热血。日常通勤温润如绅士，赛道亮刃又成暴烈小兽，一台车，双重灵魂。</div>
   </article>
 </section>
 

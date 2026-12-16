@@ -142,10 +142,10 @@
     <h1>莲花 Evija X</h1>
     <p class="car-detail-en">Lotus Evija X</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="成为第1名前获得无限时长的加速效果">无限加速</span>
-      <span class="car-tag-chip" title="技能提供大量极速加成">高极速</span>
-      <span class="car-tag-chip" title="解除持续性的负面效果">净化</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
+      <button type="button" class="car-tag-chip" data-tip="成为第1名前获得无限时长的加速效果" aria-expanded="false">无限加速</button>
+      <button type="button" class="car-tag-chip" data-tip="技能提供大量极速加成" aria-expanded="false">高极速</button>
+      <button type="button" class="car-tag-chip" data-tip="解除持续性的负面效果" aria-expanded="false">净化</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -242,7 +242,7 @@
           </div>
         </div>
       </div>
-      <p class="skill-desc">每7秒<span class="wiki-tip" title="解除持续性的负面效果">净化</span>自身并在7秒内：<br>·获得等同于自身名次倍数的极速+8km/h（上限48km/h）<br>·每秒获得自身名次x200的集气量（上限1200集气量）。</p>
+      <p class="skill-desc">每7秒<button type="button" class="wiki-tip" data-tip="解除持续性的负面效果" aria-expanded="false">净化</button>自身并在7秒内：<br>·获得等同于自身名次倍数的极速+8km/h（上限48km/h）<br>·每秒获得自身名次x200的集气量（上限1200集气量）。</p>
       <div class="extra-passives-row"><span class="badge">封禁尾流</span></div>
       <div class="skill-panels-wrap">
       <h4 class="skill-panels-title">被动面板数值</h4>
@@ -278,7 +278,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -299,21 +299,45 @@
         <span class="pill" title="参与珍宝阁获取">获取 · 珍宝阁</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（4 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">宙斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10093.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/b25f5da7c9cbdbed8ad862780a396848dba17901.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AF%92%E9%9C%9C%E5%86%B0%E9%AD%84_10093/body/10093_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">寒霜冰魄</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12066.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/f9a53fe304d4e3fc4568bb0c79575c4ed16e43c0.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%9C%B0%E7%8B%B1%E7%81%AB_12066/body/12066_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">地狱火</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12086.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/c047d034017822fb3c73e956acbb6acaac7b625d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%A5%A5%E8%BF%AA%20RS%20e-tron%20GT_12086/body/12086_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">奥迪 RS e-tron GT</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（4 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12012.html">宙斯</a>
-        <a class="restraint-chip" href="10093.html">寒霜冰魄</a>
-        <a class="restraint-chip" href="12066.html">地狱火</a>
-        <a class="restraint-chip" href="12086.html">奥迪 RS e-tron GT</a>
         </div>
       </div>
     </article>
@@ -325,7 +349,7 @@
     <h2>厂商：莲花</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">莲花Evija X，电动超跑的巅峰之作。四电机驱动，总功率高达2011马力，0-100km/h加速仅需2.5秒，极速可达350km/h。70kWh电池组，12分钟快充80%，续航400公里。空气动力学设计极致，下压力达3.5吨。轻量化碳纤维车身，智能科技加持。赛道上，Evija X如深海巨兽，以无尽动力和精准操控，定义速度新极限！</blockquote>
+    <div class="story-text">莲花Evija X，电动超跑的巅峰之作。四电机驱动，总功率高达2011马力，0-100km/h加速仅需2.5秒，极速可达350km/h。70kWh电池组，12分钟快充80%，续航400公里。空气动力学设计极致，下压力达3.5吨。轻量化碳纤维车身，智能科技加持。赛道上，Evija X如深海巨兽，以无尽动力和精准操控，定义速度新极限！</div>
   </article>
 </section>
 

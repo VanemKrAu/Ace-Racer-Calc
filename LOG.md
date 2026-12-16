@@ -468,3 +468,12 @@
   3. 放大桌面端车身舞台：`seo-pages.css` 将 `.car-detail-hero` 调整为 `1.24fr : 0.92fr`、`.seo-car-stage` 最低高 `360px`、`.seo-car-render` 放宽至 `min(98%, 590px)` / `max-height: 315px`，递增 `sw.js` 至 `calc-shell-v136` 并同步更新文档。
 - 涉及文件：`scripts/sync-car-wiki.mjs`、`data/car-wiki.json`、`data/icon/skills/*`、`data/bili-url-mapping.json`、`cdn-icons.js`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`guide.html`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：全 202 页静态 HTML 审计（含 1,220 处技能/套件图 CDN + 本地回退校验）0 错误；`test-ace-core.py`、`test-identity-sync.py` 通过；Playwright 桌面 1440×900 与手机 375×812 实测 `cars/12095.html`（70 图）、`cars/10022.html`（69 图）、`cars/index.html`（1,808 图）、`guide.html`（34 图）及拦截 `hdslb.com` 回退测试全部 0 裂图、0 横向溢出，并完成截图目视确认。
+
+## 2026-12-16 技能词条点击浮层、图文等高内部滚动相克卡及去除车厂故事左竖线（SW v137）
+
+- 改动：
+  1. 词条与标签点击浮出释义气泡：`scripts/build-seo-pages.mjs` 将技能正文带下划线的 `#tips` 词条与 Hero 特性标签 `.car-tag-chip` 替换为带 `data-tip`（保留换行）的原生语义 `<button>`，移除原生 `title` 干扰；`seo-pages.js` 新增单例点击释义气泡 `initTipPopover()`，支持上下自动避让定位、Esc/空白关闭及滚动超出触发视口才隐藏的平滑跟随；`seo-pages.css` 配置磨砂玻璃悬浮层 `.seo-tip-popover`；
+  2. 相克与被克制关系升级为等高带车图滚动列表：在 `scripts/build-seo-pages.mjs` 与 `seo-pages.css` 将相克链接重构为「车身缩略图（CDN+本地双层兜底）+ 车名 + 定位品质」双列/单列卡片网格 `.restraint-car-card`，桌面端通过 `.specs-restraint-card > .restraint-scroll-body` 锁死高度与左卡「底盘性能与检验规格」完全等高并内嵌细滚动条，手机端限制合理最大高度；
+  3. 取消车厂故事嵌套卡片与左侧竖线：移除 `.story-quote` 内套底框与左边框，改为直铺卡片内部的通透 `.story-text` 排版；递增 `sw.js` 至 `calc-shell-v137` 并更新相关文档。
+- 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check sw.js`、`node --check seo-pages.js`、`test-ace-core.py`、`test-identity-sync.py` 全部通过；Playwright 桌面 1440×900 与手机 375×812 实测 `12095` 词条与标签气泡正常开启/关闭且全在视口内、`#sec-specs` 左右卡等高 `570px / 570px`、`10039`（25 辆相克）内部平滑滚动且无破损图、`story-text` 零左边框，截图复核通过。

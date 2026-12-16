@@ -142,10 +142,10 @@
     <h1>保时捷 Macan S</h1>
     <p class="car-detail-en">Porsche Macan S</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="降低敌方的极速">减速</span>
-      <span class="car-tag-chip" title="使敌方损失集气量">集气损失</span>
-      <span class="car-tag-chip" title="·目标触碰到放置物时命中 ·不受*混乱*、*反弹*、*闪避*、*隐身*效果影响 ·无法命中具有*无法选中*的敌方">放置干扰</span>
-      <span class="car-tag-chip" title="越野车在特殊地形中获得减速减免和额外集气">越野车</span>
+      <button type="button" class="car-tag-chip" data-tip="降低敌方的极速" aria-expanded="false">减速</button>
+      <button type="button" class="car-tag-chip" data-tip="使敌方损失集气量" aria-expanded="false">集气损失</button>
+      <button type="button" class="car-tag-chip" data-tip="·目标触碰到放置物时命中&#10;·不受*混乱*、*反弹*、*闪避*、*隐身*效果影响&#10;·无法命中具有*无法选中*的敌方" aria-expanded="false">放置干扰</button>
+      <button type="button" class="car-tag-chip" data-tip="越野车在特殊地形中获得减速减免和额外集气" aria-expanded="false">越野车</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -285,7 +285,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -307,24 +307,74 @@
         <span class="pill" title="参与赛车学院获取">获取 · 赛车学院</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="12012.html">宙斯</a>
-        <a class="restraint-chip" href="12096.html">本田 Civic Type R</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="12012.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/ab80f23974ab3b70d265933af7576d9fd3db87f4.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%AE%99%E6%96%AF_12012/body/12012_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">宙斯</span>
+            <span class="restraint-car-meta">天平位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12096.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/1a0e11842f8b503a33c29c5e350d3c6f52a5d71c.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%9C%AC%E7%94%B0%20Civic%20Type%20R_12096/body/12096_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">本田 Civic Type R</span>
+            <span class="restraint-car-meta">辅助位 · 史诗</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（6 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10021.html">战神</a>
-        <a class="restraint-chip" href="10065.html">道奇 Challenger SRT 392</a>
-        <a class="restraint-chip" href="10077.html">星际探路者</a>
-        <a class="restraint-chip" href="10038.html">日产 GT-R NISMO</a>
-        <a class="restraint-chip" href="10045.html">英菲尼迪 Prototype</a>
-        <a class="restraint-chip" href="12057.html">茶韵行者</a>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（6 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10021.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d9c345cd8ff48e6279470f6389c8632a29665f2d.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%88%98%E7%A5%9E_10021/body/10021_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">战神</span>
+            <span class="restraint-car-meta">干扰位 · 稀有</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10065.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/6c15c529a93769792e55d697ceaec1351f069537.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E9%81%93%E5%A5%87%20Challenger%20SRT%20392_10065/body/10065_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">道奇 Challenger SRT 392</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10077.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/d224ae0aa4594169dd21ae1c09a84b7a74d9a20b.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%98%9F%E9%99%85%E6%8E%A2%E8%B7%AF%E8%80%85_10077/body/10077_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">星际探路者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10038.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/20fd57002e18eb926d57a879ed1c1380abf4b4df.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%97%A5%E4%BA%A7%20GT-R%20NISMO_10038/body/10038_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">日产 GT-R NISMO</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="10045.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/df6d82f9be3c4d9da6dc54bc28a9d49e2cb53d19.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8B%B1%E8%8F%B2%E5%B0%BC%E8%BF%AA%20Prototype_10045/body/10045_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">英菲尼迪 Prototype</span>
+            <span class="restraint-car-meta">竞速位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12057.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/2b5d3ca1f841c60473b5c54bbb3b3ee5283e8d70.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E8%8C%B6%E9%9F%B5%E8%A1%8C%E8%80%85_12057/body/12057_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">茶韵行者</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+      </div>
         </div>
       </div>
     </article>
@@ -336,7 +386,7 @@
     <h2>厂商：保时捷</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">保时捷Macan是来自德国保时捷的一款中型SUV，“Macan”一词源于印度尼西亚语的“老虎”，表达了这台车的迅捷与凶猛。保时捷对Macan的设计理念是“拥有跑车特性的SUV”，流畅的车身线条展示着带有保时捷基因的跑车轮廓，澎湃的动力和锋利的空气动力套件提供了它跑车一般的运动性能。</blockquote>
+    <div class="story-text">保时捷Macan是来自德国保时捷的一款中型SUV，“Macan”一词源于印度尼西亚语的“老虎”，表达了这台车的迅捷与凶猛。保时捷对Macan的设计理念是“拥有跑车特性的SUV”，流畅的车身线条展示着带有保时捷基因的跑车轮廓，澎湃的动力和锋利的空气动力套件提供了它跑车一般的运动性能。</div>
   </article>
 </section>
 

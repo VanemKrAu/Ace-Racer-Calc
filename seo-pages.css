@@ -1654,22 +1654,129 @@ body[data-quality="common"] .seo-car-stage::after {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: var(--r-sm);
+  font-family: inherit;
   font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-2);
   background: rgba(255, 255, 255, .055);
   border: 1px solid rgba(255, 255, 255, .08);
-  cursor: help;
+  transition: border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+
+button.car-tag-chip {
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.car-tag-chip:hover {
+    color: var(--ink);
+    border-color: color-mix(in oklab, var(--acc) 38%, rgba(255, 255, 255, .14));
+    background: rgba(255, 255, 255, .09);
+  }
+}
+
+.car-tag-chip.is-active {
+  color: var(--acc-ink);
+  background: color-mix(in oklab, var(--acc) 14%, rgba(255, 255, 255, .05));
+  border-color: color-mix(in oklab, var(--acc) 52%, transparent);
 }
 
 .wiki-tip {
+  display: inline;
+  padding: 0 2px;
+  margin: 0 -1px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
   color: var(--acc-ink);
   font-weight: 700;
-  text-decoration: underline dotted color-mix(in oklab, var(--acc-ink) 65%, transparent);
-  text-underline-offset: 3px;
-  cursor: help;
+  text-decoration: underline dotted color-mix(in oklab, var(--acc-ink) 72%, transparent);
+  text-underline-offset: 4px;
+  transition: background-color .15s ease;
+}
+
+button.wiki-tip {
+  cursor: pointer;
+}
+
+button.wiki-tip:hover,
+button.wiki-tip.is-active {
+  background: color-mix(in oklab, var(--acc) 16%, transparent);
+}
+
+button.wiki-tip:focus-visible,
+button.car-tag-chip:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.seo-tip-popover {
+  position: fixed;
+  z-index: 90;
+  width: max-content;
+  max-width: min(330px, calc(100vw - 24px));
+  padding: 11px 13px 12px;
+  border-radius: var(--r-md);
+  background: rgba(16, 18, 25, .94);
+  border: 1px solid color-mix(in oklab, var(--acc) 36%, rgba(255, 255, 255, .16));
+  box-shadow: inset 0 1px 0 var(--surface-rim), 0 18px 40px -10px rgba(0, 0, 0, .82);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  opacity: 0;
+  transform: translateY(4px) scale(.97);
+  transition: opacity .18s var(--ease-out), transform .18s var(--ease-out);
+  pointer-events: auto;
+}
+
+.seo-tip-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.seo-tip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.seo-tip-title {
+  font-family: var(--round);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--acc-ink);
+}
+
+.seo-tip-close {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .07);
+  color: var(--ink-3);
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.seo-tip-close:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, .14);
+}
+
+.seo-tip-body {
+  font-size: 12.6px;
+  line-height: 1.66;
+  color: var(--ink-2);
+  white-space: pre-line;
 }
 
 .wiki-cond {
@@ -1936,55 +2043,119 @@ body[data-quality="common"] .seo-car-stage::after {
   gap: 8px;
 }
 
+.specs-grid {
+  align-items: stretch;
+}
+
+.specs-grid > .card {
+  min-height: 300px;
+}
+
+.specs-restraint-card {
+  position: relative;
+}
+
+.specs-restraint-card > .restraint-scroll-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .16) transparent;
+}
+
+.specs-restraint-card > .restraint-scroll-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.specs-restraint-card > .restraint-scroll-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .18);
+  border-radius: 999px;
+}
+
+@media (min-width: 981px) {
+  .specs-restraint-card > .restraint-scroll-body {
+    position: absolute;
+    top: 56px;
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+}
+
 .restraint-block + .restraint-block {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .restraint-label {
   font-size: 12.5px;
   font-weight: 700;
   color: var(--ink-2);
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 
-.restraint-links {
-  display: flex;
-  flex-wrap: wrap;
+.restraint-car-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
-.restraint-chip {
-  display: inline-flex;
+.restraint-car-card {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 0 12px;
+  gap: 10px;
+  padding: 7px 10px;
   border-radius: var(--r-md);
-  background: rgba(255, 255, 255, .05);
-  border: 1px solid var(--surface-edge);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink);
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .07);
+  min-width: 0;
   transition: background-color .16s ease, border-color .16s ease, transform .14s var(--ease-out);
 }
 
+.restraint-car-img {
+  width: 72px;
+  height: 40px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .42));
+}
+
+.restraint-car-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.restraint-car-name {
+  font-size: 12.8px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.restraint-car-meta {
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .restraint-chip:hover {
+  .restraint-car-card:hover {
     background: var(--fill-hover);
     border-color: color-mix(in oklab, var(--acc) 45%, transparent);
     transform: translateY(-1px);
   }
 }
 
-.story-quote {
+.story-text {
   margin: 0;
-  padding: 14px 16px;
-  border-radius: var(--r-md);
-  background: rgba(255, 255, 255, .035);
-  border-left: 3px solid var(--acc);
-  font-size: 13.8px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.85;
   color: var(--ink-2);
+  max-width: 72ch;
 }
 
 /* ---------- 桌面端指针手电筒打光与 1.5px 边框折射（对齐主站 style.css） ---------- */
@@ -2139,6 +2310,13 @@ body[data-quality="common"] .seo-car-stage::after {
   .seo-car-stage::after { font-size: clamp(54px, 16vw, 96px); }
   body[data-quality="common"] .seo-car-stage::after { font-size: clamp(44px, 13.5vw, 80px); }
   .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .specs-grid { grid-template-columns: 1fr; }
+  .specs-grid > .card { min-height: auto; }
+  .specs-restraint-card > .restraint-scroll-body {
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -2148,7 +2326,7 @@ body[data-quality="common"] .seo-car-stage::after {
   .seo-nav { gap: 4px; }
   .seo-nav a { min-height: 34px; padding: 0 10px; font-size: 12px; }
   .hero { padding: 20px 18px; }
-  .grid-3, .grid-2, .chip-grid, .talent-grid, .car-grid { grid-template-columns: 1fr; }
+  .grid-3, .grid-2, .chip-grid, .talent-grid, .car-grid, .restraint-car-grid { grid-template-columns: 1fr; }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guide-toc,
   .car-quick-nav { top: 58px; margin-top: 12px; padding: 6px; }

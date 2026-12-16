@@ -142,12 +142,12 @@
     <h1>狻猊</h1>
     <p class="car-detail-en">Suan Ni</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="技能可以补充大招能量">自充能</span>
-      <span class="car-tag-chip" title="为队友净化负面效果">友方净化</span>
-      <span class="car-tag-chip" title="为队友提供自动集气">友方集气</span>
-      <span class="car-tag-chip" title="干扰敌方的集气获取">干扰集气</span>
-      <span class="car-tag-chip" title="技能可以自动获取氮气">自动集气</span>
-      <span class="car-tag-chip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>
+      <button type="button" class="car-tag-chip" data-tip="技能可以补充大招能量" aria-expanded="false">自充能</button>
+      <button type="button" class="car-tag-chip" data-tip="为队友净化负面效果" aria-expanded="false">友方净化</button>
+      <button type="button" class="car-tag-chip" data-tip="为队友提供自动集气" aria-expanded="false">友方集气</button>
+      <button type="button" class="car-tag-chip" data-tip="干扰敌方的集气获取" aria-expanded="false">干扰集气</button>
+      <button type="button" class="car-tag-chip" data-tip="技能可以自动获取氮气" aria-expanded="false">自动集气</button>
+      <button type="button" class="car-tag-chip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -247,7 +247,7 @@
           </div>
         </div>
       </div>
-      <p class="skill-desc">被人间烟火照亮3次后进入<span class="wiki-tip" title="·无视车辆间的碰撞 ·不会被“锁定类”“触碰类”干扰命中">隐身</span>状态且每秒自动获得1500集气量</p>
+      <p class="skill-desc">被人间烟火照亮3次后进入<button type="button" class="wiki-tip" data-tip="·无视车辆间的碰撞&#10;·不会被“锁定类”“触碰类”干扰命中" aria-expanded="false">隐身</button>状态且每秒自动获得1500集气量</p>
       <div class="extra-passives-row"><span class="badge">封禁尾流</span><span class="badge">人间烟火开局施加标记</span></div>
 
 
@@ -284,7 +284,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -305,19 +305,31 @@
         <span class="pill" title="参与王牌补给获取">获取 · 王牌补给</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（2 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10018.html">比亚迪 汉</a>
-        <a class="restraint-chip" href="12081.html">幻海之汐</a>
-        </div>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（2 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10018.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/035a086b5df696bddd1e4aa81beb80949a0e2d04.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E6%AF%94%E4%BA%9A%E8%BF%AA%20%E6%B1%89_10018/body/10018_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">比亚迪 汉</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
+        <a class="restraint-car-card" href="12081.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/aadcf95a5060a8a74846ccef77ccdf91fd75d582.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E5%B9%BB%E6%B5%B7%E4%B9%8B%E6%B1%90_12081/body/12081_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">幻海之汐</span>
+            <span class="restraint-car-meta">辅助位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+        </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
       </div>
     </article>
@@ -329,7 +341,7 @@
     <h2>厂商：混沌</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">狻猊，混沌车厂打造的焰火神兽。人间烟火一瞬点燃，火舌化作尾流，赤金纹路在夜色翻滚。加速时，万束烟花同步绽放，照亮条条前进之路。混沌车厂采用最新控温技术让烈焰不失温驯，速度与绚烂共生，所过之处皆成节日。狻猊，疾驰的烟火盛宴。</blockquote>
+    <div class="story-text">狻猊，混沌车厂打造的焰火神兽。人间烟火一瞬点燃，火舌化作尾流，赤金纹路在夜色翻滚。加速时，万束烟花同步绽放，照亮条条前进之路。混沌车厂采用最新控温技术让烈焰不失温驯，速度与绚烂共生，所过之处皆成节日。狻猊，疾驰的烟火盛宴。</div>
   </article>
 </section>
 

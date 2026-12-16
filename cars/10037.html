@@ -142,9 +142,9 @@
     <h1>螺旋箭</h1>
     <p class="car-detail-en">Spiral Arrow</p>
     <div class="car-tag-row">
-      <span class="car-tag-chip" title="·沿预设路线自动行驶 ·通过弯道时会失速 ·不会脱离预设路线">自动巡航</span>
-      <span class="car-tag-chip" title="巡航通过弯道时速度损失极小">高速过弯</span>
-      <span class="car-tag-chip" title="大招期间会飞到空中">飞空</span>
+      <button type="button" class="car-tag-chip" data-tip="·沿预设路线自动行驶&#10;·通过弯道时会失速&#10;·不会脱离预设路线" aria-expanded="false">自动巡航</button>
+      <button type="button" class="car-tag-chip" data-tip="巡航通过弯道时速度损失极小" aria-expanded="false">高速过弯</button>
+      <button type="button" class="car-tag-chip" data-tip="大招期间会飞到空中" aria-expanded="false">飞空</button>
     </div>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
@@ -187,7 +187,7 @@
         </div>
         <span class="skill-meta-note">释出阈值 100%</span>
       </div>
-      <p class="skill-desc">跃起一段高度并在空中旋转，伴随周边生成的龙卷风加速前进:<br>·期间极速提升<br>·保持<span class="wiki-tip" title="·沿预设路线自动行驶 ·通过弯道时会失速 ·不会脱离预设路线">自动巡航</span><br>·滞空时间与腾空高度有关<br>落地后加速效果变为60km/h，并延长下一次氮气，落地加速时长和氮气延时与滞空期间车辆旋转的圈数有关。</p>
+      <p class="skill-desc">跃起一段高度并在空中旋转，伴随周边生成的龙卷风加速前进:<br>·期间极速提升<br>·保持<button type="button" class="wiki-tip" data-tip="·沿预设路线自动行驶&#10;·通过弯道时会失速&#10;·不会脱离预设路线" aria-expanded="false">自动巡航</button><br>·滞空时间与腾空高度有关<br>落地后加速效果变为60km/h，并延长下一次氮气，落地加速时长和氮气延时与滞空期间车辆旋转的圈数有关。</p>
       <div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong><span>龙卷冲锋加速：60公里/小时 → <strong>80公里/小时</strong></span></div>
       <div class="skill-sub-grid">
       <div class="skill-sub-item">
@@ -267,7 +267,7 @@
   <div class="section-head">
     <h2>底盘规格、检验档案与相克关系</h2>
   </div>
-  <div class="grid-2">
+  <div class="grid-2 specs-grid">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>底盘性能与检验规格</h3></div>
       <div class="dossier-kv-list">
@@ -288,18 +288,24 @@
         <span class="pill" title="内测专属奖励">获取 · 内测奖励</span>
       </div>
     </article>
-    <article class="card">
+    <article class="card specs-restraint-card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>相克与被克制关系</h3></div>
-      <div class="restraint-block">
-        <div class="restraint-label">本车可克制（0 辆）</div>
-        <div class="restraint-links">
-        <span class="muted">暂无记录</span>
+      <div class="restraint-scroll-body">
+        <div class="restraint-block">
+          <div class="restraint-label">本车可克制（0 辆）</div>
+          <span class="muted">暂无记录</span>
         </div>
+        <div class="restraint-block">
+          <div class="restraint-label">克制本车（1 辆）</div>
+          <div class="restraint-car-grid">
+        <a class="restraint-car-card" href="10005.html">
+          <img class="restraint-car-img" src="https://i0.hdslb.com/bfs/openplatform/13b60f4ca833fc3c53536837e68905e17a8c88f3.png" data-local-src="../data/26-07-15_29734784_android/full/assets/%E7%A6%8F%E7%89%B9%20Mustang_10005/body/10005_m.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="restraint-car-info">
+            <span class="restraint-car-name">福特 Mustang</span>
+            <span class="restraint-car-meta">干扰位 · 传说</span>
+          </div>
+        </a>
       </div>
-      <div class="restraint-block">
-        <div class="restraint-label">克制本车（1 辆）</div>
-        <div class="restraint-links">
-        <a class="restraint-chip" href="10005.html">福特 Mustang</a>
         </div>
       </div>
     </article>
@@ -311,7 +317,7 @@
     <h2>厂商：创世纪</h2>
   </div>
   <article class="card">
-    <blockquote class="story-quote" style="margin-top:0;">作为一名资深的棒球爱好者，创世纪员工霍尔深知想要棒球飞得更快，就在抛出时施加一个侧向的力，使其旋转起来，“钻”破空气。“那赛车呢？”一天，霍尔偶然的一句自问成了新赛车的灵感来源。通过锥形的整体赛车设计，配合最先进的主动空气动力装置，霍尔和他的同事们把新赛车螺旋箭送上了赛道，钻破了天空。</blockquote>
+    <div class="story-text">作为一名资深的棒球爱好者，创世纪员工霍尔深知想要棒球飞得更快，就在抛出时施加一个侧向的力，使其旋转起来，“钻”破空气。“那赛车呢？”一天，霍尔偶然的一句自问成了新赛车的灵感来源。通过锥形的整体赛车设计，配合最先进的主动空气动力装置，霍尔和他的同事们把新赛车螺旋箭送上了赛道，钻破了天空。</div>
   </article>
 </section>
 
