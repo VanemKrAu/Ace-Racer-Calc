@@ -361,10 +361,18 @@ img {
   body.seo-has-car-morph .seo-top-car:active {
     transform: scale(.97);
   }
+  body.seo-has-car-morph .seo-car-stage {
+    isolation: auto;
+    overflow: visible;
+  }
+  body.seo-has-car-morph .seo-car-stage::before,
+  body.seo-has-car-morph .seo-car-stage::after {
+    z-index: 0;
+  }
   body.seo-has-car-morph .seo-car-render {
     --car-scale: 1;
     position: relative;
-    z-index: 60;
+    z-index: 1;
     width: min(100%, 650px);
     max-height: 350px;
     transform: none;
@@ -373,12 +381,13 @@ img {
   }
   body.seo-has-car-morph .car-detail-info h1 {
     position: relative;
-    z-index: 60;
+    z-index: 1;
     transform-origin: top left;
     will-change: transform, opacity;
   }
   body.is-seo-car-morphing .seo-car-render,
   body.is-seo-car-morphing .car-detail-info h1 {
+    z-index: 60;
     pointer-events: none;
   }
 }

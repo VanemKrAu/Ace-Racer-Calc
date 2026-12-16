@@ -568,3 +568,11 @@
   4. 同步递增 `sw.js` 至 `calc-shell-v152`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
 - 涉及文件：`seo-pages.css`、`seo-pages.js`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update/SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 上滑全链路帧采样（含 `12095` 布加迪 Bolide 回顶、锚点 `#skill-ult` 刷新回顶及截图实测，`animAnomalies === []`）、多端 `verify_detail_morph.py`、全量 `node --check`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
+
+## 2026-12-16 解除详情页展台层叠隔离，使车身全程凌驾悬浮栏上方（SW v153）
+
+- 改动：
+  1. 解除 `.seo-car-stage` 层叠上下文锁定（`seo-pages.css`）：移除宽屏（`@media (min-width: 860px)`）下 `body.seo-has-car-morph .seo-car-stage` 的 `isolation: isolate` 隔离限制与 `860px–980px` 继承的 `overflow: hidden` 裁剪（强制设为 `isolation: auto; overflow: visible;`），将展台聚光 `::before` 与描边大字 `::after` 置为 `z-index: 0`，使车身 `.seo-car-render` 与标题在 `.is-seo-car-morphing` 飞行态统一升至 `z-index: 60` 稳定凌驾于 `.seo-topbar`（`z-index: 50`）之上而不再被半透明胶囊压住遮挡；
+  2. 同步递增 `sw.js` 至 `calc-shell-v153`，更新 `AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
+- 涉及文件：`seo-pages.css`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 针对《梅赛德斯-AMG C 63 S Coupe》（`12037`）与《布加迪 Bolide》（`12095`）在 `y=260` / `y=295` / `y=325` 飞行交叉截图及层叠上下文实测（`isolation: auto`、`overflow: visible`、`carZ: 60` 且视觉明确位于胶囊前景上方）、多端 `verify_detail_morph.py`、`node --check sw.js`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
