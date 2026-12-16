@@ -159,10 +159,26 @@ function kvTileHtml(label, valueHtml, cond = '') {
   return `<div class="kv-tile"><div class="kv-k">${esc(label)}</div><div class="kv-v">${valueHtml}</div>${condHtml}</div>`;
 }
 
+function renderSkillPanels(title, items, tagMap) {
+  if (!Array.isArray(items) || !items.length) return '';
+  return `<div class="skill-panels-wrap">
+      <h4 class="skill-panels-title">${esc(title)}</h4>
+      <div class="panel-kv-grid">
+        ${items.map((item) => kvTileHtml(item.label, wikiRichHtml(item.value, tagMap), item.cond || '')).join('\n        ')}
+      </div>
+    </div>`;
+}
+
+function skillIconBox(iconKey, alt) {
+  if (!iconKey) return '';
+  return `<div class="skill-icon-wrap">${iconImgHtml(iconKey, { root: '../', cls: 'skill-icon-img', alt, decorative: false })}</div>`;
+}
+
 function buildSkillsSection(car, wiki, tagMap) {
   const ult = wiki.ult || {};
   const sp = wiki.sp || null;
   const passive = wiki.passive || {};
+  const panels = wiki.panels || {};
   const ultName = ult.name || `${car.name} 大招`;
   const threshold = ult.minChargePct ?? car.ult_threshold;
   const growth = ult.lvGrowth;
@@ -176,103 +192,81 @@ function buildSkillsSection(car, wiki, tagMap) {
     growthHtml = `<div class="skill-lv-diff"><strong>Lv.1 → Lv.10 成长</strong>${growthItems}</div>`;
   }
   const subDefs = [
-    { lv: 'Lv.2', name: '空气动力学套件', desc: ult.slipstream },
-    { lv: 'Lv.3', name: '赛道专精', desc: ult.trackSpec },
-    { lv: 'Lv.6', name: '氮气支架', desc: ult.unlockNitro },
-    { lv: 'Lv.8', name: 'RECU 限制解除', desc: ult.recuUnlock }
+    { lv: 'Lv.2', name: '空气动力学套件', desc: ult.slipstream, icon: ult.slipstreamIcon },
+    { lv: 'Lv.3', name: '赛道专精', desc: ult.trackSpec, icon: ult.trackSpecIcon },
+    { lv: 'Lv.6', name: '氮气支架', desc: ult.unlockNitro, icon: ult.unlockNitroIcon },
+    { lv: 'Lv.8', name: 'RECU 限制解除', desc: ult.recuUnlock, icon: ult.recuUnlockIcon }
   ].filter((item) => item.desc);
   const subHtml = subDefs.length ? `<div class="skill-sub-grid">
       ${subDefs.map((item) => `<div class="skill-sub-item">
-        <div class="skill-sub-head"><span class="skill-sub-lv">${esc(item.lv)}</span><span>${esc(item.name)}</span></div>
-        <p class="skill-sub-desc">${wikiRichHtml(item.desc, tagMap)}</p>
+        ${item.icon ? iconImgHtml(item.icon, { root: '../', cls: 'skill-sub-icon', decorative: true }) : ''}
+        <div class="skill-sub-main">
+          <div class="skill-sub-head"><span class="skill-sub-lv">${esc(item.lv)}</span><span>${esc(item.name)}</span></div>
+          <p class="skill-sub-desc">${wikiRichHtml(item.desc, tagMap)}</p>
+        </div>
       </div>`).join('\n      ')}
     </div>` : '';
-  const spHtml = sp && (sp.name || sp.desc) ? `<article class="skill-card is-sp">
+  const spPanels = Array.isArray(panels.sp) ? panels.sp : [];
+  const spHtml = sp && (sp.name || sp.desc || spPanels.length) ? `<article class="skill-card">
     <div class="skill-card-head">
       <div class="skill-card-title">
-        <span class="skill-kind-pill">SP · 特殊技能</span>
-        <h3>${esc(sp.name || 'SP 技能')}</h3>
+        ${skillIconBox(sp.icon, `${sp.name || 'SP 技能'} 图标`)}
+        <div class="skill-title-stack">
+          <span class="skill-kicker">SP SKILL · 特殊技能</span>
+          <h3>${esc(sp.name || 'SP 技能')}</h3>
+        </div>
       </div>
     </div>
     ${sp.desc ? `<p class="skill-desc">${wikiRichHtml(sp.desc, tagMap)}</p>` : ''}
+    ${renderSkillPanels('SP 面板数值', spPanels, tagMap)}
   </article>` : '';
   const extraNames = Array.isArray(passive.extraNames) ? passive.extraNames : [];
   const extraHtml = extraNames.length ? `<div class="extra-passives-row">${extraNames.map((name) => `<span class="badge">${esc(name)}</span>`).join('')}</div>` : '';
+  const ultPanelsHtml = renderSkillPanels('大招面板数值', panels.ultimate, tagMap);
+  const passivePanelsHtml = renderSkillPanels('被动面板数值', panels.passive, tagMap);
+  const otherPanelsHtml = renderSkillPanels('其他补充参数', panels.other, tagMap);
   return `<section id="sec-skills" class="section" data-reveal>
   <div class="section-head">
-    <h2>${esc(car.name)} 全量技能与被动特性</h2>
-    <p>汇总大招核心效果、Lv.1 至 Lv.10 成长数值、SP 特殊技能与被动特性说明。</p>
+    <h2>${esc(car.name)} 原技能与数值面板</h2>
   </div>
   <div class="skill-stack">
-    <article class="skill-card is-ult">
+    <article class="skill-card">
       <div class="skill-card-head">
         <div class="skill-card-title">
-          <span class="skill-kind-pill">ULT · 大招</span>
-          <h3>${esc(ultName)}</h3>
+          ${skillIconBox(ult.icon, `${ultName} 图标`)}
+          <div class="skill-title-stack">
+            <span class="skill-kicker">ULTIMATE · 大招</span>
+            <h3>${esc(ultName)}</h3>
+          </div>
         </div>
-        <div class="skill-meta-tags">
-          <span class="badge is-acc">释出阈值 ${esc(fmt(threshold))}%</span>
-        </div>
+        <span class="skill-meta-note">释出阈值 ${esc(fmt(threshold))}%</span>
       </div>
       ${ult.desc ? `<p class="skill-desc">${wikiRichHtml(ult.desc, tagMap)}</p>` : ''}
       ${growthHtml}
       ${subHtml}
+      ${ultPanelsHtml}
     </article>
     ${spHtml}
-    <article class="skill-card is-passive">
+    <article class="skill-card">
       <div class="skill-card-head">
         <div class="skill-card-title">
-          <span class="skill-kind-pill">PASSIVE · 被动特性</span>
-          <h3>${esc(passive.title || '被动特性')}</h3>
+          ${skillIconBox(passive.icon, `${passive.title || '被动特性'} 图标`)}
+          <div class="skill-title-stack">
+            <span class="skill-kicker">PASSIVE · 被动特性</span>
+            <h3>${esc(passive.title || '被动特性')}</h3>
+          </div>
         </div>
       </div>
       ${passive.desc ? `<p class="skill-desc">${wikiRichHtml(passive.desc, tagMap)}</p>` : ''}
       ${extraHtml}
+      ${passivePanelsHtml}
+      ${otherPanelsHtml}
     </article>
   </div>
 </section>`;
 }
 
-function buildPanelsSection(car, wiki, tagMap) {
-  const panels = wiki.panels || {};
-  const groups = [
-    { key: 'ultimate', label: '大招面板' },
-    { key: 'sp', label: 'SP 面板' },
-    { key: 'passive', label: '被动面板' },
-    { key: 'other', label: '其他参数' }
-  ].map((group) => ({
-    ...group,
-    items: Array.isArray(panels[group.key]) ? panels[group.key] : []
-  })).filter((group) => group.items.length);
-  const panelCards = groups.map((group) => `<article class="card">
-      <h3 class="panel-sub-title">${esc(group.label)}</h3>
-      <div class="panel-kv-grid">
-        ${group.items.map((item) => kvTileHtml(item.label, wikiRichHtml(item.value, tagMap), item.cond || '')).join('\n        ')}
-      </div>
-    </article>`).join('\n    ');
-  const baseTiles = [
-    kvTileHtml('基础极速', wiki.speedLimit !== null && wiki.speedLimit !== undefined ? esc(`${fmt(wiki.speedLimit)} km/h`) : '—'),
-    kvTileHtml('初始耐久', wiki.maxDurability !== null && wiki.maxDurability !== undefined ? esc(fmt(wiki.maxDurability)) : '—'),
-    kvTileHtml('加速倍率', wiki.speedupRatio !== null && wiki.speedupRatio !== undefined ? esc(String(wiki.speedupRatio)) : '—'),
-    kvTileHtml('芯片槽位', esc(car.chip_slots || '—'), slotSummary(car.chip_slots))
-  ].join('\n        ');
-  return `<section id="sec-panels" class="section" data-reveal>
-  <div class="section-head">
-    <h2>${esc(car.name)} 技能面板数值与底盘规格</h2>
-    <p>按大招、SP 与被动分组展示面板参数，条件说明统一归入对应条目下方。</p>
-  </div>
-  <div class="panel-groups-grid">
-    ${panelCards ? `${panelCards}\n    ` : ''}<article class="card">
-      <h3 class="panel-sub-title">基础性能与底盘</h3>
-      <div class="panel-kv-grid">
-        ${baseTiles}
-      </div>
-    </article>
-  </div>
-</section>`;
-}
-
-function buildDossierSection(wiki, tagMap, carById) {
+function buildSpecsSection(car, wiki, tagMap, carById) {
   const report = Array.isArray(wiki.report) ? wiki.report : [];
   const obtain = Array.isArray(wiki.obtain) ? wiki.obtain : [];
   const restraints = wiki.restraints || {};
@@ -284,30 +278,28 @@ function buildDossierSection(wiki, tagMap, carById) {
       return `<a class="restraint-chip" href="${id}.html">${esc(target?.name || `车辆 ${id}`)}</a>`;
     }).join('\n        ')
     : '<span class="muted">暂无记录</span>');
-  const reportHtml = report.length
-    ? `<div class="dossier-kv-list">
-        ${report.map((item) => `<div class="kv-tile"><div class="kv-k">${esc(item.label)}</div><div class="kv-v">${esc(item.value)}</div></div>`).join('\n        ')}
-      </div>`
-    : '<p class="muted">暂无检验规格记录。</p>';
+  const chassisTiles = [
+    kvTileHtml('基础极速', wiki.speedLimit !== null && wiki.speedLimit !== undefined ? esc(`${fmt(wiki.speedLimit)} km/h`) : '—'),
+    kvTileHtml('初始耐久', wiki.maxDurability !== null && wiki.maxDurability !== undefined ? esc(fmt(wiki.maxDurability)) : '—'),
+    kvTileHtml('加速倍率', wiki.speedupRatio !== null && wiki.speedupRatio !== undefined ? esc(String(wiki.speedupRatio)) : '—'),
+    kvTileHtml('芯片槽位', esc(car.chip_slots || '—')),
+    ...report.map((item) => `<div class="kv-tile"><div class="kv-k">${esc(item.label)}</div><div class="kv-v">${esc(item.value)}</div></div>`)
+  ].join('\n        ');
   const obtainHtml = obtain.length
     ? `<div class="meta-row" style="margin-top:14px;">
-        ${obtain.map((item) => `<span class="pill" title="${esc(normalizeAttrText(item.desc))}">${esc(item.label)}</span>`).join('\n        ')}
+        ${obtain.map((item) => `<span class="pill" title="${esc(normalizeAttrText(item.desc))}">获取 · ${esc(item.label)}</span>`).join('\n        ')}
       </div>`
     : '';
-  const story = wiki.story || {};
-  const storyHtml = story.content ? `<article class="card" style="margin-top:14px;">
-    <div class="card-title-row">${ICONS.book}<h3>${esc(story.title || '车厂故事')}</h3></div>
-    <blockquote class="story-quote">${wikiRichHtml(story.content, tagMap)}</blockquote>
-  </article>` : '';
-  return `<section id="sec-dossier" class="section" data-reveal>
+  return `<section id="sec-specs" class="section" data-reveal>
   <div class="section-head">
-    <h2>检验档案、相克关系与车厂故事</h2>
-    <p>整理自游戏内赛车检验报告、获取途径与官方背景设定，仅保留真实规格条目。</p>
+    <h2>底盘规格、检验档案与相克关系</h2>
   </div>
   <div class="grid-2">
     <article class="card">
-      <div class="card-title-row">${ICONS.search}<h3>检验规格与获取途径</h3></div>
-      ${reportHtml}
+      <div class="card-title-row">${ICONS.search}<h3>底盘性能与检验规格</h3></div>
+      <div class="dossier-kv-list">
+        ${chassisTiles}
+      </div>
       ${obtainHtml}
     </article>
     <article class="card">
@@ -326,7 +318,19 @@ function buildDossierSection(wiki, tagMap, carById) {
       </div>
     </article>
   </div>
-  ${storyHtml}
+</section>`;
+}
+
+function buildStorySection(car, wiki, tagMap) {
+  const story = wiki.story || {};
+  if (!story.content) return '';
+  return `<section id="sec-story" class="section" data-reveal>
+  <div class="section-head">
+    <h2>${esc(story.title || `${car.name} 车厂背景故事`)}</h2>
+  </div>
+  <article class="card">
+    <blockquote class="story-quote" style="margin-top:0;">${wikiRichHtml(story.content, tagMap)}</blockquote>
+  </article>
 </section>`;
 }
 
@@ -517,9 +521,6 @@ function carTraits(car) {
   }
   const assist = assistDescription(car);
   if (assist) list.push(`辅助给能：${assist}`);
-  if (!list.length) {
-    list.push('该车未登记额外自充能字段，能量循环主要由基础双充（起步充能 / 单次氮气充能）与芯片、赋能构成。');
-  }
   return list;
 }
 
@@ -963,28 +964,26 @@ function buildGuidePage(cars, talents) {
 ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南与百科' }])}
 <section class="hero">
   <div class="eyebrow">${ICONS.book} GUIDE · 使用指南与百科</div>
-  <h1>王牌竞速计算器使用指南、大招能量公式与全赋能 / 特殊芯片百科</h1>
-  <p class="lead">本页是 <strong>王牌竞速计算器（Ace Racer Calc）</strong> 的完整静态说明：覆盖<strong>三轨测算原理</strong>、<strong>先机汇能 / 团魂获能 / 辅助供能三种模式</strong>、<strong>每次开大固定清空 100% 能量</strong>的统一口径、六种氮气规格换算、已实装 <strong>10 颗特殊芯片</strong>，以及从数据字典实时读取的 <strong>${talents.length} 项赋能矩阵</strong>。</p>
+  <h1>王牌竞速计算器使用指南与全量百科</h1>
+  <p class="lead">覆盖三轨测算、三种模式、100% 清空口径、氮气换算、${SPECIAL_CHIPS.length} 颗特殊芯片与 ${talents.length} 项赋能矩阵。</p>
   <div class="meta-row">
-    <span class="pill is-acc">${ICONS.car} ${cars.length} 辆正式赛车</span>
-    <span class="pill">${ICONS.chip} ${SPECIAL_CHIPS.length} 颗已实装特殊芯片</span>
+    <span class="pill is-acc">${ICONS.car} ${cars.length} 辆赛车</span>
+    <span class="pill">${ICONS.chip} ${SPECIAL_CHIPS.length} 颗特殊芯片</span>
     <span class="pill">${ICONS.energy} ${talents.length} 项赋能</span>
-    <span class="pill">更新日期 ${esc(LAST_MOD)}</span>
   </div>
   <div class="cta-row">
-    <a class="cta-btn is-primary" href="index.html">${ICONS.calc}返回王牌竞速计算器</a>
-    <a class="cta-btn" href="cars/">${ICONS.car}浏览 ${cars.length} 辆赛车目录</a>
+    <a class="cta-btn is-primary" href="index.html">${ICONS.calc}返回计算器</a>
+    <a class="cta-btn" href="cars/">${ICONS.car}全部赛车目录</a>
   </div>
 </section>
 
 <nav id="guideToc" class="guide-toc" aria-label="本页章节目录">
-  ${tocItems.map((item, idx) => `<a class="guide-toc-link${idx === 0 ? ' is-active' : ''}" href="${item.href}"><span class="guide-toc-num">${item.num}</span><span>${esc(item.label)}</span></a>`).join('\n  ')}
+  ${tocItems.map((item, idx) => `<a class="guide-toc-link${idx === 0 ? ' is-active' : ''}" href="${item.href}"><span>${esc(item.label)}</span></a>`).join('\n  ')}
 </nav>
 
 <section id="sec-tracks" class="section" data-reveal>
   <div class="section-head">
     <h2>一、三轨并行测算原理</h2>
-    <p>计算器把一局实战拆成首发、循环、连发三条轨道，分别判断开局爆发与持续续航能力。</p>
   </div>
   <div class="grid-3">
     <article class="card">
@@ -1004,8 +1003,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 
 <section id="sec-modes" class="section" data-reveal>
   <div class="section-head">
-    <h2>二、三种计算模式的区别</h2>
-    <p>页面顶部可一键切换「先机汇能 / 团魂获能 / 辅助供能」，三种模式对应不同实战视角。</p>
+    <h2>二、三种计算模式</h2>
   </div>
   <div class="grid-3">
     <article class="card">
@@ -1119,7 +1117,6 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 <section id="sec-faq" class="section" data-reveal>
   <div class="section-head">
     <h2>七、使用步骤与常见问答</h2>
-    <p>按以下四步即可完成一次完整测算。</p>
   </div>
   <div class="grid-2">
     <article class="card">
@@ -1203,9 +1200,9 @@ function buildCarsIndexPage(cars) {
   const html = `
 ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目录' }])}
 <section class="hero">
-  <div class="eyebrow">${ICONS.car} CARS · 王牌竞速赛车目录</div>
-  <h1>王牌竞速全赛车芯片槽位与出厂充能参数目录（${cars.length} 辆）</h1>
-  <p class="lead">收录《王牌竞速》全部 <strong>${cars.length} 辆正式上线赛车</strong>（不含未上线预告车），按定位分组展示<strong>芯片槽位、品质、专精、起步充能、单次氮气充能、大招阈值与时长</strong>等真实出厂参数。点击任意车辆可查看独立参数页、自带充能特性与专属常见问题，也可一键直达在线计算器测算芯片配装。</p>
+  <div class="eyebrow">${ICONS.car} CARS · 赛车目录</div>
+  <h1>王牌竞速全赛车目录（${cars.length} 辆）</h1>
+  <p class="lead">收录全部 ${cars.length} 辆正式上线赛车，汇总原技能、芯片槽位与出厂充能参数，可筛选后直接带入计算器。</p>
   <div class="meta-row">
     ${groups.map((group) => {
       const posKey = POS_ICON_KEY[group.position];
@@ -1418,50 +1415,44 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
       <span class="pill is-acc">${esc(car.quality)}</span>
       <span class="pill">${posKey ? iconImgHtml(posKey, { root: '../', cls: 'pill-icon-img' }) : ''}${esc(car.position)}</span>
       <span class="pill">${specKey ? iconImgHtml(specKey, { root: '../', cls: 'pill-icon-img' }) : ''}${esc(car.specialization)}</span>
-      ${wiki.manufacturer ? `<span class="pill">厂商 · ${esc(wiki.manufacturer)}</span>` : ''}
-      ${wiki.season ? `<span class="pill">赛季 · ${esc(wiki.season)}</span>` : ''}
-      ${obtain.map((item) => `<span class="pill" title="${esc(normalizeAttrText(item.desc))}">获取 · ${esc(item.label)}</span>`).join('\n      ')}
-      <span class="pill">ID ${car.id}</span>
+      ${wiki.manufacturer ? `<span class="pill">${esc(wiki.manufacturer)}</span>` : ''}
+      ${wiki.season ? `<span class="pill">${esc(wiki.season)}</span>` : ''}
     </div>
     <h1>${esc(car.name)}</h1>
-    ${car.name_en ? `<p class="car-detail-en">${esc(car.name_en)} · 大招能量与芯片槽位参数</p>` : ''}
+    ${car.name_en ? `<p class="car-detail-en">${esc(car.name_en)}</p>` : ''}
     ${tags.length ? `<div class="car-tag-row">
       ${tags.map((tag) => `<span class="car-tag-chip" title="${esc(normalizeAttrText(tag.desc))}">${esc(tag.text)}</span>`).join('\n      ')}
     </div>` : ''}
-    <p class="lead" style="margin-top:10px;"><strong>${esc(car.name)}</strong> 是《王牌竞速》<strong>${esc(car.quality)}品质${esc(car.position)}</strong>赛车，专精<strong>${esc(car.specialization)}</strong>。下方汇总其出厂充能参数与自带自充机制，可直接带入计算器测算芯片与赋能组合。</p>
     <div class="slot-visual-panel">
       <div class="slot-visual-head">
-        <span>芯片槽位（${esc(slotSummary(car.chip_slots))}）</span>
-        <span class="badge">${vCount >= 2 ? '双 V 型特殊槽' : '单 V 型特殊槽'}</span>
+        <span>芯片槽位</span>
+        <span class="badge">${vCount >= 2 ? '双 V 槽' : '单 V 槽'}</span>
       </div>
-      <div class="slot-visual-row" aria-label="芯片槽位图形化示意 ${esc(car.chip_slots || '')}">
+      <div class="slot-visual-row" aria-label="芯片槽位 ${esc(car.chip_slots || '')}">
         ${slotIconsHtml(car.chip_slots, { root: '../', cls: 'slot-lg-img', interactive: true })}
       </div>
-      <div class="slot-visual-note">
-        ${vCount >= 2 ? '可同时装配 2 枚 V 型特殊芯片；核心芯片使用独立核心槽。' : '可装配 1 枚 V 型特殊芯片；核心芯片使用独立核心槽。'}
-        ${exclusiveChips.length ? ` · 专属推荐：<strong>${exclusiveChips.map((c) => esc(c.name)).join('、')}</strong>` : ''}
-      </div>
+      ${exclusiveChips.length ? `<div class="slot-visual-note">专属推荐：<strong>${exclusiveChips.map((c) => esc(c.name)).join('、')}</strong></div>` : ''}
     </div>
     <div class="cta-row">
-      <a class="cta-btn is-primary" href="../?car=${car.id}">${ICONS.calc}在计算器中测算 ${esc(car.name)} →</a>
-      <a class="cta-btn" href="./">${ICONS.car}返回赛车目录</a>
-      <a class="cta-btn" href="../guide.html">${ICONS.book}能量公式与百科</a>
+      <a class="cta-btn is-primary" href="../?car=${car.id}">${ICONS.calc}前往计算器测算 →</a>
+      <a class="cta-btn" href="./">${ICONS.car}全部赛车</a>
+      <a class="cta-btn" href="../guide.html">${ICONS.book}能量百科</a>
     </div>
   </div>
 </section>
 
 <nav id="carQuickNav" class="car-quick-nav" aria-label="本车章节导航">
-  <a class="guide-toc-link is-active" href="#sec-charge"><span class="guide-toc-num">01</span><span>充能参数</span></a>
-  <a class="guide-toc-link" href="#sec-skills"><span class="guide-toc-num">02</span><span>技能与被动</span></a>
-  <a class="guide-toc-link" href="#sec-panels"><span class="guide-toc-num">03</span><span>面板数值</span></a>
-  <a class="guide-toc-link" href="#sec-dossier"><span class="guide-toc-num">04</span><span>档案与故事</span></a>
-  <a class="guide-toc-link" href="#sec-faq"><span class="guide-toc-num">05</span><span>常见问题</span></a>
+  <a class="guide-toc-link is-active" href="#sec-skills"><span>车辆原技能</span></a>
+  <a class="guide-toc-link" href="#sec-charge"><span>充能参数</span></a>
+  <a class="guide-toc-link" href="#sec-specs"><span>规格与相克</span></a>
+  <a class="guide-toc-link" href="#sec-faq"><span>常见问题</span></a>
 </nav>
+
+${buildSkillsSection(car, wiki, tagMap)}
 
 <section id="sec-charge" class="section" data-reveal>
   <div class="section-head">
-    <h2>${esc(car.name)} 出厂核心充能参数</h2>
-    <p>起步充能 = min(100, (ace_charge + init_ratio) / 100)，单次氮气充能 = ace_charge / 100，与计算器选车自动填充口径完全一致。</p>
+    <h2>核心充能与特殊机制</h2>
   </div>
   <div class="card">
     <div class="stat-grid">
@@ -1471,36 +1462,26 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
       ${statTile('氮气时长（1×6）', sec(car.nitro_duration))}
       ${statTile('大招时长', sec(car.ult_duration))}
     </div>
-    <div class="note-box"><strong>能量口径：</strong>大招阈值只决定能否释放，每次开大固定清空一整管 100% 能量；带入下一大的溢出为 max(0, 攒到的能量 − 100)；大招时长按「基础时长 × 阈值 ÷ 100」折算。</div>
+    <div class="note-box">开大固定清空 100% 能量，溢出结转下一大；大招时长按「基础时长 × 阈值 ÷ 100」折算。</div>
   </div>
-</section>
-
-<section class="section" data-reveal>
-  <div class="section-head">
-    <h2>${esc(car.name)} 自带充能特性与特殊机制</h2>
-    <p>依据正式数据库实录字段动态呈现，避免无效空卡片堆砌。</p>
-  </div>
-  <div class="card">
+  ${(populatedExtras.length || traits.length) ? `<div class="card calc-subsection">
+    <div class="card-title-row">${ICONS.energy}<h3>自带充能特性</h3></div>
     ${populatedExtras.length ? `<div class="stat-grid is-traits-grid" style="margin-bottom:14px;">
       ${populatedExtras.map((item) => statTile(item.label, item.val, { highlight: true })).join('\n      ')}
     </div>` : ''}
-    <ul class="trait-list">
+    ${traits.length ? `<ul class="trait-list">
       ${traits.map((item) => `<li>${ICONS.check}<span>${esc(item)}</span></li>`).join('\n      ')}
-    </ul>
-    ${emptyExtras.length ? `<div class="trait-empty-summary">其余未配置机制（当前字段为空）：${esc(emptyExtras.join('、'))}</div>` : ''}
-  </div>
+    </ul>` : ''}
+  </div>` : ''}
 </section>
 
-${buildSkillsSection(car, wiki, tagMap)}
+${buildSpecsSection(car, wiki, tagMap, carById)}
 
-${buildPanelsSection(car, wiki, tagMap)}
-
-${buildDossierSection(wiki, tagMap, carById)}
+${buildStorySection(car, wiki, tagMap)}
 
 <section id="sec-faq" class="section" data-reveal>
   <div class="section-head">
     <h2>王牌竞速${esc(car.name)} 常见问题</h2>
-    <p>围绕该车定位、芯片槽位与充能参数自动整理的 3 条高频问题。</p>
   </div>
   <div class="card">
     ${faqListHtml(faqs)}
@@ -1509,8 +1490,7 @@ ${buildDossierSection(wiki, tagMap, carById)}
 
 ${samePos.length ? `<section class="section" data-reveal>
   <div class="section-head">
-    <h2>同定位热门赛车对比（${esc(car.position)}）</h2>
-    <p>按同定位筛选，优先展示高品质与最近入库车辆，方便横向对比芯片槽位与出厂充能。</p>
+    <h2>同定位赛车（${esc(car.position)}）</h2>
   </div>
   <div class="car-grid">
     ${samePos.map((item) => carCardHtml(item, { root: '../' })).join('\n    ')}
