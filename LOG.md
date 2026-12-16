@@ -486,3 +486,11 @@
   3. 递增 `sw.js` 至 `calc-shell-v138`，同步更新 `UI-SPEC.md`、`AGENTS.md`、双端 `SKILL.md`、`LOG.md` 与 `LOG-INDEX.md`。
 - 涉及文件：`data/icon/brands/*`、`data/bili-url-mapping.json`、`cdn-icons.js`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：全 200 辆车页品牌标签审计（`400` 个标签，含 CDN 与本地兜底路径）0 错误；Playwright 校验 `12095` 无外框渲染（桌面 `633×286`、手机全幅 `431×195`，0 横向溢出）、`12086`/`12075`/`12096` 车标 0 破损并完成截图复核；`node --check` 与 `test-ace-core.py`、`test-identity-sync.py` 全部通过。
+
+## 2026-12-16 车厂故事抬头重构为大图徽章堆叠样式（SW v139）
+
+- 改动：
+  1. 重构 `#sec-story` 车厂抬头排版：`scripts/build-seo-pages.mjs` 移除卡片内重复小尺寸 `.story-brand-bar`，将厂牌图标直接提至章节抬头 `.story-hero-head`（`.story-emblem` 柔和径向光晕底座 + `54px` 桌面 / `46px` 手机高徽章 + `.story-title-stack`「制造厂商」眉标与加粗品牌大标题 `h2.story-brand-title`），下方 `.card` 仅展示简洁连贯的品牌故事正文；
+  2. 递增 `sw.js` 至 `calc-shell-v139`，同步重建 `cars/*.html` 并更新 `UI-SPEC.md`、`AGENTS.md`、双端 `SKILL.md`、`LOG.md` 与 `LOG-INDEX.md`。
+- 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check sw.js`、`node --check seo-pages.js`、`test-ace-core.py`、`test-identity-sync.py` 及全 200 辆车 HTML 审计通过；Playwright 桌面/手机实测 `12050`（法拉利 `36×54` 桌面 / `36×46` 手机）、`12095`（布加迪 `101×54`）、`12086`（奥迪 `128×54`）车标加载完整且 0 横向溢出。

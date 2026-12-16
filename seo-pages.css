@@ -2165,29 +2165,66 @@ button.car-tag-chip:focus-visible {
   filter: drop-shadow(0 0 1px rgba(255, 255, 255, .42)) drop-shadow(0 3px 8px rgba(0, 0, 0, .45));
 }
 
-.story-brand-bar {
+.story-hero-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.story-emblem {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  height: 58px;
+}
+
+.story-emblem::before {
+  content: "";
+  position: absolute;
+  inset: -8px -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--acc) 26%, rgba(255, 255, 255, .12)), transparent 72%);
+  pointer-events: none;
+  filter: blur(4px);
 }
 
 .story-brand-logo {
+  position: relative;
+  z-index: 1;
   width: auto;
-  max-width: 78px;
-  height: 32px;
+  min-width: 36px;
+  max-width: 128px;
+  height: 54px;
   object-fit: contain;
   flex: none;
 }
 
-.story-brand-name {
+.story-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.story-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: color-mix(in oklab, var(--acc-ink) 72%, var(--ink-3));
+}
+
+.story-brand-title {
+  margin: 0;
   font-family: var(--round);
-  font-size: 16px;
-  font-weight: 800;
+  font-size: clamp(23px, 3.2vw, 29px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -.015em;
   color: var(--ink);
-  letter-spacing: .01em;
 }
 
 .story-text {
@@ -2384,6 +2421,9 @@ button.car-tag-chip:focus-visible {
   .cta-btn { width: 100%; }
   .car-card-ghost { right: -16%; width: 68%; height: 136px; }
   .car-card-top { padding-right: 36%; }
+  .story-hero-head { gap: 14px; margin-bottom: 14px; }
+  .story-emblem { min-width: 44px; height: 48px; }
+  .story-brand-logo { max-width: 104px; height: 46px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -334,15 +334,21 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
 function buildStorySection(car, wiki, tagMap) {
   const story = wiki.story || {};
   if (!story.content) return '';
+  const rawTitle = String(story.title || '').trim();
+  const makerName = wiki.manufacturer || rawTitle.replace(/^厂商[:：]\s*/, '') || car.name;
+  const brandHtml = wiki.manufacturer
+    ? brandImgHtml(wiki.manufacturer, { root: '../', cls: 'story-brand-logo', decorative: true })
+    : '';
+  const kickerText = (rawTitle && !/^厂商[:：]/.test(rawTitle) && rawTitle !== makerName) ? rawTitle : '制造厂商';
   return `<section id="sec-story" class="section" data-reveal>
-  <div class="section-head">
-    <h2>${esc(story.title || `${car.name} 车厂背景故事`)}</h2>
+  <div class="story-hero-head">
+    ${brandHtml ? `<div class="story-emblem">${brandHtml}</div>` : ''}
+    <div class="story-title-stack">
+      <span class="story-kicker">${esc(kickerText)}</span>
+      <h2 class="story-brand-title">${esc(makerName)}</h2>
+    </div>
   </div>
   <article class="card">
-    ${wiki.manufacturer ? `<div class="story-brand-bar">
-      ${brandImgHtml(wiki.manufacturer, { root: '../', cls: 'story-brand-logo', decorative: true })}
-      <span class="story-brand-name">${esc(wiki.manufacturer)}</span>
-    </div>` : ''}
     <div class="story-text">${wikiRichHtml(story.content, tagMap)}</div>
   </article>
 </section>`;
