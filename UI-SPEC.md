@@ -277,7 +277,7 @@ if (shouldShut) {
 - 位于 `index.html` 分享卡之后、页脚之前，**默认折叠**（使用 `<details class="tutorial-details seo-faq-details">`，不默认加 `open`），外层必须声明 `data-html2canvas-ignore="true"`，避免进入长截图导出；
 - 复用 `.section-divider`（眉标通过 CSS `::before` 注入 `GUIDE · 百科` / `GUIDE · WIKI`）、`.tutorial-details` 折叠视觉与 `.card` 玻璃 Token（`--surface`、`--surface-edge`、`--surface-rim`、`--surface-drop`），中英双语使用 `.zh` / `.lang-en`，样式统一落在 `style.css` 末尾；
 - 内容包含 6 条高频 FAQ 与 `guide.html` / `cars/` 百科入口链接；修改其文案或数字（如车辆数、赋能数、芯片数）时，必须同步核对首页 JSON-LD `FAQPage`、`llms.txt` 与 `README.md`，保持零虚构一致；
-- 静态 SEO 页（`guide.html`、`cars/`）使用独立样式 `seo-pages.css` 与无内联交互脚本 `seo-pages.js`（加载 `Noto Sans SC` 字体、统一 `14px` 按钮圆角、透明浮空芯片/赋能图标、目录卡片右上角前半车身柔光浮现、详情页复用 `.seo-car-stage` 光影舞台与描边品质大字、移动端响应式栈表），不得把主站 `style.css` 的复杂布局规则复制进静态页，也不得在静态页写内联脚本（CSP `script-src` 无 `'unsafe-inline'`）。
+- 静态 SEO 页（`guide.html`、`cars/`）使用独立样式 `seo-pages.css` 与无内联交互脚本 `seo-pages.js`（加载 `Noto Sans SC` 字体、统一 `14px` 按钮圆角、透明浮空芯片/赋能图标、目录卡片右上角前半车身保留原色浮现、详情页复用主站同款整页 `.seo-ambient` + `#seoAmbientCanvas` 虚化车影背景与 `.seo-car-stage` 光影舞台、移动端响应式栈表），不得把主站 `style.css` 的复杂布局规则复制进静态页，也不得在静态页写内联脚本（CSP `script-src` 无 `'unsafe-inline'`）。
 
 ### 4. 底部结果胶囊（`.ds-dock` · SaltUI 通透玻璃 + 饱满胶囊体块）
 - **柱面受光基底**：暗色模式 `--glass-tint` 为 `linear-gradient(180deg, rgba(255,255,255,.11) 0%, rgba(28,31,40,.22) 34%, rgba(16,18,24,.30) 100%)`，浅色模式为 `linear-gradient(180deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.26) 46%, rgba(232,238,248,.32) 100%)`；顶部圆润受光亮带、底部沉稳厚度暗槽，既保留通透又聚拢胶囊体块；严禁回退到高不透明度浓灰底。

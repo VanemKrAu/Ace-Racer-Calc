@@ -358,6 +358,8 @@ function renderPage({
     { key: 'cars', href: carsHref, label: '赛车目录' }
   ];
   const bodyAttr = quality ? ` data-quality="${esc(quality)}"` : '';
+  const themeColor = quality ? '#000000' : '#05060a';
+  const ambientHtml = quality ? '\n  <div class="seo-ambient" aria-hidden="true"><canvas id="seoAmbientCanvas"></canvas></div>' : '';
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -383,7 +385,7 @@ function renderPage({
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${SHARE_IMAGE}">
-  <meta name="theme-color" content="#05060a">
+  <meta name="theme-color" content="${themeColor}">
   <link rel="shortcut icon" href="${root}favicon.ico">
   <link rel="icon" type="image/png" href="${root}icon.png">
   <link rel="stylesheet" href="https://registry.npmmirror.com/@fontsource/noto-sans-sc/5.3.0/files/400.css">
@@ -393,7 +395,7 @@ function renderPage({
   <script defer src="${root}seo-pages.js"></script>
 ${body.jsonLd}
 </head>
-<body${bodyAttr}>
+<body${bodyAttr}>${ambientHtml}
   <header class="seo-topbar">
     <div class="seo-topbar-inner">
       <a class="seo-brand" href="${homeHref}">${ICONS.calc}<span>王牌竞速计算器</span></a>

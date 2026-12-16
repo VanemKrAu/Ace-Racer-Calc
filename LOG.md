@@ -443,3 +443,11 @@
   4. `sw.js` 递增至 `calc-shell-v133`，同步更新 `UI-SPEC.md`、`AGENTS.md`、`LOG.md` 与 `LOG-INDEX.md`。
 - 涉及文件：`view.js`、`v4.js`、`style.css`、`sw.js`、`seo-pages.css`、`seo-pages.js`、`scripts/build-seo-pages.mjs`、`guide.html`、`cars/*.html`、`sitemap.xml`、`UI-SPEC.md`、`AGENTS.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`npm run build:seo` 重建 202 个 HTML 与 `sitemap.xml`（203 条 URL）；202 页静态 HTML / JSON-LD / CSP / 零 `<select>` / 本地资源兜底路径全部 0 错误；`node --check` 与 `scripts/test-ace-core.py`、`scripts/test-identity-sync.py` 通过；Playwright 桌面 1440×900 与手机 375×812 实测 Dock 防抖、FAQ 开合、目录筛选、图片加载及截图复核全部通过。
+
+## 2026-12-16 提亮目录卡片车漆并复用计算器选车整页动态背景（SW v134）
+
+- 改动：
+  1. 提亮赛车目录卡片前半车身展示：[seo-pages.css](seo-pages.css) 将 `.car-card-ghost-img` 静态不透明度从 `.44` 提至 `.90`（悬停 `1.0`）、外露区渐隐遮罩改为 `0%–44%` 全实显并在左侧与底边柔和溶出，并新增左侧仅覆盖文字区的 `.car-card::before` 微暗保护层，保留鲜明真实车漆且保证左侧标题对比度；
+  2. 车辆详情页整页复用计算器选车背景：在 `scripts/build-seo-pages.mjs` 为带 `quality` 属性的车页注入 `<div class="seo-ambient"><canvas id="seoAmbientCanvas">`，[seo-pages.css](seo-pages.css) 对齐 `style.css` 深色模式纯黑 `#000000` 基底、质感噪点层、品质十六进制强调色（`#ffbf2e` / `#b77bff` / `#4aaeff` / `#3ccf84`）与半透玻璃舞台面板，[seo-pages.js](seo-pages.js) 复刻 `view.js` 同源 200px 缩略模糊 + 1.7× 饱和度环境光画布渲染；
+  3. 在 `.agents/skills/ace-racer-update/SKILL.md`（及工作区副本）第 9 节文件表补齐 `seo-pages.css` 与 `seo-pages.js`，并同步递增 `sw.js` 至 `calc-shell-v134`、更新 `UI-SPEC.md` 与 `AGENTS.md`。
+- 涉及文件：`seo-pages.css`、`seo-pages.js`、`scripts/build-seo-pages.mjs`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
