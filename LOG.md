@@ -558,3 +558,13 @@
   3. 同步递增 `sw.js` 至 `calc-shell-v151`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
 - 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`site-drawer.js`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 1440×900 桌面（`12050` 法拉利 & `12075` 宾利超长车名）、900×640 平板横屏、820×1024 竖屏多端实测（半程 FLIP 停驻与中断回退、右栏导航按钮全程 `dx === 0px` 无抖动、点击 `#seoTopCarBtn` 平滑回顶及抽屉 `activeElement === 'siteDrawer'`）、全量 `node --check`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
+
+## 2026-12-16 修复详情页上滑回顶闪烁、顶栏双影重影与车身下落滞后（SW v152）
+
+- 改动：
+  1. 彻底消除回顶闪烁与合成层切换跳变（`seo-pages.js`、`seo-pages.css`）：引入 `heroIntroLocked` / `lockHeroIntroAnim()`，在开屏 `animationend`（含 720ms 兜底）或进入滚动后永久锁定 `.car-detail-hero` 与 `.seo-car-render` 的 `animation: none`，回顶 `lin <= 0` 与重测坐标时绝不再清回 `''` 触发入场重播，并在宽屏详情页常驻 `position: relative; z-index: 60; will-change: transform, opacity;`；
+  2. 消除交接双影重影（`seo-pages.css`、`seo-pages.js`）：移除 `.seo-top-car` 的 `opacity .16s ease` CSS 滞后过渡并拆分为独立的 `--seo-img-op` / `--seo-name-op`；让车名与车身在交接前（`86%` / `90%`）即已抵达零误差目标位置与字号，最后窄窗口原地零偏移互补淡入，同时以 `Math.max(targetTop, sy - y)` 钳位纵坐标禁止飞出顶栏上沿；
+  3. 同步车身上滑实时落位曲线（`seo-pages.js`）：依据车身展台几何高度将车身行程起点设为 `4px`、终点延展至 `300–372px`（配 `t^1.32` 曲线）并与车名 `140–230px` 分轨完成，确保从下往上滑展台刚露出大半时车身已大尺寸及时降落展台上空；
+  4. 同步递增 `sw.js` 至 `calc-shell-v152`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
+- 涉及文件：`seo-pages.css`、`seo-pages.js`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update/SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 上滑全链路帧采样（含 `12095` 布加迪 Bolide 回顶、锚点 `#skill-ult` 刷新回顶及截图实测，`animAnomalies === []`）、多端 `verify_detail_morph.py`、全量 `node --check`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
