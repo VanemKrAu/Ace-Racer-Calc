@@ -183,8 +183,15 @@
 
     var out = [];
     if (db && db.length) {
-      for (var i = 0; i < db.length; i++) {
-        var c = db[i] || {};
+      var sortedDb = db.slice().sort(function (a, b) {
+        var ra = (a && a.release_at) || 0, rb = (b && b.release_at) || 0;
+        if (ra !== rb) return rb - ra;
+        var ta = (a && a.added_at) || 0, tb = (b && b.added_at) || 0;
+        if (ta !== tb) return tb - ta;
+        return ((b && b.id) || 0) - ((a && a.id) || 0);
+      });
+      for (var i = 0; i < sortedDb.length; i++) {
+        var c = sortedDb[i] || {};
         var id = parseInt(c.id, 10);
         if (!id) continue;
         var q = c.quality || c.q || '';
