@@ -845,9 +845,9 @@ function renderPage({
   const guideHref = `${root}guide.html`;
   const carsHref = `${root}cars/index.html`;
   const navItems = [
-    { key: 'home', href: homeHref, label: '计算器' },
-    { key: 'guide', href: guideHref, label: '使用指南' },
-    { key: 'cars', href: carsHref, label: '赛车目录' }
+    { key: 'home', href: homeHref, label: '计算器', shortLabel: '计算', icon: ICONS.calc },
+    { key: 'guide', href: guideHref, label: '使用指南', shortLabel: '指南', icon: ICONS.book },
+    { key: 'cars', href: carsHref, label: '赛车目录', shortLabel: '目录', icon: ICONS.car }
   ];
   const bodyAttr = quality ? ` data-quality="${esc(quality)}"` : '';
   const themeColor = quality ? '#000000' : '#05060a';
@@ -899,10 +899,10 @@ ${body.jsonLd}
     <div class="seo-topbar-inner">
       <div class="seo-topbar-left">
         <button id="seoDrawerBtn" class="seo-drawer-btn" type="button" data-drawer-trigger data-root="${esc(root || './')}" data-current-car="${quality && navActive === 'cars' ? '1' : ''}" aria-label="打开导航菜单" aria-expanded="false" aria-controls="siteDrawer">${ICONS.menu}</button>
-        <a class="seo-brand" href="${homeHref}">${ICONS.calc}<span>王牌竞速计算器</span></a>
+        <a class="seo-brand" href="${homeHref}"><img class="seo-brand-logo" src="https://i0.hdslb.com/bfs/openplatform/98b8c12bc7177aa56b9b3c75b3a5b1cda3fad086.jpg" data-local-src="${root}icon-192.png" alt="" width="28" height="28"><span>王牌竞速计算器</span></a>
       </div>
       <nav class="seo-nav" aria-label="站内导航">
-        ${navItems.map((item) => `<a href="${item.href}"${item.key === navActive ? ' aria-current="page"' : ''}>${esc(item.label)}</a>`).join('\n        ')}
+        ${navItems.map((item) => `<a href="${item.href}"${item.key === navActive ? ' aria-current="page"' : ''} aria-label="${esc(item.label)}" title="${esc(item.label)}">${item.icon}<span class="seo-nav-label-wrap"><span class="seo-nav-label"><span class="seo-label-full">${esc(item.label)}</span><span class="seo-label-short">${esc(item.shortLabel)}</span></span></span></a>`).join('\n        ')}
       </nav>
     </div>
   </header>

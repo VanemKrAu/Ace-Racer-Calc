@@ -302,13 +302,13 @@ if (shouldShut) {
   4. **赛车目录**（`data-sd-section="cars"`）：定位筛选 `sd-pos-pills` + 搜索列表，静态页数据来自 `data/drawer-cars.js`（`window.__DRAWER_CARS`）；
   5. **使用指南**（`data-sd-section="guide"`）：指向 `guide.html` 的 7 个章节锚点；
   6. **底部固定「界面语言」切换栏**（`.sd-foot` / `#siteDrawerFoot`）：主站位于 `.sd-body` 下方并含安全区底部留白，将原顶栏 `#langToggleBtn`（保留 `#langBtnText`）封装为 `.sd-foot-card.sd-section` 水平语言卡片；静态 SEO 页无双语切换时保持隐藏。
-- 主站顶栏 `.top-right` 精简保留 `[使用指南 (guide.html)] → [赛车目录 (cars/index.html)] → [主题切换 (#themeBtn)]`（链接声明 `target="_self"` 以避开 `<base target="_blank">`），三枚按钮在桌面、平板与手机端统一采用与 `#authorBtn` 同规格的 `38×38px` 圆形纯图标毛玻璃样式（以 `.nav-btn-text` 视觉隐藏文本并保留 `aria-label` 与 `title`），兼顾深浅色模式与零折行对称观感。
+- 主站顶栏 `.top-bar` 改为固定顶栏（`position: fixed`，顶部未滚动时全透明无横框、`.top-right` 仅展示 `38×38px` 圆形 SVG 纯图标 `[使用指南 (guide.html)] → [赛车目录 (cars/index.html)] → [主题切换 (#themeBtn)]`）；向下滚动超过阈值（`scrollY > 44` 开启、`< 20` 关闭滞回防抖）切换 `.is-scrolled` 后，`.top-bar-inner` 以 `.34s` 缓出曲线收敛为居中悬浮毛玻璃胶囊（桌面 `720px`，背景置于 `::before` 伪元素以 `opacity: 0 → 1` 平滑淡入避免合成层闪顿，暗色 `rgba(20, 23, 32, .36)` + `blur(24px) saturate(1.75)` 与下方吸顶导航完全统一，浅色 `.44` 白透玻璃），左侧（`≥680px`）通过 `grid-template-columns: 0fr → 1fr` 与位移淡入站点圆角 Logo 一键回顶按钮（`#topLogoBtn`：「王牌竞速计算器 / Ace Racer Calc」），右侧「使用指南」「赛车目录」同样横向展开说明文字（手机端 `≤640px` 精简显示两字「指南」「目录」），而 `#themeBtn` 全端始终保留纯图标圆钮不展开文字；带锚点/`pageshow` 首屏处于已滚动位置时以 `.is-instant` 无过渡直达最终态，兼容深浅色、性能模式与 `prefers-reduced-motion`。
 - 抽屉内所有 `.sd-section` 在 PC 细指针下（`@media (hover: hover) and (pointer: fine)`）各自拥有**独立坐标系**的指针柔光与边框高光：`::before` 为 240px 径向柔光，`::after` 用 `padding: 1.5px` + `mask-composite: exclude` 镂空出 1.5px 镜面边框高光（含 `--acc` 混色描边）；`--sd-mx` / `--sd-my` / `--sd-scroll` 由 `site-drawer.js` 逐卡维护，滚动时打光随内容平移；`body.performance-mode` 与 `prefers-reduced-motion: reduce` 下自动关闭打光。
 - 行为约定：支持遮罩点击与 `Esc` 关闭；打开时以 `inert` 隔离背景；中英双语 `.sd-zh` / `.sd-en` 随 `body.en-mode` 切换，搜索同时命中车名与指南章节。
 
-### 2. 静态页顶栏与吸顶导航清透毛玻璃参数
-- `.seo-topbar`（吸顶 `top: 0`）：`background: rgba(12, 15, 22, .42)`、`border-bottom: 1px solid rgba(255, 255, 255, .10)`，`backdrop-filter: blur(26px) saturate(1.75)`。
-- `.guide-toc` 与 `.car-quick-nav`（吸顶 `top: 65px`，移动端 `top: 58px`，圆角 `var(--r-lg)`）：`background: rgba(20, 23, 32, .36)`、`border: 1px solid rgba(255, 255, 255, .11)`、`box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55)`，`backdrop-filter: blur(24px) saturate(1.75)`，横向滚动隐藏滚动条。
+### 2. 全站滚动悬浮胶囊顶栏与静态页吸顶导航参数
+- 静态页顶栏 `.seo-topbar` 与主站同步采用固定悬浮渐进模式：在顶部（`!is-scrolled`）彻底取消横条底框、保持全透明分布，左上角展示 `.seo-drawer-btn` 与网站真实圆角 Logo `.seo-brand-logo`（CDN + `icon-192.png` 兜底），右上角 3 枚工具（「计算器」「使用指南」「赛车目录」）为 `38×38px` 圆形 SVG 纯图标；向下滚动进入 `.is-scrolled` 后，`.seo-topbar-inner` 以 `.34s` 缓出曲线收敛为居中毛玻璃悬浮胶囊（`max-width: 780px`，毛玻璃置于 `::before` 伪元素做 `opacity: 0 → 1` 淡入，`background: rgba(20, 23, 32, .36)`、`border-color: rgba(255, 255, 255, .11)`、`backdrop-filter: blur(24px) saturate(1.75)`，与 `.guide-toc` / `.car-quick-nav` 保持同一通透度），3 枚工具以 `.3s` 平滑横向展开文字说明（手机端 `≤640px` 精简为两字「计算 / 指南 / 目录」并隐藏左栏长文字以保单行留白），锚点直达以 `.is-instant` 抑制首屏重放动画。
+- `.guide-toc` 与 `.car-quick-nav`（吸顶 `top: 66px`，移动端 `top: 60px`，圆角 `var(--r-lg)`）：`background: rgba(20, 23, 32, .36)`、`border: 1px solid rgba(255, 255, 255, .11)`、`box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55)`，`backdrop-filter: blur(24px) saturate(1.75)`，横向滚动隐藏滚动条，在悬浮胶囊下方保留干净空气间距。
 - 统一原则：低 alpha 通透底色 + 1px 细边 + 顶部内高光；禁止回退为不透明实色条，移动端保持单行横向滚动。
 
 ### 3. 赛车目录卡片景深层次（`.car-card`）

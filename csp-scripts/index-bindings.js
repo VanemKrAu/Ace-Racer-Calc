@@ -80,6 +80,68 @@
     }
   }
 
+  function initTopBarFloat() {
+    var bar = document.querySelector('.top-bar');
+    if (!bar) return;
+    var logoBtn = document.getElementById('topLogoBtn');
+    var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var scrolled = false;
+    var ticking = false;
+    var userScrolled = false;
+
+    function applyState(instant) {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (instant) scrolled = y > 44;
+      else if (!scrolled && y > 44) scrolled = true;
+      else if (scrolled && y < 20) scrolled = false;
+      if (instant) {
+        bar.classList.add('is-instant');
+        bar.classList.toggle('is-scrolled', scrolled);
+        void bar.offsetHeight;
+        window.requestAnimationFrame(function () {
+          bar.classList.remove('is-instant');
+        });
+      } else {
+        bar.classList.toggle('is-scrolled', scrolled);
+      }
+    }
+
+    function sync() {
+      ticking = false;
+      applyState(false);
+    }
+
+    function onScroll() {
+      userScrolled = true;
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(sync);
+    }
+
+    function onInitialLanding() {
+      if (!userScrolled) applyState(true);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { applyState(true); }, { passive: true });
+    window.addEventListener('load', onInitialLanding, { once: true });
+    window.addEventListener('pageshow', onInitialLanding);
+    window.addEventListener('hashchange', function () { applyState(true); });
+    applyState(true);
+
+    if (logoBtn) {
+      logoBtn.addEventListener('click', function () {
+        var reduce = !!(mq && mq.matches);
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+
+    var logoIco = logoBtn ? logoBtn.querySelector('.top-brand-ico') : null;
+    if (logoIco && logoIco.complete && logoIco.naturalWidth === 0) {
+      applyDevImgFallback(logoIco);
+    }
+  }
+
   function bindStaticControls() {
     // 24 个赋能图标优先切到 B 站 CDN，原仓库路径留作失效兜底
     if (typeof _ICONS !== 'undefined' && _ICONS) {
@@ -106,6 +168,7 @@
     }
 
     // 顶部栏与菜单
+    initTopBarFloat();
     on('#authorBtn', 'click', function () { toggleAuthorMenu(); });
     onActivate('#authorMenu > div.dropdown-option:not(.pv-fx-opt)', function () { resetTutorial(); });
     onActivate('#animFxOption', function () { toggleAnimFx(); });

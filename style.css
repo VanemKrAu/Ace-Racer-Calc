@@ -231,20 +231,49 @@ body[data-theme-mode="light"] .theme-ico .ico:nth-child(1) { display: inline-blo
   background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans);
 }
 .ds-c input, .ds-c button { font-family: inherit; }
-.ds-c .app-container { max-width: 1320px; margin: 0 auto; padding: calc(14px + var(--app-inset-top, env(safe-area-inset-top, 0px))) calc(24px + var(--app-inset-right, env(safe-area-inset-right, 0px))) calc(60px + var(--app-inset-bottom, env(safe-area-inset-bottom, 0px))) calc(24px + var(--app-inset-left, env(safe-area-inset-left, 0px))); }
+.ds-c .app-container { max-width: 1320px; margin: 0 auto; padding: calc(62px + var(--app-inset-top, env(safe-area-inset-top, 0px))) calc(24px + var(--app-inset-right, env(safe-area-inset-right, 0px))) calc(60px + var(--app-inset-bottom, env(safe-area-inset-bottom, 0px))) calc(24px + var(--app-inset-left, env(safe-area-inset-left, 0px))); }
 
-/* 顶栏：圆形图标按钮 */
-.ds-c .top-bar { justify-content: space-between; position: relative; z-index: 1000; margin-bottom: 10px; }
-.ds-c .top-right { gap: 8px; flex-wrap: nowrap; }
+/* 顶栏：固定悬浮顶栏（未滚动时透明对齐，滚动后收拢为居中胶囊） */
+.ds-c .top-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; margin: 0; pointer-events: none; padding: calc(10px + var(--app-inset-top, env(safe-area-inset-top, 0px))) calc(24px + var(--app-inset-right, env(safe-area-inset-right, 0px))) 0 calc(24px + var(--app-inset-left, env(safe-area-inset-left, 0px))); }
+.ds-c .top-bar-inner { position: relative; isolation: isolate; width: 100%; max-width: 1272px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0; border-radius: 999px; border: 1px solid transparent; background-color: transparent; box-shadow: none; pointer-events: none; will-change: max-width, padding; transition: max-width .34s cubic-bezier(.22, 1, .36, 1), padding .3s cubic-bezier(.22, 1, .36, 1); }
+.ds-c .top-bar-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  background-color: rgba(20, 23, 32, .36);
+  border: 1px solid rgba(255, 255, 255, .11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55);
+  -webkit-backdrop-filter: blur(24px) saturate(1.75);
+  backdrop-filter: blur(24px) saturate(1.75);
+  opacity: 0;
+  transition: opacity .28s ease;
+}
+.ds-c.light-mode .top-bar-inner::before {
+  background-color: rgba(255, 255, 255, .44);
+  border-color: rgba(255, 255, 255, .72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 12px 28px -14px rgba(24, 32, 56, .16);
+}
+.ds-c .top-left, .ds-c .top-right { pointer-events: auto; min-width: 0; }
+.ds-c .top-right { gap: 8px; flex-wrap: nowrap; flex: none; }
 .ds-c .nav-btn { height: 38px; gap: 7px; padding: 0 14px; background: var(--cell); border: 0; border-radius: 999px; box-shadow: var(--shadow); color: var(--ink); font-size: 13.5px; font-weight: 600; transition: background .15s; }
 .ds-c .top-bar .nav-btn:hover { background: var(--fill); }
-.ds-c .top-bar #authorBtn, .ds-c .top-bar #themeBtn, .ds-c .top-bar .top-nav-link { width: 38px; padding: 0; justify-content: center; flex: none; }
+.ds-c .top-bar #authorBtn, .ds-c .top-bar #themeBtn, .ds-c .top-bar .top-nav-link { height: 38px; min-width: 38px; padding: 0 10px; gap: 0; justify-content: center; flex: none; border-radius: 999px; transition: padding .3s cubic-bezier(.22, 1, .36, 1), background-color .24s ease, box-shadow .24s ease, transform .15s ease; }
 .ds-c .top-bar .top-nav-link { text-decoration: none; color: var(--ink); }
 .ds-c .top-bar #authorBtn { position: relative; }
 .ds-c .top-bar #authorBtn.has-notif::after { content: ""; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--fail); box-shadow: 0 0 0 2px var(--cell); pointer-events: none; }
 .ds-c .top-bar .nav-btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .ds-c .top-bar .nav-btn .ico { width: 18px; height: 18px; }
 .ds-c.light-mode .top-bar .top-nav-link { color: var(--ink); }
+.ds-c .top-bar .top-nav-label-wrap { display: inline-grid; grid-template-columns: 0fr; opacity: 0; margin-left: 0; transition: grid-template-columns .3s cubic-bezier(.22, 1, .36, 1), opacity .22s ease, margin-left .3s cubic-bezier(.22, 1, .36, 1); }
+.ds-c .top-bar .top-nav-text { overflow: hidden; white-space: nowrap; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1; display: inline-flex; align-items: center; }
+.ds-c .top-bar .top-label-short { display: none; }
+.ds-c .top-bar .top-brand-mini { display: inline-grid; grid-template-columns: 0fr; align-items: center; height: 34px; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; opacity: 0; margin-left: 0; pointer-events: none; visibility: hidden; transition: grid-template-columns .34s cubic-bezier(.22, 1, .36, 1), opacity .2s ease, margin-left .34s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .34s; }
+.ds-c .top-bar .top-brand-clip { display: inline-flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; min-width: 0; transform: translateX(-6px); transition: transform .34s cubic-bezier(.22, 1, .36, 1); }
+.ds-c .top-bar .top-brand-ico { width: 26px; height: 26px; border-radius: 8px; object-fit: cover; flex: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .28); }
+.ds-c .top-bar .top-brand-name { font-size: 14px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
 .ds-c .dropdown-menu { background: var(--cell); border-radius: var(--r-md); padding: 6px; box-shadow: 0 12px 40px rgba(0,0,0,.18), 0 0 0 1px var(--sep); }
 .ds-c .dropdown-option { padding: 10px 12px; border-radius: var(--r-sm); font-size: 14px; color: var(--ink); }
 .ds-c .dropdown-option .ico { width: 17px; height: 17px; color: var(--ink-2); }
@@ -1166,7 +1195,8 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
 .ds-c .copy-toast { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
 
 @media (max-width: 849px) {
-  .ds-c .app-container { padding: calc(12px + var(--app-inset-top, env(safe-area-inset-top, 0px))) calc(14px + var(--app-inset-right, env(safe-area-inset-right, 0px))) calc(96px + var(--app-inset-bottom, env(safe-area-inset-bottom, 0px))) calc(14px + var(--app-inset-left, env(safe-area-inset-left, 0px))); }
+  .ds-c .app-container { padding: calc(58px + var(--app-inset-top, env(safe-area-inset-top, 0px))) calc(14px + var(--app-inset-right, env(safe-area-inset-right, 0px))) calc(96px + var(--app-inset-bottom, env(safe-area-inset-bottom, 0px))) calc(14px + var(--app-inset-left, env(safe-area-inset-left, 0px))); }
+  .ds-c .top-bar { padding: calc(10px + var(--app-inset-top, env(safe-area-inset-top, 0px))) calc(14px + var(--app-inset-right, env(safe-area-inset-right, 0px))) 0 calc(14px + var(--app-inset-left, env(safe-area-inset-left, 0px))); }
   .ds-c .header { padding: 8px 2px 18px; gap: 12px; }
   .ds-c .brand-mark { width: 52px; height: 52px; border-radius: 13px; }
   .ds-c .header h1 { font-size: 23px; }
@@ -1287,6 +1317,62 @@ body.ds-c.performance-mode .ds-dock { background: var(--cell); }
   background-image: var(--surface-glint);
 }
 .ds-c .top-bar .nav-btn:active { transform: scale(.96); }
+
+/* 顶栏滚动后：收拢为居中磨砂玻璃胶囊（与使用指南/详情页吸顶条保持同等通透度） */
+.ds-c .top-bar.is-scrolled .top-bar-inner {
+  max-width: min(100%, 720px);
+  padding: 6px 8px;
+  pointer-events: auto;
+}
+.ds-c .top-bar.is-scrolled .top-bar-inner::before {
+  opacity: 1;
+}
+.ds-c .top-bar.is-scrolled .nav-btn { background-color: rgba(255, 255, 255, .06); box-shadow: none; }
+.ds-c.light-mode .top-bar.is-scrolled .nav-btn { background-color: rgba(17, 24, 39, .05); box-shadow: none; }
+.ds-c .top-bar.is-scrolled .nav-btn:hover { background-color: rgba(255, 255, 255, .12); }
+.ds-c.light-mode .top-bar.is-scrolled .nav-btn:hover { background-color: rgba(17, 24, 39, .09); }
+.ds-c .top-bar.is-scrolled .top-nav-link { padding: 0 11px; }
+.ds-c .top-bar.is-scrolled #themeBtn { width: 38px; min-width: 38px; height: 38px; padding: 0; }
+.ds-c .top-bar.is-scrolled .top-nav-label-wrap { grid-template-columns: 1fr; opacity: 1; margin-left: 6px; }
+.ds-c .top-bar.is-scrolled .top-brand-mini {
+  grid-template-columns: 1fr;
+  opacity: 1;
+  margin-left: 8px;
+  pointer-events: auto;
+  visibility: visible;
+  transition: grid-template-columns .34s cubic-bezier(.22, 1, .36, 1), opacity .26s ease .04s, margin-left .34s cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s;
+}
+.ds-c .top-bar.is-scrolled .top-brand-clip {
+  transform: translateX(0);
+}
+.ds-c .top-bar.is-instant .top-bar-inner,
+.ds-c .top-bar.is-instant .top-bar-inner::before,
+.ds-c .top-bar.is-instant .nav-btn,
+.ds-c .top-bar.is-instant .top-nav-label-wrap,
+.ds-c .top-bar.is-instant .top-brand-mini,
+.ds-c .top-bar.is-instant .top-brand-clip { transition: none !important; }
+body.ds-c.performance-mode .top-bar .top-bar-inner::before { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: var(--cell); }
+@media (prefers-reduced-motion: reduce) {
+  .ds-c .top-bar-inner, .ds-c .top-bar-inner::before, .ds-c .top-bar .nav-btn, .ds-c .top-bar .top-brand-mini, .ds-c .top-bar .top-brand-clip, .ds-c .top-bar .top-nav-label-wrap { transition: none !important; }
+}
+@media (max-width: 679px) {
+  .ds-c .top-bar .top-brand-mini { display: none; }
+}
+@media (max-width: 640px) {
+  .ds-c .top-bar .top-label-full { display: none; }
+  .ds-c .top-bar .top-label-short { display: inline; }
+}
+@media (max-width: 520px) {
+  .ds-c .top-bar.is-scrolled .top-bar-inner { padding: 5px 6px; gap: 6px; }
+  .ds-c .top-bar.is-scrolled #authorBtn,
+  .ds-c .top-bar.is-scrolled #themeBtn { width: 34px; min-width: 34px; height: 34px; padding: 0; }
+  .ds-c .top-bar.is-scrolled .top-right { gap: 5px; }
+  .ds-c .top-bar.is-scrolled .top-nav-link { height: 34px; min-width: 34px; padding: 0 10px; }
+  .ds-c .top-bar.is-scrolled .top-nav-link .ico,
+  .ds-c .top-bar.is-scrolled #themeBtn .ico { width: 16px; height: 16px; }
+  .ds-c .top-bar.is-scrolled .top-nav-label-wrap { margin-left: 5px; }
+  .ds-c .top-bar.is-scrolled .top-nav-text { font-size: 12px; }
+}
 /* 「动画效果」开关：菜单项右侧一个迷你开关（与页面里其他开关同一套画法，只是缩小一号），
    不再用写着「开 / 关」的胶囊 —— 那颗胶囊太占宽度，会把「动画效果」挤成两行。 */
 .ds-c #authorMenu .dropdown-option { white-space: nowrap; }
