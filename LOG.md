@@ -508,3 +508,13 @@
   8. 文档同步：`AGENTS.md` 补齐抽屉、静态百科生成机制与素材目录；`UI-SPEC.md` 升级 v3.0 并新增第九章「全站抽屉与静态 SEO 深度组件规范」；`README.md` 与 `llms.txt` 补充出厂日期、平衡调整历史、获取方式与品级标签、全站抽屉与本地产物说明；`sw.js` 当前 `CACHE_NAME = 'calc-shell-v146'`。
 - 涉及文件：`site-drawer.css`、`site-drawer.js`、`view.js`、`index.html`、`seo-pages.css`、`seo-pages.js`、`scripts/sync-car-wiki.mjs`、`scripts/build-seo-pages.mjs`、`cdn-icons.js`、`data/bili-url-mapping.json`、`data/car-wiki.json`、`data/drawer-cars.js`、`data/icon/obtain/`、`data/icon/ui/`、`guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml`、`sw.js`、`AGENTS.md`、`UI-SPEC.md`、`README.md`、`llms.txt`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：多轮 Playwright 桌面/平板/手机全视口实景校验与坐标/焦点/兜底核验脚本、全量 `node --check`、`test-ace-core.py`、`test-identity-sync.py` 与 `gitleaks` / 公开仓库防呆校验全部通过。
+
+## 2026-12-16 主站顶栏重构与侧边栏整合、平板获取图标放大及配合克制多列布局（SW v147）
+
+- 改动：
+  1. 主站顶栏右上角替换为按序排布的「**使用指南** (`guide.html`) → **赛车目录** (`cars/index.html`) → **主题切换** (`#themeBtn`)」，链接附带 `target="_self"` 避开 `<base target="_blank">`，与 `#authorBtn` 保持统一 `38×38px` 圆形纯图标毛玻璃样式（桌面与移动端均只展示图标，保留无障碍隐藏文本、悬停 `title` 与深浅色适配）；
+  2. 将原顶栏 `#profileBtn`（个人信息）与 `#langToggleBtn`（切换语言）通过 `#sdStagingSlot` 无缝迁入左侧滑出抽屉 `#siteDrawer`：`#profileBtn` 置于抽屉最上方展示动态昵称名片卡并同步未读红点至 `#authorBtn.has-notif`（点击打开弹窗时以 `{ restoreFocus: false }` 收起抽屉），`#langToggleBtn` 固定置于抽屉最底部 `.sd-foot`（含安全区留白与指针打光），保留全部既有 ID 契约，静态百科页自动隐藏不占位；打开抽屉时强制重置 `.sd-body.scrollTop = 0` 并仅在 `#sdCarList` 内部局部滚动定位当前车，避免选车/草稿恢复后抽屉整页被拖离顶部；
+  3. 车辆详情页响应式优化（`seo-pages.css`）：平板（`≤1024px`）将 `.car-acquire-pill .acquire-pill-ico` 从 `18px` 放大至 `24px`（手机 `≤599px` 为 `22px`）；修复 `.restraint-car-grid` 在平板和手机端单行右侧大面积留白问题——平板全宽（`601–980px`）改排 `3` 列、手机端（`≤640px`）改为紧凑 `2` 列（`48×28px` 缩略图），仅 `≤330px` 极窄屏回退 `1` 列；
+  4. 同步递增 `sw.js` 至 `calc-shell-v147`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
+- 涉及文件：`index.html`、`style.css`、`site-drawer.js`、`site-drawer.css`、`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 1440×900 / 820×1024 / 375×812 多端实景截图与交互核验（`#profileBtn` 弹窗聚焦与昵称同步、语言切换、`24px` 平板获取图标、平板 3 列与手机 2 列配合克制布局）、`node --check`、`test-ace-core.py`、`test-identity-sync.py` 与 `gitleaks` 均通过。

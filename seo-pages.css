@@ -3021,6 +3021,15 @@ html.seo-js-ready .balance-stage[data-reveal] {
 
 /* ---------- 断点自适应 ---------- */
 @media (max-width: 1024px) {
+  .car-acquire-pill {
+    padding: 6px 13px;
+    gap: 9px;
+    font-size: 13px;
+  }
+  .car-acquire-pill .acquire-pill-ico {
+    width: 24px;
+    height: 24px;
+  }
   .hero-showcase .hero-bg-photo,
   .hero-showcase .hero-bg-photo.is-garage,
   .hero-showcase .hero-bg-photo.is-carbon {
@@ -3070,6 +3079,7 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .specs-grid { grid-template-columns: 1fr; }
   .specs-grid > .card { min-height: auto; }
+  .restraint-car-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .specs-restraint-card > .restraint-scroll-body {
     max-height: 380px;
     overflow-y: auto;
@@ -3087,7 +3097,7 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .seo-nav { gap: 4px; }
   .seo-nav a { min-height: 34px; padding: 0 9px; font-size: 12px; }
   .hero { padding: 20px 18px; }
-  .grid-3, .grid-2, .chip-grid, .talent-grid, .restraint-car-grid { grid-template-columns: 1fr; }
+  .grid-3, .grid-2, .chip-grid, .talent-grid { grid-template-columns: 1fr; }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guide-toc,
   .car-quick-nav { top: 58px; margin-top: 12px; padding: 6px; }
@@ -3129,7 +3139,34 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .balance-group-label { padding-top: 0; color: var(--ink-2); }
 }
 
+@media (max-width: 640px) {
+  .restraint-car-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .restraint-car-card {
+    padding: 6px 8px;
+    gap: 7px;
+    border-radius: var(--r-sm);
+  }
+  .restraint-car-img {
+    width: 48px;
+    height: 28px;
+  }
+  .restraint-car-name { font-size: 12px; }
+  .restraint-car-meta { font-size: 10.5px; }
+}
+
 @media (max-width: 599px) {
+  .car-acquire-pill {
+    padding: 5px 12px;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .car-acquire-pill .acquire-pill-ico {
+    width: 22px;
+    height: 22px;
+  }
   .car-grid { grid-template-columns: 1fr; }
   .car-card-ghost {
     top: -10px;
@@ -3142,6 +3179,10 @@ html.seo-js-ready .balance-stage[data-reveal] {
 
 @media (max-width: 420px) {
   .seo-brand span { display: none; }
+}
+
+@media (max-width: 330px) {
+  .restraint-car-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

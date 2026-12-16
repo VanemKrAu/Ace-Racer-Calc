@@ -295,12 +295,15 @@ if (shouldShut) {
 
 ### 1. 全站左侧滑出玻璃抽屉（`site-drawer.css` / `site-drawer.js`）
 - 主站 `index.html` 与静态 SEO 页（`guide.html`、`cars/index.html`、`cars/*.html`）共用同一套左侧抽屉：宽度 `--sd-w: 340px`（`max-width: 100vw`），深色 `--sd-bg: rgba(22, 23, 29, .86)` / 浅色 `rgba(248, 250, 253, .88)`，`backdrop-filter: blur(26px) saturate(1.65)`，遮罩 `.site-drawer-backdrop`，从 `translate3d(-100%, 0, 0)` 滑入；打开时 `body.site-drawer-open` 锁定页面滚动。
-- 抽屉由 4 张 `.sd-section` 组成：
-  1. **「偏好与链接」置顶卡片**（`#sdToolsSection`）：主站把原左上角菜单 `#authorMenu` 移入 `#siteDrawerToolsSlot` 并取消 `hidden`；静态页无该菜单时该卡片保持隐藏，但始终位于第一顺位；
-  2. **计算器直达**（`.sd-calc`）：含计算器入口与三模式胶囊 `sd-mode-pills`；
-  3. **赛车目录**（`data-sd-section="cars"`）：定位筛选 `sd-pos-pills` + 搜索列表，静态页数据来自 `data/drawer-cars.js`（`window.__DRAWER_CARS`）；
-  4. **使用指南**（`data-sd-section="guide"`）：指向 `guide.html` 的 7 个章节锚点。
-- 四张 `.sd-section` 在 PC 细指针下（`@media (hover: hover) and (pointer: fine)`）各自拥有**独立坐标系**的指针柔光与边框高光：`::before` 为 240px 径向柔光，`::after` 用 `padding: 1.5px` + `mask-composite: exclude` 镂空出 1.5px 镜面边框高光（含 `--acc` 混色描边）；`--sd-mx` / `--sd-my` / `--sd-scroll` 由 `site-drawer.js` 逐卡维护，滚动时打光随内容平移；`body.performance-mode` 与 `prefers-reduced-motion: reduce` 下自动关闭打光。
+- 抽屉由卡片区（`.sd-section`）与固定底栏组成：
+  1. **「个人信息」置顶卡片**（`#sdProfileSection`）：主站把原顶栏 `#profileBtn`（保留 `#notifDot` 与 `ArcProfile` 弹窗）移入 `#siteDrawerProfileSlot`，展示动态昵称/设置引导，并在打开弹窗时以 `{ restoreFocus: false }` 平滑收起抽屉；同时同步未读红点状态到左上角 `#authorBtn.has-notif`。静态 SEO 页无此控件时保持隐藏；
+  2. **「偏好与链接」卡片**（`#sdToolsSection`）：主站把原左上角菜单 `#authorMenu` 移入 `#siteDrawerToolsSlot` 并取消 `hidden`；静态页无该菜单时该卡片保持隐藏；
+  3. **计算器直达**（`.sd-calc`）：含计算器入口与三模式胶囊 `sd-mode-pills`；
+  4. **赛车目录**（`data-sd-section="cars"`）：定位筛选 `sd-pos-pills` + 搜索列表，静态页数据来自 `data/drawer-cars.js`（`window.__DRAWER_CARS`）；
+  5. **使用指南**（`data-sd-section="guide"`）：指向 `guide.html` 的 7 个章节锚点；
+  6. **底部固定「界面语言」切换栏**（`.sd-foot` / `#siteDrawerFoot`）：主站位于 `.sd-body` 下方并含安全区底部留白，将原顶栏 `#langToggleBtn`（保留 `#langBtnText`）封装为 `.sd-foot-card.sd-section` 水平语言卡片；静态 SEO 页无双语切换时保持隐藏。
+- 主站顶栏 `.top-right` 精简保留 `[使用指南 (guide.html)] → [赛车目录 (cars/index.html)] → [主题切换 (#themeBtn)]`（链接声明 `target="_self"` 以避开 `<base target="_blank">`），三枚按钮在桌面、平板与手机端统一采用与 `#authorBtn` 同规格的 `38×38px` 圆形纯图标毛玻璃样式（以 `.nav-btn-text` 视觉隐藏文本并保留 `aria-label` 与 `title`），兼顾深浅色模式与零折行对称观感。
+- 抽屉内所有 `.sd-section` 在 PC 细指针下（`@media (hover: hover) and (pointer: fine)`）各自拥有**独立坐标系**的指针柔光与边框高光：`::before` 为 240px 径向柔光，`::after` 用 `padding: 1.5px` + `mask-composite: exclude` 镂空出 1.5px 镜面边框高光（含 `--acc` 混色描边）；`--sd-mx` / `--sd-my` / `--sd-scroll` 由 `site-drawer.js` 逐卡维护，滚动时打光随内容平移；`body.performance-mode` 与 `prefers-reduced-motion: reduce` 下自动关闭打光。
 - 行为约定：支持遮罩点击与 `Esc` 关闭；打开时以 `inert` 隔离背景；中英双语 `.sd-zh` / `.sd-en` 随 `body.en-mode` 切换，搜索同时命中车名与指南章节。
 
 ### 2. 静态页顶栏与吸顶导航清透毛玻璃参数
@@ -319,7 +322,8 @@ if (shouldShut) {
 
 ### 4. 车辆详情页品级角标与获取途径胶囊
 - `.car-grade-emblem`（位于 `.seo-car-stage` 右下角 `right: 12px; bottom: 16px;`，平板 `right: 20px; bottom: 14px;`，移动 `right: 16px; bottom: 12px;`）：官方品级标签图直接悬浮展示，桌面 `height: 52px`（平板 `44px`，移动端 `40px`）、`object-fit: contain`、`filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .55))`；不得外包方框底色或挤压主标题换行；素材来自 `data/icon/obtain/item_tag_icon_*.png`（CDN + 本地双层兜底）。
-- `.car-acquire-pill`（位于 `.car-acquire-row`）：带 18px 获取方式图标（`data/icon/obtain/commonnew_*.png`，`filter: brightness(0) invert(1)`）+ 文本的胶囊（`border-radius: var(--r-sm)`、`padding: 5px 11px`、微透底 + 1px 边 + 内高光）；带释义条目用 `<button>` 并挂 `data-tip` 打开 `.seo-tip-popover`，激活态 `.is-active` 使用 `--acc-ink` 与 `--acc` 混色描边。
+- `.car-acquire-pill`（位于 `.car-acquire-row`）：桌面端带 `18px` 获取方式图标（`data/icon/obtain/commonnew_*.png`，`filter: brightness(0) invert(1)`）+ 文本胶囊（`padding: 5px 11px`）；平板端（`≤1024px`）图标放大至 `24px`（`padding: 6px 13px; font-size: 13px`），手机端（`≤599px`）为 `22px`（`padding: 5px 12px; font-size: 12.5px`）；带释义条目用 `<button>` 并挂 `data-tip` 打开 `.seo-tip-popover`，激活态 `.is-active` 使用 `--acc-ink` 与 `--acc` 混色描边。
+- `.restraint-car-grid`（详情页配合与被克制车辆列表）：Desktop（`>980px`）两列半宽卡片排布 `2` 列；Tablet（`601px–980px` 全宽卡片）排布 `3` 列；Mobile（`≤640px`）采用 `2` 列紧凑卡片（`48×28px` 缩略图），仅极窄屏（`≤330px`）回退 `1` 列，消除单行右侧大面积留白。
 
 ### 5. S 型平衡历史调整 SVG 曲线时间线
 - 详情页 `#sec-balance` 由 `build-seo-pages.mjs` 输出 `.balance-origin-bar`（出厂时间 + 车图舞台 `balance-origin-stage` + 调整次数/时间跨度）与 `.balance-flow` 内的 `.balance-stage` 阶段卡片（`.is-left` / `.is-right` 左右交错、`.is-latest` 标记最新，含日期 / 版本 / 调整分组列表）。
