@@ -575,7 +575,17 @@
   1. 解除 `.seo-car-stage` 层叠上下文锁定（`seo-pages.css`）：移除宽屏（`@media (min-width: 860px)`）下 `body.seo-has-car-morph .seo-car-stage` 的 `isolation: isolate` 隔离限制与 `860px–980px` 继承的 `overflow: hidden` 裁剪（强制设为 `isolation: auto; overflow: visible;`），将展台聚光 `::before` 与描边大字 `::after` 置为 `z-index: 0`，使车身 `.seo-car-render` 与标题在 `.is-seo-car-morphing` 飞行态统一升至 `z-index: 60` 稳定凌驾于 `.seo-topbar`（`z-index: 50`）之上而不再被半透明胶囊压住遮挡；
   2. 同步递增 `sw.js` 至 `calc-shell-v153`，更新 `AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
 - 涉及文件：`seo-pages.css`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
-- 验证：Playwright 针对《梅赛德斯-AMG C 63 S Coupe》（`12037`）与《布加迪 Bolide》（`12095`）在 `y=260` / `y=295` / `y=325` 飞行交叉截图及层叠上下文实测（`isolation: auto`、`overflow: visible`、`carZ: 60` 且视觉明确位于胶囊前景上方）、多端 `verify_detail_morph.py`、`node --check sw.js`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
+- 验证：Playwright 针对《梅赛德斯-AMG C 63 S Coupe》（`12037`）、《布加迪 Bolide》（`12095`）、《法拉利 SF90 XX Stradale》（`12050`）与《宾利 Flying Spur Mulliner》（`12075`）在 1440px 桌面及 900px 平板横屏多端截屏实测（`nameTruncated: false`、`navStableAfterMid: true`、`overflow: false`、`animAnomalies: []`）、`node --check sw.js`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
+
+## 2026-12-16 目录手机端单行搜索筛选条、主站宽屏车身/标题零重影一镜到底及侧边栏通透毛玻璃重构（SW v155）
+
+- 改动：
+  1. 赛车目录手机端单行搜索筛选栏（`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`）：`@media (max-width: 640px)` 下将 `.dir-toolbar` 收紧为一体化单行胶囊条，`.dir-search-row` 强制 `flex-wrap: nowrap`，`#dirSearch` 在窄屏自动切换精简占位文字，`.dir-count` 在手机端隐藏（由紧邻下方实时同步的 `.car-group-count` 展示计数），`#dirResetBtn` 复用双端标签在手机端精简为 `重置`，确保默认态与开启多维筛选态全程严格单行不换行、不溢出，并重建 `cars/index.html` 与全量静态页；
+  2. 计算器主站标题一镜到底去重影与选车车身/车名飞入顶栏（`index.html`、`style.css`、`csp-scripts/index-bindings.js`）：去除 `.top-brand-clip` 与 `.top-brand-mini` 的 `opacity` / `max-width` 滞后过渡并常驻合成层，在胶囊收窄动画期间实时追踪真实目标按钮屏幕坐标（前 86% 对位、后 14% 原地互补淡入），彻底消除平板横屏与桌面下主站标题重影；同时复用详情页一镜到底效果在 `#topLogoBtn` 右侧新增 `#topCarDivider` + `#topCarBtn`（`72×38px` 车身图 + 车名，`≥860px` 且已选车启用 `has-calc-car-morph` 并将胶囊放宽至 `960px`），解除 `.car-hero` / `.car-stage` 的裁剪与层叠隔离，搭配 `MutationObserver` 与 `ResizeObserver` 自动响应切车、教程条折展与中英文切换；
+  3. 侧边栏通透毛玻璃与全图标视觉统一（`site-drawer.css`、`style.css`、`seo-pages.css`）：将侧边抽屉底色调整为与悬浮工具栏同源的高通透毛玻璃（深色 `rgba(20, 23, 32, .40)`、浅色 `rgba(255, 255, 255, .44)` + `blur(24px) saturate(1.75)`），减淡背景蒙层并去除拟物渐变及多余 `inset` 内高光框；将左上角 `.sd-head-badge` 尺寸统一至与右侧关闭钮 `.sd-close` 一致的 `38×38px` 扁平极简透底，将 `.sd-calc-ico` 与 `.sd-sec-ico` 统一为 `28×28px` 无边框微透方块并对齐左列基线，同步简化 `.sd-profile-avatar`；并将全站悬浮工具栏 `.is-scrolled` 态下左上角展开菜单钮（`#authorBtn` / `.seo-drawer-btn`）改为纯透明无外圈圆框裸露展示（仅桌面悬停时给轻反馈）；
+  4. 同步递增 `sw.js` 至 `calc-shell-v155`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
+- 涉及文件：`index.html`、`style.css`、`csp-scripts/index-bindings.js`、`site-drawer.css`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`cars/index.html`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 综合验证（`360×780` / `375×812` / `1440×900` 目录搜框筛选栏、深浅双色侧边栏通透毛玻璃与统一图标截屏、`1024×768` 平板横屏及 `1440×900` 桌面主站标题与兰博基尼 Urus 车身实时 FLIP + 点击回顶）、`verify_detail_morph.py`、全量 `node --check`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
 
 ## 2026-12-16 放大详情页顶栏车身缩略图至 84×44px（SW v154）
 

@@ -143,62 +143,247 @@
     var heroMark = document.querySelector('.header .brand-mark');
     var heroTitle = document.querySelector('.header h1');
     var heroSub = document.querySelector('.header p');
+    var topCarBtn = document.getElementById('topCarBtn');
+    var targetCarImg = topCarBtn ? topCarBtn.querySelector('.top-car-img') : null;
+    var targetCarName = topCarBtn ? topCarBtn.querySelector('.top-car-name') : null;
+    var calcHeroCar = document.getElementById('carImage');
+    var calcHeroName = document.getElementById('carPreviewName');
+    var calcHeroWrap = document.getElementById('carPreview');
     var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var calcCarMQ = window.matchMedia ? window.matchMedia('(min-width: 860px)') : null;
     var scrolled = false;
     var ticking = false;
     var userScrolled = false;
     var metrics = null;
-    var MORPH_DIST = 62;
+    var carMetrics = null;
+    var hasCalcCar = false;
+    var MORPH_DIST = 84;
     var didScrolledDropIn = false;
 
+    function syncCalcCarSource() {
+      var valid = Boolean(
+        topCarBtn && targetCarImg && targetCarName && calcHeroCar && calcHeroName &&
+        calcHeroName.style.display !== 'none' &&
+        (calcHeroName.textContent || '').trim() !== '' &&
+        calcHeroCar.style.display !== 'none' &&
+        calcHeroCar.getAttribute('src')
+      );
+      hasCalcCar = valid;
+      document.body.classList.toggle('has-calc-car-morph', valid);
+      if (valid) {
+        var nextSrc = calcHeroCar.src || calcHeroCar.getAttribute('src') || '';
+        if (nextSrc && targetCarImg.getAttribute('src') !== nextSrc) {
+          targetCarImg.src = nextSrc;
+        }
+        var nextName = (calcHeroName.textContent || '').trim();
+        if (targetCarName.textContent !== nextName) {
+          targetCarName.textContent = nextName;
+        }
+      }
+      return valid;
+    }
+
+    function canCalcCarMorph() {
+      return hasCalcCar && !(mq && mq.matches) && (!calcCarMQ || calcCarMQ.matches);
+    }
+
+    function clearCalcCarMorphStyles() {
+      bar.style.removeProperty('--tc-img-op');
+      bar.style.removeProperty('--tc-name-op');
+      if (topCarBtn) topCarBtn.classList.remove('is-interactive');
+      document.body.classList.remove('is-calc-car-morphing');
+      if (calcHeroCar) {
+        calcHeroCar.style.transform = '';
+        calcHeroCar.style.opacity = '';
+        calcHeroCar.style.visibility = '';
+      }
+      if (calcHeroName) {
+        calcHeroName.style.transform = '';
+        calcHeroName.style.opacity = '';
+        calcHeroName.style.visibility = '';
+      }
+    }
+
     function measureMorph() {
-      if (!heroMark || !heroTitle || !targetIco || !targetName || (mq && mq.matches)) {
+      syncCalcCarSource();
+      var reduced = Boolean(mq && mq.matches);
+      var canBrand = Boolean(heroMark && heroTitle && targetIco && targetName && !reduced);
+      var canCar = Boolean(canCalcCarMorph());
+      if (!canBrand && !canCar) {
         metrics = null;
+        carMetrics = null;
         return;
       }
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      var prevMarkTf = heroMark.style.transform;
-      var prevTitleTf = heroTitle.style.transform;
-      heroMark.style.transform = '';
-      heroTitle.style.transform = '';
+      var prevMarkTf = heroMark ? heroMark.style.transform : '';
+      var prevTitleTf = heroTitle ? heroTitle.style.transform : '';
+      var prevCarTf = calcHeroCar ? calcHeroCar.style.transform : '';
+      var prevCarNameTf = calcHeroName ? calcHeroName.style.transform : '';
 
-      var markR = heroMark.getBoundingClientRect();
-      var titleR = heroTitle.getBoundingClientRect();
+      if (heroMark) heroMark.style.transform = '';
+      if (heroTitle) heroTitle.style.transform = '';
+      if (calcHeroCar) calcHeroCar.style.transform = '';
+      if (calcHeroName) calcHeroName.style.transform = '';
+
+      var markR = canBrand ? heroMark.getBoundingClientRect() : null;
+      var titleR = canBrand ? heroTitle.getBoundingClientRect() : null;
+      var srcFs = canBrand ? (parseFloat(getComputedStyle(heroTitle).fontSize) || 30) : 30;
+      var carR = canCar ? calcHeroCar.getBoundingClientRect() : null;
+      var cNameR = canCar ? calcHeroName.getBoundingClientRect() : null;
+      var srcCarFs = canCar ? (parseFloat(getComputedStyle(calcHeroName).fontSize) || 22) : 22;
 
       var wasScrolled = bar.classList.contains('is-scrolled');
       var wasInstant = bar.classList.contains('is-instant');
       bar.classList.add('is-instant', 'is-scrolled');
       void bar.offsetHeight;
-      var endIcoR = targetIco.getBoundingClientRect();
-      var endNameR = targetName.getBoundingClientRect();
+      var endIcoR = canBrand ? targetIco.getBoundingClientRect() : null;
+      var endNameR = canBrand ? targetName.getBoundingClientRect() : null;
+      var dstFs = canBrand ? (parseFloat(getComputedStyle(targetName).fontSize) || 14) : 14;
+      var endCarR = canCar ? targetCarImg.getBoundingClientRect() : null;
+      var endCarNameR = canCar ? targetCarName.getBoundingClientRect() : null;
+      var dstCarFs = canCar ? (parseFloat(getComputedStyle(targetCarName).fontSize) || 13.5) : 13.5;
 
       if (!wasScrolled) bar.classList.remove('is-scrolled');
       void bar.offsetHeight;
       if (!wasInstant) bar.classList.remove('is-instant');
       void bar.offsetHeight;
 
-      heroMark.style.transform = prevMarkTf;
-      heroTitle.style.transform = prevTitleTf;
+      if (heroMark) heroMark.style.transform = prevMarkTf;
+      if (heroTitle) heroTitle.style.transform = prevTitleTf;
+      if (calcHeroCar) calcHeroCar.style.transform = prevCarTf;
+      if (calcHeroName) calcHeroName.style.transform = prevCarNameTf;
 
-      if (!markR.width || !endIcoR.width || !titleR.height || !endNameR.height) {
+      if (canBrand && markR.width && endIcoR.width && titleR.height && endNameR.height) {
+        metrics = {
+          sxL: markR.left,
+          syL: markR.top + y,
+          swL: markR.width,
+          exL: endIcoR.left,
+          eyL: endIcoR.top,
+          ewL: endIcoR.width,
+          sxT: titleR.left,
+          syT: titleR.top + y,
+          shT: titleR.height,
+          exT: endNameR.left,
+          eyT: endNameR.top,
+          ehT: endNameR.height,
+          endScaleT: dstFs / srcFs
+        };
+      } else {
         metrics = null;
+      }
+
+      if (canCar && carR.width && endCarR.width && cNameR.height && endCarNameR.height) {
+        var syC = carR.top + y;
+        var shC = carR.height;
+        var syCT = cNameR.top + y;
+        var startC = Math.max(88, Math.round(syC - 190));
+        var endC = Math.max(startC + 180, Math.round(syC + shC * 0.85 - 52));
+        var startCT = Math.max(startC, Math.round(syCT - 270));
+        var endCT = Math.max(startCT + 140, Math.round(syCT - endCarNameR.top - 8));
+        carMetrics = {
+          sxC: carR.left,
+          syC: syC,
+          swC: carR.width,
+          shC: shC,
+          exC: endCarR.left,
+          eyC: endCarR.top,
+          ewC: endCarR.width,
+          ehC: endCarR.height,
+          startC: startC,
+          endC: endC,
+          sxT: cNameR.left,
+          syT: syCT,
+          shT: cNameR.height,
+          exT: endCarNameR.left,
+          eyT: endCarNameR.top,
+          ehT: endCarNameR.height,
+          endScaleT: dstCarFs / srcCarFs,
+          startT: startCT,
+          endT: endCT
+        };
+      } else {
+        carMetrics = null;
+      }
+    }
+
+    function applyCalcCarMorph(y) {
+      if (!canCalcCarMorph() || !carMetrics) {
+        clearCalcCarMorphStyles();
+        if (hasCalcCar && scrolled && ((mq && mq.matches) || (calcCarMQ && calcCarMQ.matches))) {
+          bar.style.setProperty('--tc-img-op', '1');
+          bar.style.setProperty('--tc-name-op', '1');
+          if (topCarBtn) topCarBtn.classList.add('is-interactive');
+        }
+        return;
+      }
+      var m = carMetrics;
+      var linC = y <= m.startC ? 0 : (y >= m.endC ? 1 : (y - m.startC) / (m.endC - m.startC));
+      var linT = y <= m.startT ? 0 : (y >= m.endT ? 1 : (y - m.startT) / (m.endT - m.startT));
+
+      if (linC <= 0 && linT <= 0) {
+        clearCalcCarMorphStyles();
         return;
       }
 
-      metrics = {
-        sxL: markR.left,
-        syL: markR.top + y,
-        swL: markR.width,
-        exL: endIcoR.left,
-        eyL: endIcoR.top,
-        ewL: endIcoR.width,
-        sxT: titleR.left,
-        syT: titleR.top + y,
-        shT: titleR.height,
-        exT: endNameR.left,
-        eyT: endNameR.top,
-        ehT: endNameR.height
-      };
+      var anyFlying = (linC > 0 && linC < 1) || (linT > 0 && linT < 1);
+      document.body.classList.toggle('is-calc-car-morphing', anyFlying);
+      if (topCarBtn) topCarBtn.classList.toggle('is-interactive', linT >= 0.86 || linC >= 0.90);
+
+      if (linC >= 1) {
+        bar.style.setProperty('--tc-img-op', '1');
+        calcHeroCar.style.opacity = '0';
+        calcHeroCar.style.visibility = 'hidden';
+      } else if (linC <= 0) {
+        bar.style.setProperty('--tc-img-op', '0');
+        calcHeroCar.style.transform = '';
+        calcHeroCar.style.opacity = '';
+        calcHeroCar.style.visibility = '';
+      } else {
+        var MOVE_END_C = 0.90;
+        var pC = linC >= MOVE_END_C ? 1 : Math.pow(linC / MOVE_END_C, 1.26);
+        var endScaleC = m.ewC / m.swC;
+        var sC = 1 + (endScaleC - 1) * pC;
+        var targetTopC = m.eyC + (m.ehC - m.shC * endScaleC) * 0.5;
+        var natTopC = m.syC - y;
+        var clampedNatTopC = natTopC < targetTopC ? targetTopC : natTopC;
+        var curTopC = clampedNatTopC + (targetTopC - clampedNatTopC) * pC;
+        var txC = (m.exC - m.sxC) * pC;
+        var tyC = curTopC - natTopC;
+        calcHeroCar.style.visibility = 'visible';
+        calcHeroCar.style.transform = 'translate3d(' + txC.toFixed(2) + 'px,' + tyC.toFixed(2) + 'px,0) scale(' + sC.toFixed(4) + ')';
+
+        var handoffC = linC <= MOVE_END_C ? 0 : (linC - MOVE_END_C) / (1 - MOVE_END_C);
+        calcHeroCar.style.opacity = (1 - handoffC).toFixed(3);
+        bar.style.setProperty('--tc-img-op', handoffC.toFixed(3));
+      }
+
+      if (linT >= 1) {
+        bar.style.setProperty('--tc-name-op', '1');
+        calcHeroName.style.opacity = '0';
+        calcHeroName.style.visibility = 'hidden';
+      } else if (linT <= 0) {
+        bar.style.setProperty('--tc-name-op', '0');
+        calcHeroName.style.transform = '';
+        calcHeroName.style.opacity = '';
+        calcHeroName.style.visibility = '';
+      } else {
+        var MOVE_END_T = 0.86;
+        var pT = linT >= MOVE_END_T ? 1 : Math.pow(linT / MOVE_END_T, 1.06);
+        var sT = 1 + (m.endScaleT - 1) * pT;
+        var targetTopT = m.eyT + (m.ehT - m.shT * m.endScaleT) * 0.5;
+        var natTopT = m.syT - y;
+        var clampedNatTopT = natTopT < targetTopT ? targetTopT : natTopT;
+        var curTopT = clampedNatTopT + (targetTopT - clampedNatTopT) * pT;
+        var txT = (m.exT - m.sxT) * pT;
+        var tyT = curTopT - natTopT;
+        calcHeroName.style.visibility = 'visible';
+        calcHeroName.style.transform = 'translate3d(' + txT.toFixed(2) + 'px,' + tyT.toFixed(2) + 'px,0) scale(' + sT.toFixed(4) + ')';
+
+        var handoffT = linT <= MOVE_END_T ? 0 : (linT - MOVE_END_T) / (1 - MOVE_END_T);
+        calcHeroName.style.opacity = (1 - handoffT).toFixed(3);
+        bar.style.setProperty('--tc-name-op', handoffT.toFixed(3));
+      }
     }
 
     function applyHeroMorph(y) {
@@ -244,20 +429,31 @@
 
       document.body.classList.add('is-brand-morphing');
       var m = metrics;
-      var sL = 1 + (m.ewL / m.swL - 1) * p;
-      var txL = (m.exL - m.sxL) * p;
-      var tyL = (m.eyL - (m.syL - y)) * p;
+
+      // 全程单调直线飞向稳态目标位，前 86% 完成缩放对位，后 14% 原地零偏移交叉淡入
+      var MOVE_END = 0.86;
+      var pMove = p >= MOVE_END ? 1 : (p / MOVE_END);
+
+      var sL = 1 + (m.ewL / m.swL - 1) * pMove;
+      var natTopL = m.syL - y;
+      var clampedNatL = natTopL < m.eyL ? m.eyL : natTopL;
+      var curTopL = clampedNatL + (m.eyL - clampedNatL) * pMove;
+      var txL = (m.exL - m.sxL) * pMove;
+      var tyL = curTopL - natTopL;
       heroMark.style.visibility = 'visible';
       heroMark.style.transform = 'translate3d(' + txL.toFixed(2) + 'px,' + tyL.toFixed(2) + 'px,0) scale(' + sL.toFixed(4) + ')';
 
-      var sT = 1 + (m.ehT / m.shT - 1) * p;
-      var txT = (m.exT - m.sxT) * p;
-      var tyT = (m.eyT - (m.syT - y)) * p;
+      var sT = 1 + (m.endScaleT - 1) * pMove;
+      var targetTopT = m.eyT + (m.ehT - m.shT * m.endScaleT) * 0.5;
+      var natTopT = m.syT - y;
+      var clampedNatT = natTopT < targetTopT ? targetTopT : natTopT;
+      var curTopT = clampedNatT + (targetTopT - clampedNatT) * pMove;
+      var txT = (m.exT - m.sxT) * pMove;
+      var tyT = curTopT - natTopT;
       heroTitle.style.visibility = 'visible';
       heroTitle.style.transform = 'translate3d(' + txT.toFixed(2) + 'px,' + tyT.toFixed(2) + 'px,0) scale(' + sT.toFixed(4) + ')';
 
-      // 最后 22% 行程平滑交叉溶解，完全零双影
-      var handoff = p < 0.78 ? 0 : (p - 0.78) / 0.22;
+      var handoff = p <= MOVE_END ? 0 : (p - MOVE_END) / (1 - MOVE_END);
       var heroOp = (1 - handoff).toFixed(3);
       heroMark.style.opacity = heroOp;
       heroTitle.style.opacity = heroOp;
@@ -284,15 +480,16 @@
 
     function applyState(instant, allowDropIn) {
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      if (instant) scrolled = y > 44;
-      else if (!scrolled && y > 44) scrolled = true;
-      else if (scrolled && y < 20) scrolled = false;
+      if (instant) scrolled = y > 24;
+      else if (!scrolled && y > 24) scrolled = true;
+      else if (scrolled && y < 8) scrolled = false;
       if (instant) {
         bar.classList.add('is-instant');
         bar.classList.toggle('is-scrolled', scrolled);
         document.body.classList.toggle('top-bar-scrolled', scrolled);
         measureMorph();
         applyHeroMorph(y);
+        applyCalcCarMorph(y);
         void bar.offsetHeight;
         if (allowDropIn && scrolled) playDropIn();
         window.requestAnimationFrame(function () {
@@ -302,6 +499,7 @@
         bar.classList.toggle('is-scrolled', scrolled);
         document.body.classList.toggle('top-bar-scrolled', scrolled);
         applyHeroMorph(y);
+        applyCalcCarMorph(y);
       }
     }
 
@@ -337,6 +535,16 @@
       measureMorph();
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
       applyHeroMorph(y);
+      applyCalcCarMorph(y);
+    }
+
+    var carSyncRaf = 0;
+    function scheduleCarMorphSync() {
+      if (carSyncRaf) return;
+      carSyncRaf = window.requestAnimationFrame(function () {
+        carSyncRaf = 0;
+        remeasureAndApply();
+      });
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -353,7 +561,32 @@
         window.requestAnimationFrame(remeasureAndApply);
       });
     }
+    if (calcHeroCar) {
+      calcHeroCar.addEventListener('load', scheduleCarMorphSync);
+    }
+    var tutDetails = document.querySelector('.tutorial-details');
+    if (tutDetails) {
+      tutDetails.addEventListener('toggle', scheduleCarMorphSync);
+    }
+    if (typeof MutationObserver === 'function' && (calcHeroCar || calcHeroName)) {
+      var carMo = new MutationObserver(scheduleCarMorphSync);
+      if (calcHeroCar) carMo.observe(calcHeroCar, { attributes: true, attributeFilter: ['src', 'style'] });
+      if (calcHeroName) carMo.observe(calcHeroName, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+      var phEl = document.getElementById('carPreviewPlaceholder');
+      if (phEl) carMo.observe(phEl, { attributes: true, attributeFilter: ['style'] });
+    }
+    if (typeof ResizeObserver === 'function' && calcHeroWrap) {
+      var carRo = new ResizeObserver(scheduleCarMorphSync);
+      carRo.observe(calcHeroWrap);
+    }
     applyState(true, true);
+
+    if (topCarBtn) {
+      topCarBtn.addEventListener('click', function () {
+        var reduced = mq && mq.matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      });
+    }
 
     if (logoBtn) {
       logoBtn.addEventListener('click', function () {

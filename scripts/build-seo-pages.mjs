@@ -1536,7 +1536,7 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
         <span id="dirActiveBadge" class="dir-active-badge" hidden>0</span>
       </button>
       <span id="dirCount" class="dir-count">全部 ${cars.length} 辆</span>
-      <button id="dirResetBtn" class="dir-reset-btn" type="button" hidden>重置筛选</button>
+      <button id="dirResetBtn" class="dir-reset-btn" type="button" hidden><span class="seo-label-full">重置筛选</span><span class="seo-label-short">重置</span></button>
     </div>
   </div>
   <div id="dirFilterPanel" class="dir-filter-panel" hidden>

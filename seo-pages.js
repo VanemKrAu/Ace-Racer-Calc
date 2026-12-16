@@ -422,6 +422,16 @@
     });
 
     if (searchInput) {
+      var fullPlaceholder = searchInput.getAttribute('placeholder') || '';
+      var shortPlaceholder = '搜车名、拼音、ID、品级或获取方式';
+      var syncSearchPlaceholder = function () {
+        var next = window.innerWidth <= 640 ? shortPlaceholder : fullPlaceholder;
+        if (next && searchInput.getAttribute('placeholder') !== next) {
+          searchInput.setAttribute('placeholder', next);
+        }
+      };
+      syncSearchPlaceholder();
+      window.addEventListener('resize', syncSearchPlaceholder, { passive: true });
       var composing = false;
       var inputRaf = 0;
       function flushSearch() {
