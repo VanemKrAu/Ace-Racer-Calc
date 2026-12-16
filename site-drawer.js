@@ -866,6 +866,15 @@
     }
   }
 
+  function canAutoFocusSearch() {
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return false;
+    var isTouchUA = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent) ||
+      (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    if (isTouchUA) return false;
+    if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return false;
+    return true;
+  }
+
   function openDrawer(trigger) {
     if (state.isOpen) return;
     if (drawerSheenReset) drawerSheenReset();
@@ -889,7 +898,7 @@
     if (cur && cur.offsetParent !== null) {
       try { cur.scrollIntoView({ block: 'nearest' }); } catch (e1) {}
     }
-    var focusTarget = (els.search && els.search.offsetParent !== null) ? els.search : els.drawer;
+    var focusTarget = (canAutoFocusSearch() && els.search && els.search.offsetParent !== null) ? els.search : els.drawer;
     try { focusTarget.focus({ preventScroll: true }); } catch (e2) { try { focusTarget.focus(); } catch (e3) {} }
   }
 
