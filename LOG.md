@@ -587,6 +587,14 @@
 - 涉及文件：`index.html`、`style.css`、`csp-scripts/index-bindings.js`、`site-drawer.css`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`cars/index.html`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 综合验证（`360×780` / `375×812` / `1440×900` 目录搜框筛选栏、深浅双色侧边栏通透毛玻璃与统一图标截屏、`1024×768` 平板横屏及 `1440×900` 桌面主站标题与兰博基尼 Urus 车身实时 FLIP + 点击回顶）、`verify_detail_morph.py`、全量 `node --check`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
 
+## 2026-12-16 全站悬浮工具栏同心圆角四边等距内边距校准（SW v156）
+
+- 改动：
+  1. 统一四边等距同心圆角内边距（`style.css`、`seo-pages.css`）：将主站 `.top-bar.is-scrolled .top-bar-inner`（原 `6px 8px`）与静态页 `.seo-topbar.is-scrolled .seo-topbar-inner`（原 `6px 10px`）均校准为四边严格相等的 `padding: 6px;`（按钮间距同步 `6px`，并将静态页 `.seo-drawer-btn` 设为同高 `36×36px`）；移动端（`≤640px` / `≤760px`）同步统一为 `padding: 5px;`（按钮同高 `34px`，间距 `5px`），确保最右侧按钮圆弧与顶部/底部连线到工具栏外沿的距离处处严格等距且半圆同心；
+  2. 同步递增 `sw.js` 至 `calc-shell-v156`，更新 `AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
+- 涉及文件：`style.css`、`seo-pages.css`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 测量主站与静态详情页悬浮胶囊右端圆弧/上下边距像素级等距（桌面均差 `0px`，`topGap === bottomGap === rightGap === 7px` 含 1px 边线），重跑 `verify_detail_morph.py`、`verify_v155_bundle.py`、`node --check sw.js`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
+
 ## 2026-12-16 放大详情页顶栏车身缩略图至 84×44px（SW v154）
 
 - 改动：
