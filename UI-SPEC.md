@@ -322,7 +322,7 @@ if (shouldShut) {
 
 ### 4. 车辆详情页品级角标与获取途径胶囊
 - `.car-grade-emblem`（位于 `.seo-car-stage` 右下角 `right: 12px; bottom: 16px;`，平板 `right: 20px; bottom: 14px;`，移动 `right: 16px; bottom: 12px;`）：官方品级标签图直接悬浮展示，桌面 `height: 52px`（平板 `44px`，移动端 `40px`）、`object-fit: contain`、`filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .55))`；不得外包方框底色或挤压主标题换行；素材来自 `data/icon/obtain/item_tag_icon_*.png`（CDN + 本地双层兜底）。
-- `.car-acquire-pill`（位于 `.car-acquire-row`）：桌面端带 `18px` 获取方式图标（`data/icon/obtain/commonnew_*.png`，`filter: brightness(0) invert(1)`）+ 文本胶囊（`padding: 5px 11px`）；平板端（`≤1024px`）图标放大至 `24px`（`padding: 6px 13px; font-size: 13px`），手机端（`≤599px`）为 `22px`（`padding: 5px 12px; font-size: 12.5px`）；带释义条目用 `<button>` 并挂 `data-tip` 打开 `.seo-tip-popover`，激活态 `.is-active` 使用 `--acc-ink` 与 `--acc` 混色描边。
+- `.pill.car-acquire-pill`（位于详情页 Hero `.car-detail-info > .meta-row` 顶部标签栏末尾，移除此前位于 `#sec-specs` 卡片底部的孤立 `.car-acquire-row`）：沿用 `.pill` 基础字号/内边距与圆角保证同排绝对等高对齐（`26.2px`），搭配清晰放大且不撑高胶囊的获取方式图标 `.acquire-pill-ico`（`data/icon/obtain/commonnew_*.png`，`filter: brightness(0) invert(1)`；桌面与手机端 `17px`、`margin: -1px 0`，平板端 `≤1024px` `18px`、`margin: -1.5px 0`）；带释义条目用 `<button>` 并挂 `data-tip` 打开 `.seo-tip-popover`，激活态 `.is-active` 使用 `--acc-ink` 与 `--acc` 混色描边。
 - `.restraint-car-grid`（详情页配合与被克制车辆列表）：Desktop（`>980px`）两列半宽卡片排布 `2` 列；Tablet（`601px–980px` 全宽卡片）排布 `3` 列；Mobile（`≤640px`）采用 `2` 列紧凑卡片（`48×28px` 缩略图），仅极窄屏（`≤330px`）回退 `1` 列，消除单行右侧大面积留白。
 
 ### 5. S 型平衡历史调整 SVG 曲线时间线
