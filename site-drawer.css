@@ -881,31 +881,53 @@ body.performance-mode .site-drawer {
   border: 1px dashed var(--sd-edge);
 }
 
-/* 偏好与链接（主页 #authorMenu 插槽） */
+/* 偏好与链接（主页 #authorMenu 插槽：图标底衬与标题字号字重对齐下方板块） */
 .sd-tools {
-  padding: 10px;
+  padding: 0 0 8px;
 }
 
-.sd-tools-title {
+.sd-tools-head {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 6px 8px;
-  color: var(--sd-ink-2);
-  font: 600 12px var(--sd-sans);
-  letter-spacing: .2px;
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
 }
 
-.sd-tools-title .ico {
+.sd-tools-ico {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--sd-surface);
+  color: var(--sd-ink-2);
+}
+
+.sd-tools-ico .ico {
   width: 16px;
   height: 16px;
-  color: var(--sd-ink-3);
+}
+
+.sd-tools-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--sd-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sd-tools-slot {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  padding: 0 10px;
 }
 
 /* 把原 #authorMenu 重置为抽屉内自然垂直列表（保留原 DOM 结构与 ID） */
