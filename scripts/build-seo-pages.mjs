@@ -275,7 +275,6 @@ function buildSkillsSection(car, wiki, tagMap, globalTagMap) {
 
 function buildSpecsSection(car, wiki, tagMap, carById) {
   const report = Array.isArray(wiki.report) ? wiki.report : [];
-  const obtain = Array.isArray(wiki.obtain) ? wiki.obtain : [];
   const restraints = wiki.restraints || {};
   const matchIds = (Array.isArray(restraints.match) ? restraints.match : []).filter((id) => carById.has(id));
   const beIds = (Array.isArray(restraints.beRestraint) ? restraints.beRestraint : []).filter((id) => carById.has(id));
@@ -301,19 +300,6 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
     ...(wiki.obtainTag?.label ? [kvTileHtml('品级限定', esc(wiki.obtainTag.label))] : []),
     ...report.map((item) => `<div class="kv-tile"><div class="kv-k">${esc(item.label)}</div><div class="kv-v">${esc(item.value)}</div></div>`)
   ].join('\n        ');
-  const obtainHtml = obtain.length
-    ? `<div class="car-acquire-row" aria-label="获取方式">
-        ${obtain.map((item) => {
-      const icon = item.icon
-        ? iconImgHtml(`obtain/${item.icon}.png`, { root: '../', cls: 'acquire-pill-ico', alt: '', decorative: true })
-        : '';
-      const inner = `${icon}<span>${esc(item.label)}</span>`;
-      return item.desc
-        ? `<button type="button" class="car-acquire-pill" data-tip="${formatTipAttr(item.desc)}" aria-expanded="false">${inner}</button>`
-        : `<span class="car-acquire-pill">${inner}</span>`;
-    }).join('\n        ')}
-      </div>`
-    : '';
   return `<section id="sec-specs" class="section" data-reveal>
   <div class="section-head">
     <h2>底盘规格、检验档案与配合克制</h2>
@@ -324,7 +310,6 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
       <div class="dossier-kv-list">
         ${chassisTiles}
       </div>
-      ${obtainHtml}
     </article>
     <article class="card specs-restraint-card">
       <div class="card-title-row">${ICONS.shield}<h3>配合与被克制关系</h3></div>
@@ -1627,6 +1612,15 @@ function buildCarPage(car, allCars, wikiData, carById, globalTagMap, carWiki = {
     ? (releaseDate === '开服首发' ? '开服上线' : `${releaseDate} 出厂`)
     : '';
   const obtain = Array.isArray(wiki.obtain) ? wiki.obtain : [];
+  const obtainPillsHtml = obtain.map((item) => {
+    const icon = item.icon
+      ? iconImgHtml(`obtain/${item.icon}.png`, { root: '../', cls: 'acquire-pill-ico', alt: '', decorative: true })
+      : '';
+    const inner = `${icon}<span>${esc(item.label)}</span>`;
+    return item.desc
+      ? `<button type="button" class="pill car-acquire-pill" data-tip="${formatTipAttr(item.desc)}" aria-expanded="false">${inner}</button>`
+      : `<span class="pill car-acquire-pill">${inner}</span>`;
+  }).join('\n      ');
   const m = carMetrics(car);
   const title = `${car.name} - 王牌竞速芯片计算与大招能量参数`;
   const description = `王牌竞速${car.name}（${car.name_en || car.id}）芯片计算与大招能量参数：${car.quality}${car.position}，${car.specialization}专精，芯片槽 ${car.chip_slots || '—'}，大招阈值 ${pct(car.ult_threshold)}，起步充能 ${m.startCharge}，单次氮气充能 ${m.nitroCharge}，氮气时长 ${sec(car.nitro_duration)}，大招时长 ${sec(car.ult_duration)}。`;
@@ -1727,6 +1721,7 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
       ${wiki.manufacturer ? `<span class="pill">${brandImgHtml(wiki.manufacturer, { root: '../', cls: 'pill-brand-img' })}${esc(wiki.manufacturer)}</span>` : ''}
       ${wiki.season ? `<span class="pill">${esc(wiki.season)}</span>` : ''}
       ${releaseBadgeText ? `<span class="pill">${esc(releaseBadgeText)}</span>` : ''}
+      ${obtainPillsHtml}
     </div>
     <h1>${esc(car.name)}</h1>
     ${car.name_en ? `<p class="car-detail-en">${esc(car.name_en)}</p>` : ''}

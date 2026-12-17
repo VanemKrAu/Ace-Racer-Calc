@@ -635,6 +635,15 @@
 - 涉及文件：`site-drawer.js`、`site-drawer.css`、`csp-scripts/index-bindings.js`、`style.css`、`seo-pages.js`、`seo-pages.css`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 验证抽屉图标盒/字号字重像素对齐（`28×28` / `14.5px / 700`）、主站与百科顶栏在 `y = 0 / 36 / 72` 半路打断连续插值（深色/浅色/`375px` 零溢出），确认回退后顶栏恢复 `blur(24px) saturate(1.75)`，并完成 `node --check`、核心/身份同步与 `verify_v155_bundle` / `verify_detail_morph` 全量回归、Skill SHA-256 核对与 `gitleaks` 密钥扫描。
 
+## 2026-12-17 将车辆详情页获取方式徽章移入顶部信息标签栏（SW v161）
+
+- 改动：
+  1. 迁移获取方式徽章至顶部 Hero 标签栏（`scripts/build-seo-pages.mjs`）：将 `buildSpecsSection` 中原孤立附在 `#sec-specs`「底盘性能与检验规格」卡片底部的 `.car-acquire-row`（`.car-acquire-pill`）移除，改在 `buildCarDetailPage` 的 `.car-detail-info > .meta-row`（`品质 / 定位 / 擅长赛道 / 厂商 / 赛季 / 出厂时间` 胶囊之后）以 `class="pill car-acquire-pill"` 统一输出，点击仍通过 `data-tip` 弹出 `.seo-tip-popover` 释义并全量重生成 `cars/*.html`；
+  2. 对齐同排胶囊高度与图标尺寸（`seo-pages.css`）：清理已废弃的 `.car-acquire-row`，为 `.car-detail-info > .meta-row` 补充 `align-items: center`，使 `.car-acquire-pill` 与同排 `.pill` 严格等高（`26.2px`），并将 `.acquire-pill-ico` 设以负垂直边距对齐展示（桌面与手机 `17×17px`、平板 `≤1024px` `18×18px`），确保单条及多条获取途径均自然换行不撑高行高；
+  3. 同步递增 `sw.js` 至 `calc-shell-v161`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志与索引。
+- 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`cars/*.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 针对《王牌方程式 EVO》（`12031`，桌面 `1440×900` / 平板 `900×640` / 手机 `375×812`）、《保时捷 911 GT2 RS》（`10000`，3 获取途径）与《法拉利 SF90 XX Stradale》（`12050`）实测 `#sec-specs` 已无残留胶囊、`.meta-row` 全部胶囊等高 `26.2px`、气泡弹窗开启位于视口内且全端零横向溢出；并完成 `node --check`、全量回归脚本、Skill SHA-256 核对与 `gitleaks` 密钥扫描。
+
 ## 2026-12-16 放大详情页顶栏车身缩略图至 84×44px（SW v154）
 
 - 改动：
