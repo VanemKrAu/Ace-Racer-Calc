@@ -1060,6 +1060,7 @@
     var carMetrics = null;
     var heroIntroLocked = false;
     var MORPH_START = 4;
+    var BAR_MORPH_DIST = 72;
     var DEFAULT_MORPH_END = 336;
 
     function lockHeroIntroAnim() {
@@ -1121,12 +1122,16 @@
 
       var wasScrolled = topbar.classList.contains('is-scrolled');
       var wasInstant = topbar.classList.contains('is-instant');
+      var prevSeoP = topbar.style.getPropertyValue('--seo-p');
+      topbar.style.setProperty('--seo-p', '1');
       topbar.classList.add('is-instant', 'is-scrolled');
       void topbar.offsetHeight;
       var endCarR = targetCarImg.getBoundingClientRect();
       var endNameR = targetCarName.getBoundingClientRect();
       var dstFs = parseFloat(getComputedStyle(targetCarName).fontSize) || 13.5;
 
+      if (prevSeoP) topbar.style.setProperty('--seo-p', prevSeoP);
+      else topbar.style.removeProperty('--seo-p');
       if (!wasScrolled) topbar.classList.remove('is-scrolled');
       void topbar.offsetHeight;
       if (!wasInstant) topbar.classList.remove('is-instant');
@@ -1296,9 +1301,13 @@
 
     function applyState(instant, allowDropIn, allowDuringIntro) {
       var y = window.scrollY || window.pageYOffset || 0;
+      var barP = prefersReduced
+        ? (y > 44 ? 1 : 0)
+        : (y <= 0 ? 0 : (y >= BAR_MORPH_DIST ? 1 : y / BAR_MORPH_DIST));
       if (instant) scrolled = y > 44;
       else if (!scrolled && y > 44) scrolled = true;
       else if (scrolled && y < 20) scrolled = false;
+      topbar.style.setProperty('--seo-p', barP.toFixed(4));
       if (instant) {
         topbar.classList.add('is-instant');
         topbar.classList.toggle('is-scrolled', scrolled);

@@ -625,6 +625,16 @@
 - 涉及文件：`csp-scripts/index-bindings.js`、`site-drawer.js`、`site-drawer.css`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 针对《布加迪 Veyron》实测 `y = 200px` 时车身图保持原始尺寸未变形（`cTf: ""`）、`y = 260px`（`cTop = 77px`）才起飞；实测侧边栏 3 个入口箭头均精确一致（`18×18px`、`right: 314px`、`d="m9 6 6 6-6 6"`），完成 `node --check`、全量回归、Skill SHA-256 核对与 `gitleaks` 密钥扫描。
 
+## 2026-12-17 统一抽屉「偏好与链接」标题样式并重构全站悬浮工具栏随滚动连续插值（SW v160）
+
+- 改动：
+  1. 对齐抽屉「偏好与链接」图标底衬与标题排版（`site-drawer.js`、`site-drawer.css`）：重整 `.sd-tools-head` 结构，将 `ICON_SLIDERS` 包裹进与下方完全同款的 `.sd-tools-ico`（`28×28px`、`border-radius: 9px`、`background: var(--sd-surface)`、`16×16px` 图标），并将 `.sd-tools-title` 字体字重与对齐修正为 `14.5px / 700`（对齐下方「芯片计算器」左缘 `25px` 垂直线）；
+  2. 全站悬浮工具栏改为随滚动进度连续插值、可随时中断手感（`csp-scripts/index-bindings.js`、`style.css`、`seo-pages.js`、`seo-pages.css`）：引入 `--tb-p`（主站 `0..72px`）与 `--seo-p`（百科/目录/详情页 `0..72px`），去掉原本 `.is-scrolled` 二元跳变下的尺寸/边距/透明度固定时长 CSS transition，使顶栏外宽、内边距、按钮透明化、导航文字展开与品牌区扩展全程随 `scrollY` 逐帧推进、随时停驻与回退；`measureMorph` / `measureCarMorph` 测算终点时临时锁定 `p = 1` 保证落点不偏；
+  3. 悬浮工具栏背景色与模糊度经实测对比后回退保持原有 `24px` 磨砂玻璃通透度（不对齐底部 Dock 栏），仅保留上述抽屉对齐与连续滚动插值改造；
+  4. 同步递增 `sw.js` 至 `calc-shell-v160`，更新 `AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
+- 涉及文件：`site-drawer.js`、`site-drawer.css`、`csp-scripts/index-bindings.js`、`style.css`、`seo-pages.js`、`seo-pages.css`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 验证抽屉图标盒/字号字重像素对齐（`28×28` / `14.5px / 700`）、主站与百科顶栏在 `y = 0 / 36 / 72` 半路打断连续插值（深色/浅色/`375px` 零溢出），确认回退后顶栏恢复 `blur(24px) saturate(1.75)`，并完成 `node --check`、核心/身份同步与 `verify_v155_bundle` / `verify_detail_morph` 全量回归、Skill SHA-256 核对与 `gitleaks` 密钥扫描。
+
 ## 2026-12-16 放大详情页顶栏车身缩略图至 84×44px（SW v154）
 
 - 改动：

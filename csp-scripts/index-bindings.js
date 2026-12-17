@@ -162,6 +162,7 @@
     var hasCalcCar = false;
     var calcAnimSettled = true;
     var MORPH_DIST = 84;
+    var BAR_MORPH_DIST = 72;
     var didScrolledDropIn = false;
 
     function syncCalcCarSource() {
@@ -242,8 +243,11 @@
       var srcCarFs = canCar ? (parseFloat(getComputedStyle(calcHeroName).fontSize) || 22) : 22;
 
       var wasScrolled = bar.classList.contains('is-scrolled');
+      var wasMorphOpen = bar.classList.contains('is-morph-open');
       var wasInstant = bar.classList.contains('is-instant');
-      bar.classList.add('is-instant', 'is-scrolled');
+      var prevTbP = bar.style.getPropertyValue('--tb-p');
+      bar.style.setProperty('--tb-p', '1');
+      bar.classList.add('is-instant', 'is-scrolled', 'is-morph-open');
       void bar.offsetHeight;
       var endIcoR = canBrand ? targetIco.getBoundingClientRect() : null;
       var endNameR = canBrand ? targetName.getBoundingClientRect() : null;
@@ -252,7 +256,10 @@
       var endCarNameR = canCar ? targetCarName.getBoundingClientRect() : null;
       var dstCarFs = canCar ? (parseFloat(getComputedStyle(targetCarName).fontSize) || 13.5) : 13.5;
 
+      if (prevTbP) bar.style.setProperty('--tb-p', prevTbP);
+      else bar.style.removeProperty('--tb-p');
       if (!wasScrolled) bar.classList.remove('is-scrolled');
+      if (!wasMorphOpen) bar.classList.remove('is-morph-open');
       void bar.offsetHeight;
       if (!wasInstant) bar.classList.remove('is-instant');
       void bar.offsetHeight;
@@ -489,9 +496,15 @@
 
     function applyState(instant, allowDropIn) {
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var reduced = Boolean(mq && mq.matches);
+      var barP = reduced
+        ? (y > 24 ? 1 : 0)
+        : (y <= 0 ? 0 : (y >= BAR_MORPH_DIST ? 1 : y / BAR_MORPH_DIST));
       if (instant) scrolled = y > 24;
       else if (!scrolled && y > 24) scrolled = true;
       else if (scrolled && y < 8) scrolled = false;
+      bar.style.setProperty('--tb-p', barP.toFixed(4));
+      bar.classList.toggle('is-morph-open', barP > 0.01);
       if (instant) {
         bar.classList.add('is-instant');
         bar.classList.toggle('is-scrolled', scrolled);
