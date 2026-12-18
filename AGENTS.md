@@ -92,7 +92,7 @@
 
 ### 1. 本地查看、PWA 缓存与静态缓存更新
 - 核心计算器与本地方案模块为无后端依赖的纯静态前端，使用本地任意静态 HTTP 服务（如 `npx serve .`）或现代浏览器打开 `index.html` 即可调试（在线社区库通过同源 `/api/plans`、`/api/vote` 重写到外部服务，本地离线时不启用；CSP 由 `vercel.json` 配置，`script-src` 不含 `'unsafe-inline'`）；
-- 每次修改涉及核心前端资产（`index.html`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js` 或 `sw.js` 预缓存清单）时，**必须先读取并递增 `sw.js` 当前实际的 `CACHE_NAME`**（当前为 `calc-shell-v167`），避免 PWA 客户端命中旧缓存；
+- 每次修改涉及核心前端资产（`index.html`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js` 或 `sw.js` 预缓存清单）时，**必须先读取并递增 `sw.js` 当前实际的 `CACHE_NAME`**（当前为 `calc-shell-v168`），避免 PWA 客户端命中旧缓存；
 - **严禁把 200+ 个 `cars/*.html`（以及 `guide.html`、`cars/index.html`）塞进 `sw.js` 的 `PRECACHE`**：`sw.js` 只预缓存核心壳与首屏图标/数据；静态 SEO 页在访问后由运行时缓存按需回写，离线导航回退 `/index.html` / `OFFLINE_HTML`；
 - `vercel.json` 已配置 `/sw.js` 与 `/(robots\.txt|sitemap\.xml|llms\.txt)` 为 `no-cache, must-revalidate`，`/crawler.html` 与 `/v1`、`/v2` 为 `noindex, nofollow`。
 

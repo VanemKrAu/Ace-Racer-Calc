@@ -695,3 +695,11 @@
   3. 同步递增 `sw.js` 至 `calc-shell-v167`，并更新 `UI-SPEC.md` 第 9 节、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及全局镜像、`LOG.md` 与 `LOG-INDEX.md`。
 - 涉及文件：`style.css`、`seo-pages.css`、`csp-scripts/index-bindings.js`、`seo-pages.js`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 针对《终焉梦魇》（`12090`）、《奥迪 RS 3》（`12067`）、`guide.html` 及主站 `index.html` 深浅双色实机核验确认上下两栏磨砂通透度与边缘完全一致，且 Edge 实机采样确认三类页面短时刷新后均从 `0` 平滑滚回上次浏览位置、零报错；完成 `node --check`、`test-ace-core.py`、`test-identity-sync.py`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
+
+## 2026-12-19 手机端底盘规格网格对齐双列排版（SW v168）
+
+- 改动：
+  1. 排查全站静态页移动端网格，将 `seo-pages.css` 中位于 `@media (max-width: 760px)` 的 `.dossier-kv-list`（「底盘性能与检验规格」）并入 `.panel-kv-grid` 统一双列等宽网格（`repeat(2, minmax(0, 1fr))`，`padding: 9px 11px`，`.kv-v` 为 `14.5px` + `word-break: break-word`），并于 `≤330px` 极窄屏同步回退单列，消除手机端右侧大面积留白；
+  2. 同步递增 `sw.js` 至 `calc-shell-v168`，并更新 `UI-SPEC.md`、`AGENTS.md`、双端 `SKILL.md`、`LOG.md` 与 `LOG-INDEX.md`。
+- 涉及文件：`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright（Edge）实机渲染《奥迪 RS e-tron GT》（`12086`，419×695、375×812 与 320×568 极窄屏）核验底盘规格卡片双列均衡、无溢框错位，完成 `node --check sw.js`、`git diff --check`、`test-ace-core.py`、`test-identity-sync.py`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。

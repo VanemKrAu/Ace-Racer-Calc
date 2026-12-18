@@ -2835,16 +2835,18 @@ button.car-acquire-pill:focus-visible {
 }
 
 @media (max-width: 760px) {
-  .skill-sub-grid,
-  .dossier-kv-list { grid-template-columns: 1fr; }
-  .panel-kv-grid {
+  .skill-sub-grid { grid-template-columns: 1fr; }
+  .panel-kv-grid,
+  .dossier-kv-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
-  .panel-kv-grid .kv-tile {
+  .panel-kv-grid .kv-tile,
+  .dossier-kv-list .kv-tile {
     padding: 9px 11px;
   }
-  .panel-kv-grid .kv-v {
+  .panel-kv-grid .kv-v,
+  .dossier-kv-list .kv-v {
     font-size: 14.5px;
     line-height: 1.32;
     word-break: break-word;
@@ -3487,7 +3489,8 @@ html.seo-js-ready .balance-stage[data-reveal] {
 
 @media (max-width: 330px) {
   .restraint-car-grid,
-  .panel-kv-grid { grid-template-columns: 1fr; }
+  .panel-kv-grid,
+  .dossier-kv-list { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
