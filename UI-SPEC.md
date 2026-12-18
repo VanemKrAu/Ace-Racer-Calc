@@ -335,7 +335,7 @@ if (shouldShut) {
 ### 6. 玻璃态词条释义气泡（`.seo-tip-popover`）
 - 技能正文 `#tips` 词条与 Hero 特性标签 `.car-tag-chip` 改为带 `data-tip` 的语义 `<button>`，点击由 `seo-pages.js` 单例气泡弹出释义（不再依赖原生 `title`）。
 - 气泡为 `position: fixed; z-index: 90`，`max-width: min(296px, calc(100vw - 24px))`、`border-radius: 12px`，`overflow: visible`（不内部滚动，内容完整展开），`background: rgba(24, 26, 33, .62)` + `backdrop-filter: blur(28px) saturate(1.75)`，1px 细边 + 顶部内高光 + 投影；外置双层 CSS 三角指针（`::before` 描边 + `::after` 填充，紧贴气泡外缘不侵入内部）随 `.is-below` 上下翻转并指向触发元素，支持视口内自动避让、滚动跟随，并在超出触发元素视口时隐藏。
-- 交互约定：点击触发、`Esc` 或空白关闭；手机端详情页 `.panel-kv-grid` 与充能参数卡片保持统一双列等宽网格（仅 `≤330px` 极窄屏回退单列）。
+- 交互约定：点击触发、`Esc` 或空白关闭；手机端详情页 `.panel-kv-grid`、底盘规格 `.dossier-kv-list` 与充能参数卡片 `.stat-grid` 保持统一双列等宽网格（仅 `≤330px` 极窄屏回退单列）。
 
 ---
 **遵循本规范是一切前端修改的最高前提。未经评审严禁违背上述任何一项规则。**
