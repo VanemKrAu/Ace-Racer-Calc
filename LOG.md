@@ -661,3 +661,11 @@
   4. 同步递增 `sw.js` 至 `calc-shell-v162`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志与索引。
 - 涉及文件：`seo-pages.css`、`seo-pages.js`、`scripts/build-seo-pages.mjs`、`index.html`、`site-drawer.js`、`llms.txt`、`README.md`、`PRODUCT.md`、`guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 针对《奥迪 RS 3》（`12067`，`419×695`）及含最长备注的《罗刹》（`12094`，`375×812`）实测：`.panel-kv-grid` 稳定呈 2 列布局且零横向溢出；点击「限时活动」获取胶囊弹出 `.seo-tip-popover` 时 `overflowY: 'visible'`、无滚动条，且在触发胶囊上方与下方（`.is-below`）两种位置下外置三角尖端均在弹窗外缘指向胶囊，截图人工视觉复核无叠影；重建静态页验证 `cars/index.html` 与 `guide.html` 标题无静态人数硬编码、`index.html` `dateModified` 自动同步为 `2026-12-18`，并完成 `node --check`、全量回归脚本及安全核查。
+
+## 2026-12-18 统一静态页吸顶章节导航条与顶部悬浮胶囊视觉质感（SW v163）
+
+- 改动：
+  1. 统一吸顶导航与悬浮顶栏玻璃质感（`seo-pages.css`）：将 `.guide-toc` 与 `.car-quick-nav` 的背景与模糊参数调整为中性低透度深色基底 `background: rgba(14, 15, 19, .22)`、`border: 1px solid rgba(255, 255, 255, .10)`、`box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 12px 28px -16px rgba(0, 0, 0, .55)` 与 `backdrop-filter: blur(18px) saturate(1.75)`，消除宽幅空白导航在暗卡片上产生的冷灰蓝发雾感，使上下两栏的颜色深浅与通透度视觉一致；
+  2. 同步递增 `sw.js` 至 `calc-shell-v163`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志与索引。
+- 涉及文件：`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 针对《游龙惊鸿》（`12036`，`1440×900` 与 `375×812`）与 `guide.html`（`1440×900`）滚动态截图对比，上下两栏颜色与通透度视觉一致、文字对比度清晰；并完成 `node --check sw.js`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对与 `gitleaks` 扫描。
