@@ -213,6 +213,7 @@
   function initGuideToc() {
     var toc = document.getElementById('guideToc') || document.getElementById('carQuickNav');
     if (!toc) return;
+    var scrollBox = toc.querySelector('.seo-sticky-scroll') || toc;
     var links = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
     var targets = links.map(function (a) {
       var id = a.getAttribute('href').slice(1);
@@ -226,9 +227,9 @@
       links.forEach(function (a) {
         a.classList.toggle('is-active', a === activeLink);
       });
-      if (activeLink && toc.scrollWidth > toc.clientWidth) {
-        var left = activeLink.offsetLeft - (toc.clientWidth - activeLink.offsetWidth) / 2;
-        toc.scrollTo({ left: Math.max(0, left), behavior: prefersReduced ? 'auto' : 'smooth' });
+      if (activeLink && scrollBox.scrollWidth > scrollBox.clientWidth) {
+        var left = activeLink.offsetLeft - (scrollBox.clientWidth - activeLink.offsetWidth) / 2;
+        scrollBox.scrollTo({ left: Math.max(0, left), behavior: prefersReduced ? 'auto' : 'smooth' });
       }
     }
 

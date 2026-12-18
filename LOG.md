@@ -669,3 +669,12 @@
   2. 同步递增 `sw.js` 至 `calc-shell-v163`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志与索引。
 - 涉及文件：`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 针对《游龙惊鸿》（`12036`，`1440×900` 与 `375×812`）与 `guide.html`（`1440×900`）滚动态截图对比，上下两栏颜色与通透度视觉一致、文字对比度清晰；并完成 `node --check sw.js`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对与 `gitleaks` 扫描。
+
+## 2026-12-18 全站顶部悬浮栏统一局部强调色微光描边与同类排查准则（SW v164）
+
+- 改动：
+  1. 全站四类顶部悬浮栏统一玻璃底与对角局部强调色微光描边（`style.css`、`seo-pages.css`、`seo-pages.js`、`scripts/build-seo-pages.mjs`）：将主站 `.top-bar-inner::before`（深色模式同步 `rgba(14, 15, 19, .24)` + `blur(18px) saturate(1.75)`，浅色模式保持 `.44` 白透玻璃）、静态页 `.seo-topbar-inner::before`、`.guide-toc` 与 `.car-quick-nav` 的整圈白边框替换为透明边，并统一通过 `::after`（`padding: 1px` + `mask-composite: exclude`）在左上（`3% 0%`）与右下（`97% 100%`）圆弧浅浅勾出随 `--acc`（主题色/车辆品质色）动态联动的 1px 局部微光弧线（其余位置隐没透明）；为 `.guide-toc` 和 `.car-quick-nav` 拆分内层 `.seo-sticky-scroll` 横滑容器并更新 `initGuideToc()`，确保移动端横滑时外框描边始终固定不跑偏，重跑 `npm run build:seo` 重建 `guide.html` 与全部 `cars/*.html`；
+  2. 将「同类控件全仓排查与设计一致性铁律」正式写入规范文档（`UI-SPEC.md` 第一章第 4 条及第 9.2 节、`AGENTS.md` 红线 4）；
+  3. 同步递增 `sw.js` 至 `calc-shell-v164`，更新双端 `SKILL.md`、本日志与索引。
+- 涉及文件：`style.css`、`seo-pages.css`、`seo-pages.js`、`scripts/build-seo-pages.mjs`、`guide.html`、`cars/*.html`、`sitemap.xml`、`data/drawer-cars.js`、`index.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 针对主站 `index.html`（深色/浅色选传说车 12036）、详情页《游龙惊鸿》（`12036`，传说金，桌面 1440×900 & 手机 375×812 横滑）、《奥迪 RS 3》（`12067`，史诗紫）及 `guide.html`（中性主题）实测截屏均正常呈现局部微光弧边且零报错；通过 `node --check`、核心与身份回归脚本、双端 Skill SHA-256 核对及 `gitleaks` 扫描。

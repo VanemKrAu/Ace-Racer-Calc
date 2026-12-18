@@ -25,7 +25,8 @@
 4. **【前端设计严格遵循 UI-SPEC.md（第 0 号复用准则）并禁用原生 `<select>`】**
    - **能复用网站已有组件与设计模式的一律 100% 直接复用，严禁自创莫名其妙的 UI**！
    - 全站与社区弹窗组件一律禁止使用原生 `<select>` 标签，统一下拉交互复用 `.dropdown-container` / `.dropdown-menu`；
-   - 严禁纯色死黑底（必须使用深浅双套毛玻璃半透明微透底、系统变量与随车辆品质动态联动的 `--acc` / `--acc-ink` / `--acc-soft` 强调色：未选车中性灰 / 传说金 / 史诗紫 / 稀有蓝 / 普通绿）。
+   - 严禁纯色死黑底（必须使用深浅双套毛玻璃半透明微透底、系统变量与随车辆品质动态联动的 `--acc` / `--acc-ink` / `--acc-soft` 强调色：未选车中性灰 / 传说金 / 史诗紫 / 稀有蓝 / 普通绿）；
+   - **同类控件全仓排查铁律**：修改任何一个控件的视觉效果（颜色、透度、描边、圆角、阴影或动效）时，严禁只改当前一处，必须全仓排查主站与静态页中的所有同类控件并保持视觉一致性。
 5. **【文档与引导文案零虚构铁律】**
    - **严禁不做源码/配置/数据实证核实就往 `README.md`、Skill 或页面引导文本里写臆测内容或拍脑袋数字**；每次改动功能、数据库数量或交互流程，必须对照实际代码核实后同步更新对应文案。
 6. **【数据提取与语义判断零硬编码铁律】**
@@ -91,7 +92,7 @@
 
 ### 1. 本地查看、PWA 缓存与静态缓存更新
 - 核心计算器与本地方案模块为无后端依赖的纯静态前端，使用本地任意静态 HTTP 服务（如 `npx serve .`）或现代浏览器打开 `index.html` 即可调试（在线社区库通过同源 `/api/plans`、`/api/vote` 重写到外部服务，本地离线时不启用；CSP 由 `vercel.json` 配置，`script-src` 不含 `'unsafe-inline'`）；
-- 每次修改涉及核心前端资产（`index.html`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js` 或 `sw.js` 预缓存清单）时，**必须先读取并递增 `sw.js` 当前实际的 `CACHE_NAME`**（当前为 `calc-shell-v163`），避免 PWA 客户端命中旧缓存；
+- 每次修改涉及核心前端资产（`index.html`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js` 或 `sw.js` 预缓存清单）时，**必须先读取并递增 `sw.js` 当前实际的 `CACHE_NAME`**（当前为 `calc-shell-v164`），避免 PWA 客户端命中旧缓存；
 - **严禁把 200+ 个 `cars/*.html`（以及 `guide.html`、`cars/index.html`）塞进 `sw.js` 的 `PRECACHE`**：`sw.js` 只预缓存核心壳与首屏图标/数据；静态 SEO 页在访问后由运行时缓存按需回写，离线导航回退 `/index.html` / `OFFLINE_HTML`；
 - `vercel.json` 已配置 `/sw.js` 与 `/(robots\.txt|sitemap\.xml|llms\.txt)` 为 `no-cache, must-revalidate`，`/crawler.html` 与 `/v1`、`/v2` 为 `noindex, nofollow`。
 

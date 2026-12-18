@@ -262,11 +262,34 @@ img {
   border-radius: inherit;
   z-index: -1;
   pointer-events: none;
-  background: rgba(20, 23, 32, .36);
-  border: 1px solid rgba(255, 255, 255, .11);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55);
-  backdrop-filter: blur(24px) saturate(1.75);
-  -webkit-backdrop-filter: blur(24px) saturate(1.75);
+  background: rgba(14, 15, 19, .24);
+  border: 1px solid transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 12px 28px -16px rgba(0, 0, 0, .55);
+  backdrop-filter: blur(18px) saturate(1.75);
+  -webkit-backdrop-filter: blur(18px) saturate(1.75);
+  opacity: var(--seo-p, 0);
+}
+
+.seo-topbar-inner::after,
+.guide-toc::after,
+.car-quick-nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(240px 56px at 3% 0%, color-mix(in oklab, var(--acc) 42%, rgba(255, 255, 255, .20)), transparent 74%),
+    radial-gradient(240px 56px at 97% 100%, color-mix(in oklab, var(--acc) 36%, rgba(255, 255, 255, .15)), transparent 74%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.seo-topbar-inner::after {
   opacity: var(--seo-p, 0);
 }
 
@@ -544,6 +567,7 @@ img {
 
 .seo-topbar.is-instant .seo-topbar-inner,
 .seo-topbar.is-instant .seo-topbar-inner::before,
+.seo-topbar.is-instant .seo-topbar-inner::after,
 .seo-topbar.is-instant .seo-drawer-btn,
 .seo-topbar.is-instant .seo-brand,
 .seo-topbar.is-instant .seo-brand-clip,
@@ -840,21 +864,25 @@ h3 {
   top: 66px;
   z-index: 30;
   margin-top: 16px;
-  padding: 8px;
   border-radius: var(--r-lg);
-  background: rgba(14, 15, 19, .22);
-  border: 1px solid rgba(255, 255, 255, .10);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 12px 28px -16px rgba(0, 0, 0, .55);
+  background: rgba(14, 15, 19, .24);
+  border: 1px solid transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 12px 28px -16px rgba(0, 0, 0, .55);
   backdrop-filter: blur(18px) saturate(1.75);
   -webkit-backdrop-filter: blur(18px) saturate(1.75);
+  overflow: hidden;
+}
+
+.seo-sticky-scroll {
   display: flex;
   align-items: center;
   gap: 6px;
+  padding: 8px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 
-.guide-toc::-webkit-scrollbar { display: none; }
+.seo-sticky-scroll::-webkit-scrollbar { display: none; }
 
 .guide-toc-link {
   flex: none;
@@ -2056,20 +2084,14 @@ body[data-quality="common"] .seo-car-stage::after {
   top: 66px;
   z-index: 30;
   margin-top: 16px;
-  padding: 8px;
   border-radius: var(--r-lg);
-  background: rgba(14, 15, 19, .22);
-  border: 1px solid rgba(255, 255, 255, .10);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 12px 28px -16px rgba(0, 0, 0, .55);
+  background: rgba(14, 15, 19, .24);
+  border: 1px solid transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 12px 28px -16px rgba(0, 0, 0, .55);
   backdrop-filter: blur(18px) saturate(1.75);
   -webkit-backdrop-filter: blur(18px) saturate(1.75);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  overflow: hidden;
 }
-.car-quick-nav::-webkit-scrollbar { display: none; }
 
 .car-tag-row {
   display: flex;
@@ -3336,7 +3358,8 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .grid-3, .grid-2, .chip-grid, .talent-grid { grid-template-columns: 1fr; }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guide-toc,
-  .car-quick-nav { top: 60px; margin-top: 12px; padding: 6px; }
+  .car-quick-nav { top: 60px; margin-top: 12px; }
+  .seo-sticky-scroll { padding: 6px; }
   .car-grade-emblem { right: 16px; bottom: 12px; }
   .car-grade-img { height: 40px; }
   .seo-car-stage { margin: 0 -14px; min-height: 256px; }
@@ -3493,7 +3516,7 @@ html.seo-js-ready .balance-stage[data-reveal] {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .seo-topbar-inner, .seo-topbar-inner::before, .seo-drawer-btn, .seo-brand, .seo-brand-clip, .seo-brand-logo, .seo-top-divider, .seo-top-car, .seo-nav a, .seo-nav-label-wrap {
+  .seo-topbar-inner, .seo-topbar-inner::before, .seo-topbar-inner::after, .seo-drawer-btn, .seo-brand, .seo-brand-clip, .seo-brand-logo, .seo-top-divider, .seo-top-car, .seo-nav a, .seo-nav-label-wrap {
     transition: none !important;
   }
   body.seo-has-car-morph .seo-topbar.is-scrolled .seo-top-car-img,

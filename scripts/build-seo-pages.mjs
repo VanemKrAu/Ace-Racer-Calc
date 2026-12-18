@@ -1264,7 +1264,9 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 </section>
 
 <nav id="guideToc" class="guide-toc" aria-label="本页章节目录">
-  ${tocItems.map((item, idx) => `<a class="guide-toc-link${idx === 0 ? ' is-active' : ''}" href="${item.href}"><span>${esc(item.label)}</span></a>`).join('\n  ')}
+  <div class="seo-sticky-scroll">
+    ${tocItems.map((item, idx) => `<a class="guide-toc-link${idx === 0 ? ' is-active' : ''}" href="${item.href}"><span>${esc(item.label)}</span></a>`).join('\n    ')}
+  </div>
 </nav>
 
 <section id="sec-tracks" class="section" data-reveal>
@@ -1749,11 +1751,13 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
 </section>
 
 <nav id="carQuickNav" class="car-quick-nav" aria-label="本车章节导航">
-  <a class="guide-toc-link is-active" href="#sec-skills"><span>车辆原技能</span></a>
-  <a class="guide-toc-link" href="#sec-charge"><span>充能参数</span></a>
-  <a class="guide-toc-link" href="#sec-specs"><span>规格与配合克制</span></a>
-  <a class="guide-toc-link" href="#sec-balance"><span>历史调整</span></a>
-  <a class="guide-toc-link" href="#sec-faq"><span>常见问题</span></a>
+  <div class="seo-sticky-scroll">
+    <a class="guide-toc-link is-active" href="#sec-skills"><span>车辆原技能</span></a>
+    <a class="guide-toc-link" href="#sec-charge"><span>充能参数</span></a>
+    <a class="guide-toc-link" href="#sec-specs"><span>规格与配合克制</span></a>
+    <a class="guide-toc-link" href="#sec-balance"><span>历史调整</span></a>
+    <a class="guide-toc-link" href="#sec-faq"><span>常见问题</span></a>
+  </div>
 </nav>
 
 ${buildSkillsSection(car, wiki, tagMap, globalTagMap)}
