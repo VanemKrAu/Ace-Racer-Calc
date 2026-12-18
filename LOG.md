@@ -686,3 +686,12 @@
   2. 同步递增 `sw.js` 至 `calc-shell-v165`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志与索引。
 - 涉及文件：`style.css`、`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 针对主站 `index.html`（深色/浅色选传说车 `12036`）、详情页《游龙惊鸿》（`12036`，传说金，桌面 1440×900 & 手机 375×812）、《奥迪 RS 3》（`12067`，史诗紫）与 `guide.html`（中性主题）实机截图验收通过且零脚本报错；完成 `node --check sw.js`、`test-ace-core.py`、`test-identity-sync.py`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
+
+## 2026-12-18 全站顶部悬浮栏回归品级描边前经典中性边缘、彻底统一上下磨砂并实现全站短时刷新从顶平滑回滚（SW v167）
+
+- 改动：
+  1. 响应反馈，撤回品级强调色描边与黑曜石重外影探索（`v164`–`v165`），并将全站四类同类顶部悬浮栏（`style.css` 主站 `.ds-c .top-bar-inner::before` 深色、`seo-pages.css` 静态页 `.seo-topbar-inner::before`、`.guide-toc` 与 `.car-quick-nav`）完全统一回加描边前上一版（`v163`）上顶栏的经典通透毛玻璃与简洁中性细边：`background: rgba(20, 23, 32, .36)`、`border: 1px solid rgba(255, 255, 255, .11)`、`box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55)`、`backdrop-filter: blur(24px) saturate(1.75)`（消除了 `v163` 中下方快捷栏 `.22 + blur(18px)` 与上方顶栏 `.36 + blur(24px)` 的磨砂与透度落差），主站浅色 `.ds-c.light-mode .top-bar-inner::before` 同步保持 `rgba(255, 255, 255, .44)` 与 `72%` 白边；
+  2. 为主站 `csp-scripts/index-bindings.js` 与全部静态 SEO 页 `seo-pages.js` 补全「短时刷新从页面顶部平滑滚回上次位置」机制：在 `sessionStorage` 同步保存滚动纵坐标 `y`（附 `pagehide`/`beforeunload` 兜底与连续刷新保护），5 分钟内短时刷新先锁定 `history.scrollRestoration = 'manual'` 与瞬时归零，在 `DOMContentLoaded` 后两帧用 `window.scrollTo({ top: clampedY, behavior: 'smooth' })` 丝滑滑回原位（并严格尊重 `prefers-reduced-motion` / 性能模式及用户手势打断），彻底消除本地异步预览与线上 SW 缓存秒开的行为差异；
+  3. 同步递增 `sw.js` 至 `calc-shell-v167`，并更新 `UI-SPEC.md` 第 9 节、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及全局镜像、`LOG.md` 与 `LOG-INDEX.md`。
+- 涉及文件：`style.css`、`seo-pages.css`、`csp-scripts/index-bindings.js`、`seo-pages.js`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 针对《终焉梦魇》（`12090`）、《奥迪 RS 3》（`12067`）、`guide.html` 及主站 `index.html` 深浅双色实机核验确认上下两栏磨砂通透度与边缘完全一致，且 Edge 实机采样确认三类页面短时刷新后均从 `0` 平滑滚回上次浏览位置、零报错；完成 `node --check`、`test-ace-core.py`、`test-identity-sync.py`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。

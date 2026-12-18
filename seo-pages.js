@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  // 区分「短时刷新」与「常规打开/长间隔重载」：5 分钟内刷新停留在原位置，常规打开及长间隔重载一律回顶
+  // 区分「短时刷新」与「常规打开/长间隔重载」：5 分钟内刷新从顶部平滑滚回原位，常规打开及长间隔重载一律回顶
   var SHORT_RELOAD_MS = 5 * 60 * 1000;
   var SCROLL_STATE_KEY = 'arc_scroll_leave_v1:' + window.location.pathname + window.location.search;
   var navType = 'navigate';
@@ -13,26 +13,40 @@
   } catch (_) {}
 
   var lastLeaveTs = 0;
+  var savedScrollY = -1;
   try {
     var rawLeave = sessionStorage.getItem(SCROLL_STATE_KEY);
     if (rawLeave) {
       var parsedLeave = JSON.parse(rawLeave);
       if (parsedLeave && typeof parsedLeave.ts === 'number') lastLeaveTs = parsedLeave.ts;
+      if (parsedLeave && typeof parsedLeave.y === 'number' && isFinite(parsedLeave.y) && parsedLeave.y >= 0) {
+        savedScrollY = Math.round(parsedLeave.y);
+      }
     }
   } catch (_) {}
 
   var isShortReload = navType === 'reload' && (!lastLeaveTs || (Date.now() - lastLeaveTs) <= SHORT_RELOAD_MS);
+  var shouldSmoothReloadRestore = isShortReload && !window.location.hash && savedScrollY > 12;
   var shouldForceTop = !isShortReload && navType !== 'back_forward' && (navType === 'reload' || !window.location.hash);
+  var pendingRestoreY = shouldSmoothReloadRestore ? savedScrollY : 0;
   var userInteractedScroll = false;
 
-  if (shouldForceTop) {
+  function scrollToYInstant(targetY) {
+    var docEl = document.documentElement;
+    var prevBehavior = docEl ? docEl.style.scrollBehavior : '';
+    if (docEl) docEl.style.scrollBehavior = 'auto';
+    try { window.scrollTo(0, targetY); } catch (_) {}
+    if (docEl) docEl.style.scrollBehavior = prevBehavior;
+  }
+
+  if (shouldForceTop || shouldSmoothReloadRestore) {
     if ('scrollRestoration' in history) {
       try { history.scrollRestoration = 'manual'; } catch (_) {}
     }
     if (navType === 'reload' && window.location.hash && history.replaceState) {
       try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
     }
-    try { window.scrollTo(0, 0); } catch (_) {}
+    scrollToYInstant(0);
   } else if ('scrollRestoration' in history) {
     try { history.scrollRestoration = 'auto'; } catch (_) {}
   }
@@ -40,21 +54,36 @@
   var _lastActivitySave = 0;
   function recordActiveTs(force) {
     var now = Date.now();
-    if (!force && now - _lastActivitySave < 1500) return;
+    if (!force && now - _lastActivitySave < 220) return;
     _lastActivitySave = now;
+    var curY = Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0));
+    var yToSave = (pendingRestoreY > 0 && !userInteractedScroll) ? Math.max(curY, pendingRestoreY) : curY;
     try {
-      sessionStorage.setItem(SCROLL_STATE_KEY, JSON.stringify({ ts: now }));
+      sessionStorage.setItem(SCROLL_STATE_KEY, JSON.stringify({ ts: now, y: yToSave }));
     } catch (_) {}
   }
   if (!shouldForceTop) {
     recordActiveTs(true);
   }
+  function isReloadShortcutKey(e) {
+    if (!e) return false;
+    return e.key === 'F5' || e.keyCode === 116 || ((e.ctrlKey || e.metaKey) && (e.key === 'r' || e.key === 'R'));
+  }
   ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (evName) {
-    window.addEventListener(evName, function () {
-      if (evName !== 'scroll') userInteractedScroll = true;
+    window.addEventListener(evName, function (e) {
+      if (evName !== 'scroll') {
+        if (evName === 'keydown' && isReloadShortcutKey(e)) {
+          recordActiveTs(true);
+          return;
+        }
+        userInteractedScroll = true;
+        pendingRestoreY = 0;
+      }
       recordActiveTs(false);
     }, { passive: true });
   });
+  window.addEventListener('pagehide', function () { recordActiveTs(true); });
+  window.addEventListener('beforeunload', function () { recordActiveTs(true); });
 
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var BOX = ['height', 'paddingTop', 'paddingBottom'];
@@ -1346,7 +1375,7 @@
     }
 
     if (shouldForceTop && !userInteractedScroll) {
-      try { window.scrollTo(0, 0); } catch (_) {}
+      scrollToYInstant(0);
       if ('scrollRestoration' in history) {
         setTimeout(function () {
           try { history.scrollRestoration = 'auto'; } catch (_) {}
@@ -1354,11 +1383,64 @@
       }
     }
 
+    var didRunReloadRestore = false;
+    function runSmoothReloadRestore() {
+      if (didRunReloadRestore || !shouldSmoothReloadRestore) return;
+      didRunReloadRestore = true;
+      var target = pendingRestoreY;
+      if (!target || target <= 12 || userInteractedScroll) {
+        pendingRestoreY = 0;
+        return;
+      }
+      scrollToYInstant(0);
+      applyState(true, false, false);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (userInteractedScroll || !pendingRestoreY) return;
+          var docEl = document.documentElement;
+          var maxY = Math.max(0, (docEl ? docEl.scrollHeight : 0) - (window.innerHeight || 0));
+          var clampedY = Math.min(pendingRestoreY, maxY);
+          if (clampedY <= 12) {
+            pendingRestoreY = 0;
+            return;
+          }
+          var perfReduced = prefersReduced || (document.body && document.body.classList.contains('performance-mode'));
+          if (perfReduced) {
+            scrollToYInstant(clampedY);
+            pendingRestoreY = 0;
+            applyState(true, true, false);
+          } else {
+            measureCarMorph(true);
+            try {
+              window.scrollTo({ top: clampedY, behavior: 'smooth' });
+            } catch (_) {
+              scrollToYInstant(clampedY);
+              pendingRestoreY = 0;
+            }
+            var clearTimer = setTimeout(function () {
+              pendingRestoreY = 0;
+            }, 1800);
+            if ('onscrollend' in window) {
+              window.addEventListener('scrollend', function () {
+                clearTimeout(clearTimer);
+                pendingRestoreY = 0;
+              }, { once: true });
+            }
+          }
+          if ('scrollRestoration' in history) {
+            setTimeout(function () {
+              try { history.scrollRestoration = 'auto'; } catch (_) {}
+            }, 900);
+          }
+        });
+      });
+    }
+
     function onInitialLanding(ev) {
       if (ev && ev.persisted && shouldForceTop && !userInteractedScroll) {
-        try { window.scrollTo(0, 0); } catch (_) {}
+        scrollToYInstant(0);
       }
-      if (!userScrolled) applyState(true, true, false);
+      if (!userScrolled && !shouldSmoothReloadRestore) applyState(true, true, false);
     }
 
     function remeasureCar() {
@@ -1398,7 +1480,8 @@
     window.addEventListener('load', onInitialLanding, { once: true });
     window.addEventListener('pageshow', onInitialLanding);
     window.addEventListener('hashchange', function () { applyState(true, false, true); });
-    applyState(true, true, true);
+    applyState(true, !shouldSmoothReloadRestore, true);
+    if (shouldSmoothReloadRestore) runSmoothReloadRestore();
   }
 
   document.addEventListener('DOMContentLoaded', function () {

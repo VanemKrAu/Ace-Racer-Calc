@@ -243,24 +243,17 @@ body[data-theme-mode="light"] .theme-ico .ico:nth-child(1) { display: inline-blo
   border-radius: inherit;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(180deg, color-mix(in oklab, var(--acc) 3%, rgba(36, 38, 46, .32)), rgba(18, 20, 26, .28));
-  border: 1px solid color-mix(in oklab, var(--acc) 22%, rgba(255, 255, 255, .13));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .16),
-    0 0 0 1px rgba(0, 0, 0, .55),
-    0 14px 34px -6px rgba(0, 0, 0, .82),
-    0 4px 12px rgba(0, 0, 0, .48);
-  -webkit-backdrop-filter: blur(20px) saturate(1.8);
-  backdrop-filter: blur(20px) saturate(1.8);
+  background-color: rgba(20, 23, 32, .36);
+  border: 1px solid rgba(255, 255, 255, .11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55);
+  -webkit-backdrop-filter: blur(24px) saturate(1.75);
+  backdrop-filter: blur(24px) saturate(1.75);
   opacity: var(--tb-p, 0);
 }
 .ds-c.light-mode .top-bar-inner::before {
-  background: linear-gradient(180deg, color-mix(in oklab, var(--acc) 4%, rgba(255, 255, 255, .52)), rgba(244, 246, 252, .42));
-  border-color: color-mix(in oklab, var(--acc) 24%, rgba(255, 255, 255, .82));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .94),
-    0 0 0 1px rgba(24, 32, 56, .08),
-    0 12px 28px -10px rgba(24, 32, 56, .22);
+  background-color: rgba(255, 255, 255, .44);
+  border-color: rgba(255, 255, 255, .72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 12px 28px -14px rgba(24, 32, 56, .16);
 }
 .ds-c .top-left, .ds-c .top-right { pointer-events: auto; min-width: 0; }
 .ds-c .top-right { gap: calc(8px - 2px * var(--tb-p, 0)); flex-wrap: nowrap; flex: none; }
