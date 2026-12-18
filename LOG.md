@@ -678,3 +678,11 @@
   3. 同步递增 `sw.js` 至 `calc-shell-v164`，更新双端 `SKILL.md`、本日志与索引。
 - 涉及文件：`style.css`、`seo-pages.css`、`seo-pages.js`、`scripts/build-seo-pages.mjs`、`guide.html`、`cars/*.html`、`sitemap.xml`、`data/drawer-cars.js`、`index.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 针对主站 `index.html`（深色/浅色选传说车 12036）、详情页《游龙惊鸿》（`12036`，传说金，桌面 1440×900 & 手机 375×812 横滑）、《奥迪 RS 3》（`12067`，史诗紫）及 `guide.html`（中性主题）实测截屏均正常呈现局部微光弧边且零报错；通过 `node --check`、核心与身份回归脚本、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
+
+## 2026-12-18 全站顶部悬浮栏统一改用方案4黑曜石外轮廓与全周强调色细边（SW v165）
+
+- 改动：
+  1. 全站四类顶部悬浮栏统一应用方案 4 玻璃体块风格（`style.css`、`seo-pages.css`）：移除此前断续的局部对角 `::after` 描边，将主站 `.top-bar-inner::before`（深色）、静态页 `.seo-topbar-inner::before`、`.guide-toc` 与 `.car-quick-nav` 统一改为 `background: linear-gradient(180deg, color-mix(in oklab, var(--acc) 3%, rgba(36, 38, 46, .32)), rgba(18, 20, 26, .28))`、全周均匀闭合 `border: 1px solid color-mix(in oklab, var(--acc) 22%, rgba(255, 255, 255, .13))`、`box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 1px rgba(0, 0, 0, .55), 0 14px 34px -6px rgba(0, 0, 0, .82), 0 4px 12px rgba(0, 0, 0, .48)` 与 `backdrop-filter: blur(20px) saturate(1.8)`（主站浅色同步对应 `.52 → .42` 浅白微渐变与 `24%` `--acc` 柔边），既保留通透，又用外黑环和大投影清晰切开背景卡片、消除断边割裂感；
+  2. 同步递增 `sw.js` 至 `calc-shell-v165`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志与索引。
+- 涉及文件：`style.css`、`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 针对主站 `index.html`（深色/浅色选传说车 `12036`）、详情页《游龙惊鸿》（`12036`，传说金，桌面 1440×900 & 手机 375×812）、《奥迪 RS 3》（`12067`，史诗紫）与 `guide.html`（中性主题）实机截图验收通过且零脚本报错；完成 `node --check sw.js`、`test-ace-core.py`、`test-identity-sync.py`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
