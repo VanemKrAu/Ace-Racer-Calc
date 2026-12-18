@@ -42,9 +42,9 @@
     {
       id: 'sec-talents',
       num: '06',
-      zh: '24 项赋能矩阵列表',
-      en: '24 Empowerments',
-      search: '24 项赋能矩阵列表 赋能 矩阵 创造 防御 战斗 能量 talents empowerments'
+      zh: '赋能矩阵列表',
+      en: 'Empowerments',
+      search: '赋能矩阵列表 赋能 矩阵 创造 防御 战斗 能量 talents empowerments'
     },
     {
       id: 'sec-faq',

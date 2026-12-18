@@ -1154,7 +1154,7 @@ const SPECIAL_CHIPS = [
 
 function buildGuidePage(cars, talents) {
   const title = '使用指南与全量百科 - 王牌竞速计算器大招公式、芯片与赋能说明';
-  const description = `王牌竞速计算器完整使用指南：详解三轨测算（首发一大、后续大招循环、三大连发）、先机汇能/团魂获能/辅助供能三种模式、每次开大固定清空 100% 能量口径、六种氮气规格换算、10 颗已实装特殊芯片与 ${talents.length} 项赋能矩阵。`;
+  const description = '王牌竞速计算器完整使用指南：详解三轨测算（首发一大、后续大招循环、三大连发）、先机汇能/团魂获能/辅助供能三种模式、每次开大固定清空 100% 能量口径、六种氮气规格换算、已实装特殊芯片与四大派系全赋能矩阵。';
   const canonical = `${SITE}/guide.html`;
   const keywords = '王牌竞速计算器,王牌竞速计算器使用指南,大招能量公式,先机汇能,团魂获能,辅助供能,特殊芯片,赋能矩阵,Ace Racer Calc';
 
@@ -1250,7 +1250,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
   <div class="hero-inner">
     <div class="eyebrow">${ICONS.book} GUIDE · 使用指南与百科</div>
     <h1>王牌竞速计算器使用指南与全量百科</h1>
-    <p class="lead">三轨测算原理 · 芯片槽位 · ${talents.length} 项赋能字典</p>
+    <p class="lead">三轨测算原理 · 芯片槽位 · 四大派系赋能字典</p>
     <div class="meta-row">
       <span class="pill is-acc">${ICONS.car} ${cars.length} 辆赛车</span>
       <span class="pill">${ICONS.chip} ${SPECIAL_CHIPS.length} 颗特殊芯片</span>
@@ -1354,7 +1354,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 
 <section id="sec-chips" class="section" data-reveal>
   <div class="section-head">
-    <h2>五、已实装 ${SPECIAL_CHIPS.length} 颗特殊芯片说明</h2>
+    <h2>五、已实装特殊芯片说明</h2>
     <p>特殊芯片按车辆真实芯片槽位装配：核心芯片独占核心槽，V 型槽数量决定可装配的特殊芯片数量；标注受反制与充能效率影响的效果会按全局系数折算。</p>
   </div>
   <div class="chip-grid">
@@ -1373,7 +1373,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 
 <section id="sec-talents" class="section" data-reveal>
   <div class="section-head">
-    <h2>六、${talents.length} 项赋能矩阵完整列表</h2>
+    <h2>六、赋能矩阵完整列表</h2>
     <p>赋能分为创造、防御、战斗、能量四大派系，支持同时装配 1 个核心赋能与 1 个次要赋能，同系互斥；标记「参与测算」的赋能效果会实时并入能量流计算。</p>
   </div>
   ${talentGroups.map((group) => {
@@ -1436,8 +1436,8 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 }
 
 function buildCarsIndexPage(cars, carWiki = {}) {
-  const title = `全赛车目录（${cars.length} 辆） - 王牌竞速芯片槽位与出厂充能参数`;
-  const description = `王牌竞速全部 ${cars.length} 辆正式上线赛车的芯片槽位、品质、定位、专精与出厂充能参数目录：涵盖竞速位、辅助位、干扰位、天平位，可直达每辆车的独立参数页与在线芯片计算器。`;
+  const title = '全赛车目录 - 王牌竞速芯片槽位与出厂充能参数';
+  const description = '王牌竞速全部正式上线赛车的芯片槽位、品质、定位、专精与出厂充能参数目录：涵盖竞速位、辅助位、干扰位、天平位，可直达每辆车的独立参数页与在线芯片计算器。';
   const canonical = `${SITE}/cars/`;
   const keywords = '王牌竞速赛车目录,王牌竞速全车辆,芯片槽位,赛车参数,王牌竞速芯片计算器,竞速位,辅助位,干扰位,天平位,Ace Racer Calc';
 
@@ -1493,8 +1493,8 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
   </div>
   <div class="hero-inner">
     <div class="eyebrow">${ICONS.car} CARS · 赛车目录</div>
-    <h1>王牌竞速全赛车目录（${orderedCars.length} 辆）</h1>
-    <p class="lead">${orderedCars.length} 辆正式赛车原技能与充能档案</p>
+    <h1>王牌竞速全赛车目录</h1>
+    <p class="lead">全量正式赛车原技能、芯片槽位与充能档案</p>
     <div class="meta-row">
       ${posStats.map((stat) => {
         const posKey = POS_ICON_KEY[stat.position];
@@ -1885,6 +1885,15 @@ function main() {
   }
   writeFileSync(join(ROOT, 'sitemap.xml'), buildSitemap(orderedCars), 'utf8');
   writeFileSync(join(ROOT, 'data', 'drawer-cars.js'), buildDrawerCarsScript(orderedCars), 'utf8');
+
+  const indexPath = join(ROOT, 'index.html');
+  if (existsSync(indexPath)) {
+    const indexSrc = readFileSync(indexPath, 'utf8');
+    const nextIndexSrc = indexSrc.replace(/"dateModified":\s*"\d{4}-\d{2}-\d{2}"/, `"dateModified": "${LAST_MOD}"`);
+    if (nextIndexSrc !== indexSrc) {
+      writeFileSync(indexPath, nextIndexSrc, 'utf8');
+    }
+  }
 
   console.log(`[build-seo-pages] generated guide.html, cars/index.html, ${cars.length} car pages, sitemap.xml (${LAST_MOD})`);
   console.log(`[build-seo-pages] generated data/drawer-cars.js (${cars.length} cars)`);

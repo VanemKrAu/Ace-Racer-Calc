@@ -651,3 +651,13 @@
   2. 同步递增 `sw.js` 至 `calc-shell-v154`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志。
 - 涉及文件：`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 针对《梅赛德斯-AMG C 63 S Coupe》（`12037`）、《布加迪 Bolide》（`12095`）、《法拉利 SF90 XX Stradale》（`12050`）与《宾利 Flying Spur Mulliner》（`12075`）在 1440px 桌面及 900px 平板横屏多端截屏实测（`nameTruncated: false`、`navStableAfterMid: true`、`overflow: false`、`animAnomalies: []`）、`node --check sw.js`、`test-ace-core.py`、`test-identity-sync.py`、Skill SHA-256 核对及 `gitleaks` 均通过。
+
+## 2026-12-18 修复手机端大招面板双列排版与释义气泡外置三角，消除易过时静态计数（SW v162）
+
+- 改动：
+  1. 恢复手机端技能/大招面板双列排版（`seo-pages.css`）：在 `@media (max-width: 760px)` 中将 `.panel-kv-grid` 从单列 `1fr` 移出，改为统一双列等宽网格 `repeat(2, minmax(0, 1fr))`（仅 `≤330px` 极窄屏回退单列），收紧移动端 `.kv-tile` 内边距与 `.kv-v` 字号并补充 `overflow-wrap: anywhere` 防长备注撑宽，消除右侧大面积空白；
+  2. 修复词条与获取途径释义气泡内部滚动及三角内嵌问题（`seo-pages.css`、`seo-pages.js`）：移除 `.seo-tip-popover` 的 `max-height` 与 `overflow-y: auto` 改为 `overflow: visible`，使所有内容直接完整展开不出现竖向滚动条；将原居中压边框的旋转方块 `::before` 重构为完全贴在弹窗外缘的双层 CSS 三角指针（`::before` 外描边 + `::after` 填充，紧贴 `100%` 边界外侧不侵入 `padding-box` 内部），随 `.is-below` 自动翻转指向触发胶囊，并在 `positionPopover()` 中放宽间距 `gap = 10` 及圆角安全区；
+  3. 清除全站易过时硬编码数量并自动同步更新日期（`scripts/build-seo-pages.mjs`、`index.html`、`site-drawer.js`、`llms.txt`、`README.md`、`PRODUCT.md`）：移除赛车目录与指南 `<title>`、`<h1>`、`lead`、`description`、抽屉菜单项、首页 JSON-LD / FAQ 及对外文档中的写死或易过时车辆/芯片/赋能数量（目录页与指南页正文实时统计徽章/计数保留由数据源动态计算），并让 `build-seo-pages.mjs` 构建时自动同步 `index.html` 的 `dateModified`；重跑 `npm run build:seo` 重建静态页；
+  4. 同步递增 `sw.js` 至 `calc-shell-v162`，更新 `UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md` 及镜像、本日志与索引。
+- 涉及文件：`seo-pages.css`、`seo-pages.js`、`scripts/build-seo-pages.mjs`、`index.html`、`site-drawer.js`、`llms.txt`、`README.md`、`PRODUCT.md`、`guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 针对《奥迪 RS 3》（`12067`，`419×695`）及含最长备注的《罗刹》（`12094`，`375×812`）实测：`.panel-kv-grid` 稳定呈 2 列布局且零横向溢出；点击「限时活动」获取胶囊弹出 `.seo-tip-popover` 时 `overflowY: 'visible'`、无滚动条，且在触发胶囊上方与下方（`.is-below`）两种位置下外置三角尖端均在弹窗外缘指向胶囊，截图人工视觉复核无叠影；重建静态页验证 `cars/index.html` 与 `guide.html` 标题无静态人数硬编码、`index.html` `dateModified` 自动同步为 `2026-12-18`，并完成 `node --check`、全量回归脚本及安全核查。

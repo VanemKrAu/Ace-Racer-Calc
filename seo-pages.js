@@ -749,7 +749,7 @@
       var vw = document.documentElement.clientWidth || window.innerWidth;
       var vh = window.innerHeight || 900;
       var pad = 12;
-      var gap = 8;
+      var gap = 10;
 
       pop.style.left = '0px';
       pop.style.top = '0px';
@@ -760,13 +760,14 @@
       var left = rect.left + rect.width / 2 - pw / 2;
       left = Math.max(pad, Math.min(left, vw - pw - pad));
 
-      var placeBelow = rect.top - ph - gap < 68 && (rect.bottom + ph + gap <= vh - pad);
-      var top = placeBelow ? rect.bottom + gap : Math.max(pad, rect.top - ph - gap);
-      if (top + ph > vh - pad) {
-        top = Math.max(pad, Math.min(top, vh - ph - pad));
-      }
+      var spaceAbove = rect.top - 68;
+      var spaceBelow = vh - pad - rect.bottom;
+      var placeBelow = (spaceAbove < ph + gap) && (spaceBelow >= ph + gap || spaceBelow > spaceAbove);
+      var top = placeBelow
+        ? Math.min(rect.bottom + gap, Math.max(pad, vh - pad - ph))
+        : Math.max(pad, rect.top - ph - gap);
 
-      var arrowX = Math.max(16, Math.min(pw - 16, (rect.left + rect.width / 2) - left));
+      var arrowX = Math.max(18, Math.min(pw - 18, (rect.left + rect.width / 2) - left));
       pop.classList.toggle('is-below', placeBelow);
       pop.style.setProperty('--tip-arrow-x', Math.round(arrowX) + 'px');
       pop.style.left = Math.round(left) + 'px';

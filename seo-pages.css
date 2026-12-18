@@ -2151,8 +2151,7 @@ button.car-tag-chip:focus-visible {
   z-index: 90;
   width: max-content;
   max-width: min(296px, calc(100vw - 24px));
-  max-height: calc(100vh - 28px);
-  overflow-y: auto;
+  overflow: visible;
   padding: 9px 12px 10px;
   border-radius: 12px;
   color: var(--ink);
@@ -2167,26 +2166,40 @@ button.car-tag-chip:focus-visible {
   pointer-events: auto;
 }
 
-.seo-tip-popover::before {
+.seo-tip-popover::before,
+.seo-tip-popover::after {
   content: "";
   position: absolute;
   left: var(--tip-arrow-x, 50%);
-  width: 9px;
-  height: 9px;
-  background: rgba(24, 26, 33, .72);
-  border-right: 1px solid rgba(255, 255, 255, .14);
-  border-bottom: 1px solid rgba(255, 255, 255, .14);
-  transform: translateX(-50%) rotate(45deg);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
 .seo-tip-popover:not(.is-below)::before {
-  bottom: -5px;
+  top: calc(100% + 1px);
+  border-width: 7px 6.5px 0;
+  border-color: rgba(255, 255, 255, .18) transparent transparent;
+}
+
+.seo-tip-popover:not(.is-below)::after {
+  top: 100%;
+  border-width: 6px 5.5px 0;
+  border-color: rgba(24, 26, 33, .82) transparent transparent;
 }
 
 .seo-tip-popover.is-below::before {
-  top: -5px;
-  transform: translateX(-50%) rotate(-135deg);
+  bottom: calc(100% + 1px);
+  border-width: 0 6.5px 7px;
+  border-color: transparent transparent rgba(255, 255, 255, .18);
+}
+
+.seo-tip-popover.is-below::after {
+  bottom: 100%;
+  border-width: 0 5.5px 6px;
+  border-color: transparent transparent rgba(24, 26, 33, .82);
 }
 
 .seo-tip-popover.is-open {
@@ -2495,6 +2508,7 @@ button.car-tag-chip:focus-visible {
   font-weight: 800;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .kv-cond {
@@ -2824,8 +2838,19 @@ button.car-acquire-pill:focus-visible {
 
 @media (max-width: 760px) {
   .skill-sub-grid,
-  .panel-kv-grid,
   .dossier-kv-list { grid-template-columns: 1fr; }
+  .panel-kv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .panel-kv-grid .kv-tile {
+    padding: 9px 11px;
+  }
+  .panel-kv-grid .kv-v {
+    font-size: 14.5px;
+    line-height: 1.32;
+    word-break: break-word;
+  }
   .skill-card { padding: 18px 16px; }
 }
 
@@ -3462,7 +3487,8 @@ html.seo-js-ready .balance-stage[data-reveal] {
 }
 
 @media (max-width: 330px) {
-  .restraint-car-grid { grid-template-columns: 1fr; }
+  .restraint-car-grid,
+  .panel-kv-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
