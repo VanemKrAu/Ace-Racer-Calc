@@ -262,34 +262,15 @@ img {
   border-radius: inherit;
   z-index: -1;
   pointer-events: none;
-  background: rgba(14, 15, 19, .24);
-  border: 1px solid transparent;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 12px 28px -16px rgba(0, 0, 0, .55);
-  backdrop-filter: blur(18px) saturate(1.75);
-  -webkit-backdrop-filter: blur(18px) saturate(1.75);
-  opacity: var(--seo-p, 0);
-}
-
-.seo-topbar-inner::after,
-.guide-toc::after,
-.car-quick-nav::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  z-index: 2;
-  background:
-    radial-gradient(240px 56px at 3% 0%, color-mix(in oklab, var(--acc) 42%, rgba(255, 255, 255, .20)), transparent 74%),
-    radial-gradient(240px 56px at 97% 100%, color-mix(in oklab, var(--acc) 36%, rgba(255, 255, 255, .15)), transparent 74%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-}
-
-.seo-topbar-inner::after {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--acc) 3%, rgba(36, 38, 46, .32)), rgba(18, 20, 26, .28));
+  border: 1px solid color-mix(in oklab, var(--acc) 22%, rgba(255, 255, 255, .13));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 0 0 1px rgba(0, 0, 0, .55),
+    0 14px 34px -6px rgba(0, 0, 0, .82),
+    0 4px 12px rgba(0, 0, 0, .48);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
   opacity: var(--seo-p, 0);
 }
 
@@ -567,7 +548,6 @@ img {
 
 .seo-topbar.is-instant .seo-topbar-inner,
 .seo-topbar.is-instant .seo-topbar-inner::before,
-.seo-topbar.is-instant .seo-topbar-inner::after,
 .seo-topbar.is-instant .seo-drawer-btn,
 .seo-topbar.is-instant .seo-brand,
 .seo-topbar.is-instant .seo-brand-clip,
@@ -865,11 +845,15 @@ h3 {
   z-index: 30;
   margin-top: 16px;
   border-radius: var(--r-lg);
-  background: rgba(14, 15, 19, .24);
-  border: 1px solid transparent;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 12px 28px -16px rgba(0, 0, 0, .55);
-  backdrop-filter: blur(18px) saturate(1.75);
-  -webkit-backdrop-filter: blur(18px) saturate(1.75);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--acc) 3%, rgba(36, 38, 46, .32)), rgba(18, 20, 26, .28));
+  border: 1px solid color-mix(in oklab, var(--acc) 22%, rgba(255, 255, 255, .13));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 0 0 1px rgba(0, 0, 0, .55),
+    0 14px 34px -6px rgba(0, 0, 0, .82),
+    0 4px 12px rgba(0, 0, 0, .48);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
   overflow: hidden;
 }
 
@@ -2085,11 +2069,15 @@ body[data-quality="common"] .seo-car-stage::after {
   z-index: 30;
   margin-top: 16px;
   border-radius: var(--r-lg);
-  background: rgba(14, 15, 19, .24);
-  border: 1px solid transparent;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 12px 28px -16px rgba(0, 0, 0, .55);
-  backdrop-filter: blur(18px) saturate(1.75);
-  -webkit-backdrop-filter: blur(18px) saturate(1.75);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--acc) 3%, rgba(36, 38, 46, .32)), rgba(18, 20, 26, .28));
+  border: 1px solid color-mix(in oklab, var(--acc) 22%, rgba(255, 255, 255, .13));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 0 0 1px rgba(0, 0, 0, .55),
+    0 14px 34px -6px rgba(0, 0, 0, .82),
+    0 4px 12px rgba(0, 0, 0, .48);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
   overflow: hidden;
 }
 
@@ -3516,7 +3504,7 @@ html.seo-js-ready .balance-stage[data-reveal] {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .seo-topbar-inner, .seo-topbar-inner::before, .seo-topbar-inner::after, .seo-drawer-btn, .seo-brand, .seo-brand-clip, .seo-brand-logo, .seo-top-divider, .seo-top-car, .seo-nav a, .seo-nav-label-wrap {
+  .seo-topbar-inner, .seo-topbar-inner::before, .seo-drawer-btn, .seo-brand, .seo-brand-clip, .seo-brand-logo, .seo-top-divider, .seo-top-car, .seo-nav a, .seo-nav-label-wrap {
     transition: none !important;
   }
   body.seo-has-car-morph .seo-topbar.is-scrolled .seo-top-car-img,
