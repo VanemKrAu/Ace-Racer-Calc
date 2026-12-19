@@ -703,3 +703,13 @@
   2. 同步递增 `sw.js` 至 `calc-shell-v168`，并更新 `UI-SPEC.md`、`AGENTS.md`、双端 `SKILL.md`、`LOG.md` 与 `LOG-INDEX.md`。
 - 涉及文件：`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright（Edge）实机渲染《奥迪 RS e-tron GT》（`12086`，419×695、375×812 与 320×568 极窄屏）核验底盘规格卡片双列均衡、无溢框错位，完成 `node --check sw.js`、`git diff --check`、`test-ace-core.py`、`test-identity-sync.py`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
+
+## 2026-12-19 新增即将上线预告占位：雅典娜与至美沉鱼/闭月（主站 + 赛车目录 + 使用指南）（SW v169）
+
+- 改动：
+  1. 按 `ace-racer-update` Skill §6 即将上线脱敏占位规范接入：新增图标 `data/icon/upcoming_12083.png`（12-18 最新车身图 660×298）、`data/icon/chip_chenyu.png`、`data/icon/chip_biyue.png`（174×174）并上传 B 站图床写入 `data/bili-url-mapping.json` 与 `cdn-icons.js`（`_ICONS` + `_CAR_IMG[12083]`）；
+  2. 主站：`scripts/extract-cars.js` 的 `UPCOMING_CARS` 登记 `12083 雅典娜 / Athena`（仅 id/name/name_en/search_text/img/comingSoon），重建 `car-database.js` 仅更新末尾占位；`csp-scripts/index-11.js` 的 `CHIP_REGISTRY` 在 `supreme` 分类新增 `chenyu`（至美：沉鱼）与 `biyue`（至美：闭月）的 `comingSoon: true` 脱敏占位（无属性/数值字段），卡片禁用且不可装备/分享恢复；
+  3. 静态页：`scripts/build-seo-pages.mjs` 新增 `loadUpcomingCars()` 白名单校验与 `UPCOMING_CHIPS`（至美：沉鱼 / 至美：闭月 / 烛龙之芯），`cars/index.html` 顶部渲染「即将上线」`.car-card.is-coming-soon` 占位卡（无详情链接、不进 sitemap/drawer-cars），`guide.html` 特殊芯片区下方渲染「即将上线芯片」占位网格；`seo-pages.css` 新增 `.badge.is-soon` 与 `.is-coming-soon` 复用样式；
+  4. 同步递增 `sw.js` 至 `calc-shell-v169`（预缓存 `chip_chenyu.png` / `chip_biyue.png`），更新 `UI-SPEC.md`、`AGENTS.md`、`PRODUCT.md`、`README.md`、双端 `SKILL.md`、`LOG.md` 与 `LOG-INDEX.md`。
+- 涉及文件：`data/icon/upcoming_12083.png`、`data/icon/chip_chenyu.png`、`data/icon/chip_biyue.png`、`data/bili-url-mapping.json`、`cdn-icons.js`、`scripts/extract-cars.js`、`car-database.js`、`csp-scripts/index-11.js`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`PRODUCT.md`、`README.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 本地离线探针核验主站 `12083` 占位不可选、`chenyu/biyue/zhulong` 芯片卡片禁用且 `chipEquip/chipRestore` 拦截；`cars/index.html`（桌面 1440×900 & 手机 375×812）占位卡无链接、最新车身图 660×298 加载正常、搜索「雅典娜」命中且定位/品质筛选自动隐藏、`guide.html` 三张即将上线芯片占位卡渲染正常且零脚本报错；完成 `node --check`、`test-ace-core.py`、`git diff --check`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。

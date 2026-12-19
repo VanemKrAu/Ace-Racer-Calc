@@ -881,7 +881,16 @@ const jsContent = `// Auto-generated car database - DO NOT EDIT MANUALLY
 const CAR_DATABASE = ${JSON.stringify(cars, null, 2)};
 `;
 
-const UPCOMING_CARS = [];
+const UPCOMING_CARS = [
+  {
+    id: 12083,
+    name: '雅典娜',
+    name_en: 'Athena',
+    search_text: 'yadianna ydn',
+    img: 'data/icon/upcoming_12083.png',
+    comingSoon: true
+  }
+];
 
 const jsOutput = jsContent + `const UPCOMING_CARS = ${JSON.stringify(UPCOMING_CARS, null, 2)};\n`;
 fs.writeFileSync(outputFile, jsOutput, 'utf-8');

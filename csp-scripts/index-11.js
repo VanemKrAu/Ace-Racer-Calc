@@ -3168,6 +3168,24 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                 scale: 'DE',
                 firstCharge: 25,
                 ultThreshold: function () { return 88; }
+            },
+            {
+                id: 'chenyu', category: 'supreme', icon: 'chip_chenyu.png',
+                comingSoon: true,
+                name: { zh: '至美：沉鱼', en: 'Peerless: Sinking Fish' },
+                desc: {
+                    zh: '该芯片即将上线，敬请期待。',
+                    en: 'This chip is coming soon. Stay tuned.'
+                }
+            },
+            {
+                id: 'biyue', category: 'supreme', icon: 'chip_biyue.png',
+                comingSoon: true,
+                name: { zh: '至美：闭月', en: 'Peerless: Hiding Moon' },
+                desc: {
+                    zh: '该芯片即将上线，敬请期待。',
+                    en: 'This chip is coming soon. Stay tuned.'
+                }
             }
         ];
 

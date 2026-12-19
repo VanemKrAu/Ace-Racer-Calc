@@ -22,7 +22,7 @@ product
 ## Consistency Rules
 
 - 指南与车型页必须与计算器共享同一份正式数据源（`car-database.js` 的 `CAR_DATABASE`、`data/talents-data.js`），不得手写与数据库冲突的参数或数量；
-- 未上线预告车（`UPCOMING_CARS`）保持脱敏占位，不进入静态指南、车型目录与站点地图；
+- 未上线预告车（`UPCOMING_CARS`）与预告芯片保持脱敏占位，不生成详情页、不进入站点地图与抽屉索引，仅在赛车目录与使用指南以「即将上线」占位展示；
 - 首页、指南、车型页之间必须可双向互相直达，移动端与桌面端保持可读、可触达。
 
 ## Brand Personality

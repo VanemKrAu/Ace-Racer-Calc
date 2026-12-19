@@ -2,8 +2,8 @@
  * 王牌竞速计算器 · SEO / GEO 静态长尾页面生成器
  * 用法：node scripts/build-seo-pages.mjs（或 npm run build:seo）
  *
- * 只读取 car-database.js 的 CAR_DATABASE（正式车辆）与 data/talents-data.js 的 TALENTS_DATA；
- * 绝不读取 UPCOMING_CARS，也不对未上线预告车生成任何页面。
+ * 只读取 car-database.js 的 CAR_DATABASE（正式车辆）、末尾 UPCOMING_CARS（预告车脱敏占位）与 data/talents-data.js 的 TALENTS_DATA；
+ * 预告车与预告芯片仅以脱敏占位出现在赛车目录与使用指南，绝不生成详情页，也不写入 sitemap.xml 或抽屉索引。
  */
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -52,6 +52,23 @@ function loadCars() {
         throw new Error(`车辆 ${car.id} 字段 ${field} 非数值: ${value}`);
       }
     }
+  }
+  return cars;
+}
+
+function loadUpcomingCars() {
+  const fullSrc = readFileSync(join(ROOT, 'car-database.js'), 'utf8');
+  const upcomingAt = fullSrc.indexOf('const UPCOMING_CARS');
+  if (upcomingAt < 0) return [];
+  const tail = fullSrc.slice(upcomingAt);
+  const cars = vm.runInNewContext(`${tail}\n;UPCOMING_CARS`, Object.create(null), { timeout: 1000 });
+  if (!Array.isArray(cars)) throw new Error('car-database.js 中未找到 UPCOMING_CARS 数组');
+  const allowedKeys = new Set(['id', 'name', 'name_en', 'search_text', 'img', 'comingSoon']);
+  for (const car of cars) {
+    if (!car || typeof car.id !== 'number' || !car.name) throw new Error('UPCOMING_CARS 存在非法车辆记录');
+    if (car.comingSoon !== true) throw new Error(`UPCOMING_CARS 车辆 ${car.id} 缺少 comingSoon: true`);
+    const extra = Object.keys(car).filter((key) => !allowedKeys.has(key));
+    if (extra.length) throw new Error(`UPCOMING_CARS 车辆 ${car.id} 含未脱敏字段: ${extra.join(', ')}`);
   }
   return cars;
 }
@@ -1042,6 +1059,48 @@ function carCardHtml(car, { root = '../', wiki = null } = {}) {
 </article>`;
 }
 
+function upcomingSearchTermsForCar(car) {
+  return [
+    car.name,
+    car.name_en,
+    car.id,
+    car.search_text,
+    '即将上线',
+    'coming soon'
+  ].filter(Boolean).join(' ').toLowerCase();
+}
+
+function upcomingCarImgHtml(car, { root = '../', cls = '', eager = false, decorative = true } = {}) {
+  const key = `upcoming_${car.id}.png`;
+  const localRel = `${root}data/icon/${key}`;
+  const cdnUrl = MEDIA.icons[key] || MEDIA.carImgs[car.id] || '';
+  const primary = cdnUrl || localRel;
+  const fallbackAttr = cdnUrl ? ` data-local-src="${esc(localRel)}"` : '';
+  const altAttr = decorative ? ' alt="" aria-hidden="true"' : ` alt="王牌竞速 ${esc(car.name)} 外观"`;
+  const loadAttr = eager ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"';
+  const classAttr = cls ? ` class="${esc(cls)}"` : '';
+  return `<img${classAttr} src="${esc(primary)}"${fallbackAttr}${altAttr}${loadAttr} decoding="async">`;
+}
+
+function upcomingCarCardHtml(car, { root = '../' } = {}) {
+  return `<article class="car-card is-coming-soon" data-coming-soon="1" data-search="${esc(upcomingSearchTermsForCar(car))}">
+  <div class="car-card-ghost" aria-hidden="true">
+    ${upcomingCarImgHtml(car, { root, cls: 'car-card-ghost-img' })}
+  </div>
+  <div class="car-card-scrim" aria-hidden="true"></div>
+  <div class="car-card-top">
+    <h3 class="car-card-name"><span>${esc(car.name)}</span></h3>
+    <p class="car-card-en">${esc(car.name_en || `车辆 ID ${car.id}`)}</p>
+    <div class="car-card-tags">
+      <span class="badge is-soon">即将上线</span>
+    </div>
+  </div>
+  <div class="car-card-mid">
+    <p class="car-card-soon-note">车型参数即将公布，敬请期待。</p>
+  </div>
+</article>`;
+}
+
 function faqListHtml(faqs) {
   return `<div class="faq-list">${faqs.map((item, idx) => `<details class="seo-acc"${idx === 0 ? ' open' : ''}>
     <summary><span>${esc(item.q)}</span>${ICONS.chevron}</summary>
@@ -1152,6 +1211,33 @@ const SPECIAL_CHIPS = [
   }
 ];
 
+const UPCOMING_CHIPS = [
+  {
+    id: 'chenyu',
+    icon: 'chip_chenyu.png',
+    category: '至尊芯片',
+    name: '至美：沉鱼',
+    en: 'Peerless: Sinking Fish',
+    desc: '该芯片即将上线，敬请期待。'
+  },
+  {
+    id: 'biyue',
+    icon: 'chip_biyue.png',
+    category: '至尊芯片',
+    name: '至美：闭月',
+    en: 'Peerless: Hiding Moon',
+    desc: '该芯片即将上线，敬请期待。'
+  },
+  {
+    id: 'zhulong',
+    icon: 'chip_zhulong.png',
+    category: '车姬芯片',
+    name: '烛龙之芯',
+    en: 'Zhulong Chip',
+    desc: '该芯片即将上线，敬请期待。'
+  }
+];
+
 function buildGuidePage(cars, talents) {
   const title = '使用指南与全量百科 - 王牌竞速计算器大招公式、芯片与赋能说明';
   const description = '王牌竞速计算器完整使用指南：详解三轨测算（首发一大、后续大招循环、三大连发）、先机汇能/团魂获能/辅助供能三种模式、每次开大固定清空 100% 能量口径、六种氮气规格换算、已实装特殊芯片与四大派系全赋能矩阵。';
@@ -1253,7 +1339,8 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
     <p class="lead">三轨测算原理 · 芯片槽位 · 四大派系赋能字典</p>
     <div class="meta-row">
       <span class="pill is-acc">${ICONS.car} ${cars.length} 辆赛车</span>
-      <span class="pill">${ICONS.chip} ${SPECIAL_CHIPS.length} 颗特殊芯片</span>
+      <span class="pill">${ICONS.chip} ${SPECIAL_CHIPS.length} 颗已实装特殊芯片</span>
+      ${UPCOMING_CHIPS.length ? `<span class="pill">即将上线 ${UPCOMING_CHIPS.length} 颗芯片</span>` : ''}
       <span class="pill">${ICONS.energy} ${talents.length} 项赋能</span>
     </div>
     <div class="cta-row">
@@ -1357,7 +1444,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 <section id="sec-chips" class="section" data-reveal>
   <div class="section-head">
     <h2>五、已实装特殊芯片说明</h2>
-    <p>特殊芯片按车辆真实芯片槽位装配：核心芯片独占核心槽，V 型槽数量决定可装配的特殊芯片数量；标注受反制与充能效率影响的效果会按全局系数折算。</p>
+    <p>特殊芯片按车辆真实芯片槽位装配：核心芯片独占核心槽，V 型槽数量决定可装配的特殊芯片数量；标注受反制与充能效率影响的效果会按全局系数折算。未上线芯片仅以「即将上线」占位展示，不参与当前测算。</p>
   </div>
   <div class="chip-grid">
     ${SPECIAL_CHIPS.map((chip) => `<article class="item-card">
@@ -1371,6 +1458,22 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
       </div>
     </article>`).join('\n    ')}
   </div>
+  ${UPCOMING_CHIPS.length ? `<div class="chip-soon-head">
+    <h3>即将上线芯片</h3>
+    <span class="badge is-soon">即将上线 ${UPCOMING_CHIPS.length} 颗</span>
+  </div>
+  <div class="chip-grid">
+    ${UPCOMING_CHIPS.map((chip) => `<article class="item-card is-coming-soon">
+      <div class="item-media">
+        ${iconImgHtml(chip.icon, { root: '', cls: 'item-icon-img', alt: `${chip.name} 芯片图标`, decorative: false })}
+      </div>
+      <div class="item-main">
+        <div class="item-head"><h3>${esc(chip.name)}</h3><span class="item-sub">${esc(chip.en)}</span></div>
+        <div class="meta-row"><span class="badge is-acc">${esc(chip.category)}</span><span class="badge is-soon">即将上线</span></div>
+        <p class="item-desc">${esc(chip.desc)}</p>
+      </div>
+    </article>`).join('\n    ')}
+  </div>` : ''}
 </section>
 
 <section id="sec-talents" class="section" data-reveal>
@@ -1437,9 +1540,9 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
   });
 }
 
-function buildCarsIndexPage(cars, carWiki = {}) {
+function buildCarsIndexPage(cars, carWiki = {}, upcomingCars = []) {
   const title = '全赛车目录 - 王牌竞速芯片槽位与出厂充能参数';
-  const description = '王牌竞速全部正式上线赛车的芯片槽位、品质、定位、专精与出厂充能参数目录：涵盖竞速位、辅助位、干扰位、天平位，可直达每辆车的独立参数页与在线芯片计算器。';
+  const description = '王牌竞速全部正式上线赛车的芯片槽位、品质、定位、专精与出厂充能参数目录：涵盖竞速位、辅助位、干扰位、天平位，可直达每辆车的独立参数页与在线芯片计算器；即将上线新车以脱敏占位预告。';
   const canonical = `${SITE}/cars/`;
   const keywords = '王牌竞速赛车目录,王牌竞速全车辆,芯片槽位,赛车参数,王牌竞速芯片计算器,竞速位,辅助位,干扰位,天平位,Ace Racer Calc';
 
@@ -1502,6 +1605,7 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
         const posKey = POS_ICON_KEY[stat.position];
         return `<span class="pill">${posKey ? iconImgHtml(posKey, { root: '../', cls: 'pill-icon-img' }) : ICONS.car} ${esc(stat.position)} ${stat.count} 辆</span>`;
       }).join('\n      ')}
+      ${upcomingCars.length ? `<span class="pill">即将上线 ${upcomingCars.length} 辆</span>` : ''}
     </div>
     <div class="cta-row">
       <a class="cta-btn is-primary" href="../index.html">${ICONS.calc}前往王牌竞速计算器</a>
@@ -1522,7 +1626,7 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
         <span>筛选</span>
         <span id="dirActiveBadge" class="dir-active-badge" hidden>0</span>
       </button>
-      <span id="dirCount" class="dir-count">全部 ${cars.length} 辆</span>
+      <span id="dirCount" class="dir-count">全部 ${cars.length + upcomingCars.length} 辆</span>
       <button id="dirResetBtn" class="dir-reset-btn" type="button" hidden><span class="seo-label-full">重置筛选</span><span class="seo-label-short">重置</span></button>
     </div>
   </div>
@@ -1566,7 +1670,18 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
 </section>
 
 <div id="carDirectoryRoot">
-  <section class="car-group">
+  ${upcomingCars.length ? `<section class="car-group car-group-soon">
+    <div class="car-group-head">
+      <div class="car-group-head-left">
+        <span class="group-pos-icon" aria-hidden="true">${ICONS.car}</span>
+        <h2>即将上线 <span class="pill car-group-count">${upcomingCars.length} 辆</span></h2>
+      </div>
+    </div>
+    <div class="car-grid">
+      ${upcomingCars.map((car) => upcomingCarCardHtml(car, { root: '../' })).join('\n      ')}
+    </div>
+  </section>
+  ` : ''}<section class="car-group">
     <div class="car-group-head">
       <div class="car-group-head-left">
         <span class="group-pos-icon" aria-hidden="true">${ICONS.car}</span>
@@ -1586,7 +1701,7 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
 <section class="section" data-reveal>
   <div class="card">
     <div class="card-title-row">${ICONS.book}<h3>参数口径说明</h3></div>
-    <p>起步充能 = min(100, (ace_charge + init_ratio) / 100)，单次氮气充能 = ace_charge / 100，与计算器选车自动填充口径完全一致；大招阈值只决定能否释放，每次开大固定清空 100% 能量。所有车辆数据均读取自仓库正式车辆数据库 car-database.js，不含虚构数值与未上线预告车。</p>
+    <p>起步充能 = min(100, (ace_charge + init_ratio) / 100)，单次氮气充能 = ace_charge / 100，与计算器选车自动填充口径完全一致；大招阈值只决定能否释放，每次开大固定清空 100% 能量。所有正式车数据均读取自仓库正式车辆数据库 car-database.js，不含虚构数值；未上线预告车仅以脱敏占位展示，不含定位、品质、充能等未公开数值，也不生成独立详情页与站点地图条目。</p>
   </div>
 </section>
 `;
@@ -1863,6 +1978,7 @@ ${body}
 function main() {
   const cars = loadCars();
   const orderedCars = sortCars(cars);
+  const upcomingCars = loadUpcomingCars();
   const talents = loadTalents();
   const carWiki = loadCarWiki();
   const carById = new Map(cars.map((car) => [car.id, car]));
@@ -1879,7 +1995,7 @@ function main() {
   mkdirSync(carsDir, { recursive: true });
 
   writeFileSync(join(ROOT, 'guide.html'), buildGuidePage(cars, talents), 'utf8');
-  writeFileSync(join(carsDir, 'index.html'), buildCarsIndexPage(cars, carWiki), 'utf8');
+  writeFileSync(join(carsDir, 'index.html'), buildCarsIndexPage(cars, carWiki, upcomingCars), 'utf8');
   for (const car of cars) {
     writeFileSync(
       join(carsDir, `${car.id}.html`),
@@ -1901,6 +2017,7 @@ function main() {
 
   console.log(`[build-seo-pages] generated guide.html, cars/index.html, ${cars.length} car pages, sitemap.xml (${LAST_MOD})`);
   console.log(`[build-seo-pages] generated data/drawer-cars.js (${cars.length} cars)`);
+  console.log(`[build-seo-pages] upcoming placeholders: ${upcomingCars.length} cars, ${UPCOMING_CHIPS.length} chips`);
   console.log(`[build-seo-pages] talents: ${talents.length}, special chips listed: ${SPECIAL_CHIPS.length}, car wiki entries: ${Object.keys(carWiki).length}`);
 }
 

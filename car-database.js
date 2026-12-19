@@ -8369,4 +8369,13 @@ const CAR_DATABASE = [
     "release_at": null
   }
 ];
-const UPCOMING_CARS = [];
+const UPCOMING_CARS = [
+  {
+    "id": 12083,
+    "name": "雅典娜",
+    "name_en": "Athena",
+    "search_text": "yadianna ydn",
+    "img": "data/icon/upcoming_12083.png",
+    "comingSoon": true
+  }
+];

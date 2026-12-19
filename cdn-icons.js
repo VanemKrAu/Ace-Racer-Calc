@@ -758,7 +758,10 @@ var _ICONS = {
   "obtain/item_tag_icon_pinpaihaoche.png": "https://i0.hdslb.com/bfs/openplatform/9a37b3a356049d17d6cf4da9fb3a26b566d5d0b6.png",
   "obtain/item_tag_icon_tunianxianding.png": "https://i0.hdslb.com/bfs/openplatform/760656dd50b1c933c30cf74f96ad487395b3aa48.png",
   "obtain/item_tag_icon_xinyuan.png": "https://i0.hdslb.com/bfs/openplatform/64051925582ecd790f0ed8e0631b67b30313ff2d.png",
-  "obtain/item_tag_icon_xishizhenbao.png": "https://i0.hdslb.com/bfs/openplatform/34d8637268eaee6376ccbc59ca879e70253f4636.png"
+  "obtain/item_tag_icon_xishizhenbao.png": "https://i0.hdslb.com/bfs/openplatform/34d8637268eaee6376ccbc59ca879e70253f4636.png",
+  "chip_biyue.png": "https://i0.hdslb.com/bfs/openplatform/7d5d7ff862bf0e6deb4b6c562405892d3fa0c536.png",
+  "chip_chenyu.png": "https://i0.hdslb.com/bfs/openplatform/4727f0f737276ff6a1295f811446143e7d8718b4.png",
+  "upcoming_12083.png": "https://i0.hdslb.com/bfs/openplatform/c6046357929f7f39a88b29af7c67f6c76daa37d7.png"
 };
 var _CAR_IMG = {
   12104: "https://i0.hdslb.com/bfs/openplatform/91cc4888705d98530f64a17dd24d6677ad09ca7f.png",
@@ -780,6 +783,7 @@ var _CAR_IMG = {
   12086: "https://i0.hdslb.com/bfs/openplatform/c047d034017822fb3c73e956acbb6acaac7b625d.png",
   12085: "https://i0.hdslb.com/bfs/openplatform/66e30005556195f25f29ba9bd80e7ff00b38dd00.png",
   12084: "https://i0.hdslb.com/bfs/openplatform/83d39f3b8da84c44866c6d1d7daadae01f5aac32.png",
+  12083: "https://i0.hdslb.com/bfs/openplatform/c6046357929f7f39a88b29af7c67f6c76daa37d7.png",
   12082: "https://i0.hdslb.com/bfs/openplatform/743ae50f61b7a22d8d64404049d45d47c7655fbd.png",
   12081: "https://i0.hdslb.com/bfs/openplatform/aadcf95a5060a8a74846ccef77ccdf91fd75d582.png",
   12080: "https://i0.hdslb.com/bfs/openplatform/8f66ffb53859b7d8f30c725a766b4e4244da7a96.png",
