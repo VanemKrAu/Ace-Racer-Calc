@@ -93,7 +93,7 @@ user-invocable: true
      ```
      说明：`sync-car-wiki.mjs --from <全量包full目录>/vehicles` 会读取 `vehicles.json` 的出厂时间，并自动向上查找 `../balance/balance.json`（也可显式加 `--balance <全量包full目录>/balance/balance.json`）；`build-seo-pages.mjs` 会重建 `guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml` 与 `data/drawer-cars.js`；
    - 若 `sync-car-wiki.mjs` 本次新增或更新了图标文件，完成后再补跑一次 `node scripts/upload-bili.mjs` 与 `node scripts/update.mjs --cdn-only`，确保新图写入 `cdn-icons.js`；
-   - 按本次改动影响面读取并递增 `sw.js` 的 `CACHE_NAME`（当前最新为 `calc-shell-v170`），并完成第 8 节 Git 3 项核查。
+   - 按本次改动影响面读取并递增 `sw.js` 的 `CACHE_NAME`（当前最新为 `calc-shell-v171`），并完成第 8 节 Git 3 项核查。
 
 > 本节与第 1~6 节的 `single-*` 增量流程兼容；只提供单辆车的 `single-*` 目录时，仍直接走第 1 节。
 
@@ -527,7 +527,7 @@ console.log(JSON.stringify(car, null, 2));
 1. **禁止入库源文件**：绝不可把未公开车辆/芯片的源 JSON 复制进 git 跟踪目录（如 `data/.../full/vehicles/`），也不得登记进 `CAR_DATABASE`、`ADDED_AT` 或 `data/car-overrides.json`。
 2. **禁止泄露属性与数值**：前端任何文件（`car-database.js`、`index-08.js`、`index-11.js`、`v4.js`、`community-plans.js`、`LOG.md` 等）严禁写入未公开的定位、专精、品质、充能、时长、槽位、排期时间戳、专属车辆限制或效果数值文本。
 3. **检查历史残留**：接入未上线芯片时，同步核查 `community-plans.js` 的 `OFFICIAL_CHIP_META` 中是否已有对应编号的早期条目。
-4. **必须同步两个静态页占位**：所有即将上线的车辆与其他物品（芯片等）除主站占位外，**必须同时在静态页「赛车目录（`cars/index.html`）」与「使用指南（`guide.html`）」的「即将上线」占位区展示**（脱敏、无详情链接、不进 `sitemap.xml` 与 `data/drawer-cars.js`）：车辆走 `UPCOMING_CARS` → `build-seo-pages.mjs` 的 `loadUpcomingCars()` → `cars/index.html` 顶部 `.car-group-soon` / `.car-card.is-coming-soon` 占位卡；物品走 `UPCOMING_CHIPS` → `guide.html` 特殊芯片区下方 `.chip-soon-head` + `.item-card.is-coming-soon` 占位网格；统一复用 `.badge.is-soon` 与现有卡片样式，**占位卡片悬停时的车身图轻微缩放动效必须与同页普通卡片保持一致，严禁额外写覆盖规则把 hover 缩放关掉**。修改后必须重跑 `node scripts/build-seo-pages.mjs`（或 `node scripts/update.mjs --cdn-only`）并提交生成的 `cars/index.html`、`guide.html`。
+4. **必须同步两个静态页占位**：所有即将上线的车辆与其他物品（芯片等）除主站占位外，**必须同时在静态页「赛车目录（`cars/index.html`）」与「使用指南（`guide.html`）」的「即将上线」占位区展示**（脱敏、无详情链接、不进 `sitemap.xml` 与 `data/drawer-cars.js`）：车辆走 `UPCOMING_CARS` → `build-seo-pages.mjs` 的 `loadUpcomingCars()` → `cars/index.html` 顶部 `.car-group-soon` / `.car-card.is-coming-soon` 占位卡；物品走 `UPCOMING_CHIPS` → `guide.html` 特殊芯片区下方 `.chip-soon-head` + `.item-card.is-coming-soon` 占位网格；统一复用 `.badge.is-soon` 与现有卡片样式，**占位卡片悬停动效（车卡轻微抬起 + 车身图缩放、芯片/赋能 `item-card` 抬起 `translateY(-2px)`）必须与同页普通卡片保持一致，严禁额外写 `transform: none` 之类的覆盖规则把 hover 动效关掉**。修改后必须重跑 `node scripts/build-seo-pages.mjs`（或 `node scripts/update.mjs --cdn-only`）并提交生成的 `cars/index.html`、`guide.html`。
 
 ### 6.1 即将上线车辆
 
@@ -548,7 +548,7 @@ console.log(JSON.stringify(car, null, 2));
 
 ### 6.3 缓存更新与上线转正
 
-- 当前 `sw.js` 的 `CACHE_NAME = 'calc-shell-v170'`。每次改动前端核心资产（`index.html`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`community-plans.js`、`liquid-theme.js`、`desk.js`、`profile.js`、预缓存清单等）需读取实际值并递增 `CACHE_NAME`；新图标如属于离线首屏核心资源则加入 `PRECACHE`（`data/drawer-cars.js` 为静态页抽屉数据，当前已在 `PRECACHE` 中）。
+- 当前 `sw.js` 的 `CACHE_NAME = 'calc-shell-v171'`。每次改动前端核心资产（`index.html`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`community-plans.js`、`liquid-theme.js`、`desk.js`、`profile.js`、预缓存清单等）需读取实际值并递增 `CACHE_NAME`；新图标如属于离线首屏核心资源则加入 `PRECACHE`（`data/drawer-cars.js` 为静态页抽屉数据，当前已在 `PRECACHE` 中）。
 - **不要把 200+ 个 `cars/*.html`（以及 `guide.html`、`cars/index.html`）塞进 `sw.js` 的 `PRECACHE`**：它们不是核心计算器壳；`sw.js` 对同源 GET 采用网络优先 + 成功回写策略，导航离线时才回退 `/index.html` 或 `OFFLINE_HTML`，静态 SEO 页在访问后按需运行时缓存即可。
 - `vercel.json` 已为 `/sw.js` 设置 `no-cache, must-revalidate`，为 `/(robots\.txt|sitemap\.xml|llms\.txt)` 设置 `public, max-age=0, must-revalidate`；如新增 `data/` 下非 `vehicles/` 静态图片，确认 `.vercelignore` 未意外排除该路径（`data/icon/` 及子目录 `data/icon/skills/`、`data/icon/brands/`、`data/icon/obtain/`、`data/icon/ui/` 未被排除；`data/*/full/vehicles/`、`full/assets` 下 skins/skill-icons/small body、`data/*/full/*.json` 等被排除）。
 - 全站所有图片遵循「优先 B 站 CDN，CDN 失效自动回退仓库本地」两层防范：
@@ -628,7 +628,7 @@ git push origin main
 | `car-database.js` | 全部车辆数据（生成物，勿手改）；含 `CAR_DATABASE` 与末尾 `UPCOMING_CARS` |
 | `data/26-07-15_29734784_android/full/vehicles/` | 车辆 JSON 源文件（主数据源） |
 | `data/26-07-15_29734784_android/full/assets/` | 车辆图片源文件（站点只用 `body/*_m.png`） |
-| `sw.js` | Service Worker（当前 `CACHE_NAME = 'calc-shell-v170'`），预缓存核心壳、首屏图标与静态数据；不预缓存 `cars/*.html`；每次修改前端核心壳资源后须读取实际值并顺延递增 |
+| `sw.js` | Service Worker（当前 `CACHE_NAME = 'calc-shell-v171'`），预缓存核心壳、首屏图标与静态数据；不预缓存 `cars/*.html`；每次修改前端核心壳资源后须读取实际值并顺延递增 |
 | `vercel.json` | 重写 `/api/plans`、`/api/vote`、`/v1`、`/v2`；配置 CSP/安全头与静态资源缓存策略（`scripts/` 与 `*.md` 由 `.vercelignore` 排除） |
 | `.github/workflows/public-safety-guard.yml` | 公开前端仓库安全守卫：拒绝非前端/凭据路径并执行 gitleaks 扫描 |
 | `package.json` | 依赖 `pinyin`；脚本 `build:seo` → `node scripts/build-seo-pages.mjs` |

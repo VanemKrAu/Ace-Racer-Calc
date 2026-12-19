@@ -3495,9 +3495,8 @@ html.seo-js-ready .balance-stage[data-reveal] {
 }
 
 .car-card.is-coming-soon:hover {
-  transform: none;
-  border-color: color-mix(in oklab, #fbbf24 30%, var(--surface-edge));
-  box-shadow: inset 0 1px 0 var(--surface-rim);
+  border-color: color-mix(in oklab, #fbbf24 36%, var(--surface-edge));
+  box-shadow: inset 0 1px 0 var(--surface-rim), 0 18px 34px -22px color-mix(in oklab, #fbbf24 32%, #000);
 }
 
 .car-card-soon-note {
@@ -3530,10 +3529,10 @@ html.seo-js-ready .balance-stage[data-reveal] {
   opacity: .9;
 }
 
-.item-card.is-coming-soon:hover {
-  transform: none;
-  border-color: var(--surface-edge);
-  box-shadow: inset 0 1px 0 var(--surface-rim);
+@media (hover: hover) and (pointer: fine) {
+  .item-card.is-coming-soon:hover {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 344px) {

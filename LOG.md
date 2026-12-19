@@ -722,3 +722,12 @@
   3. 同步递增 `sw.js` 至 `calc-shell-v170`，更新 `UI-SPEC.md`、`AGENTS.md`、双端 `SKILL.md`、`LOG.md` 与 `LOG-INDEX.md`。
 - 涉及文件：`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 核验赛车目录「即将上线」占位卡悬停时 `.car-card-ghost-img` 的 computed transform 为 `matrix(1.08, 0, 0, 1.08, -6, 0)`，与普通车卡完全一致；完成 `node --check sw.js`、`git diff --check`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
+
+## 2026-12-19 恢复即将上线芯片/赋能占位卡悬停上浮与车卡轻微抬起动效（SW v171）
+
+- 改动：
+  1. `seo-pages.css` 移除 `.item-card.is-coming-soon:hover` 的 `transform: none` 覆盖（保留动态透明度 `opacity: .9 → 1`），恢复 `guide.html`「即将上线芯片」卡片与普通 `item-card` 一致的 `translateY(-2px)` 上浮与边框高光；同时去掉 `.car-card.is-coming-soon:hover` 的 `transform: none`，让即将上线车卡也能继承普通车卡的 `translateY(-3px)` 抬起 + 车身图 `translateX(-6px) scale(1.08)` 缩放；
+  2. 补全 Skill §6 铁律与 `UI-SPEC.md` 的占位卡悬停动效描述（含 `item-card` 抬起）；
+  3. 同步递增 `sw.js` 至 `calc-shell-v171`，更新双端 `SKILL.md`、`AGENTS.md`、`LOG.md` 与 `LOG-INDEX.md`。
+- 涉及文件：`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 实机核验 `guide.html` `.item-card.is-coming-soon` 悬停 computed transform 为 `matrix(1, 0, 0, 1, 0, -2)`，`cars/index.html` `.car-card.is-coming-soon` 卡片为 `matrix(1, 0, 0, 1, 0, -3)`、车身图为 `matrix(1.08, 0, 0, 1.08, -6, 0)`，与普通卡片一致；完成 `node --check sw.js`、`git diff --check`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
