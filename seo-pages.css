@@ -3500,14 +3500,6 @@ html.seo-js-ready .balance-stage[data-reveal] {
   box-shadow: inset 0 1px 0 var(--surface-rim);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .car-card.is-coming-soon:hover .car-card-ghost-img {
-    opacity: .94;
-    filter: saturate(1.1) contrast(1.03);
-    transform: scale(1.02);
-  }
-}
-
 .car-card-soon-note {
   margin: 0;
   padding: 10px 12px;

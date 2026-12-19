@@ -713,3 +713,12 @@
   4. 同步递增 `sw.js` 至 `calc-shell-v169`（预缓存 `chip_chenyu.png` / `chip_biyue.png`），更新 `UI-SPEC.md`、`AGENTS.md`、`PRODUCT.md`、`README.md`、双端 `SKILL.md`、`LOG.md` 与 `LOG-INDEX.md`。
 - 涉及文件：`data/icon/upcoming_12083.png`、`data/icon/chip_chenyu.png`、`data/icon/chip_biyue.png`、`data/bili-url-mapping.json`、`cdn-icons.js`、`scripts/extract-cars.js`、`car-database.js`、`csp-scripts/index-11.js`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`PRODUCT.md`、`README.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 本地离线探针核验主站 `12083` 占位不可选、`chenyu/biyue/zhulong` 芯片卡片禁用且 `chipEquip/chipRestore` 拦截；`cars/index.html`（桌面 1440×900 & 手机 375×812）占位卡无链接、最新车身图 660×298 加载正常、搜索「雅典娜」命中且定位/品质筛选自动隐藏、`guide.html` 三张即将上线芯片占位卡渲染正常且零脚本报错；完成 `node --check`、`test-ace-core.py`、`git diff --check`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
+
+## 2026-12-19 修复静态页即将上线车辆卡片悬停缩放并强化 Skill 静态页占位准则（SW v170）
+
+- 改动：
+  1. 移除 `seo-pages.css` 中上一轮给 `.car-card.is-coming-soon:hover .car-card-ghost-img` 写的 `scale(1.02)` 覆盖规则，使赛车目录「即将上线」占位卡悬停时复用普通卡片默认的 `translateX(-6px) scale(1.08)` 车身图轻微放大与高光动效；
+  2. 在 `.agents/skills/ace-racer-update/SKILL.md`（及工作区镜像）第 6 节核心铁律新增第 4 条：所有即将上线车辆与其他物品（芯片等）必须同时在静态页「赛车目录（`cars/index.html`）」与「使用指南（`guide.html`）」占位区展示，并明确占位卡 hover 缩放不得被覆盖禁用、改后须重跑 `build-seo-pages.mjs`；
+  3. 同步递增 `sw.js` 至 `calc-shell-v170`，更新 `UI-SPEC.md`、`AGENTS.md`、双端 `SKILL.md`、`LOG.md` 与 `LOG-INDEX.md`。
+- 涉及文件：`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 核验赛车目录「即将上线」占位卡悬停时 `.car-card-ghost-img` 的 computed transform 为 `matrix(1.08, 0, 0, 1.08, -6, 0)`，与普通车卡完全一致；完成 `node --check sw.js`、`git diff --check`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
