@@ -740,3 +740,12 @@
   3. 同步递增 `sw.js` 至 `calc-shell-v172`，更新双端 `SKILL.md`、`AGENTS.md`、`LOG.md` 与 `LOG-INDEX.md`。
 - 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`cars/index.html`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：重跑 `node scripts/build-seo-pages.mjs` 确认 `cars/index.html` 即将上线分组输出时钟 SVG 且其余 200 个详情页无变更；完成 `node --check sw.js`、`git diff --check`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
+
+## 2026-12-19 撤销即将上线分组时钟图标的琥珀色强调，恢复全组中性色一致（SW v173）
+
+- 改动：
+  1. 移除 `scripts/build-seo-pages.mjs` 即将上线分组图标上的 `is-soon` 类与 `seo-pages.css` 的 `.group-pos-icon.is-soon { color: #fbbf24; }` 规则，时钟图标回归 `.group-pos-icon` 默认中性色（`var(--ink-2)`），与「全部赛车」分组标题颜色保持一致；
+  2. 在 `UI-SPEC.md` 注明分组标题图标沿用 `.group-pos-icon` 中性色、严禁另加强调色；
+  3. 同步递增 `sw.js` 至 `calc-shell-v173`，更新双端 `SKILL.md`、`AGENTS.md`、`LOG.md` 与 `LOG-INDEX.md`。
+- 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`cars/index.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：重跑 `node scripts/build-seo-pages.mjs` 确认 `cars/index.html` 即将上线分组为 `<span class="group-pos-icon">`（无 `is-soon` 类，时钟 SVG 保留）且 `guide.html` 与 200 个详情页无变更；完成 `node --check sw.js`、`git diff --check`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。

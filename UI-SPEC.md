@@ -321,7 +321,7 @@ if (shouldShut) {
   - `.car-card-ghost`（`z-index: 3`）：右上角前半车身展示区（桌面 `top: -6px; right: -92px; width: 296px; height: 156px`），带品质色径向柔光 `::before`；车头保持清晰锐利**不虚化**（`img` 静态不透明度 `.90`、悬停 `1.0`），只在最左边缘与底边轻柔收边；
   - `.car-card-name` / `.car-card-en`（`z-index: 5`）与覆盖链接 `::after`（`z-index: 4`）：标题与点击热区位于最上层。
 - 禁止把 `.car-card-ghost` 压到徽章/参数区下方，也禁止对车头加模糊滤镜，否则会破坏「车头清晰浮现」的景深设计；
-- 即将上线脱敏占位：赛车目录与使用指南分别复用 `.car-card.is-coming-soon` / `.item-card.is-coming-soon` 现有卡片结构，徽章统一 `.badge.is-soon`（琥珀色）；不提供详情链接、不展示未公开属性与数值；赛车目录顶部独立 `.car-group-soon` 分组，指南特殊芯片区下方以 `.chip-soon-head` 引出「即将上线芯片」占位网格；占位卡悬停动效与普通卡片保持一致（车卡 `translateY(-3px)` + 车身图 `translateX(-6px) scale(1.08)`，芯片/赋能 `item-card` 抬起 `translateY(-2px)`），不得覆盖关闭。
+- 即将上线脱敏占位：赛车目录与使用指南分别复用 `.car-card.is-coming-soon` / `.item-card.is-coming-soon` 现有卡片结构，徽章统一 `.badge.is-soon`（琥珀色）；不提供详情链接、不展示未公开属性与数值；赛车目录顶部独立 `.car-group-soon` 分组（分组标题图标沿用 `.group-pos-icon` 中性色，与「全部赛车」分组保持一致，严禁另加强调色），指南特殊芯片区下方以 `.chip-soon-head` 引出「即将上线芯片」占位网格；占位卡悬停动效与普通卡片保持一致（车卡 `translateY(-3px)` + 车身图 `translateX(-6px) scale(1.08)`，芯片/赋能 `item-card` 抬起 `translateY(-2px)`），不得覆盖关闭。
 
 ### 4. 车辆详情页品级角标与获取途径胶囊
 - `.car-grade-emblem`（位于 `.seo-car-stage` 右下角 `right: 12px; bottom: 16px;`，平板 `right: 20px; bottom: 14px;`，移动 `right: 16px; bottom: 12px;`）：官方品级标签图直接悬浮展示，桌面 `height: 52px`（平板 `44px`，移动端 `40px`）、`object-fit: contain`、`filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .55))`；不得外包方框底色或挤压主标题换行；素材来自 `data/icon/obtain/item_tag_icon_*.png`（CDN + 本地双层兜底）。

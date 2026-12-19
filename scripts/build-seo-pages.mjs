@@ -1674,7 +1674,7 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
   ${upcomingCars.length ? `<section class="car-group car-group-soon">
     <div class="car-group-head">
       <div class="car-group-head-left">
-        <span class="group-pos-icon is-soon" aria-hidden="true">${ICONS.clock}</span>
+        <span class="group-pos-icon" aria-hidden="true">${ICONS.clock}</span>
         <h2>即将上线 <span class="pill car-group-count">${upcomingCars.length} 辆</span></h2>
       </div>
     </div>
