@@ -731,3 +731,12 @@
   3. 同步递增 `sw.js` 至 `calc-shell-v171`，更新双端 `SKILL.md`、`AGENTS.md`、`LOG.md` 与 `LOG-INDEX.md`。
 - 涉及文件：`seo-pages.css`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 实机核验 `guide.html` `.item-card.is-coming-soon` 悬停 computed transform 为 `matrix(1, 0, 0, 1, 0, -2)`，`cars/index.html` `.car-card.is-coming-soon` 卡片为 `matrix(1, 0, 0, 1, 0, -3)`、车身图为 `matrix(1.08, 0, 0, 1.08, -6, 0)`，与普通卡片一致；完成 `node --check sw.js`、`git diff --check`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
+
+## 2026-12-19 赛车目录即将上线分组改用独立时钟 SVG 图标（SW v172）
+
+- 改动：
+  1. `scripts/build-seo-pages.mjs` 的 `ICONS` 新增微描边时钟图标 `clock`，`cars/index.html`「即将上线」分组标题改用 `.group-pos-icon.is-soon` + `ICONS.clock`（琥珀色强调），与「全部赛车」分组的车辆图标区分；
+  2. `seo-pages.css` 新增 `.group-pos-icon.is-soon { color: #fbbf24; }`；
+  3. 同步递增 `sw.js` 至 `calc-shell-v172`，更新双端 `SKILL.md`、`AGENTS.md`、`LOG.md` 与 `LOG-INDEX.md`。
+- 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`cars/index.html`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：重跑 `node scripts/build-seo-pages.mjs` 确认 `cars/index.html` 即将上线分组输出时钟 SVG 且其余 200 个详情页无变更；完成 `node --check sw.js`、`git diff --check`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
