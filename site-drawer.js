@@ -23,7 +23,7 @@
       num: '03',
       zh: '先机、汇能与团魂公式',
       en: 'Xianji, Huineng & Team Soul',
-      search: '先机 汇能 团魂 计算 公式 反制 拒绝溢出 充能效率 专精 xianji huineng team soul formula'
+      search: '先机 汇能 团魂 计算 公式 反制 拒绝溢出 充能效率 专精 花信风 缺一不可 复苏 节奏 能源回收 充能装置 超级充能装置 辅助核心 专精地图 2x25 xianji huineng team soul formula'
     },
     {
       id: 'sec-formula',
@@ -37,7 +37,7 @@
       num: '05',
       zh: '六种氮气规格换算',
       en: 'Six Nitro Specs',
-      search: '六种氮气规格换算 氮气 规格 换算 时长 1x5 1x6 2x2 2x3 2x2.5 3x2 nitro'
+      search: '六种氮气规格换算 氮气 规格 换算 时长 1x5 1x6 2x2 2x3 2x25 2x2.5 3x2 nitro'
     },
     {
       id: 'sec-chips',

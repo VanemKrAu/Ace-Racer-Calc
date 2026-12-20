@@ -6,8 +6,8 @@
  * 预告车与预告芯片仅以脱敏占位出现在赛车目录与使用指南，绝不生成详情页，也不写入 sitemap.xml 或抽屉索引。
  */
 
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
+import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { pinyin } from 'pinyin';
@@ -16,7 +16,42 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://aceracercalc.top';
 const SHARE_IMAGE = `${SITE}/share-icon.png`;
 const AUTHOR_URL = 'https://v.douyin.com/AEe8wPEHZp0/';
-const LAST_MOD = new Date().toISOString().slice(0, 10);
+const CHECK_ONLY = process.argv.includes('--check');
+
+function cstDate(ms = Date.now()) {
+  return new Date(ms + 8 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+const LAST_MOD = cstDate();
+const changedFiles = [];
+const writtenFiles = [];
+
+function readDateField(filePath, field) {
+  if (!existsSync(filePath)) return null;
+  const match = readFileSync(filePath, 'utf8').match(new RegExp(`"${field}"\\s*:\\s*"(\\d{4}-\\d{2}-\\d{2})"`));
+  return match ? match[1] : null;
+}
+
+function normalizeDateModified(content) {
+  return content.replace(/"dateModified"\s*:\s*"\d{4}-\d{2}-\d{2}"/g, '"dateModified": "__DATE_MODIFIED__"');
+}
+
+function writeIfChanged(filePath, nextContent, { ignoreDateModified = true } = {}) {
+  const prevContent = existsSync(filePath) ? readFileSync(filePath, 'utf8') : null;
+  if (prevContent !== null) {
+    const same = ignoreDateModified
+      ? normalizeDateModified(prevContent) === normalizeDateModified(nextContent)
+      : prevContent === nextContent;
+    if (same) return false;
+  }
+  if (CHECK_ONLY) {
+    changedFiles.push(relative(ROOT, filePath).replace(/\\/g, '/'));
+    return true;
+  }
+  writeFileSync(filePath, nextContent, 'utf8');
+  writtenFiles.push(relative(ROOT, filePath).replace(/\\/g, '/'));
+  return true;
+}
 const CAR_POSITION_ORDER = ['竞速位', '辅助位', '干扰位', '天平位'];
 const TALENT_TYPE_ORDER = ['创造', '防御', '战斗', '能量'];
 
@@ -319,11 +354,11 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
   ].join('\n        ');
   return `<section id="sec-specs" class="section" data-reveal>
   <div class="section-head">
-    <h2>底盘规格、检验档案与配合克制</h2>
+    <h2>底盘规格、车辆档案与配合克制</h2>
   </div>
   <div class="grid-2 specs-grid">
     <article class="card">
-      <div class="card-title-row">${ICONS.search}<h3>底盘性能与检验规格</h3></div>
+      <div class="card-title-row">${ICONS.search}<h3>底盘性能与基本规格</h3></div>
       <div class="dossier-kv-list">
         ${chassisTiles}
       </div>
@@ -734,7 +769,7 @@ function assistDescription(car) {
 function carTraits(car) {
   const list = [];
   if (car.init_ratio) {
-    list.push(`起步充能加成：+${fmt(car.init_ratio / 100)}%（与基础双充合并计算，起步充能封顶 100%）`);
+    list.push(`起步充能加成：+${fmt(car.init_ratio / 100)}%（在起步与氮气基础充能上合并计算，起步充能封顶 100%）`);
   }
   if (car.ult_charge_first !== null && car.ult_charge_first !== undefined) {
     list.push(`起步额外充能：+${fmt(car.ult_charge_first)}%（起步一大前获得）`);
@@ -1138,7 +1173,7 @@ const SPECIAL_CHIPS = [
     en: 'Catnap Dream Chip',
     limit: '无车辆专属限制',
     cars: [],
-    desc: '每 6 秒获得 1200 集气量并恢复 6 点耐久值，大招达到 90% 能量即可使用（猫眠梦装备时改为 66%）。降阈只影响释放门槛，每次开大仍固定清空 100% 能量。'
+    desc: '每 6 秒获得 1200 集气量并恢复 6 点耐久值，大招达到 90% 能量即可使用（猫眠梦装备时改为 66%）。降低阈值只影响释放门槛，每次开大仍固定清空 100% 能量。'
   },
   {
     id: 'hardman',
@@ -1208,7 +1243,7 @@ const SPECIAL_CHIPS = [
     en: 'Peerless: Shy Blossom',
     limit: '限隐匿猎手',
     cars: [10082],
-    desc: '满级开局获得 25% 大招能量（受反制与充能效率影响），且大招能量达到 88% 即可使用；降阈不减少每次开大 100% 的能量消耗。'
+    desc: '满级开局获得 25% 大招能量（受反制与充能效率影响），且大招能量达到 88% 即可使用；降低阈值不减少每次开大 100% 的能量消耗。'
   }
 ];
 
@@ -1239,7 +1274,7 @@ const UPCOMING_CHIPS = [
   }
 ];
 
-function buildGuidePage(cars, talents) {
+function buildGuidePage(cars, talents, datePublished = LAST_MOD) {
   const title = '使用指南与全量百科 - 王牌竞速计算器大招公式、芯片与赋能说明';
   const description = '王牌竞速计算器完整使用指南：详解三轨测算（首发一大、后续大招循环、三大连发）、先机汇能/团魂获能/辅助供能三种模式、芯片先机/汇能/团魂计算公式、每次开大固定清空 100% 能量口径、六种氮气规格换算、已实装特殊芯片与四大派系全赋能矩阵。';
   const canonical = `${SITE}/guide.html`;
@@ -1248,7 +1283,10 @@ function buildGuidePage(cars, talents) {
   const guideFaq = [
     { q: '王牌竞速计算器怎么测算大招能量？', a: '选车后自动填入出厂参数，再填写先机/汇能、团魂或辅助供能、芯片、赋能与反制干扰，工具会同时给出首发一大、后续大招循环与开局三大连发结果。' },
     { q: '先机汇能、团魂获能和辅助供能怎么选？', a: '单刷或辅助车先用「先机汇能」；组队排位吃队友/装置能量用「团魂获能」；想看我开辅助车给队友多少能量用「辅助供能」。' },
-    { q: '为什么每次开大消耗不是阈值？', a: '每次开大固定清空一整管 100% 能量，阈值只决定能否释放；超出的部分才按 max(0, 能量 − 100) 带入下一大。' }
+    { q: '为什么每次开大消耗不是阈值？', a: '每次开大固定清空一整管 100% 能量，阈值只决定能否释放；超出的部分才按 max(0, 能量 − 100) 带入下一大。' },
+    { q: '先机和汇能怎么反算？', a: '在「先机汇能」模式里改动先机或汇能任意一项，另一项会按首发一大刚好达标自动反算，公式与「一气首大常用反算公式」一致；也可以直接在首页计算器里填好车辆与氮气规格后改任意一项，让另一项自动联动。' },
+    { q: '为什么装了增益装置就不能选反制和赋能？', a: '单人竞速、组队竞速、巅峰赛是增益装置适用模式：装备装置后没有对手反制、赋能和队友辅助，页面会自动锁定并清空对应项，所以装置充能不再乘 0.82 或 1.05，也没有辅助核心的 1.3 倍。' },
+    { q: '缺一不可和复苏怎么算？', a: '缺一不可在满反下「己方完美」+0.8%/秒 × 0.82 = 0.656%/秒、「敌非完美」+1.2%/秒 × 0.82 = 0.984%/秒，两边同时吃满为 1.64%/秒，按整数秒计；复苏之泉在未超 260km/h 或耐久低于 25% 时触发，5 秒 × 2.5%/秒 = 12.5%，满反后 10.25%/次。二者都只受反制影响，不受充能效率影响。' }
   ];
 
   const jsonLd = jsonLdScript({
@@ -1264,7 +1302,7 @@ function buildGuidePage(cars, talents) {
         headline: title,
         description,
         inLanguage: 'zh-CN',
-        datePublished: LAST_MOD,
+        datePublished: datePublished,
         dateModified: LAST_MOD,
         mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
         image: SHARE_IMAGE,
@@ -1284,20 +1322,24 @@ function buildGuidePage(cars, talents) {
   });
 
   const chargeFormulaRows = [
-    ['起步基础充能', '直接相加', '不受反制影响，也不受充能效率影响。'],
+    ['起步基础充能', '直接相加', '车辆出厂起步充能不受反制与充能效率影响（部分至尊芯片开局给予的能量仍受反制与充能效率影响）。'],
     ['芯片先机', '先机% × (1 − 反制%)', '只受反制影响，不受充能效率影响；满反（18%）时按 × 0.82 计算。'],
-    ['氮气充能（含汇能）', '[基础氮气 × (1 + 汇能%) + 专精额外充能 + 其他单发附加] × (1 − 反制%) × 充能效率', '汇能作用于氮气基础充能（即基础氮气 + 基础氮气 × 汇能%）；受反制和充能效率影响。'],
-    ['团魂（装置 / 队友辅助）', '基础辅助充能 × 辅助核心系数 × (1 + 团魂%) × (1 − 反制%) × 充能效率', '仅放大队友辅助或充能/超级充能装置给你的能量（辅助位吃不到队友给的团魂）；带辅助核心时系数为 1.3，否则为 1.0。'],
+    ['氮气充能（含汇能）', '[基础氮气 × 规格系数 × (1 + 汇能%) + 专精额外充能 × 规格系数 + 其他单发附加] × (1 − 反制%) × 充能效率', '汇能作用于氮气基础充能（即基础氮气 + 基础氮气 × 汇能%）；规格系数：1×5/1×6 = 1.0，2×2/2×2.5/2×3 = 0.5，3×2 = 1/3；受反制和充能效率影响。'],
+    ['团魂（队友辅助）', '基础辅助充能 × 辅助核心系数 × (1 + 团魂%) × (1 − 反制%) × 充能效率', '仅用于队友给你的辅助充能（辅助位吃不到队友给的团魂）；带「辅助核心」时系数为 1.3，否则为 1.0。'],
+    ['团魂（充能 / 超级充能装置）', '34% 或 48% × (1 + 团魂%)', '装置模式下没有辅助核心（不乘 1.3），也没有对手反制、赋能和队友辅助（若无其他芯片效率加成，充能效率为 1.0；带芯片效率时再乘充能效率）。'],
     ['防御系数（反制）', '1 − 反制%', '满反 18% 时为 0.82；无反制时为 1.0。'],
     ['充能效率', '基础效率 + 额外效率 + 芯片效率 − 效率降低', '没带「拒绝溢出」基础为 1.00，带上「拒绝溢出」基础为 1.05。']
   ];
 
   const chargeRefRows = [
-    ['专精图额外 10%（满反）', '1×5 / 1×6：8.2%', '2×2 / 2×2.5 / 2×3：4.1%；3×2：2.733%（无反为 3.333%）。受反制和充能效率影响。'],
-    ['充能 / 超级充能装置', '基础 34% / 48%', '吃团魂、反制与充能效率。例：20% 团魂 + 满反 + 拒绝溢出 → 34% 变 35.129%，48% 变 49.594%。'],
+    ['专精地图额外 10%（原始值 → 满反值）', '1×5/1×6：10% → 8.2%', '2×2 / 2×2.5 / 2×3：5% → 4.1%；3×2：3.333% → 2.733%。受反制和充能效率影响。代入主公式括号内时用原始值，不要把满反值再乘 0.82。'],
+    ['充能 / 超级充能装置', '基础 34% / 48%', '吃团魂。装置模式下反制与赋能被锁定关闭，所以不乘 0.82 也不乘 1.05；没有辅助核心、反制、赋能与队友辅助，带芯片效率时再乘充能效率。例：充能装置 34% + 20% 团魂 = 34% × (1 + 20%) = 40.8%；超级充能装置 48% + 20% 团魂 = 48% × (1 + 20%) = 57.6%。'],
     ['不受团魂影响的例外', '固定值 / 改阈值', '循环装置每次用氮固定 +13%；「补满一管」固定 +100%；加速装置只把首个大招释放阈值降到 80%。'],
-    ['缺一不可（满反）', '我方全齐 0.656%/秒', '对方未全齐 0.984%/秒，两边吃满 1.64%/秒（按整数秒计，受反制影响，不受充能效率影响）。'],
-    ['复苏（满反）', '10.25% / 次', '基础 12.5% × 0.82 = 10.25%（受反制影响，不受充能效率影响）。']
+    ['缺一不可（满反，己方完美 / 敌非完美）', '己方完美 0.656%/秒；敌非完美 0.984%/秒', '己方完美 +0.8%/秒 × 0.82 = 0.656%/秒；敌非完美 +1.2%/秒 × 0.82 = 0.984%/秒；两边吃满 1.64%/秒（按整数秒计，受反制影响，不受充能效率影响）。'],
+    ['复苏之泉（满反）', '10.25% / 次', '触发前提：未超 260km/h 或耐久低于 25%，5 秒 × 2.5%/秒 = 12.5%，× 0.82 = 10.25%（受反制影响，不受充能效率影响）。'],
+    ['节奏赋能（满反）', '4% × 0.82 = 3.28% / 次', '每 4 秒内使用至少 3 次涡轮、氮气或大招触发 1 次，只受反制影响，不受充能效率影响。'],
+    ['能源回收（满反）', '10% × 0.82 = 8.2% / 次', '每次使用大招获得 10%，只受反制影响，不受充能效率影响。'],
+    ['花信风（满反 + 拒绝溢出）', '7% × 0.82 × 1.05 = 6.027% / 次', '开局时和每 10 秒获得 7%，受反制和充能效率影响。']
   ];
 
   const formulaRows = [
@@ -1406,7 +1448,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
     </article>
     <article class="card">
       <div class="card-title-row">${ICONS.car}<h3>团魂获能</h3></div>
-      <p><strong>适用：</strong>组队排位中接收队友能量的非辅助位赛车（辅助位吃不到队友给的团魂能量）。<br><strong>逻辑：</strong>团魂、先机、汇能填在一处；能量来源在<strong>增益装置</strong>与<strong>队友辅助</strong>之间二选一，并并入首发与循环判定。单人竞速、组队竞速、巅峰赛等无装置与赋能的场景会自动锁定对应项。</p>
+      <p><strong>适用：</strong>组队排位中接收队友能量的非辅助位赛车（辅助位吃不到队友给的团魂能量）。<br><strong>逻辑：</strong>团魂、先机、汇能填在一处；能量来源在<strong>增益装置</strong>与<strong>队友辅助</strong>之间二选一，并并入首发与循环判定。单人竞速、组队竞速、巅峰赛是增益装置适用模式：装备装置后没有对手反制、赋能和队友辅助，页面会自动锁定并清空对应项。</p>
     </article>
     <article class="card">
       <div class="card-title-row">${ICONS.energy}<h3>辅助供能</h3></div>
@@ -1418,7 +1460,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 <section id="sec-charge-formula" class="section" data-reveal>
   <div class="section-head">
     <h2>三、芯片先机、汇能与团魂计算公式</h2>
-    <p>先记住三条总规律：<strong>起步基础充能不受任何影响</strong>；<strong>先机只受反制影响，不受充能效率影响</strong>；<strong>氮气充能、专精充能和受团魂加成的辅助充能，同时受反制和充能效率影响</strong>。</p>
+    <p>先记住三条总规律：<strong>车辆出厂起步充能不受反制与充能效率影响（部分至尊芯片开局给予的能量仍受反制与充能效率影响）</strong>；<strong>先机只受反制影响，不受充能效率影响</strong>；<strong>氮气充能、专精充能和受团魂加成的辅助充能，同时受反制和充能效率影响</strong>。</p>
   </div>
   <div class="card">
     <div class="table-wrap">
@@ -1433,10 +1475,10 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
         </tbody>
       </table>
     </div>
-    <div class="note-box"><strong>汇能与先机举例（1×6 氮气、基础氮气充能 45%、汇能 34.87%、先机 3.8%）：</strong><br>• 芯片汇能提供的额外氮气充能 = 45% × 34.87% = <strong>15.6915%</strong>，加回基础值后为 45% + 15.6915% = <strong>60.6915%</strong>；<br>• 满反（18%，×0.82）：(45% + 45% × 34.87%) × 0.82 = <strong>49.767%</strong>；<br>• 满反 + 专精图（+10%）+ 拒绝溢出（×1.05）：(45% + 45% × 34.87% + 10%) × 0.82 × 1.05 = <strong>60.8654%</strong>；<br>• 先机满反后：3.8% × 0.82 = <strong>3.116%</strong>（不受拒绝溢出影响）。</div>
-    <div class="note-box"><strong>一气首大常用反算公式（以满反 0.82、拒绝溢出 1.05、专精图 10%、花信风 7% 为例，没带的项去掉）：</strong><br>• 所需汇能% = [(100% − 起步基础充能 − (专精 + 花信风) × 0.82 × 1.05 − 先机% × 0.82) ÷ (氮气基础充能 × 0.82 × 1.05) − 1] × 100<br>• 所需先机% = [100% − 起步基础充能 − (氮气基础充能 × (1 + 汇能%) + 专精 + 花信风) × 0.82 × 1.05] ÷ 0.82 × 100<br>例如起步与氮气基础充能均为 37.5%、汇能 0% 时，算出所需先机 ≈ <strong>18.995%</strong>。日常配装直接在首页计算器里改任意一项，其余项会自动反算。</div>
+    <div class="note-box"><strong>汇能与先机举例（1×6 氮气、基础氮气充能 45%、汇能 34.87%、先机 3.8%）：</strong><br>• 芯片汇能提供的额外氮气充能 = 45% × 34.87% = <strong>15.6915%</strong>，加回基础值后为 45% + 15.6915% = <strong>60.6915%</strong>；<br>• 满反（18%，×0.82）：(45% + 45% × 34.87%) × 0.82 = <strong>49.767%</strong>；<br>• 满反 + 专精地图（+10%）+ 拒绝溢出（×1.05）：(45% + 45% × 34.87% + 10%) × 0.82 × 1.05 = <strong>60.8654%</strong>；<br>• 先机满反后：3.8% × 0.82 = <strong>3.116%</strong>（不受拒绝溢出影响）。</div>
+    <div class="note-box"><strong>一气首大常用反算公式（以满反 0.82、拒绝溢出 1.05、专精地图 10%、花信风 7% 为例，没带的项去掉）：</strong><br>前提：首大前 1 个氮气、1×5/1×6 规格、花信风触发 1 次，且不含其他额外充能/节奏/芯片加成；计算时百分数统一按小数代入（如 37.5% 写作 0.375）。<br>• 所需汇能% = [(1 − 起步充能 − (0.10 + 0.07) × 0.82 × 1.05 − 先机 × 0.82) ÷ (氮气基础充能 × 0.82 × 1.05) − 1] × 100<br>• 所需先机% = [1 − 起步充能 − (氮气基础充能 × (1 + 汇能) + 0.10 + 0.07) × 0.82 × 1.05] ÷ 0.82 × 100<br>例如起步充能 = 0.375、氮气基础充能 = 0.375、汇能 = 0 时，算出所需先机 ≈ <strong>18.995%</strong>（计算器界面按 0.1 向上取整显示 <strong>19.0%</strong>）。日常配装直接在首页计算器里改任意一项，其余项会自动反算。</div>
   </div>
-  <div class="card" style="margin-top: 14px;">
+  <div class="card calc-subsection">
     <div class="card-title-row">${ICONS.energy}<h3>团魂、装置与常用赋能参考值</h3></div>
     <div class="table-wrap">
       <table class="data-table table-stack">
@@ -1466,13 +1508,13 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
         <tbody>
           ${formulaRows.map((row) => `<tr>
             <td data-label="项目"><strong>${esc(row[0])}</strong></td>
-            <td data-label="口径公式"><span class="formula-pill">${esc(row[1])}</span></td>
-            <td data-label="具体说明">${esc(row[2])}</td>
+            <td data-label="口径与公式"><span class="formula-pill">${esc(row[1])}</span></td>
+            <td data-label="说明">${esc(row[2])}</td>
           </tr>`).join('\n          ')}
         </tbody>
       </table>
     </div>
-    <div class="note-box"><strong>降阈芯片举例：</strong>猫眠梦之芯（90%，猫眠梦 66%）、墨染：修竹（80%）、至美：羞花（88%）都只是降低释放门槛，每次开大仍固定消耗 100% 能量；大招时长则按阈值比例折算。</div>
+    <div class="note-box"><strong>降低阈值芯片举例：</strong>猫眠梦之芯（90%，猫眠梦 66%）、墨染：修竹（80%）、至美：羞花（88%）都只是降低释放门槛，每次开大仍固定消耗 100% 能量；大招时长则按阈值比例折算。</div>
   </div>
 </section>
 
@@ -1490,8 +1532,8 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
             <td data-label="规格"><strong>${esc(row[0])}</strong></td>
             <td data-label="页面名称">${esc(row[1])}</td>
             <td data-label="时长比例"><span class="formula-pill">${esc(row[2])}</span></td>
-            <td data-label="能量折算"><span class="formula-pill">${esc(row[3])}</span></td>
-            <td data-label="补充说明" class="muted">${esc(row[4])}</td>
+            <td data-label="单发能量折算"><span class="formula-pill">${esc(row[3])}</span></td>
+            <td data-label="说明" class="muted">${esc(row[4])}</td>
           </tr>`).join('\n          ')}
         </tbody>
       </table>
@@ -1570,7 +1612,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
   <div class="grid-2">
     <article class="card">
       <div class="card-title-row">${ICONS.check}<h3>四步完成测算</h3></div>
-      <p><strong>1.</strong> 选择赛车，自动填充大招阈值、基础双充、氮气/大招时长与额外自充参数。<br><strong>2.</strong> 选择「先机汇能 / 团魂获能 / 辅助供能」模式。<br><strong>3.</strong> 装配对应孔型芯片与赋能，填写反制干扰、氮气次数与触发次数。<br><strong>4.</strong> 查看首发一大、后续大招循环与三大连发结果，并按需分享配置。</p>
+      <p><strong>1.</strong> 选择赛车，自动填充大招阈值、起步与氮气基础充能、氮气/大招时长与额外自充参数。<br><strong>2.</strong> 选择「先机汇能 / 团魂获能 / 辅助供能」模式。<br><strong>3.</strong> 装配对应孔型芯片与赋能，填写反制干扰、氮气次数与触发次数。<br><strong>4.</strong> 查看首发一大、后续大招循环与三大连发结果，并按需分享配置。</p>
     </article>
     <div class="card">
       <div class="card-title-row">${ICONS.shield}<h3>本页常见问题</h3></div>
@@ -2009,20 +2051,21 @@ ${samePos.length ? `<section class="section" data-reveal>
   });
 }
 
-function buildSitemap(cars) {
+function buildSitemap(cars, { homeLastMod, guideLastMod, carsLastMod, carLastMods }) {
   const urls = [
-    { loc: `${SITE}/`, changefreq: 'daily', priority: '1.0' },
-    { loc: `${SITE}/guide.html`, changefreq: 'weekly', priority: '0.8' },
-    { loc: `${SITE}/cars/`, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${SITE}/`, lastmod: homeLastMod, changefreq: 'daily', priority: '1.0' },
+    { loc: `${SITE}/guide.html`, lastmod: guideLastMod, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE}/cars/`, lastmod: carsLastMod, changefreq: 'weekly', priority: '0.9' },
     ...cars.map((car) => ({
       loc: `${SITE}/cars/${car.id}.html`,
+      lastmod: carLastMods.get(car.id) || LAST_MOD,
       changefreq: 'monthly',
       priority: '0.6'
     }))
   ];
   const body = urls.map((item) => `  <url>
     <loc>${esc(item.loc)}</loc>
-    <lastmod>${LAST_MOD}</lastmod>
+    <lastmod>${item.lastmod}</lastmod>
     <changefreq>${item.changefreq}</changefreq>
     <priority>${item.priority}</priority>
   </url>`).join('\n');
@@ -2050,30 +2093,69 @@ function main() {
     }
   }
   const carsDir = join(ROOT, 'cars');
+  const guidePath = join(ROOT, 'guide.html');
+  const carsIndexPath = join(carsDir, 'index.html');
+  const indexPath = join(ROOT, 'index.html');
+  const sitemapPath = join(ROOT, 'sitemap.xml');
+  const drawerCarsPath = join(ROOT, 'data', 'drawer-cars.js');
   mkdirSync(carsDir, { recursive: true });
 
-  writeFileSync(join(ROOT, 'guide.html'), buildGuidePage(cars, talents), 'utf8');
-  writeFileSync(join(carsDir, 'index.html'), buildCarsIndexPage(cars, carWiki, upcomingCars), 'utf8');
+  const guidePublished = readDateField(guidePath, 'datePublished') || LAST_MOD;
+  writeIfChanged(guidePath, buildGuidePage(cars, talents, guidePublished));
+  writeIfChanged(carsIndexPath, buildCarsIndexPage(cars, carWiki, upcomingCars));
   for (const car of cars) {
-    writeFileSync(
+    writeIfChanged(
       join(carsDir, `${car.id}.html`),
-      buildCarPage(car, cars, carWiki[String(car.id)], carById, globalTagMap, carWiki),
-      'utf8'
+      buildCarPage(car, cars, carWiki[String(car.id)], carById, globalTagMap, carWiki)
     );
   }
-  writeFileSync(join(ROOT, 'sitemap.xml'), buildSitemap(orderedCars), 'utf8');
-  writeFileSync(join(ROOT, 'data', 'drawer-cars.js'), buildDrawerCarsScript(orderedCars), 'utf8');
 
-  const indexPath = join(ROOT, 'index.html');
   if (existsSync(indexPath)) {
     const indexSrc = readFileSync(indexPath, 'utf8');
-    const nextIndexSrc = indexSrc.replace(/"dateModified":\s*"\d{4}-\d{2}-\d{2}"/, `"dateModified": "${LAST_MOD}"`);
-    if (nextIndexSrc !== indexSrc) {
-      writeFileSync(indexPath, nextIndexSrc, 'utf8');
+    const currentIndexDate = readDateField(indexPath, 'dateModified');
+    const mtimeDate = cstDate(statSync(indexPath).mtimeMs);
+    if (currentIndexDate && mtimeDate > currentIndexDate) {
+      const nextIndexSrc = indexSrc.replace(/"dateModified":\s*"\d{4}-\d{2}-\d{2}"/, `"dateModified": "${mtimeDate}"`);
+      if (nextIndexSrc !== indexSrc) {
+        if (CHECK_ONLY) changedFiles.push('index.html');
+        else {
+          writeFileSync(indexPath, nextIndexSrc, 'utf8');
+          writtenFiles.push('index.html');
+        }
+      }
     }
   }
 
+  const homeLastMod = (existsSync(indexPath) ? readDateField(indexPath, 'dateModified') : null) || LAST_MOD;
+  const guideLastMod = readDateField(guidePath, 'dateModified') || LAST_MOD;
+  const carLastMods = new Map();
+  let carsLastMod = '';
+  for (const car of orderedCars) {
+    const date = readDateField(join(carsDir, `${car.id}.html`), 'dateModified') || LAST_MOD;
+    carLastMods.set(car.id, date);
+    if (date > carsLastMod) carsLastMod = date;
+  }
+  if (!carsLastMod) carsLastMod = guideLastMod;
+
+  writeIfChanged(
+    sitemapPath,
+    buildSitemap(orderedCars, { homeLastMod, guideLastMod, carsLastMod, carLastMods }),
+    { ignoreDateModified: false }
+  );
+  writeIfChanged(drawerCarsPath, buildDrawerCarsScript(orderedCars), { ignoreDateModified: false });
+
+  if (CHECK_ONLY) {
+    if (changedFiles.length) {
+      console.error('[build-seo-pages] --check 检测到实质内容差异:');
+      for (const file of changedFiles) console.error(`  - ${file}`);
+      process.exit(1);
+    }
+    console.log('[build-seo-pages] --check 通过：所有生成文件与磁盘一致');
+    return;
+  }
+
   console.log(`[build-seo-pages] generated guide.html, cars/index.html, ${cars.length} car pages, sitemap.xml (${LAST_MOD})`);
+  console.log(`[build-seo-pages] written files: ${writtenFiles.length}${writtenFiles.length ? ` (${writtenFiles.slice(0, 6).join(', ')}${writtenFiles.length > 6 ? ', ...' : ''})` : ''}`);
   console.log(`[build-seo-pages] generated data/drawer-cars.js (${cars.length} cars)`);
   console.log(`[build-seo-pages] upcoming placeholders: ${upcomingCars.length} cars, ${UPCOMING_CHIPS.length} chips`);
   console.log(`[build-seo-pages] talents: ${talents.length}, special chips listed: ${SPECIAL_CHIPS.length}, car wiki entries: ${Object.keys(carWiki).length}`);

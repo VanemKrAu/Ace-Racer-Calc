@@ -1735,7 +1735,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            var step5_Nitro = firstNitroTotalOutput.toFixed(3);
 
            var formulaFirstStr = "<b>" + _("【首发大招运算解析盒】", "[First Ult Calc Breakdown]") + "</b><br>";
-           var firstTargetNote = dev === 'acc' ? _("（加速装置 80%）", " (Accel Device 80%)") : (targetFirst < originalTarget ? _("（降阈生效）", " (Threshold Reduced)") : "");
+           var firstTargetNote = dev === 'acc' ? _("（加速装置 80%）", " (Accel Device 80%)") : (targetFirst < originalTarget ? _("（已降低阈值）", " (Threshold Lowered)") : "");
            formulaFirstStr += _("及格线目标：", "Passing Target: ") + "<b>" + targetFirst + "%</b>" + firstTargetNote + "<br><br>";
            formulaFirstStr += _("① 起步充能 = ", "1. Start Charge = ") + "<b>" + step1_Start + "</b><br>";
            formulaFirstStr += _("② 先机收益：[先机(", "2. Xianji Gain: [Xianji(") + xianji + _(")] × (1-反制％)(", ")] * (1-Counter%)(") + _d(defenseMult) + ") = <b>" + step2_Xianji + "</b><br>";
@@ -1803,7 +1803,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            for (var mn = 0; mn <= 30; mn++) { if (firstTotalAt(mn) >= targetFirst) { minFirstNitros = mn; break; } }
 
            formulaFirstStr += "-------------------------<<br>";
-            formulaFirstStr += "<b>" + _("及格线判定：当前产出(", "Passing Check: Output(") + firstUltTotal.toFixed(3) + _(")  vs  首发大招阀门(", ") vs 1st Ult Valve(") + targetFirst + "%" + (dev === 'acc' ? _("（加速装置80%）", " (Accel Device 80%)") : "") + ")</b><br>";
+            formulaFirstStr += "<b>" + _("及格线判定：当前产出(", "Passing Check: Output(") + firstUltTotal.toFixed(3) + _(")  vs  首发大招阈值(", ") vs 1st Ult Threshold(") + targetFirst + "%" + (dev === 'acc' ? _("（加速装置80%）", " (Accel Device 80%)") : "") + ")</b><br>";
            formulaFirstStr += "<b>" + _("首发核算：", "First Ult Calc: ") + step1_Start + " + " + step2_Xianji + " + " + step3_MultBase + " + " + step4_Jiezou + " + " + step5_Nitro + (firstQueyiOutput > 0 ? " + " + firstQueyiOutput.toFixed(3) : "") + (extraUltFirstVal > 0 ? " + " + step7_ExtraUlt : "") + (extraPerSecFirstVal > 0 ? " + " + step8_ExtraPerSec : "") + (customTrigFirstCount > 0 ? " + " + step9_CustomTrig : "") + (stepDevFirst ? " + " + stepDevFirst : "") + (stepTeamFirst ? " + " + stepTeamFirst : "") + (chipAggRes.first > 0 ? " + " + chipAggRes.first.toFixed(3) : "") + " = " + firstUltTotal.toFixed(3) + "%</b>";
            formulaFirst.innerHTML = formulaFirstStr;
 
@@ -1946,7 +1946,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                formulaLoopStr += _("（已关闭首发溢出转结，不考虑转结能量从头计算）<br>", "(1st-ult overflow carry off — calculated from scratch)<br>");
                formulaLoopStr += "<b>" + _("循环总产出：", "Loop Total Output: ") + loopSumExpr + " = " + loopGrandTotal.toFixed(3) + "%</b><br>";
            }
-           formulaLoopStr += "<b>" + _("及格线判定：当前产出(", "Passing Check: Output(") + loopEffectiveTotal.toFixed(3) + _(")  vs  大招阀门(", ") vs Ult Valve(") + targetLoop + "%)</b>";
+            formulaLoopStr += "<b>" + _("及格线判定：当前产出(", "Passing Check: Output(") + loopEffectiveTotal.toFixed(3) + _(")  vs  大招阈值(", ") vs Ult Threshold(") + targetLoop + "%)</b>";
            formulaLoop.innerHTML = formulaLoopStr;
 
            if (loopEffectiveTotal >= targetLoop) {
@@ -1968,7 +1968,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                    var _pureBaseHint = _tmSoulDep && _tmSL !== null
                        ? (_("团魂 ", "Team Soul ") + _tmSL + "%")
                        : (_("汇能 ", "Huineng ") + Math.max(0, reqHuinengLoop).toFixed(3) + "%");
-                   var _detLoopHtml = "<span style='color:var(--success);'><span class='emoji-fix'>✅</span> <b>" + _("靠首发溢出跑通本轮", "Covered by 1st-Ult Overflow") + "</b>" + _("：纯循环自身产出为 ", ": Pure loop self-output is ") + loopGrandTotal.toFixed(3) + _("%，加上首发溢出转结 +", "%, plus 1st-ult overflow +") + firstOverflowCarry.toFixed(3) + _("% 后达到阀门（若要不靠首发实现后续无限续航，纯循环底线需 ", "% reaches threshold (unlimited self-loop needs ") + _pureBaseHint + _("）。", ").") + "</span>";
+                   var _detLoopHtml = "<span style='color:var(--success);'><span class='emoji-fix'>✅</span> <b>" + _("靠首发溢出跑通本轮", "Covered by 1st-Ult Overflow") + "</b>" + _("：纯循环自身产出为 ", ": Pure loop self-output is ") + loopGrandTotal.toFixed(3) + _("%，加上首发溢出转结 +", "%, plus 1st-ult overflow +") + firstOverflowCarry.toFixed(3) + _("% 后达到阈值（若要不靠首发实现后续无限续航，纯循环底线需 ", "% reaches threshold (unlimited self-loop needs ") + _pureBaseHint + _("）。", ").") + "</span>";
                }
            } else {
                resCardLoop.classList.add('error-state');

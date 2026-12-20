@@ -13,7 +13,7 @@
     var raw = (num.textContent || '').trim();
     if (!raw || raw === '--') return { card: card, idle: true };
     var ft = formula.textContent || '';
-    var tm = which === 'first' ? ft.match(/(?:及格线目标：|Passing Target: )\s*([\d.]+)%/) : ft.match(/(?:大招阀门|Ult Valve)\(([\d.]+)%\)/);
+    var tm = which === 'first' ? ft.match(/(?:及格线目标：|Passing Target: )\s*([\d.]+)%/) : ft.match(/(?:大招阀门|大招阈值|Ult Valve|Ult Threshold)\(([\d.]+)%\)/);
     var totals = ft.match(/=\s*([\d.]+)%/g);
     var total = totals ? parseFloat(totals[totals.length - 1].replace(/[^\d.]/g, '')) : NaN;
     var label = raw.replace(EMOJI_HEAD, '').replace(/\s*\(.*$/, '').trim();

@@ -113,6 +113,30 @@
             "@type": "Answer",
             "text": "每次开大固定清空一整管 100% 能量，阈值只决定能否释放；超出的部分才按 max(0, 能量 − 100) 带入下一大。"
           }
+        },
+        {
+          "@type": "Question",
+          "name": "先机和汇能怎么反算？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在「先机汇能」模式里改动先机或汇能任意一项，另一项会按首发一大刚好达标自动反算，公式与「一气首大常用反算公式」一致；也可以直接在首页计算器里填好车辆与氮气规格后改任意一项，让另一项自动联动。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么装了增益装置就不能选反制和赋能？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "单人竞速、组队竞速、巅峰赛是增益装置适用模式：装备装置后没有对手反制、赋能和队友辅助，页面会自动锁定并清空对应项，所以装置充能不再乘 0.82 或 1.05，也没有辅助核心的 1.3 倍。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "缺一不可和复苏怎么算？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "缺一不可在满反下「己方完美」+0.8%/秒 × 0.82 = 0.656%/秒、「敌非完美」+1.2%/秒 × 0.82 = 0.984%/秒，两边同时吃满为 1.64%/秒，按整数秒计；复苏之泉在未超 260km/h 或耐久低于 25% 时触发，5 秒 × 2.5%/秒 = 12.5%，满反后 10.25%/次。二者都只受反制影响，不受充能效率影响。"
+          }
         }
       ]
     }
@@ -206,7 +230,7 @@
     </article>
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V10l2.2-4h11.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg><h3>团魂获能</h3></div>
-      <p><strong>适用：</strong>组队排位中接收队友能量的非辅助位赛车（辅助位吃不到队友给的团魂能量）。<br><strong>逻辑：</strong>团魂、先机、汇能填在一处；能量来源在<strong>增益装置</strong>与<strong>队友辅助</strong>之间二选一，并并入首发与循环判定。单人竞速、组队竞速、巅峰赛等无装置与赋能的场景会自动锁定对应项。</p>
+      <p><strong>适用：</strong>组队排位中接收队友能量的非辅助位赛车（辅助位吃不到队友给的团魂能量）。<br><strong>逻辑：</strong>团魂、先机、汇能填在一处；能量来源在<strong>增益装置</strong>与<strong>队友辅助</strong>之间二选一，并并入首发与循环判定。单人竞速、组队竞速、巅峰赛是增益装置适用模式：装备装置后没有对手反制、赋能和队友辅助，页面会自动锁定并清空对应项。</p>
     </article>
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 4 12.5h4.6L7.6 21 14 11.4H9.4z"/><path d="M15.5 16.5h5.5M18.5 14l2.5 2.5-2.5 2.5"/></svg><h3>辅助供能</h3></div>
@@ -218,7 +242,7 @@
 <section id="sec-charge-formula" class="section" data-reveal>
   <div class="section-head">
     <h2>三、芯片先机、汇能与团魂计算公式</h2>
-    <p>先记住三条总规律：<strong>起步基础充能不受任何影响</strong>；<strong>先机只受反制影响，不受充能效率影响</strong>；<strong>氮气充能、专精充能和受团魂加成的辅助充能，同时受反制和充能效率影响</strong>。</p>
+    <p>先记住三条总规律：<strong>车辆出厂起步充能不受反制与充能效率影响（部分至尊芯片开局给予的能量仍受反制与充能效率影响）</strong>；<strong>先机只受反制影响，不受充能效率影响</strong>；<strong>氮气充能、专精充能和受团魂加成的辅助充能，同时受反制和充能效率影响</strong>。</p>
   </div>
   <div class="card">
     <div class="table-wrap">
@@ -228,7 +252,7 @@
           <tr>
             <td data-label="项目"><strong>起步基础充能</strong></td>
             <td data-label="计算公式"><span class="formula-pill">直接相加</span></td>
-            <td data-label="规则说明">不受反制影响，也不受充能效率影响。</td>
+            <td data-label="规则说明">车辆出厂起步充能不受反制与充能效率影响（部分至尊芯片开局给予的能量仍受反制与充能效率影响）。</td>
           </tr>
           <tr>
             <td data-label="项目"><strong>芯片先机</strong></td>
@@ -237,13 +261,18 @@
           </tr>
           <tr>
             <td data-label="项目"><strong>氮气充能（含汇能）</strong></td>
-            <td data-label="计算公式"><span class="formula-pill">[基础氮气 × (1 + 汇能%) + 专精额外充能 + 其他单发附加] × (1 − 反制%) × 充能效率</span></td>
-            <td data-label="规则说明">汇能作用于氮气基础充能（即基础氮气 + 基础氮气 × 汇能%）；受反制和充能效率影响。</td>
+            <td data-label="计算公式"><span class="formula-pill">[基础氮气 × 规格系数 × (1 + 汇能%) + 专精额外充能 × 规格系数 + 其他单发附加] × (1 − 反制%) × 充能效率</span></td>
+            <td data-label="规则说明">汇能作用于氮气基础充能（即基础氮气 + 基础氮气 × 汇能%）；规格系数：1×5/1×6 = 1.0，2×2/2×2.5/2×3 = 0.5，3×2 = 1/3；受反制和充能效率影响。</td>
           </tr>
           <tr>
-            <td data-label="项目"><strong>团魂（装置 / 队友辅助）</strong></td>
+            <td data-label="项目"><strong>团魂（队友辅助）</strong></td>
             <td data-label="计算公式"><span class="formula-pill">基础辅助充能 × 辅助核心系数 × (1 + 团魂%) × (1 − 反制%) × 充能效率</span></td>
-            <td data-label="规则说明">仅放大队友辅助或充能/超级充能装置给你的能量（辅助位吃不到队友给的团魂）；带辅助核心时系数为 1.3，否则为 1.0。</td>
+            <td data-label="规则说明">仅用于队友给你的辅助充能（辅助位吃不到队友给的团魂）；带「辅助核心」时系数为 1.3，否则为 1.0。</td>
+          </tr>
+          <tr>
+            <td data-label="项目"><strong>团魂（充能 / 超级充能装置）</strong></td>
+            <td data-label="计算公式"><span class="formula-pill">34% 或 48% × (1 + 团魂%)</span></td>
+            <td data-label="规则说明">装置模式下没有辅助核心（不乘 1.3），也没有对手反制、赋能和队友辅助（若无其他芯片效率加成，充能效率为 1.0；带芯片效率时再乘充能效率）。</td>
           </tr>
           <tr>
             <td data-label="项目"><strong>防御系数（反制）</strong></td>
@@ -258,24 +287,24 @@
         </tbody>
       </table>
     </div>
-    <div class="note-box"><strong>汇能与先机举例（1×6 氮气、基础氮气充能 45%、汇能 34.87%、先机 3.8%）：</strong><br>• 芯片汇能提供的额外氮气充能 = 45% × 34.87% = <strong>15.6915%</strong>，加回基础值后为 45% + 15.6915% = <strong>60.6915%</strong>；<br>• 满反（18%，×0.82）：(45% + 45% × 34.87%) × 0.82 = <strong>49.767%</strong>；<br>• 满反 + 专精图（+10%）+ 拒绝溢出（×1.05）：(45% + 45% × 34.87% + 10%) × 0.82 × 1.05 = <strong>60.8654%</strong>；<br>• 先机满反后：3.8% × 0.82 = <strong>3.116%</strong>（不受拒绝溢出影响）。</div>
-    <div class="note-box"><strong>一气首大常用反算公式（以满反 0.82、拒绝溢出 1.05、专精图 10%、花信风 7% 为例，没带的项去掉）：</strong><br>• 所需汇能% = [(100% − 起步基础充能 − (专精 + 花信风) × 0.82 × 1.05 − 先机% × 0.82) ÷ (氮气基础充能 × 0.82 × 1.05) − 1] × 100<br>• 所需先机% = [100% − 起步基础充能 − (氮气基础充能 × (1 + 汇能%) + 专精 + 花信风) × 0.82 × 1.05] ÷ 0.82 × 100<br>例如起步与氮气基础充能均为 37.5%、汇能 0% 时，算出所需先机 ≈ <strong>18.995%</strong>。日常配装直接在首页计算器里改任意一项，其余项会自动反算。</div>
+    <div class="note-box"><strong>汇能与先机举例（1×6 氮气、基础氮气充能 45%、汇能 34.87%、先机 3.8%）：</strong><br>• 芯片汇能提供的额外氮气充能 = 45% × 34.87% = <strong>15.6915%</strong>，加回基础值后为 45% + 15.6915% = <strong>60.6915%</strong>；<br>• 满反（18%，×0.82）：(45% + 45% × 34.87%) × 0.82 = <strong>49.767%</strong>；<br>• 满反 + 专精地图（+10%）+ 拒绝溢出（×1.05）：(45% + 45% × 34.87% + 10%) × 0.82 × 1.05 = <strong>60.8654%</strong>；<br>• 先机满反后：3.8% × 0.82 = <strong>3.116%</strong>（不受拒绝溢出影响）。</div>
+    <div class="note-box"><strong>一气首大常用反算公式（以满反 0.82、拒绝溢出 1.05、专精地图 10%、花信风 7% 为例，没带的项去掉）：</strong><br>前提：首大前 1 个氮气、1×5/1×6 规格、花信风触发 1 次，且不含其他额外充能/节奏/芯片加成；计算时百分数统一按小数代入（如 37.5% 写作 0.375）。<br>• 所需汇能% = [(1 − 起步充能 − (0.10 + 0.07) × 0.82 × 1.05 − 先机 × 0.82) ÷ (氮气基础充能 × 0.82 × 1.05) − 1] × 100<br>• 所需先机% = [1 − 起步充能 − (氮气基础充能 × (1 + 汇能) + 0.10 + 0.07) × 0.82 × 1.05] ÷ 0.82 × 100<br>例如起步充能 = 0.375、氮气基础充能 = 0.375、汇能 = 0 时，算出所需先机 ≈ <strong>18.995%</strong>（计算器界面按 0.1 向上取整显示 <strong>19.0%</strong>）。日常配装直接在首页计算器里改任意一项，其余项会自动反算。</div>
   </div>
-  <div class="card" style="margin-top: 14px;">
+  <div class="card calc-subsection">
     <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 4 12.5h4.6L7.6 21 14 11.4H9.4z"/><path d="M15.5 16.5h5.5M18.5 14l2.5 2.5-2.5 2.5"/></svg><h3>团魂、装置与常用赋能参考值</h3></div>
     <div class="table-wrap">
       <table class="data-table table-stack">
         <thead><tr><th>项目</th><th>常见数值</th><th>计算要点与举例</th></tr></thead>
         <tbody>
           <tr>
-            <td data-label="项目"><strong>专精图额外 10%（满反）</strong></td>
-            <td data-label="常见数值"><span class="formula-pill">1×5 / 1×6：8.2%</span></td>
-            <td data-label="计算要点与举例">2×2 / 2×2.5 / 2×3：4.1%；3×2：2.733%（无反为 3.333%）。受反制和充能效率影响。</td>
+            <td data-label="项目"><strong>专精地图额外 10%（原始值 → 满反值）</strong></td>
+            <td data-label="常见数值"><span class="formula-pill">1×5/1×6：10% → 8.2%</span></td>
+            <td data-label="计算要点与举例">2×2 / 2×2.5 / 2×3：5% → 4.1%；3×2：3.333% → 2.733%。受反制和充能效率影响。代入主公式括号内时用原始值，不要把满反值再乘 0.82。</td>
           </tr>
           <tr>
             <td data-label="项目"><strong>充能 / 超级充能装置</strong></td>
             <td data-label="常见数值"><span class="formula-pill">基础 34% / 48%</span></td>
-            <td data-label="计算要点与举例">吃团魂、反制与充能效率。例：20% 团魂 + 满反 + 拒绝溢出 → 34% 变 35.129%，48% 变 49.594%。</td>
+            <td data-label="计算要点与举例">吃团魂。装置模式下反制与赋能被锁定关闭，所以不乘 0.82 也不乘 1.05；没有辅助核心、反制、赋能与队友辅助，带芯片效率时再乘充能效率。例：充能装置 34% + 20% 团魂 = 34% × (1 + 20%) = 40.8%；超级充能装置 48% + 20% 团魂 = 48% × (1 + 20%) = 57.6%。</td>
           </tr>
           <tr>
             <td data-label="项目"><strong>不受团魂影响的例外</strong></td>
@@ -283,14 +312,29 @@
             <td data-label="计算要点与举例">循环装置每次用氮固定 +13%；「补满一管」固定 +100%；加速装置只把首个大招释放阈值降到 80%。</td>
           </tr>
           <tr>
-            <td data-label="项目"><strong>缺一不可（满反）</strong></td>
-            <td data-label="常见数值"><span class="formula-pill">我方全齐 0.656%/秒</span></td>
-            <td data-label="计算要点与举例">对方未全齐 0.984%/秒，两边吃满 1.64%/秒（按整数秒计，受反制影响，不受充能效率影响）。</td>
+            <td data-label="项目"><strong>缺一不可（满反，己方完美 / 敌非完美）</strong></td>
+            <td data-label="常见数值"><span class="formula-pill">己方完美 0.656%/秒；敌非完美 0.984%/秒</span></td>
+            <td data-label="计算要点与举例">己方完美 +0.8%/秒 × 0.82 = 0.656%/秒；敌非完美 +1.2%/秒 × 0.82 = 0.984%/秒；两边吃满 1.64%/秒（按整数秒计，受反制影响，不受充能效率影响）。</td>
           </tr>
           <tr>
-            <td data-label="项目"><strong>复苏（满反）</strong></td>
+            <td data-label="项目"><strong>复苏之泉（满反）</strong></td>
             <td data-label="常见数值"><span class="formula-pill">10.25% / 次</span></td>
-            <td data-label="计算要点与举例">基础 12.5% × 0.82 = 10.25%（受反制影响，不受充能效率影响）。</td>
+            <td data-label="计算要点与举例">触发前提：未超 260km/h 或耐久低于 25%，5 秒 × 2.5%/秒 = 12.5%，× 0.82 = 10.25%（受反制影响，不受充能效率影响）。</td>
+          </tr>
+          <tr>
+            <td data-label="项目"><strong>节奏赋能（满反）</strong></td>
+            <td data-label="常见数值"><span class="formula-pill">4% × 0.82 = 3.28% / 次</span></td>
+            <td data-label="计算要点与举例">每 4 秒内使用至少 3 次涡轮、氮气或大招触发 1 次，只受反制影响，不受充能效率影响。</td>
+          </tr>
+          <tr>
+            <td data-label="项目"><strong>能源回收（满反）</strong></td>
+            <td data-label="常见数值"><span class="formula-pill">10% × 0.82 = 8.2% / 次</span></td>
+            <td data-label="计算要点与举例">每次使用大招获得 10%，只受反制影响，不受充能效率影响。</td>
+          </tr>
+          <tr>
+            <td data-label="项目"><strong>花信风（满反 + 拒绝溢出）</strong></td>
+            <td data-label="常见数值"><span class="formula-pill">7% × 0.82 × 1.05 = 6.027% / 次</span></td>
+            <td data-label="计算要点与举例">开局时和每 10 秒获得 7%，受反制和充能效率影响。</td>
           </tr>
         </tbody>
       </table>
@@ -311,33 +355,33 @@
         <tbody>
           <tr>
             <td data-label="项目"><strong>每次开大消耗</strong></td>
-            <td data-label="口径公式"><span class="formula-pill">固定 100%</span></td>
-            <td data-label="具体说明">每次释放大招都会清空一整管能量，与阈值无关。</td>
+            <td data-label="口径与公式"><span class="formula-pill">固定 100%</span></td>
+            <td data-label="说明">每次释放大招都会清空一整管能量，与阈值无关。</td>
           </tr>
           <tr>
             <td data-label="项目"><strong>能否释放</strong></td>
-            <td data-label="口径公式"><span class="formula-pill">当前能量 ≥ 阈值</span></td>
-            <td data-label="具体说明">阈值可为 100%、90%、80%、66% 等，取决于车辆、芯片与赋能。</td>
+            <td data-label="口径与公式"><span class="formula-pill">当前能量 ≥ 阈值</span></td>
+            <td data-label="说明">阈值可为 100%、90%、80%、66% 等，取决于车辆、芯片与赋能。</td>
           </tr>
           <tr>
             <td data-label="项目"><strong>带入下一大的溢出</strong></td>
-            <td data-label="口径公式"><span class="formula-pill">max(0, 攒到的能量 − 100)</span></td>
-            <td data-label="具体说明">降低大招阈值的芯片不会把阈值以上未消耗的能量留在手里，不会虚增溢出。</td>
+            <td data-label="口径与公式"><span class="formula-pill">max(0, 攒到的能量 − 100)</span></td>
+            <td data-label="说明">降低大招阈值的芯片不会把阈值以上未消耗的能量留在手里，不会虚增溢出。</td>
           </tr>
           <tr>
             <td data-label="项目"><strong>大招实际时长</strong></td>
-            <td data-label="口径公式"><span class="formula-pill">基础时长 × (阈值 ÷ 100)</span></td>
-            <td data-label="具体说明">阈值降低时，大招时长会按同一比例缩短（如阈值 80%，时长按 80% 算）。</td>
+            <td data-label="口径与公式"><span class="formula-pill">基础时长 × (阈值 ÷ 100)</span></td>
+            <td data-label="说明">阈值降低时，大招时长会按同一比例缩短（如阈值 80%，时长按 80% 算）。</td>
           </tr>
           <tr>
             <td data-label="项目"><strong>反制干扰</strong></td>
-            <td data-label="口径公式"><span class="formula-pill">防御系数 = 1 − 反制%</span></td>
-            <td data-label="具体说明">受反制影响的充能项乘以防御系数；受效率影响的充能项再乘以充能效率。</td>
+            <td data-label="口径与公式"><span class="formula-pill">防御系数 = 1 − 反制%</span></td>
+            <td data-label="说明">受反制影响的充能项乘以防御系数；受效率影响的充能项再乘以充能效率。</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <div class="note-box"><strong>降阈芯片举例：</strong>猫眠梦之芯（90%，猫眠梦 66%）、墨染：修竹（80%）、至美：羞花（88%）都只是降低释放门槛，每次开大仍固定消耗 100% 能量；大招时长则按阈值比例折算。</div>
+    <div class="note-box"><strong>降低阈值芯片举例：</strong>猫眠梦之芯（90%，猫眠梦 66%）、墨染：修竹（80%）、至美：羞花（88%）都只是降低释放门槛，每次开大仍固定消耗 100% 能量；大招时长则按阈值比例折算。</div>
   </div>
 </section>
 
@@ -355,43 +399,43 @@
             <td data-label="规格"><strong>1×5</strong></td>
             <td data-label="页面名称">1 × 5 氮气</td>
             <td data-label="时长比例"><span class="formula-pill">1.0</span></td>
-            <td data-label="能量折算"><span class="formula-pill">×1.0</span></td>
-            <td data-label="补充说明" class="muted">比例基准，页面默认输入 5.0 秒</td>
+            <td data-label="单发能量折算"><span class="formula-pill">×1.0</span></td>
+            <td data-label="说明" class="muted">比例基准，页面默认输入 5.0 秒</td>
           </tr>
           <tr>
             <td data-label="规格"><strong>1×6</strong></td>
             <td data-label="页面名称">1 × 6 氮气</td>
             <td data-label="时长比例"><span class="formula-pill">1.2</span></td>
-            <td data-label="能量折算"><span class="formula-pill">×1.0</span></td>
-            <td data-label="补充说明" class="muted">选车数据中的 nitro_duration 对应此规格</td>
+            <td data-label="单发能量折算"><span class="formula-pill">×1.0</span></td>
+            <td data-label="说明" class="muted">选车数据中的 nitro_duration 对应此规格</td>
           </tr>
           <tr>
             <td data-label="规格"><strong>2×2</strong></td>
             <td data-label="页面名称">2 × 2 氮气</td>
             <td data-label="时长比例"><span class="formula-pill">0.4</span></td>
-            <td data-label="能量折算"><span class="formula-pill">×0.5</span></td>
-            <td data-label="补充说明" class="muted">双段氮气，单发能量按基础值一半计</td>
+            <td data-label="单发能量折算"><span class="formula-pill">×0.5</span></td>
+            <td data-label="说明" class="muted">双段氮气，单发能量按基础值一半计</td>
           </tr>
           <tr>
             <td data-label="规格"><strong>2×3</strong></td>
             <td data-label="页面名称">2 × 3 氮气</td>
             <td data-label="时长比例"><span class="formula-pill">0.6</span></td>
-            <td data-label="能量折算"><span class="formula-pill">×0.5</span></td>
-            <td data-label="补充说明" class="muted">双段氮气，时长按比例同步</td>
+            <td data-label="单发能量折算"><span class="formula-pill">×0.5</span></td>
+            <td data-label="说明" class="muted">双段氮气，时长按比例同步</td>
           </tr>
           <tr>
             <td data-label="规格"><strong>2x25</strong></td>
             <td data-label="页面名称">2 × 2.5 氮气</td>
             <td data-label="时长比例"><span class="formula-pill">0.5</span></td>
-            <td data-label="能量折算"><span class="formula-pill">×0.5</span></td>
-            <td data-label="补充说明" class="muted">双段 2.5 秒氮气规格（站内代号 2x25）</td>
+            <td data-label="单发能量折算"><span class="formula-pill">×0.5</span></td>
+            <td data-label="说明" class="muted">双段 2.5 秒氮气规格（站内代号 2x25）</td>
           </tr>
           <tr>
             <td data-label="规格"><strong>3×2</strong></td>
             <td data-label="页面名称">3 × 2 氮气</td>
             <td data-label="时长比例"><span class="formula-pill">0.4</span></td>
-            <td data-label="能量折算"><span class="formula-pill">×1/3</span></td>
-            <td data-label="补充说明" class="muted">三段氮气，单发能量按基础值三分之一计</td>
+            <td data-label="单发能量折算"><span class="formula-pill">×1/3</span></td>
+            <td data-label="说明" class="muted">三段氮气，单发能量按基础值三分之一计</td>
           </tr>
         </tbody>
       </table>
@@ -432,7 +476,7 @@
       <div class="item-main">
         <div class="item-head"><h3>猫眠梦之芯</h3><span class="item-sub">Catnap Dream Chip</span></div>
         <div class="meta-row"><span class="badge is-acc">车姬芯片</span><span class="badge">无车辆专属限制</span></div>
-        <p class="item-desc">每 6 秒获得 1200 集气量并恢复 6 点耐久值，大招达到 90% 能量即可使用（猫眠梦装备时改为 66%）。降阈只影响释放门槛，每次开大仍固定清空 100% 能量。</p>
+        <p class="item-desc">每 6 秒获得 1200 集气量并恢复 6 点耐久值，大招达到 90% 能量即可使用（猫眠梦装备时改为 66%）。降低阈值只影响释放门槛，每次开大仍固定清空 100% 能量。</p>
       </div>
     </article>
     <article class="item-card">
@@ -502,7 +546,7 @@
       <div class="item-main">
         <div class="item-head"><h3>至美：羞花</h3><span class="item-sub">Peerless: Shy Blossom</span></div>
         <div class="meta-row"><span class="badge is-acc">至尊芯片</span><span class="badge">限隐匿猎手</span></div>
-        <p class="item-desc">满级开局获得 25% 大招能量（受反制与充能效率影响），且大招能量达到 88% 即可使用；降阈不减少每次开大 100% 的能量消耗。</p>
+        <p class="item-desc">满级开局获得 25% 大招能量（受反制与充能效率影响），且大招能量达到 88% 即可使用；降低阈值不减少每次开大 100% 的能量消耗。</p>
       </div>
     </article>
   </div>
@@ -914,7 +958,7 @@
   <div class="grid-2">
     <article class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg><h3>四步完成测算</h3></div>
-      <p><strong>1.</strong> 选择赛车，自动填充大招阈值、基础双充、氮气/大招时长与额外自充参数。<br><strong>2.</strong> 选择「先机汇能 / 团魂获能 / 辅助供能」模式。<br><strong>3.</strong> 装配对应孔型芯片与赋能，填写反制干扰、氮气次数与触发次数。<br><strong>4.</strong> 查看首发一大、后续大招循环与三大连发结果，并按需分享配置。</p>
+      <p><strong>1.</strong> 选择赛车，自动填充大招阈值、起步与氮气基础充能、氮气/大招时长与额外自充参数。<br><strong>2.</strong> 选择「先机汇能 / 团魂获能 / 辅助供能」模式。<br><strong>3.</strong> 装配对应孔型芯片与赋能，填写反制干扰、氮气次数与触发次数。<br><strong>4.</strong> 查看首发一大、后续大招循环与三大连发结果，并按需分享配置。</p>
     </article>
     <div class="card">
       <div class="card-title-row"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><h3>本页常见问题</h3></div>
@@ -929,6 +973,18 @@
   <details class="seo-acc">
     <summary><span>为什么每次开大消耗不是阈值？</span><svg class="seo-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
     <div class="seo-acc-body">每次开大固定清空一整管 100% 能量，阈值只决定能否释放；超出的部分才按 max(0, 能量 − 100) 带入下一大。</div>
+  </details>
+  <details class="seo-acc">
+    <summary><span>先机和汇能怎么反算？</span><svg class="seo-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="seo-acc-body">在「先机汇能」模式里改动先机或汇能任意一项，另一项会按首发一大刚好达标自动反算，公式与「一气首大常用反算公式」一致；也可以直接在首页计算器里填好车辆与氮气规格后改任意一项，让另一项自动联动。</div>
+  </details>
+  <details class="seo-acc">
+    <summary><span>为什么装了增益装置就不能选反制和赋能？</span><svg class="seo-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="seo-acc-body">单人竞速、组队竞速、巅峰赛是增益装置适用模式：装备装置后没有对手反制、赋能和队友辅助，页面会自动锁定并清空对应项，所以装置充能不再乘 0.82 或 1.05，也没有辅助核心的 1.3 倍。</div>
+  </details>
+  <details class="seo-acc">
+    <summary><span>缺一不可和复苏怎么算？</span><svg class="seo-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="seo-acc-body">缺一不可在满反下「己方完美」+0.8%/秒 × 0.82 = 0.656%/秒、「敌非完美」+1.2%/秒 × 0.82 = 0.984%/秒，两边同时吃满为 1.64%/秒，按整数秒计；复苏之泉在未超 260km/h 或耐久低于 25% 时触发，5 秒 × 2.5%/秒 = 12.5%，满反后 10.25%/次。二者都只受反制影响，不受充能效率影响。</div>
   </details></div>
     </div>
   </div>

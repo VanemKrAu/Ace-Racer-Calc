@@ -766,3 +766,16 @@
   3. 重跑 `node scripts/build-seo-pages.mjs` 重新生成 `guide.html`、`cars/index.html`、200 个 `cars/*.html`、`sitemap.xml` 与 `data/drawer-cars.js`；递增 `sw.js` 至 `calc-shell-v175`，同步更新 `AGENTS.md` 与 `UI-SPEC.md` 中的指南章节数（7 → 8）。
 - 涉及文件：`scripts/build-seo-pages.mjs`、`site-drawer.js`、`sw.js`、`AGENTS.md`、`UI-SPEC.md`、`guide.html`、`cars/index.html`、`cars/*.html`（200 个）、`sitemap.xml`、`data/drawer-cars.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Node 逐项核算全部示例数字精确无误；全仓检索 `释出`（排除 `LOG.md`）为 0 命中；Playwright 实测 PC 1440×900 与手机 375×812 均零横向溢出、吸顶目录 8 项正常、`cars/12086.html` 显示 `释放阈值 100%`；完成 `node --check`、公开仓敏感词与 `gitleaks` 扫描。
+
+## 2026-12-20 前端指南公式纠错、统一自然用词与静态生成防日期抖动（SW v176）
+
+- 改动：
+  1. `scripts/build-seo-pages.mjs`：修正使用指南第 3 条 `#sec-charge-formula`：`团魂` 拆分为「团魂（队友辅助）」（含辅助核心 ×1.3 与反制/效率）与「团魂（充能 / 超级充能装置）」（34% / 48% × (1 + 团魂%)，装置模式无辅助核心、不乘 0.82/1.05），装置示例改为可复现的 `34% → 40.8%`、`48% → 57.6%`；对第 2 条 `#sec-modes` 增益装置锁定表述纠偏；主公式表补规格系数说明（1×5/1×6 = 1.0、2×2/2×2.5/2×3 = 0.5、3×2 = 1/3），专精参考值区分原始值与满反值，补充节奏赋能 / 能源回收 / 花信风参考值及「缺一不可」己方完美 / 敌非完美标签、复苏之泉触发前提；反算公式统一小数口径并给出 18.995% / 19.0% 示例；去掉内联样式改复用 `calc-subsection`；对齐表格 `data-label` 与表头；新增 3 条指南 FAQ；统一自然用词（降低阈值、起步与氮气基础充能、车辆档案、基本规格、专精地图）。
+  2. `scripts/build-seo-pages.mjs`：日期改用东八区日期；`guide.html` 的 `datePublished` 固定读取首次发布日期；新增 `writeIfChanged()` 按 `dateModified` 占位归一跳过未变更页面写入；`sitemap.xml` 各 `<url>` 的 `<lastmod>` 读取对应页面保留的真实 `dateModified`；新增 `--check` 只读校验模式（有实质差异列清单并 exit 1）；`index.html` 的 `dateModified` 仅在文件修改时间晚于现有日期时更新。
+  3. `csp-scripts/index-11.js`：解析盒用词「降阈生效」→「已降低阈值」、「首发大招阀门 / 大招阀门 / 达到阀门」→「首发大招阈值 / 大招阈值 / 达到阈值」，同步英文；`view.js` 循环结果目标正则同步兼容「大招阈值 / Ult Threshold」，未改任何计算逻辑。
+  4. `site-drawer.js`：`GUIDE_SECTIONS` 第 03 项补齐搜索关键词，第 05 项补 `2x25`；8 个锚点与 `guide.html` 对齐。
+  5. 新增只读校验脚本 `scripts/verify-guide-formulas.mjs`：从 `csp-scripts/index-11.js` 提取装置 / 辅助核心 / 拒绝溢出 / 复苏 / 缺一不可 / 花信风 / 节奏 / 能源回收等常量，重算指南全部示例数字并断言旧错误值与旧用词不再出现于 `guide.html`。
+  6. 递增 `sw.js` 至 `calc-shell-v176`；同步更新双端 `SKILL.md`、`AGENTS.md`、`UI-SPEC.md`、`README.md`、`llms.txt`、`PRODUCT.md`、`DOCS_INDEX.md`。
+  7. 注：前一条 2026-12-20 记录的涉及文件中 `cars/index.html` 与 `data/drawer-cars.js` 经核实未出现在提交 `142654e` 的变更清单中（多写），本次按真实变更清单记录；本次 200 个 `cars/*.html` 因详情页标题用词统一产生 2 处文案变更，`cars/index.html`、`data/drawer-cars.js` 与 `sitemap.xml` 内容未变未写入。
+- 涉及文件：`scripts/build-seo-pages.mjs`、`scripts/verify-guide-formulas.mjs`（新增）、`csp-scripts/index-11.js`、`view.js`、`site-drawer.js`、`sw.js`、`guide.html`、`cars/*.html`（200 个）、`AGENTS.md`、`UI-SPEC.md`、`README.md`、`llms.txt`、`PRODUCT.md`、`DOCS_INDEX.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node scripts/build-seo-pages.mjs` 后紧接 `node scripts/build-seo-pages.mjs --check` 零差异通过（再次构建 written files: 0）；`node scripts/verify-guide-formulas.mjs` 全部示例通过；`node --check` 检查 6 个改动脚本通过；全仓检索旧用词与旧错误数字（排除 `LOG.md`）均 0 命中；`python scripts/test-ace-core.py` 离线核心回归通过。
