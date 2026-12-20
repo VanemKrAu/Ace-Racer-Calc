@@ -19,36 +19,43 @@
       search: '三种计算模式 先机 汇能 团魂 辅助供能 模式 modes xianji huineng team support'
     },
     {
-      id: 'sec-formula',
+      id: 'sec-charge-formula',
       num: '03',
-      zh: '能量消耗与公式口径',
-      en: 'Energy Cost & Formula',
-      search: '能量消耗与公式口径 能量 消耗 公式 口径 阈值 溢出 时长 formula threshold cost'
+      zh: '先机、汇能与团魂公式',
+      en: 'Xianji, Huineng & Team Soul',
+      search: '先机 汇能 团魂 计算 公式 反制 拒绝溢出 充能效率 专精 xianji huineng team soul formula'
+    },
+    {
+      id: 'sec-formula',
+      num: '04',
+      zh: '能量消耗口径',
+      en: 'Energy Cost Rule',
+      search: '能量消耗口径 能量 消耗 公式 口径 阈值 溢出 时长 formula threshold cost'
     },
     {
       id: 'sec-nitro',
-      num: '04',
+      num: '05',
       zh: '六种氮气规格换算',
       en: 'Six Nitro Specs',
       search: '六种氮气规格换算 氮气 规格 换算 时长 1x5 1x6 2x2 2x3 2x2.5 3x2 nitro'
     },
     {
       id: 'sec-chips',
-      num: '05',
+      num: '06',
       zh: '特殊芯片说明',
       en: 'Special Chips',
       search: '特殊芯片说明 芯片 特殊 核心 车姬 至尊 超频 墨染 chips'
     },
     {
       id: 'sec-talents',
-      num: '06',
+      num: '07',
       zh: '赋能矩阵列表',
       en: 'Empowerments',
       search: '赋能矩阵列表 赋能 矩阵 创造 防御 战斗 能量 talents empowerments'
     },
     {
       id: 'sec-faq',
-      num: '07',
+      num: '08',
       zh: '使用步骤与常见问答',
       en: 'Usage & FAQ',
       search: '使用步骤与常见问答 使用 步骤 常见 问题 问答 faq help'

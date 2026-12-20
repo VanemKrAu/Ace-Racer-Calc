@@ -263,7 +263,7 @@ function buildSkillsSection(car, wiki, tagMap, globalTagMap) {
             <h3>${esc(ultName)}</h3>
           </div>
         </div>
-        <span class="skill-meta-note">释出阈值 ${esc(fmt(threshold))}%</span>
+        <span class="skill-meta-note">释放阈值 ${esc(fmt(threshold))}%</span>
       </div>
       ${ult.desc ? `<p class="skill-desc">${wikiRichHtml(ult.desc, tagMap, globalTagMap)}</p>` : ''}
       ${growthHtml}
@@ -1241,9 +1241,9 @@ const UPCOMING_CHIPS = [
 
 function buildGuidePage(cars, talents) {
   const title = '使用指南与全量百科 - 王牌竞速计算器大招公式、芯片与赋能说明';
-  const description = '王牌竞速计算器完整使用指南：详解三轨测算（首发一大、后续大招循环、三大连发）、先机汇能/团魂获能/辅助供能三种模式、每次开大固定清空 100% 能量口径、六种氮气规格换算、已实装特殊芯片与四大派系全赋能矩阵。';
+  const description = '王牌竞速计算器完整使用指南：详解三轨测算（首发一大、后续大招循环、三大连发）、先机汇能/团魂获能/辅助供能三种模式、芯片先机/汇能/团魂计算公式、每次开大固定清空 100% 能量口径、六种氮气规格换算、已实装特殊芯片与四大派系全赋能矩阵。';
   const canonical = `${SITE}/guide.html`;
-  const keywords = '王牌竞速计算器,王牌竞速计算器使用指南,大招能量公式,先机汇能,团魂获能,辅助供能,特殊芯片,赋能矩阵,Ace Racer Calc';
+  const keywords = '王牌竞速计算器,王牌竞速计算器使用指南,先机计算公式,汇能计算公式,团魂计算公式,大招能量公式,先机汇能,团魂获能,辅助供能,特殊芯片,赋能矩阵,Ace Racer Calc';
 
   const guideFaq = [
     { q: '王牌竞速计算器怎么测算大招能量？', a: '选车后自动填入出厂参数，再填写先机/汇能、团魂或辅助供能、芯片、赋能与反制干扰，工具会同时给出首发一大、后续大招循环与开局三大连发结果。' },
@@ -1283,12 +1283,29 @@ function buildGuidePage(cars, talents) {
     ]
   });
 
+  const chargeFormulaRows = [
+    ['起步基础充能', '直接相加', '不受反制影响，也不受充能效率影响。'],
+    ['芯片先机', '先机% × (1 − 反制%)', '只受反制影响，不受充能效率影响；满反（18%）时按 × 0.82 计算。'],
+    ['氮气充能（含汇能）', '[基础氮气 × (1 + 汇能%) + 专精额外充能 + 其他单发附加] × (1 − 反制%) × 充能效率', '汇能作用于氮气基础充能（即基础氮气 + 基础氮气 × 汇能%）；受反制和充能效率影响。'],
+    ['团魂（装置 / 队友辅助）', '基础辅助充能 × 辅助核心系数 × (1 + 团魂%) × (1 − 反制%) × 充能效率', '仅放大队友辅助或充能/超级充能装置给你的能量（辅助位吃不到队友给的团魂）；带辅助核心时系数为 1.3，否则为 1.0。'],
+    ['防御系数（反制）', '1 − 反制%', '满反 18% 时为 0.82；无反制时为 1.0。'],
+    ['充能效率', '基础效率 + 额外效率 + 芯片效率 − 效率降低', '没带「拒绝溢出」基础为 1.00，带上「拒绝溢出」基础为 1.05。']
+  ];
+
+  const chargeRefRows = [
+    ['专精图额外 10%（满反）', '1×5 / 1×6：8.2%', '2×2 / 2×2.5 / 2×3：4.1%；3×2：2.733%（无反为 3.333%）。受反制和充能效率影响。'],
+    ['充能 / 超级充能装置', '基础 34% / 48%', '吃团魂、反制与充能效率。例：20% 团魂 + 满反 + 拒绝溢出 → 34% 变 35.129%，48% 变 49.594%。'],
+    ['不受团魂影响的例外', '固定值 / 改阈值', '循环装置每次用氮固定 +13%；「补满一管」固定 +100%；加速装置只把首个大招释放阈值降到 80%。'],
+    ['缺一不可（满反）', '我方全齐 0.656%/秒', '对方未全齐 0.984%/秒，两边吃满 1.64%/秒（按整数秒计，受反制影响，不受充能效率影响）。'],
+    ['复苏（满反）', '10.25% / 次', '基础 12.5% × 0.82 = 10.25%（受反制影响，不受充能效率影响）。']
+  ];
+
   const formulaRows = [
     ['每次开大消耗', '固定 100%', '每次释放大招都会清空一整管能量，与阈值无关。'],
     ['能否释放', '当前能量 ≥ 阈值', '阈值可为 100%、90%、80%、66% 等，取决于车辆、芯片与赋能。'],
-    ['带入下一大的溢出', 'max(0, 攒到的能量 − 100)', '降阈芯片不会把阈值以上未消耗的能量留在手里，因此不会虚增溢出。'],
-    ['大招实际时长', '基础时长 × (阈值 ÷ 100)', '阈值降低时，大招时长按同一比例折算，这是站长确认过的唯一例外口径。'],
-    ['反制干扰', '防御系数 = 1 − 反制%', '可受反制影响的充能量会乘以防御系数；充能效率同样乘入对应充能项。']
+    ['带入下一大的溢出', 'max(0, 攒到的能量 − 100)', '降低大招阈值的芯片不会把阈值以上未消耗的能量留在手里，不会虚增溢出。'],
+    ['大招实际时长', '基础时长 × (阈值 ÷ 100)', '阈值降低时，大招时长会按同一比例缩短（如阈值 80%，时长按 80% 算）。'],
+    ['反制干扰', '防御系数 = 1 − 反制%', '受反制影响的充能项乘以防御系数；受效率影响的充能项再乘以充能效率。']
   ];
 
   const nitroRows = [
@@ -1320,11 +1337,12 @@ function buildGuidePage(cars, talents) {
   const tocItems = [
     { href: '#sec-tracks', num: '01', label: '三轨测算' },
     { href: '#sec-modes', num: '02', label: '三种模式' },
-    { href: '#sec-formula', num: '03', label: '能量公式口径' },
-    { href: '#sec-nitro', num: '04', label: '六种氮气' },
-    { href: '#sec-chips', num: '05', label: '特殊芯片' },
-    { href: '#sec-talents', num: '06', label: '赋能矩阵' },
-    { href: '#sec-faq', num: '07', label: '使用步骤与问答' }
+    { href: '#sec-charge-formula', num: '03', label: '先机/汇能/团魂公式' },
+    { href: '#sec-formula', num: '04', label: '大招消耗口径' },
+    { href: '#sec-nitro', num: '05', label: '六种氮气' },
+    { href: '#sec-chips', num: '06', label: '特殊芯片' },
+    { href: '#sec-talents', num: '07', label: '赋能矩阵' },
+    { href: '#sec-faq', num: '08', label: '使用步骤与问答' }
   ];
 
   const html = `
@@ -1368,7 +1386,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
     </article>
     <article class="card">
       <div class="card-title-row"><span class="step-badge">02</span><h3>后续大招循环</h3></div>
-      <p>判定大招持续期内释放氮气、被动自充与增益产出能否自洽回满。卡片默认开启<strong>带入首发溢出能量</strong>（刷新恢复开启，不做持久化），关闭后可按纯循环从头计算。</p>
+      <p>判定大招持续期内释放氮气、被动自充与增益产出能否回满。卡片默认开启<strong>带入首发溢出能量</strong>（刷新页面后默认恢复开启），关闭后可按纯循环从头计算。</p>
     </article>
     <article class="card">
       <div class="card-title-row"><span class="step-badge">03</span><h3>开局三大连发（三大连发）</h3></div>
@@ -1397,9 +1415,48 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
   </div>
 </section>
 
+<section id="sec-charge-formula" class="section" data-reveal>
+  <div class="section-head">
+    <h2>三、芯片先机、汇能与团魂计算公式</h2>
+    <p>先记住三条总规律：<strong>起步基础充能不受任何影响</strong>；<strong>先机只受反制影响，不受充能效率影响</strong>；<strong>氮气充能、专精充能和受团魂加成的辅助充能，同时受反制和充能效率影响</strong>。</p>
+  </div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table table-stack">
+        <thead><tr><th>项目</th><th>计算公式</th><th>规则说明</th></tr></thead>
+        <tbody>
+          ${chargeFormulaRows.map((row) => `<tr>
+            <td data-label="项目"><strong>${esc(row[0])}</strong></td>
+            <td data-label="计算公式"><span class="formula-pill">${esc(row[1])}</span></td>
+            <td data-label="规则说明">${esc(row[2])}</td>
+          </tr>`).join('\n          ')}
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><strong>汇能与先机举例（1×6 氮气、基础氮气充能 45%、汇能 34.87%、先机 3.8%）：</strong><br>• 芯片汇能提供的额外氮气充能 = 45% × 34.87% = <strong>15.6915%</strong>，加回基础值后为 45% + 15.6915% = <strong>60.6915%</strong>；<br>• 满反（18%，×0.82）：(45% + 45% × 34.87%) × 0.82 = <strong>49.767%</strong>；<br>• 满反 + 专精图（+10%）+ 拒绝溢出（×1.05）：(45% + 45% × 34.87% + 10%) × 0.82 × 1.05 = <strong>60.8654%</strong>；<br>• 先机满反后：3.8% × 0.82 = <strong>3.116%</strong>（不受拒绝溢出影响）。</div>
+    <div class="note-box"><strong>一气首大常用反算公式（以满反 0.82、拒绝溢出 1.05、专精图 10%、花信风 7% 为例，没带的项去掉）：</strong><br>• 所需汇能% = [(100% − 起步基础充能 − (专精 + 花信风) × 0.82 × 1.05 − 先机% × 0.82) ÷ (氮气基础充能 × 0.82 × 1.05) − 1] × 100<br>• 所需先机% = [100% − 起步基础充能 − (氮气基础充能 × (1 + 汇能%) + 专精 + 花信风) × 0.82 × 1.05] ÷ 0.82 × 100<br>例如起步与氮气基础充能均为 37.5%、汇能 0% 时，算出所需先机 ≈ <strong>18.995%</strong>。日常配装直接在首页计算器里改任意一项，其余项会自动反算。</div>
+  </div>
+  <div class="card" style="margin-top: 14px;">
+    <div class="card-title-row">${ICONS.energy}<h3>团魂、装置与常用赋能参考值</h3></div>
+    <div class="table-wrap">
+      <table class="data-table table-stack">
+        <thead><tr><th>项目</th><th>常见数值</th><th>计算要点与举例</th></tr></thead>
+        <tbody>
+          ${chargeRefRows.map((row) => `<tr>
+            <td data-label="项目"><strong>${esc(row[0])}</strong></td>
+            <td data-label="常见数值"><span class="formula-pill">${esc(row[1])}</span></td>
+            <td data-label="计算要点与举例">${esc(row[2])}</td>
+          </tr>`).join('\n          ')}
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box"><strong>队友辅助举例：</strong>队友单次基础充能 25%、带辅助核心（×1.3）、你有 20% 团魂、满反（×0.82）、无拒绝溢出 → 25% × 1.3 × (1 + 20%) × 0.82 = <strong>31.98%</strong>。</div>
+  </div>
+</section>
+
 <section id="sec-formula" class="section" data-reveal>
   <div class="section-head">
-    <h2>三、能量消耗与公式口径：每次开大固定清空 100%</h2>
+    <h2>四、能量消耗口径：每次开大固定清空 100%</h2>
     <p>这是全站最重要的计算口径：阈值只决定“能不能放”，绝不决定“放完剩多少”。</p>
   </div>
   <div class="card">
@@ -1421,7 +1478,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 
 <section id="sec-nitro" class="section" data-reveal>
   <div class="section-head">
-    <h2>四、六种氮气规格换算</h2>
+    <h2>五、六种氮气规格换算</h2>
     <p>切换规格时，页面按固定比例同步六种氮气时长，并按规格折算单发氮气能量。选车时数据中的 nitro_duration 对应 1×6 规格。</p>
   </div>
   <div class="card">
@@ -1444,7 +1501,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 
 <section id="sec-chips" class="section" data-reveal>
   <div class="section-head">
-    <h2>五、已实装特殊芯片说明</h2>
+    <h2>六、已实装特殊芯片说明</h2>
     <p>特殊芯片按车辆真实芯片槽位装配：核心芯片独占核心槽，V 型槽数量决定可装配的特殊芯片数量；标注受反制与充能效率影响的效果会按全局系数折算。未上线芯片仅以「即将上线」占位展示，不参与当前测算。</p>
   </div>
   <div class="chip-grid">
@@ -1479,7 +1536,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 
 <section id="sec-talents" class="section" data-reveal>
   <div class="section-head">
-    <h2>六、赋能矩阵完整列表</h2>
+    <h2>七、赋能矩阵完整列表</h2>
     <p>赋能分为创造、防御、战斗、能量四大派系，支持同时装配 1 个核心赋能与 1 个次要赋能，同系互斥；标记「参与测算」的赋能效果会实时并入能量流计算。</p>
   </div>
   ${talentGroups.map((group) => {
@@ -1508,7 +1565,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
 
 <section id="sec-faq" class="section" data-reveal>
   <div class="section-head">
-    <h2>七、使用步骤与常见问答</h2>
+    <h2>八、使用步骤与常见问答</h2>
   </div>
   <div class="grid-2">
     <article class="card">

@@ -757,3 +757,12 @@
   2. 同步递增 `sw.js` 至 `calc-shell-v174`，更新双端 `SKILL.md`、`AGENTS.md`、`LOG.md` 与 `LOG-INDEX.md`。
 - 涉及文件：`seo-pages.js`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 从 `cars/index.html` 点击卡片跳转 `cars/12086.html`，记录显示 `DOMContentLoaded` 后无 `style.animation` 改写，`heroReveal` 与 `carRenderIn` 各仅启动一次；滚动到 220px 时顶栏车身 FLIP 形变正常（`is-seo-car-morphing` 生效、车身 `translate3d/scale` 渲染、`#seoTopCarBtn` 可交互）；完成 `node --check seo-pages.js`、`node --check sw.js`、`git diff --check`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
+
+## 2026-12-20 使用指南新增第三条「先机/汇能/团魂计算公式」并修正「释出阈值」用词（SW v175）
+
+- 改动：
+  1. `scripts/build-seo-pages.mjs`：将车辆详情页大招卡片右上角生硬用词 `释出阈值` 改为 `释放阈值`（重生成全部 200 个车页同步生效）；在使用指南新增第三条 `#sec-charge-formula`（`三、芯片先机、汇能与团魂计算公式`），对照 `csp-scripts/index-11.js` 真实计算口径写出起步基础充能、先机、汇能、团魂、反制防御系数、充能效率公式、一气首大常用反算公式、装置与赋能参考值及核算示例；原有第三至七条顺延为第四至八条，并顺手把「站长确认过的唯一例外口径」「自洽回满」「不做持久化」等生硬说法改为自然玩家口吻。
+  2. `site-drawer.js`：`GUIDE_SECTIONS` 同步插入第 `03` 项 `sec-charge-formula`，原 `03~07` 顺延为 `04~08`。
+  3. 重跑 `node scripts/build-seo-pages.mjs` 重新生成 `guide.html`、`cars/index.html`、200 个 `cars/*.html`、`sitemap.xml` 与 `data/drawer-cars.js`；递增 `sw.js` 至 `calc-shell-v175`，同步更新 `AGENTS.md` 与 `UI-SPEC.md` 中的指南章节数（7 → 8）。
+- 涉及文件：`scripts/build-seo-pages.mjs`、`site-drawer.js`、`sw.js`、`AGENTS.md`、`UI-SPEC.md`、`guide.html`、`cars/index.html`、`cars/*.html`（200 个）、`sitemap.xml`、`data/drawer-cars.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Node 逐项核算全部示例数字精确无误；全仓检索 `释出`（排除 `LOG.md`）为 0 命中；Playwright 实测 PC 1440×900 与手机 375×812 均零横向溢出、吸顶目录 8 项正常、`cars/12086.html` 显示 `释放阈值 100%`；完成 `node --check`、公开仓敏感词与 `gitleaks` 扫描。
