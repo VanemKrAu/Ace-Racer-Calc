@@ -779,3 +779,9 @@
   7. 注：前一条 2026-12-20 记录的涉及文件中 `cars/index.html` 与 `data/drawer-cars.js` 经核实未出现在提交 `142654e` 的变更清单中（多写），本次按真实变更清单记录；本次 200 个 `cars/*.html` 因详情页标题用词统一产生 2 处文案变更，`cars/index.html`、`data/drawer-cars.js` 与 `sitemap.xml` 内容未变未写入。
 - 涉及文件：`scripts/build-seo-pages.mjs`、`scripts/verify-guide-formulas.mjs`（新增）、`csp-scripts/index-11.js`、`view.js`、`site-drawer.js`、`sw.js`、`guide.html`、`cars/*.html`（200 个）、`AGENTS.md`、`UI-SPEC.md`、`README.md`、`llms.txt`、`PRODUCT.md`、`DOCS_INDEX.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node scripts/build-seo-pages.mjs` 后紧接 `node scripts/build-seo-pages.mjs --check` 零差异通过（再次构建 written files: 0）；`node scripts/verify-guide-formulas.mjs` 全部示例通过；`node --check` 检查 6 个改动脚本通过；全仓检索旧用词与旧错误数字（排除 `LOG.md`）均 0 命中；`python scripts/test-ace-core.py` 离线核心回归通过。
+
+## 2026-12-20 将使用指南「出厂起步充能」改为「开局起步基础充能」
+
+- 改动：`scripts/build-seo-pages.mjs` 两处「车辆出厂起步充能」改为「开局起步基础充能」，重跑仅写入 `guide.html`（防日期抖动生效，200 个车页与 `sitemap.xml` 未动）。
+- 涉及文件：`scripts/build-seo-pages.mjs`、`guide.html`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`build-seo-pages.mjs --check` 通过、`verify-guide-formulas.mjs` 19 项全过。
