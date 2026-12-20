@@ -749,3 +749,11 @@
   3. 同步递增 `sw.js` 至 `calc-shell-v173`，更新双端 `SKILL.md`、`AGENTS.md`、`LOG.md` 与 `LOG-INDEX.md`。
 - 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`cars/index.html`、`sw.js`、`UI-SPEC.md`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：重跑 `node scripts/build-seo-pages.mjs` 确认 `cars/index.html` 即将上线分组为 `<span class="group-pos-icon">`（无 `is-soon` 类，时钟 SVG 保留）且 `guide.html` 与 200 个详情页无变更；完成 `node --check sw.js`、`git diff --check`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。
+
+## 2026-12-19 修复车辆详情页展台入场动画重复闪两次（SW v174）
+
+- 改动：
+  1. `seo-pages.js` 的 `applyCarMorph()` 在 `y <= MORPH_START && !heroIntroLocked` 时直接清理形变样式并返回，不再在首屏入场动画播放期间触发 `measureCarMorph()`；`initTopbarFloat()` 首屏 `applyState(true, !shouldSmoothReloadRestore, false)` 不再允许入场期间测量，避免 `measureCarMorph` 将 `.car-detail-hero` / `.seo-car-render` 的 `animation` 临时置为 `none` 再恢复导致 CSS 入场动画重启（`heroReveal` + `carRenderIn` 连播两次）；入场结束后的 `animationend` / 720ms 兜底仍照常锁定动画并测量车身形变参数，滚动 FLIP 与短时刷新回滚不受影响；
+  2. 同步递增 `sw.js` 至 `calc-shell-v174`，更新双端 `SKILL.md`、`AGENTS.md`、`LOG.md` 与 `LOG-INDEX.md`。
+- 涉及文件：`seo-pages.js`、`sw.js`、`AGENTS.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 从 `cars/index.html` 点击卡片跳转 `cars/12086.html`，记录显示 `DOMContentLoaded` 后无 `style.animation` 改写，`heroReveal` 与 `carRenderIn` 各仅启动一次；滚动到 220px 时顶栏车身 FLIP 形变正常（`is-seo-car-morphing` 生效、车身 `translate3d/scale` 渲染、`#seoTopCarBtn` 可交互）；完成 `node --check seo-pages.js`、`node --check sw.js`、`git diff --check`、双端 Skill SHA-256 核对及 `gitleaks` 扫描。

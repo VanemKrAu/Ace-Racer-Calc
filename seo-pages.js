@@ -1223,6 +1223,20 @@
         }
         return;
       }
+      // 停在首屏顶部且尚未完成入场动画：不测量也不改写 animation，避免重启 CSS 入场动画导致“闪两下”
+      if (y <= MORPH_START && !heroIntroLocked) {
+        document.body.classList.remove('is-seo-car-morphing');
+        topbar.style.setProperty('--seo-img-op', '0');
+        topbar.style.setProperty('--seo-name-op', '0');
+        if (topCarBtn) topCarBtn.classList.remove('is-interactive');
+        heroCar.style.transform = '';
+        heroCar.style.opacity = '';
+        heroCar.style.visibility = '';
+        heroCarName.style.transform = '';
+        heroCarName.style.opacity = '';
+        heroCarName.style.visibility = '';
+        return;
+      }
       if (y > MORPH_START && !heroIntroLocked) {
         lockHeroIntroAnim();
         measureCarMorph(true);
@@ -1480,7 +1494,7 @@
     window.addEventListener('load', onInitialLanding, { once: true });
     window.addEventListener('pageshow', onInitialLanding);
     window.addEventListener('hashchange', function () { applyState(true, false, true); });
-    applyState(true, !shouldSmoothReloadRestore, true);
+    applyState(true, !shouldSmoothReloadRestore, false);
     if (shouldSmoothReloadRestore) runSmoothReloadRestore();
   }
 
