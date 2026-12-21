@@ -785,3 +785,11 @@
 - 改动：`scripts/build-seo-pages.mjs` 两处「车辆出厂起步充能」改为「开局起步基础充能」，重跑仅写入 `guide.html`（防日期抖动生效，200 个车页与 `sitemap.xml` 未动）。
 - 涉及文件：`scripts/build-seo-pages.mjs`、`guide.html`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`build-seo-pages.mjs --check` 通过、`verify-guide-formulas.mjs` 19 项全过。
+
+## 2026-12-21 封禁 Anthropic 全部已知来源（Vercel WAF + robots.txt）
+
+- 改动：
+  1. 在 Vercel 边缘防火墙为前端站点（`aceracercalc.top`）与配套 API 服务均上线合并单条 `Deny` 规则 `Block Anthropic (robotic)`（零 Serverless 调用、零带宽消耗，剩余 2 条自定义规则额度）：覆盖 `VanemKrAu/robotic` 全部 5 个 ASN（4167、60808、399358、400243、401551）、17 条 IPv4 CIDR、2 条 IPv6 CIDR，以及 Anthropic 全部 User-Agent 子串（`ClaudeBot`、`claudebot`、`Claude-`、`claude-`、`Claude/`、`claude/`、`anthropic`、`Anthropic`、`ANTHROPIC`）；
+  2. `robots.txt` 将 `ClaudeBot`、`Claude-SearchBot` 改为 `Disallow: /`，并补充 `Claude-Bot`、`Claude-User`、`Claude-Web`、`Claude-Code`、`anthropic-ai` 全部 `Disallow: /`。
+- 涉及文件：`robots.txt`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：线上实测 Anthropic 系列 UA 在前后端均直接返回 `403`，正常浏览器 UA 保持 `200`。

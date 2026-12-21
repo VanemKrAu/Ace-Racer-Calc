@@ -133,28 +133,25 @@ Disallow: /v2
 Disallow: /crawler.html
 
 User-agent: ClaudeBot
-Allow: /
-Disallow: /node_modules/
-Disallow: /legacy-csp/
-Disallow: /scripts/
-Disallow: /update/
-Disallow: /video/
-Disallow: /video-community/
-Disallow: /v1
-Disallow: /v2
-Disallow: /crawler.html
+Disallow: /
+
+User-agent: Claude-Bot
+Disallow: /
 
 User-agent: Claude-SearchBot
-Allow: /
-Disallow: /node_modules/
-Disallow: /legacy-csp/
-Disallow: /scripts/
-Disallow: /update/
-Disallow: /video/
-Disallow: /video-community/
-Disallow: /v1
-Disallow: /v2
-Disallow: /crawler.html
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-Code
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
 
 User-agent: PerplexityBot
 Allow: /
