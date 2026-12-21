@@ -96,3 +96,4 @@
 2026-12-20 | 前端指南公式纠错、统一自然用词与静态生成防日期抖动（SW v176） | LOG.md:770 | 指南公式纠错与防日期抖动
 2026-12-20 | 将使用指南「出厂起步充能」改为「开局起步基础充能」 | LOG.md:783 | 指南用词微调
 2026-12-21 | 封禁 Anthropic 全部已知来源（Vercel WAF + robots.txt） | LOG.md:789 | 封禁 Anthropic
+2026-12-21 | 清除 AI 署名、仅留 main、切换 AGPLNC-1.0 并挂 declauded 勋章 | LOG.md:797 | AGPLNC 与 declauded

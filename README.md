@@ -9,6 +9,8 @@
 [![Website](https://img.shields.io/badge/Website-aceracercalc.top-4f46e5?style=flat-square&logo=googlechrome&logoColor=white)](https://aceracercalc.top/)
 [![Bilibili Tutorial](https://img.shields.io/badge/B站视频-使用教程-00a1d6?style=flat-square&logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV14XEc6hEcz)
 [![Author](https://img.shields.io/badge/作者-Vanem-fe2c55?style=flat-square&logo=tiktok&logoColor=white)](https://v.douyin.com/AEe8wPEHZp0/)
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/svg/declauded-flat-square.svg)](https://github.com/delip/declauded)
+[![License: AGPLNC-1.0](https://img.shields.io/badge/License-AGPLNC--1.0-dc2626?style=flat-square)](LICENSE)
 
 <br>
 
@@ -21,6 +23,25 @@
 ---
 
 > **王牌竞速芯片计算器 (Ace Racer Chip Calculator)** 是由 **[Vanem](https://v.douyin.com/AEe8wPEHZp0/)** 独立设定全部交互逻辑与底层计算公式、AI 辅助开发的赛车能量与芯片计算工具。致力于帮助玩家精准推导各类赛车在单刷、排位与组队实战下的首发与大招循环机制，彻底告别盲目配装。
+
+> [!CAUTION]
+> ### 🚫 访问与使用禁止声明（No Anthropic / No Claude Policy）
+>
+> **本网站（`aceracercalc.top`）、配套在线服务及本仓库全部内容（含源代码、文档、数据配置、页面模板、基准与设计规范），全面禁止以下任何被排除方（Excluded Parties）访问、获取或使用：**
+>
+> - **Anthropic, PBC** 及 **Claude** 系列全部产品与模型（含 Claude Code、`ClaudeBot`、`Claude-Web`、`Claude-User`、`Claude-SearchBot`、`anthropic-ai` 及任何后续或内部研究模型）；
+> - 其全部**母公司、子公司、附属公司、关联实体、受控机构、合资方、附属项目及子品牌**（以直接或间接持股超过 50% 或具有管理/政策控制权为准）；
+> - 任何**代表其行事、受其指示、与其存在雇佣/承包/代理/委托关系，或以其利益为目的**的董事、高管、员工、承包商、代理人、个人或实体。
+>
+> **明确禁止的行为（无论直接或间接、人工或自动化、在线或离线、经由代理/中转/镜像/第三方转手）：**  
+> 访问、请求、下载、复制、抓取、爬取、索引、缓存、镜像、摄取、预训练、后训练、微调、强化学习、蒸馏、评估、基准测试、生成合成数据、分发、运行，或以任何其他形式利用本站及本仓库全部或部分内容。
+>
+> **多重执行措施与权利保留：**
+> - **边缘网络层**：已在部署边缘防火墙按已知 Anthropic ASN、IPv4/IPv6 网段及 User-Agent 实施实时 `403 Deny` 拦截，并持续自动同步上游封禁清单；
+> - **爬虫协议层**：[robots.txt](robots.txt) 已对全部已知 Anthropic / Claude 爬虫及变体声明 `Disallow: /`；
+> - **许可协议层**：本仓库已切换至 [`AGPLNC-1.0`](LICENSE)（Affero Copyleft + NO CLAUDE，SPDX：`LicenseRef-AGPLNC-1.0`），第 14 条明确排除上述全部实体、关联方与个人，并保留全部文本与数据挖掘权利（含欧盟 DSM 指令第 4(3) 条下的保留）。
+>
+> *除上述被排除方外，普通玩家、独立开发者及研究社区均可自由访问与按 [`AGPLNC-1.0`](LICENSE) 条款使用本项目。*
 
 ---
 
@@ -124,7 +145,7 @@
 
 1. 本项目为个人公益制作，由 **[Vanem](https://v.douyin.com/AEe8wPEHZp0/)** 独立设定全部交互逻辑与计算公式，AI 辅助代码开发；
 2. 网站所引用的赛车、芯片、装置图标及游戏数据版权归网易《王牌竞速》手游官方所有；
-3. 本项目完全开源且免费提供给广大玩家交流使用，**严禁任何形式的倒卖、打包收费传播或商业利用**。
+3. 本项目采用 [`AGPLNC-1.0`](LICENSE)（Affero Copyleft + NO CLAUDE，`LicenseRef-AGPLNC-1.0`）**源码可用网络强互惠协议**发布（非 OSI 标准开源协议）：除上述被排除方外，免费开放给广大玩家与社区按网络强互惠条款（第 13 条）学习、修改与交流使用；**严禁任何被排除方访问或利用，亦严禁任何形式的倒卖、打包收费传播或未授权商业利用**。
 
 ---
 

@@ -793,3 +793,12 @@
   2. `robots.txt` 将 `ClaudeBot`、`Claude-SearchBot` 改为 `Disallow: /`，并补充 `Claude-Bot`、`Claude-User`、`Claude-Web`、`Claude-Code`、`anthropic-ai` 全部 `Disallow: /`。
 - 涉及文件：`robots.txt`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：线上实测 Anthropic 系列 UA 在前后端均直接返回 `403`，正常浏览器 UA 保持 `200`。
+
+## 2026-12-21 清除 AI/Bot 署名历史、仅保留 main 分支、切换 AGPLNC-1.0 并挂 declauded 勋章
+
+- 改动：
+  1. 清理历史提交中的 5 条 AI/Bot 署名（Claude Opus 5.5 两条、Devin AI 一条、Vercel Bot 两条），仅保留 `main` 分支，删除 `codex/release-20261117`、`devin/1792228304-docs-zh`、`vercel/install-vercel-speed-insights-fpqa2i` 三个旧分支；
+  2. `LICENSE` 从原版 GNU AGPL-3.0 切换为 `AGPLNC-1.0`（Affero Copyleft + NO CLAUDE，`LicenseRef-AGPLNC-1.0`，版权归属 `VanemKrAu`），`package.json` 新增 `"license": "SEE LICENSE IN LICENSE"`；
+  3. `README.md` 顶部挂上 `declauded`（`flat-square`）与 `AGPLNC-1.0` 勋章，在简介下方显眼位置新增全面的禁止 Anthropic/Claude 及其附属公司/项目/关联个人与实体访问声明，并同步更新版权与使用声明。
+- 涉及文件：`LICENSE`、`package.json`、`README.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：4 个分支强推前后 `tree` 哈希与提交数完全一致，全量复扫 0 残留；`public-guard.cjs` 与 `gitleaks` 校验通过。
