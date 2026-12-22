@@ -2987,13 +2987,23 @@ body.light-mode .seo-tip-popover.is-below::after {
     grid-template-columns: 1fr;
     gap: 14px;
   }
+  .skill-overview--with-video .skill-overview-text {
+    display: contents;
+  }
   .skill-overview--with-video .skill-desc {
+    order: 1;
     font-size: 14px;
     line-height: 1.76;
+    margin: 0;
   }
   .skill-video-box {
+    order: 2;
     width: 100%;
     aspect-ratio: 16 / 9;
+  }
+  .skill-overview--with-video .skill-lv-diff {
+    order: 3;
+    margin-top: 0;
   }
   .skill-video-play {
     width: 58px;

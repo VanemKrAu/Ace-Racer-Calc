@@ -880,3 +880,9 @@
   4. 全面审计更新过时文档与 Skill：更新 `AGENTS.md`、`UI-SPEC.md`（v3.1）、`README.md`、`PRODUCT.md`、`DOCS_INDEX.md`、`llms.txt`、`scripts/render-screenshots.py` 及两份 `ace-racer-update/SKILL.md`（哈希一致，新增图片/视频链接获取完整流程并清理私有路径默认残留），脱敏 `scripts/extract-cars.js` 与 `data/26-07-15_29734784_android/full/assets.json`；`sw.js` 递增 `calc-shell-v184` → `calc-shell-v185`；重跑 `build-seo-pages.mjs` 重建 201 页。
 - 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`csp-scripts/index-bindings.js`、`sw.js`、`scripts/extract-cars.js`、`scripts/render-screenshots.py`、`data/26-07-15_29734784_android/full/assets.json`、`AGENTS.md`、`UI-SPEC.md`、`README.md`、`PRODUCT.md`、`DOCS_INDEX.md`、`llms.txt`、`.agents/INDEX.md`、`.agents/skills/INDEX.md`、`.agents/skills/ace-racer-update/INDEX.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`guide.html`、`cars/*.html`（200 个）、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 全部改动 JS、`build-seo-pages.mjs --check` 零差异通过；Edge 无头连续 2 次 `reload()` 实测：`index.html`（y=1400）第 2 次 `avgDt=5.07ms / maxDt=13.4ms / 掉帧 0 / 回跳 0`，`cars/12086.html`（y=1800）`avgDt=4.17ms / maxDt=7.2ms / 掉帧 0 / 回跳 0`；手机端 `390×844` 四块 `top` 严格递增；4 张播放键/hover/手机顺序/桌面截图均原生视觉验收通过。
+
+## 2026-12-22 交换手机端大招视频与 Lv.1→Lv.10 成长胶囊位置（SW v186）
+
+- 改动：`seo-pages.css` 在 `@media (max-width: 767px)` 中用 `.skill-overview-text { display: contents; }` 与 `order` 将手机端大招卡片顺序改为：`.skill-desc`（技能文字）→ `.skill-video-box`（演示视频）→ `.skill-lv-diff`（Lv.1→Lv.10 成长）→ `.skill-sub-grid`（Lv.2/3/6/8），让等级成长与等级子卡保持成组，桌面与平板不受影响；`sw.js` 递增 `calc-shell-v185` → `calc-shell-v186`。
+- 涉及文件：`seo-pages.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Edge 无头手机 `390×844` 实测炎龙驹 `cars/12104.html`：`desc=185` < `video=396` < `growth=595` < `subGrid=682`，原生截图核验通过。
