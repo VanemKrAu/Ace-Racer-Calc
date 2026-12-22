@@ -812,3 +812,13 @@
   4. 升级 `scripts/render-screenshots.py` 并重拍 6 张 PWA WebP 截图（`screenshot-desktop-1..3.webp` 2560×1516、`screenshot-mobile-1..3.webp` 1440×3200）：改为直接输出 `.webp`、自动探测浏览器、汇能贴合炎龙驹基础上限 `45%`（实测首发 `133.500%` / 循环 `150.500%`、连放三大全达成），屏蔽公告与个人信息引导弹窗并强制断言零弹窗、零加载态。
 - 涉及文件：`data/icon/ui/noise-170.webp`、`index.html`、`csp-scripts/index-08.js`、`csp-scripts/index-bindings.js`、`style.css`、`seo-pages.css`、`view.js`、`sw.js`、`community-plans.js`、`scripts/render-screenshots.py`、`screenshot-desktop-1..3.webp`、`screenshot-mobile-1..3.webp`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 全部改动 JS 通过；`test-ace-core.py` 与 `test-identity-sync.py` 回归通过；Edge 无头桌面 `1440×900` 与移动 `390×844`（Android Chrome UA）实测：刷新恢复草稿零黑闪（`blackFlashCount=0`）、移动端两步降采样 `0.03 ms`、滚动到位后零多余 `--tb-p` 改写、`noise-170.webp` 在首页与车页均返回 `200`、A→B 换车维持 `0.9s` 交叉淡入、深浅主题重画正常；6 张新截图已逐张原生视觉核验无公告/引导弹窗、无加载态、无遮挡裁切。
+
+## 2026-12-22 修复刷新恢复草稿时先闪占位图再硬切车辆且零动画（SW v178）
+
+- 改动：
+  1. `csp-scripts/index-04.js` 在 `<body>` 开头同步探测本地草稿（未禁用自动草稿、URL 无 `s`/`cfg`、存在有效 `car_id !== -1` 与 `params`），首帧即挂 `draft-boot`（含 `2500ms` 兜底移除），`style.css` 在 `draft-boot` 期间以 `opacity: 0` 隐藏 `#carImgWrap`、`#carPreviewPlaceholder` 与 `.car-meta > *`（不改变舞台高度，零 CLS）；
+  2. `csp-scripts/index-09.js` 仅在无 `draft-boot` 时把 `#carImage.src` 设为占位车图 `icon_mhyck_m.png`，有草稿用户刷新全程不闪、不请求占位车图；
+  3. `csp-scripts/index-08.js` `_playCarEnter(force)` 支持强制重播并挂载至 `window._playCarEnter`（同时把 `#carPreviewAutoMsg` 纳入 `.pv-meta-enter`）；`community-plans.js` `Draft.restore()` 等目标车辆图 `complete`（或 `load`/`error`/800ms 兜底）后在同一帧移除 `draft-boot` 并调用 `window._playCarEnter(true)` 播放完整的 `pvCarEnter` + `pvMetaEnter` 入场动画，无草稿/关草稿/分享链接场景兜底移除 `draft-boot` 并回填占位图；
+  4. `sw.js` 递增 `calc-shell-v177` → `calc-shell-v178`。
+- 涉及文件：`csp-scripts/index-04.js`、`csp-scripts/index-08.js`、`csp-scripts/index-09.js`、`community-plans.js`、`style.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 全部改动 JS 通过；Edge 无头 4 组实测通过——桌面与移动端有草稿刷新均 `sawDraftBoot=true`、`placeholderSeenVisible=false`、`placeholderImageRequests=[]`、退出 `draft-boot` 同刻实测运行 `pvCarEnter` + `pvMetaEnter` 动画且 `blackFlashCount=0`；无草稿首开占位图正常可见；关动画（`animFx=off`）+ 有草稿刷新正常揭露不卡透明。

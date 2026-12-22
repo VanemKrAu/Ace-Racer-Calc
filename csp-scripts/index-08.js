@@ -318,8 +318,8 @@
         }
     }
 
-    function _playCarEnter() {
-        if (typeof isRestoringConfig !== 'undefined' && isRestoringConfig) return;
+    function _playCarEnter(force) {
+        if (!force && typeof isRestoringConfig !== 'undefined' && isRestoringConfig) return;
         if (typeof _motionOK === 'function' && !_motionOK()) return;
         var wrap = document.getElementById('carImgWrap');
         if (wrap) {
@@ -327,7 +327,7 @@
             wrap.classList.remove(useCarB ? 'pv-car-enter' : 'pv-car-enter-b');
             wrap.classList.add(useCarB ? 'pv-car-enter-b' : 'pv-car-enter');
         }
-        var metas = [document.getElementById('carPreviewName'), document.getElementById('carPreviewTags'), document.getElementById('carPreviewChips')];
+        var metas = [document.getElementById('carPreviewName'), document.getElementById('carPreviewTags'), document.getElementById('carPreviewChips'), document.getElementById('carPreviewAutoMsg')];
         for (var mi = 0; mi < metas.length; mi++) {
             var m = metas[mi];
             if (m && m.style.display !== 'none') {
@@ -337,6 +337,7 @@
             }
         }
     }
+    window._playCarEnter = _playCarEnter;
 
     function _closeDropdown(menu) {
         if (!menu || !menu.classList.contains('show')) return;

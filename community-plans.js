@@ -1503,6 +1503,12 @@
       var params = new URLSearchParams(window.location.search);
       if (!params.has('s') && !params.has('cfg')) {
         Draft.restore();
+      } else if (document.body.classList.contains('draft-boot')) {
+        document.body.classList.remove('draft-boot');
+        var phFallback = document.getElementById('carImage');
+        if (phFallback && !phFallback.getAttribute('src')) {
+          phFallback.src = (window._ICONS && window._ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png';
+        }
       }
     },
     clear: function () {
@@ -1536,7 +1542,10 @@
       Utils.setStorage(STORAGE_KEYS.DRAFT, draftData);
     },
     restore: function () {
-      if (!Draft.isEnabled()) return;
+      if (!Draft.isEnabled()) {
+        if (document.body) document.body.classList.remove('draft-boot');
+        return;
+      }
       var draft = Utils.getStorage(STORAGE_KEYS.DRAFT, null);
       if (draft && draft.car_id && draft.car_id !== -1 && draft.params) {
         var prevRestoring = window.isRestoringConfig;
@@ -1567,7 +1576,47 @@
         if (typeof window.__pvRefreshCollapse === 'function') {
           window.__pvRefreshCollapse(false);
         }
+        // 等车辆主图解码就绪后，同一帧退出 draft-boot 并播放入场切换动画（无占位图硬闪、无无动画硬切）
+        var restoredImg = document.getElementById('carImage');
+        var revealRestoredCar = function () {
+          if (!document.body.classList.contains('draft-boot')) return;
+          document.body.classList.remove('draft-boot');
+          if (window._selectedCar && typeof window._playCarEnter === 'function') {
+            window._playCarEnter(true);
+          }
+        };
+        if (window._selectedCar && restoredImg && restoredImg.getAttribute('src')) {
+          if (restoredImg.complete && restoredImg.naturalWidth > 0) {
+            revealRestoredCar();
+          } else {
+            var revealDone = false;
+            var revealTimer = setTimeout(function () {
+              if (revealDone) return;
+              revealDone = true;
+              revealRestoredCar();
+            }, 800);
+            var onRevealReady = function () {
+              if (revealDone) return;
+              revealDone = true;
+              clearTimeout(revealTimer);
+              revealRestoredCar();
+            };
+            restoredImg.addEventListener('load', onRevealReady, { once: true });
+            restoredImg.addEventListener('error', onRevealReady, { once: true });
+          }
+        } else {
+          document.body.classList.remove('draft-boot');
+          if (restoredImg && !restoredImg.getAttribute('src')) {
+            restoredImg.src = (window._ICONS && window._ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png';
+          }
+        }
         CommunityPlans.toast(bi('已自动恢复上次未保存的草稿', 'Your previous draft was restored'));
+      } else if (document.body && document.body.classList.contains('draft-boot')) {
+        document.body.classList.remove('draft-boot');
+        var emptyImg = document.getElementById('carImage');
+        if (emptyImg && !emptyImg.getAttribute('src')) {
+          emptyImg.src = (window._ICONS && window._ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png';
+        }
       }
     }
   };
