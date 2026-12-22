@@ -851,3 +851,12 @@
   5. 同步更新两份 `ace-racer-update/SKILL.md`（工作区与仓库内），补充新车分享图提取与验收规范；`sw.js` 递增 `calc-shell-v180` → `calc-shell-v182`（不预缓存分享图或 `cars/*.html`）；重跑 `scripts/build-seo-pages.mjs` 更新 167 个 `cars/*.html` 及 `sitemap.xml`。
 - 涉及文件：`scripts/sync-car-wiki.mjs`、`data/car-wiki.json`、`vercel.json`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`sw.js`、`sitemap.xml`、`cars/*.html`（167 个）、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node scripts/build-seo-pages.mjs --check` 零差异通过；改动 JS 均通过 `node --check`；Edge 无头多轮截图（`12086` 桌面/灯箱/平板/手机、`10078` 桌面、`10001` 无图桌面）均零报错、零裂图（`naturalWidth === 1390`），灯箱与失败降级实测通过；原生看图核验四角无白边、PC 左文饱满顶对齐。
+
+## 2026-12-22 根治短时刷新滚动动画偶发不触发与连续双触发（SW v183）
+
+- 改动：
+  1. 新增 `scroll-early.js` 置于首页与静态页 `<head>` 最早期同步执行，在样式表与主脚本前按 `navigation.type` 将 `history.scrollRestoration` 设为 `manual`（仅 `back_forward` 保留 `auto`）并记录 `window.__arcNavType`；
+  2. `csp-scripts/index-bindings.js` 与 `seo-pages.js` 统一重构短时刷新恢复逻辑：初始化后保持 `manual` 不再切回 `auto`；改用自控 `rAF` + ease-out cubic 单次平滑动画（防重入、严格单调递增、动态跟随 `maxY`），最长等待 `900ms` 让异步高度撑开；用户滚轮/`touchmove`/`keydown`/动画中 `pointerdown` 立即取消并交还控制权；新增 `lastObservedY` 防止卸载瞬时读到 `0` 覆写进度；`ts` 改为真实最后活动时间，`navigate` 新开强制回顶并清零旧记录；`prefers-reduced-motion` 与 `performance-mode` 瞬时落位并两帧校正；
+  3. `seo-pages.css` 将初始 `html` 设为 `scroll-behavior: auto`，`DOMContentLoaded` 后加 `html.seo-smooth-ready` 再启用平滑；`scripts/build-seo-pages.mjs` 生成页 `<head>` 同步引入 `scroll-early.js` 并重建静态页；`sw.js` 递增 `calc-shell-v182` → `calc-shell-v183` 并预缓存 `/scroll-early.js`。
+- 涉及文件：`scroll-early.js`、`index.html`、`csp-scripts/index-bindings.js`、`seo-pages.js`、`seo-pages.css`、`scripts/build-seo-pages.mjs`、`sw.js`、`guide.html`、`cars/index.html`、`cars/*.html`（200 个）、`sitemap.xml`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 全部改动 JS、`build-seo-pages.mjs --check` 与 `verify-guide-formulas.mjs` 均通过；Edge 无头连续 `reload()` 实测：桌面/移动首页与 `cars/12086.html` 均 3/3 稳定触发且严格单调（`drops=[]`），常规 `navigate`、`y=0` 刷新、空闲 6 分钟后刷新均正确回顶，卸载归零保护与中途滚轮接管、`prefers-reduced-motion` 均验证通过。

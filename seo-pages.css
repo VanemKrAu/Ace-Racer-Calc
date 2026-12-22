@@ -93,10 +93,14 @@ body.light-mode {
 [hidden] { display: none !important; }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 124px;
   scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
+}
+
+html.seo-smooth-ready {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -4029,7 +4033,7 @@ html.seo-js-ready .balance-stage[data-reveal] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, html.seo-smooth-ready { scroll-behavior: auto; }
   .seo-topbar-inner, .seo-topbar-inner::before, .seo-drawer-btn, .seo-brand, .seo-brand-clip, .seo-brand-logo, .seo-top-divider, .seo-top-car, .seo-nav a, .seo-nav-label-wrap {
     transition: none !important;
   }

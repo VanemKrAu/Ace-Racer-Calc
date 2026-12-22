@@ -7,9 +7,13 @@
   var SCROLL_STATE_KEY = 'arc_scroll_leave_v1:' + window.location.pathname + window.location.search;
   var navType = 'navigate';
   try {
-    var navEntries = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation');
-    if (navEntries && navEntries.length && navEntries[0].type) navType = navEntries[0].type;
-    else if (window.performance && performance.navigation && performance.navigation.type === 1) navType = 'reload';
+    if (typeof window.__arcNavType === 'string' && window.__arcNavType) {
+      navType = window.__arcNavType;
+    } else {
+      var navEntries = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation');
+      if (navEntries && navEntries.length && navEntries[0].type) navType = navEntries[0].type;
+      else if (window.performance && performance.navigation && performance.navigation.type === 1) navType = 'reload';
+    }
   } catch (_) {}
 
   var lastLeaveTs = 0;
@@ -30,6 +34,12 @@
   var shouldForceTop = !isShortReload && navType !== 'back_forward' && (navType === 'reload' || !window.location.hash);
   var pendingRestoreY = shouldSmoothReloadRestore ? savedScrollY : 0;
   var userInteractedScroll = false;
+  var restoreActive = false;
+  var restoreCancel = null;
+
+  function currentScrollY() {
+    return Math.max(0, Math.round(window.pageYOffset || window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0));
+  }
 
   function scrollToYInstant(targetY) {
     var docEl = document.documentElement;
@@ -47,43 +57,91 @@
       try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
     }
     scrollToYInstant(0);
-  } else if ('scrollRestoration' in history) {
+  } else if ('scrollRestoration' in history && navType === 'back_forward') {
     try { history.scrollRestoration = 'auto'; } catch (_) {}
   }
 
+  function persistScrollState(y, ts) {
+    try {
+      sessionStorage.setItem(SCROLL_STATE_KEY, JSON.stringify({ ts: ts || Date.now(), y: Math.max(0, Math.round(y)) }));
+    } catch (_) {}
+  }
+
   var _lastActivitySave = 0;
-  function recordActiveTs(force) {
+  var lastObservedY = currentScrollY();
+  var lastActivityTs = Date.now();
+  function recordActiveTs(force, isLifecycle) {
     var now = Date.now();
     if (!force && now - _lastActivitySave < 220) return;
     _lastActivitySave = now;
-    var curY = Math.max(0, Math.round(window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0));
-    var yToSave = (pendingRestoreY > 0 && !userInteractedScroll) ? Math.max(curY, pendingRestoreY) : curY;
-    try {
-      sessionStorage.setItem(SCROLL_STATE_KEY, JSON.stringify({ ts: now, y: yToSave }));
-    } catch (_) {}
+    var curY = currentScrollY();
+    var yToSave = curY;
+    if (pendingRestoreY > 0 && !userInteractedScroll) {
+      yToSave = Math.max(curY, pendingRestoreY);
+    } else if (isLifecycle && curY <= 12 && lastObservedY > 12) {
+      // 卸载/隐藏瞬间部分浏览器会把 scrollY 临时归零，保住离开前的真实位置
+      yToSave = lastObservedY;
+    }
+    persistScrollState(yToSave, lastActivityTs);
   }
-  if (!shouldForceTop) {
-    recordActiveTs(true);
+
+  if (navType !== 'back_forward') {
+    if (shouldSmoothReloadRestore) {
+      persistScrollState(savedScrollY, lastActivityTs);
+    } else if (shouldForceTop) {
+      persistScrollState(0, lastActivityTs);
+    }
   }
+
   function isReloadShortcutKey(e) {
     if (!e) return false;
     return e.key === 'F5' || e.keyCode === 116 || ((e.ctrlKey || e.metaKey) && (e.key === 'r' || e.key === 'R'));
   }
-  ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (evName) {
+
+  function cancelRestore() {
+    if (!restoreActive) return;
+    restoreActive = false;
+    var fn = restoreCancel;
+    restoreCancel = null;
+    if (typeof fn === 'function') {
+      try { fn(); } catch (_) {}
+    }
+    pendingRestoreY = 0;
+  }
+
+  function onUserInteract() {
+    userInteractedScroll = true;
+    pendingRestoreY = 0;
+    lastActivityTs = Date.now();
+    cancelRestore();
+    recordActiveTs(true);
+  }
+
+  window.addEventListener('scroll', function () {
+    lastObservedY = currentScrollY();
+    lastActivityTs = Date.now();
+    recordActiveTs(false);
+  }, { passive: true });
+
+  ['wheel', 'touchmove', 'keydown'].forEach(function (evName) {
     window.addEventListener(evName, function (e) {
-      if (evName !== 'scroll') {
-        if (evName === 'keydown' && isReloadShortcutKey(e)) {
-          recordActiveTs(true);
-          return;
-        }
-        userInteractedScroll = true;
-        pendingRestoreY = 0;
+      if (evName === 'keydown' && isReloadShortcutKey(e)) {
+        recordActiveTs(true, true);
+        return;
       }
-      recordActiveTs(false);
+      onUserInteract();
     }, { passive: true });
   });
-  window.addEventListener('pagehide', function () { recordActiveTs(true); });
-  window.addEventListener('beforeunload', function () { recordActiveTs(true); });
+
+  window.addEventListener('pointerdown', function () {
+    if (restoreActive) onUserInteract();
+  }, { passive: true });
+
+  window.addEventListener('pagehide', function () { recordActiveTs(true, true); });
+  window.addEventListener('beforeunload', function () { recordActiveTs(true, true); });
+  document.addEventListener('visibilitychange', function () {
+    recordActiveTs(true, document.visibilityState === 'hidden');
+  });
 
   var DEV_IMG_FALLBACKS = [
     { sel: '.brand-mark', fallback: 'icon.png' },
@@ -632,11 +690,6 @@
 
     if (shouldForceTop && !userInteractedScroll) {
       scrollToYInstant(0);
-      if ('scrollRestoration' in history) {
-        setTimeout(function () {
-          try { history.scrollRestoration = 'auto'; } catch (_) {}
-        }, 120);
-      }
     }
 
     var didRunReloadRestore = false;
@@ -650,45 +703,93 @@
       }
       scrollToYInstant(0);
       applyState(true, false);
-      window.requestAnimationFrame(function () {
-        window.requestAnimationFrame(function () {
-          if (userInteractedScroll || !pendingRestoreY) return;
-          var docEl = document.documentElement;
-          var maxY = Math.max(0, (docEl ? docEl.scrollHeight : 0) - (window.innerHeight || 0));
-          var clampedY = Math.min(pendingRestoreY, maxY);
-          if (clampedY <= 12) {
-            pendingRestoreY = 0;
-            return;
-          }
-          var perfReduced = Boolean(mq && mq.matches) || (document.body && document.body.classList.contains('performance-mode'));
-          if (perfReduced) {
+
+      function getMaxY() {
+        var docEl = document.documentElement;
+        return Math.max(0, (docEl ? docEl.scrollHeight : 0) - (window.innerHeight || 0));
+      }
+      function isReducedMotion() {
+        return Boolean(mq && mq.matches) || Boolean(document.body && document.body.classList.contains('performance-mode'));
+      }
+
+      var docEl = document.documentElement;
+      var prevInlineBehavior = docEl ? docEl.style.scrollBehavior : '';
+      var rafId = 0;
+      var cancelled = false;
+
+      function cleanup(restoreBehavior) {
+        cancelled = true;
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        if (restoreBehavior && docEl) docEl.style.scrollBehavior = prevInlineBehavior;
+        restoreActive = false;
+        restoreCancel = null;
+        pendingRestoreY = 0;
+      }
+
+      restoreActive = true;
+      restoreCancel = function () { cleanup(true); };
+
+      var waitStart = (window.performance && performance.now) ? performance.now() : Date.now();
+      var HEIGHT_WAIT_MS = 900;
+
+      function beginAnimation(clampedY) {
+        if (cancelled || userInteractedScroll) { cleanup(true); return; }
+        if (clampedY <= 12) { cleanup(true); return; }
+        if (isReducedMotion()) {
+          applyState(true, true);
+          scrollToYInstant(clampedY);
+          cleanup(true);
+          var settleLeft = 2;
+          (function settleJump() {
+            if (userInteractedScroll) return;
             scrollToYInstant(clampedY);
-            pendingRestoreY = 0;
-            applyState(true, true);
+            if (settleLeft-- > 0) window.requestAnimationFrame(settleJump);
+          })();
+          return;
+        }
+        measureMorph();
+        if (docEl) docEl.style.scrollBehavior = 'auto';
+        var startTime = (window.performance && performance.now) ? performance.now() : Date.now();
+        var duration = Math.min(680, Math.max(280, 240 + Math.sqrt(Math.max(0, clampedY)) * 8));
+        var lastMaxY = Math.max(clampedY, getMaxY());
+
+        function step() {
+          if (cancelled || userInteractedScroll) { cleanup(true); return; }
+          var now = (window.performance && performance.now) ? performance.now() : Date.now();
+          var p = (now - startTime) / duration;
+          if (p > 1) p = 1;
+          var eased = 1 - Math.pow(1 - p, 3);
+          var curMaxY = getMaxY();
+          if (curMaxY > lastMaxY) lastMaxY = curMaxY;
+          var dynamicTarget = Math.min(target, lastMaxY);
+          try { window.scrollTo(0, dynamicTarget * eased); } catch (_) {}
+          if (p < 1) {
+            rafId = window.requestAnimationFrame(step);
           } else {
-            measureMorph();
-            try {
-              window.scrollTo({ top: clampedY, behavior: 'smooth' });
-            } catch (_) {
-              scrollToYInstant(clampedY);
-              pendingRestoreY = 0;
-            }
-            var clearTimer = setTimeout(function () {
-              pendingRestoreY = 0;
-            }, 1800);
-            if ('onscrollend' in window) {
-              window.addEventListener('scrollend', function () {
-                clearTimeout(clearTimer);
-                pendingRestoreY = 0;
-              }, { once: true });
-            }
+            try { window.scrollTo(0, dynamicTarget); } catch (_) {}
+            cleanup(true);
           }
-          if ('scrollRestoration' in history) {
-            setTimeout(function () {
-              try { history.scrollRestoration = 'auto'; } catch (_) {}
-            }, 900);
-          }
-        });
+        }
+        rafId = window.requestAnimationFrame(step);
+      }
+
+      function waitHeight() {
+        if (cancelled || userInteractedScroll) { cleanup(true); return; }
+        var now = (window.performance && performance.now) ? performance.now() : Date.now();
+        var maxY = getMaxY();
+        if (maxY >= target - 1 || (now - waitStart) >= HEIGHT_WAIT_MS) {
+          beginAnimation(Math.min(target, maxY));
+          return;
+        }
+        rafId = window.requestAnimationFrame(waitHeight);
+      }
+
+      // 先等两帧让首屏 DOM/草稿布局落稳，再等待页面高度达标并执行单次自控平滑滚动
+      rafId = window.requestAnimationFrame(function () {
+        rafId = window.requestAnimationFrame(waitHeight);
       });
     }
 
