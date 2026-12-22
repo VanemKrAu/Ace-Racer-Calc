@@ -886,3 +886,9 @@
 - 改动：`seo-pages.css` 在 `@media (max-width: 767px)` 中用 `.skill-overview-text { display: contents; }` 与 `order` 将手机端大招卡片顺序改为：`.skill-desc`（技能文字）→ `.skill-video-box`（演示视频）→ `.skill-lv-diff`（Lv.1→Lv.10 成长）→ `.skill-sub-grid`（Lv.2/3/6/8），让等级成长与等级子卡保持成组，桌面与平板不受影响；`sw.js` 递增 `calc-shell-v185` → `calc-shell-v186`。
 - 涉及文件：`seo-pages.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Edge 无头手机 `390×844` 实测炎龙驹 `cars/12104.html`：`desc=185` < `video=396` < `growth=595` < `subGrid=682`，原生截图核验通过。
+
+## 2026-12-22 补齐视频与分享图胶囊按钮字体（SW v187）
+
+- 改动：`seo-pages.css` 新增全局 `button { font-family: inherit; }` 兜底，并在 `.skill-video-btn`、`.skill-video-kind`（「大招演示」「SP 演示」）、`.skill-video-badge`（「官方演示 · 点击播放」）、`.story-share-btn`、`.story-share-badge`（「查看大图」）与 `.share-lightbox-close` 显式指定 `font-family: var(--sans);`；`sw.js` 递增 `calc-shell-v186` → `calc-shell-v187`。
+- 涉及文件：`seo-pages.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Edge 无头实测 `cars/12104.html` 与 `cars/10017.html`（`Noto Sans SC` 400/500/700 已加载）：`.skill-video-btn`、`.skill-video-kind.is-ult`、`.skill-video-kind.is-sp`、`.skill-video-badge`、`.story-share-btn`、`.story-share-badge`、`.share-lightbox-title`、`.share-lightbox-open`、`.share-lightbox-close` 的 `fontFamily` 均与 `body` 一致命中 `"Noto Sans SC"`；3 张 2x 渲染截图原生验收通过。
