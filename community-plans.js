@@ -2306,12 +2306,18 @@
             if (!state.isFetchingRemote) {
               CommunityPlans._mountOfficialSectionOnly();
             }
+          } else if (!state.isFetchingRemote && document.querySelector('#cpSectionsStream .cp-loading-box')) {
+            // 官方推荐为空或未返回时，若主列表已率先完成且画面仍停在加载态，必须补一次渲染退出 loading
+            CommunityPlans.renderPlans({ preserveScroll: true });
           }
         })
         .catch(function (err) {
           if (reqSeq !== state.officialFetchSeq) return;
           state.isFetchingOfficial = false;
           console.log('[CommunityPlans] 官方AI推荐拉取降级:', err && err.message ? err.message : err);
+          if (!state.isFetchingRemote && document.querySelector('#cpSectionsStream .cp-loading-box')) {
+            CommunityPlans.renderPlans({ preserveScroll: true });
+          }
         });
     },
 

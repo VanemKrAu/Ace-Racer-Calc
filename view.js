@@ -206,7 +206,13 @@
     };
   }
 
-  var onScroll = function () { document.body.classList.toggle('ds-scrolled', (window.scrollY || 0) > 260); };
+  var lastDsScrolled = null;
+  var onScroll = function () {
+    var s = (window.scrollY || 0) > 260;
+    if (s === lastDsScrolled) return;
+    lastDsScrolled = s;
+    document.body.classList.toggle('ds-scrolled', s);
+  };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -247,7 +253,10 @@
   // 现在改成：换车时只在一块 200px 宽的小 canvas 上模糊一次（等效半径按比例换算，看起来完全一样），
   // 之后屏幕上只是把这张已经糊好的小图放大显示 —— 合成器每帧只做一次贴图，几乎零开销。
   var ambLayers = null, ambOn = 0, ambToken = 0, ambImg = null;   // ambImg：最近一次成功加载的车图，回前台重画时复用
+  var ambBoundCar = null;
   var AMB_W = 200;                               // 模糊图工作宽度；CSS 仍按 1120px 显示
+  var _ambMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var _ambTiny = null, _ambMid = null;
   function ambKey(url) { return url + '|' + (document.body.classList.contains('light-mode') ? 'l' : 'd'); }
   function paintAmb(cv, img, key, satOverride) {
     var nw = img.naturalWidth, nh = img.naturalHeight;
@@ -260,7 +269,39 @@
     ctx.clearRect(0, 0, W, H);
     var sat = typeof satOverride === 'number' ? satOverride : (document.body.classList.contains('light-mode') ? 2.2 : 1.7);
     var ok = false;
-    if ('filter' in ctx) {
+    if (_ambMobile) {
+      // Android Chrome 等移动内核上大半径 ctx.filter blur() 易回退 CPU 软模糊（耗时 30~150ms）。
+      // 先硬件两步降采样（22px → 64px）获得等半径柔和模糊，再仅对 200px 画布做无卷积 saturate()，速度 < 1ms 且质感一致。
+      try {
+        if (!_ambTiny) _ambTiny = document.createElement('canvas');
+        if (!_ambMid) _ambMid = document.createElement('canvas');
+        var tw = 22, th = Math.max(1, Math.round(tw * nh / nw));
+        var mw = 64, mh = Math.max(1, Math.round(mw * nh / nw));
+        if (_ambTiny.width !== tw) _ambTiny.width = tw;
+        if (_ambTiny.height !== th) _ambTiny.height = th;
+        if (_ambMid.width !== mw) _ambMid.width = mw;
+        if (_ambMid.height !== mh) _ambMid.height = mh;
+        var tctx = _ambTiny.getContext('2d');
+        var mctx = _ambMid.getContext('2d');
+        if (tctx && mctx) {
+          tctx.clearRect(0, 0, tw, th);
+          tctx.imageSmoothingEnabled = true;
+          try { tctx.imageSmoothingQuality = 'high'; } catch (e) {}
+          tctx.drawImage(img, 0, 0, tw, th);
+          mctx.clearRect(0, 0, mw, mh);
+          mctx.imageSmoothingEnabled = true;
+          try { mctx.imageSmoothingQuality = 'high'; } catch (e) {}
+          mctx.drawImage(_ambTiny, 0, 0, mw, mh);
+          ctx.imageSmoothingEnabled = true;
+          try { ctx.imageSmoothingQuality = 'high'; } catch (e) {}
+          if ('filter' in ctx) ctx.filter = 'saturate(' + sat + ')';
+          ctx.drawImage(_ambMid, 0, 0, W, H);
+          if ('filter' in ctx) ctx.filter = 'none';
+          ok = true;
+        }
+      } catch (e) { ok = false; }
+    }
+    if (!ok && 'filter' in ctx) {
       try {
         ctx.filter = 'blur(' + (34 * W / 1120).toFixed(2) + 'px) saturate(' + sat + ')';   // ≈ 原 1120px 宽上的 blur(34px)
         ctx.drawImage(img, 0, 0, W, H);
@@ -281,6 +322,11 @@
     cv.dataset.key = key;
     return true;
   }
+  function bindAmbientCarLoad(car) {
+    if (!car || car === ambBoundCar) return;
+    ambBoundCar = car;
+    car.addEventListener('load', function () { syncAmbient(); });
+  }
   function syncAmbient() {
     if (!ambLayers) {
       var l0 = $('dsAmbientImg'), l1 = $('dsAmbientImg2');
@@ -289,38 +335,58 @@
     }
     var car = $('carImage');
     if (!car) return;
+    bindAmbientCarLoad(car);
     var has = !!(typeof _selectedCar !== 'undefined' && _selectedCar && car.src && car.style.display !== 'none');
     if (!has) {                        // 未上线车辆 / 未选车：两层都淡出，背景回到中性灰
       ambToken++;
-      for (var i = 0; i < ambLayers.length; i++) ambLayers[i].classList.remove('is-on');
+      for (var i = 0; i < ambLayers.length; i++) {
+        ambLayers[i].classList.remove('is-on', 'is-first-paint');
+        ambLayers[i].dataset.pending = '';
+      }
       document.body.classList.remove('ds-has-car');
       return;
     }
-    document.body.classList.add('ds-has-car');
     var url = car.src, key = ambKey(url);
     var cur = ambLayers[ambOn];
     if (cur.classList.contains('is-on') && cur.dataset.key === key) {
       ambToken++;
       if (ambLayers.length > 1) ambLayers[1 - ambOn].dataset.pending = '';
+      document.body.classList.add('ds-has-car');
       return;
     }
     var next = ambLayers.length < 2 ? cur : ambLayers[1 - ambOn];
-    if (next.dataset.pending === key) return;                                // 同一张图已经在加载
+    var isFirst = !ambLayers[0].classList.contains('is-on') && (!ambLayers[1] || !ambLayers[1].classList.contains('is-on'));
+    var applyReady = function (im) {
+      if (!paintAmb(next, im, key)) return false;
+      ambImg = im;                     // 留住已解码的图，页面回到前台时可直接重画
+      next.classList.toggle('is-first-paint', isFirst);
+      if (next !== cur) cur.classList.remove('is-first-paint');
+      // 关键修复：必须等背景 canvas 真正画完上屏的同一帧才加 ds-has-car，避免提前关掉 --amb-glow 出现黑闪！
+      document.body.classList.add('ds-has-car');
+      if (next === cur) { cur.classList.add('is-on'); return true; }
+      next.classList.add('is-on');
+      cur.classList.remove('is-on');
+      ambOn = 1 - ambOn;
+      return true;
+    };
+    // 优先直接复用主车图：若 #carImage 已经加载完（刷新恢复草稿/缓存命中），当帧同步点亮背景，零额外请求零延迟！
+    if (car.complete && car.naturalWidth > 0 && car.src === url) {
+      ambToken++;
+      next.dataset.pending = '';
+      applyReady(car);
+      return;
+    }
+    if (next.dataset.pending === key) return;                                // 同一张图已经在等待
     var token = ++ambToken;
     next.dataset.pending = key;
-    // 单独用一个 Image 加载（不依赖页面上那张 loading=lazy 的车图：用户在页面下方换车时它可能还没加载）
+    // 主车图尚未完时挂载并行兜底加载（与 #carImage 的 load 监听竞速，先到者绘制并作废另一方）
     var im = new Image(), done = false;
     var go = function () {
       if (done) return;
       done = true;
       next.dataset.pending = '';
       if (token !== ambToken) return;  // 期间又换过车，交给后来那次
-      if (!paintAmb(next, im, key)) return;
-      ambImg = im;                     // 留住已解码的图，页面回到前台时可直接重画
-      if (next === cur) { cur.classList.add('is-on'); return; }
-      next.classList.add('is-on');
-      cur.classList.remove('is-on');
-      ambOn = 1 - ambOn;
+      applyReady(im);
     };
     im.onload = go;
     im.onerror = function () { done = true; next.dataset.pending = ''; };
@@ -529,7 +595,9 @@
   // 所以胶囊变宽 / 变窄时只要把第一张裁短一点、右端帽挪个位置 —— 改几个属性，不用重画贴图。
   // （以前宽度一变就整张重画、换上一张新的 data: 图；新图解码出来之前那一两帧位移贴图是空的，
   //   整块背景会被推开十来个像素 —— dock 换格子、数值位数变化时看着就是闪一下）
-  var glassH = 0, glassRc = 0, glassW = 0, glassFx = null, glassGen = 0, GLASS_LONG = 2048;
+  var glassH = 0, glassRc = 0, glassW = 0, glassFx = null, glassGen = 0;
+  var GLASS_LONG = Math.min(2048, Math.max(768, Math.ceil((window.innerWidth || 1280) * 1.15)));
+  var glassRaf = 0;
   function sizeGlass(w) {
     if (!glassFx || w === glassW) return;
     glassW = w;
@@ -577,14 +645,21 @@
     if (!dock || !isChromium) return;
     var w = Math.round(dock.offsetWidth), h = Math.round(dock.offsetHeight);
     if (!w || !h) return;
-    if (h !== glassH) { glassH = h; makeGlass(h); }      // 高度变了（几乎不会）才重画贴图
+    if (w > GLASS_LONG && GLASS_LONG < 2048) {
+      GLASS_LONG = Math.min(2048, Math.max(w + 128, Math.ceil((window.innerWidth || 1280) * 1.15)));
+      glassH = 0;
+    }
+    if (h !== glassH) { glassH = h; makeGlass(h); }      // 高度变了（几乎不会）或窄窗切宽屏扩容时重画贴图
     if (!glassFx) return;
     sizeGlass(Math.min(w, GLASS_LONG));
     if (!refractPaused) document.body.classList.add('ds-lg-refract');
   }
   if (window.ResizeObserver && document.querySelector('.ds-c .ds-dock')) {
-    // 同一帧里就把滤镜尺寸跟上（只改属性，很便宜）；胶囊宽度过渡时每一帧都对得上
-    new ResizeObserver(function () { buildGlass(); }).observe(document.querySelector('.ds-c .ds-dock'));
+    // 合并到同一帧 rAF 里更新滤镜尺寸，防止单帧多次改属性作废 Chromium GPU filter 缓存
+    new ResizeObserver(function () {
+      if (glassRaf) return;
+      glassRaf = requestAnimationFrame(function () { glassRaf = 0; buildGlass(); });
+    }).observe(document.querySelector('.ds-c .ds-dock'));
   }
   // 拖动窗口 / DevTools 分隔条时，backdrop-filter: url(#svg) 每帧都要重新光栅化位移贴图。
   // 手机 Chrome 上下滑动时地址栏收放会只改变 innerHeight 并触发 resize；若此时撤掉折射层，
@@ -787,8 +862,11 @@
   // 滚动时重画分区光（画布只有半分辨率，一次不到 1ms）。
   // 这里不再做任何「按帧率自动降级」的判断 —— 那类读数在真机上不可靠；
   // dock 的液态玻璃折射改为任何时候都完整保留，不再滚动期摘位移。
-  // 用捕获阶段监听：选车面板里的列表是独立滚动容器，scroll 事件不冒泡，只有捕获才收得到。
-  document.addEventListener('scroll', zgSchedule, { passive: true, capture: true });
+  // 仅文档级滚动会改变 window.pageYOffset，忽略子列表（选车/赋能/方案）内部滚动避免无效重画全屏背景光
+  document.addEventListener('scroll', function (e) {
+    if (e && e.target !== document && e.target !== document.documentElement && e.target !== document.body) return;
+    zgSchedule();
+  }, { passive: true, capture: true });
 
   // ---------- 汇总刷新 ----------
   var queued = false;

@@ -199,7 +199,6 @@
    <link rel="stylesheet" href="site-drawer.css">
 </head>
 <body class="ds-c calc-boot" data-calc-mode="solo">
-<script src="csp-scripts/index-05.js"></script>
 <script src="csp-scripts/index-04.js"></script>
 <script src="csp-scripts/index-06.js"></script>
 <noscript>
@@ -318,7 +317,7 @@
 <div id="carPreview">
   <div class="card car-hero">
     <div class="car-stage">
-      <div id="carImgWrap"><img id="carImage" src="" alt="" loading="lazy"></div>
+      <div id="carImgWrap"><img id="carImage" src="" alt="" loading="eager" fetchpriority="high" decoding="async"></div>
       <div id="carPreviewPlaceholder"><span class="zh">请选择一辆赛车</span><span class="lang-en">Select a car</span></div>
     </div>
     <div class="car-meta">

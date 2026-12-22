@@ -446,7 +446,9 @@
         setTimeout(function() { _syncSpecLayout(); }, 50);
         img.alt = _n(car);
         img.style.display = '';
-        img.loading = 'lazy';
+        img.loading = 'eager';
+        img.decoding = 'async';
+        try { img.fetchPriority = 'high'; } catch (e) {}
         _playCarEnter();
         var info = document.getElementById('carSelectInfo');
         info.style.display = 'flex';
@@ -642,7 +644,8 @@
             img.src = (_ICONS && _ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png';
             img.alt = _("未上线车辆", "Unreleased Car");
             img.style.display = '';
-            img.loading = 'lazy';
+            img.loading = 'eager';
+            img.decoding = 'async';
             _playCarEnter();
             _syncCarImageAlt(null);
             document.getElementById('carSelectInfo').style.display = 'none';

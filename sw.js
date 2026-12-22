@@ -1,11 +1,11 @@
-// 王牌竞速芯片计算器 · Service Worker (calc-shell-v176)
+// 王牌竞速芯片计算器 · Service Worker (calc-shell-v177)
 //
 // 核心策略：
 // 1) install 时预缓存首页核心骨架、图标与静态数据脚本，确保 PWA 离线首屏可用；
 // 2) HTML 导航采用「网络优先 + 离线回退」，本地 JS/CSS/图片/数据资产采用「Stale-While-Revalidate」（秒出缓存并后台刷新）；
 // 3) 社区动态 /api/* 与统计 /_vercel/* 绝不落入 SW 缓存桶；升级 CACHE_NAME 时在 activate 整体淘汰旧桶。
 
-const CACHE_NAME = 'calc-shell-v176';
+const CACHE_NAME = 'calc-shell-v177';
 
 // 离线真正要用到的核心骨架与静态资源。静态百科资源与 html2canvas 按需在访问时进入运行时缓存即可。
 const PRECACHE = [
@@ -62,6 +62,7 @@ const PRECACHE = [
     '/data/icon/ui/rk-corner-mark.webp',
     '/data/icon/ui/rk-garage-bg.webp',
     '/data/icon/ui/rk-stage-bg.webp',
+    '/data/icon/ui/noise-170.webp',
     '/data/icon/talents/skill_green_02.png',
     '/data/icon/talents/skill_green_03.png',
     '/data/icon/talents/skill_green_04.png',

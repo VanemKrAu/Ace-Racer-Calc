@@ -802,3 +802,13 @@
   3. `README.md` 顶部挂上 `declauded`（`flat-square`）与 `AGPLNC-1.0` 勋章，在简介下方显眼位置新增全面的禁止 Anthropic/Claude 及其附属公司/项目/关联个人与实体访问声明，并同步更新版权与使用声明。
 - 涉及文件：`LICENSE`、`package.json`、`README.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：4 个分支强推前后 `tree` 哈希与提交数完全一致，全量复扫 0 残留；`public-guard.cjs` 与 `gitleaks` 校验通过。
+
+## 2026-12-22 零视觉降级性能优化、根治背景车图黑闪与方案库竞态卡加载，并重拍 PWA 截图（SW v177）
+
+- 改动：
+  1. 根治背景车身图慢一拍黑闪：`index.html` 与 `csp-scripts/index-08.js` 将 `#carImage` 改为 `loading="eager" fetchpriority="high" decoding="async"`；`view.js` `syncAmbient()` 改为等 `paintAmb()` 成功绘制的同一帧才添加 `ds-has-car` 与 `.is-on`，优先同步复用已加载完的 `#carImage`（未完时挂载 `load` 与 `new Image()` 竞速）；`style.css` 新增 `.is-first-paint` 加速首屏出现至 `0.22s ease-out`（换车仍保持 `0.9s` 交叉淡入）；
+  2. 消除滚动与移动端渲染开销（零视觉/动画降级）：新增 `170×170` 预烘焙中性灰无缝噪点 `data/icon/ui/noise-170.webp` 替代全屏实时 SVG `<feTurbulence>`（`style.css`、`seo-pages.css` 并加入 `sw.js` `PRECACHE`，版本升至 `calc-shell-v177`）；`index.html` 移除重复的 `csp-scripts/index-05.js`；`view.js` 移动端 `paintAmb()` 改用 `22px → 64px → 200px` 硬件两步降采样避开 Android Chrome 大半径 CPU 软模糊，`onScroll` 加状态缓存，`GLASS_LONG` 按视口动态缩放并在窄窗拉宽时自动扩容，`.ds-dock` `ResizeObserver` 合并到 `rAF`，全局捕获 `scroll` 监听忽略子列表滚动；`style.css` 顶栏加 `contain: layout style` 与伪元素 `transform: translateZ(0)`，收敛 `#carImage`/`#carPreviewName`/品牌标题 `will-change` 为飞行期间启用；`csp-scripts/index-bindings.js` `applyState`/`applyHeroMorph`/`applyCalcCarMorph` 增加状态缓存与 `resetMorphCache()`（并在 `remeasureAndApply()` 中同步重置），`onScroll()` 移除同步双倍 `applyState`；
+  3. 修复 `community-plans.js` 异步竞态卡加载：当主列表先于官方推荐返回、且官方推荐为空或失败降级时，若画面仍停在 `.cp-loading-box`，补调一次 `renderPlans()` 退出加载态；
+  4. 升级 `scripts/render-screenshots.py` 并重拍 6 张 PWA WebP 截图（`screenshot-desktop-1..3.webp` 2560×1516、`screenshot-mobile-1..3.webp` 1440×3200）：改为直接输出 `.webp`、自动探测浏览器、汇能贴合炎龙驹基础上限 `45%`（实测首发 `133.500%` / 循环 `150.500%`、连放三大全达成），屏蔽公告与个人信息引导弹窗并强制断言零弹窗、零加载态。
+- 涉及文件：`data/icon/ui/noise-170.webp`、`index.html`、`csp-scripts/index-08.js`、`csp-scripts/index-bindings.js`、`style.css`、`seo-pages.css`、`view.js`、`sw.js`、`community-plans.js`、`scripts/render-screenshots.py`、`screenshot-desktop-1..3.webp`、`screenshot-mobile-1..3.webp`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 全部改动 JS 通过；`test-ace-core.py` 与 `test-identity-sync.py` 回归通过；Edge 无头桌面 `1440×900` 与移动 `390×844`（Android Chrome UA）实测：刷新恢复草稿零黑闪（`blackFlashCount=0`）、移动端两步降采样 `0.03 ms`、滚动到位后零多余 `--tb-p` 改写、`noise-170.webp` 在首页与车页均返回 `200`、A→B 换车维持 `0.9s` 交叉淡入、深浅主题重画正常；6 张新截图已逐张原生视觉核验无公告/引导弹窗、无加载态、无遮挡裁切。
