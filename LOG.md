@@ -860,3 +860,23 @@
   3. `seo-pages.css` 将初始 `html` 设为 `scroll-behavior: auto`，`DOMContentLoaded` 后加 `html.seo-smooth-ready` 再启用平滑；`scripts/build-seo-pages.mjs` 生成页 `<head>` 同步引入 `scroll-early.js` 并重建静态页；`sw.js` 递增 `calc-shell-v182` → `calc-shell-v183` 并预缓存 `/scroll-early.js`。
 - 涉及文件：`scroll-early.js`、`index.html`、`csp-scripts/index-bindings.js`、`seo-pages.js`、`seo-pages.css`、`scripts/build-seo-pages.mjs`、`sw.js`、`guide.html`、`cars/index.html`、`cars/*.html`（200 个）、`sitemap.xml`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 全部改动 JS、`build-seo-pages.mjs --check` 与 `verify-guide-formulas.mjs` 均通过；Edge 无头连续 `reload()` 实测：桌面/移动首页与 `cars/12086.html` 均 3/3 稳定触发且严格单调（`drops=[]`），常规 `navigate`、`y=0` 刷新、空闲 6 分钟后刷新均正确回顶，卸载归零保护与中途滚轮接管、`prefers-reduced-motion` 均验证通过。
+
+## 2026-12-22 车辆详情页上线大招与 SP 技能官方演示视频（SW v184）
+
+- 改动：
+  1. `scripts/sync-car-wiki.mjs` 新增 `extractSkillVideoUrl()`（白名单仅放行 `https://vod.cc.163.com/` 官方直链），写入 `ult.video` 与 `sp.video`；同步 `data/car-wiki.json` 覆盖大招视频 `200/200` 辆、SP 视频 `20/20` 辆，其余字段逐字段深比较 0 差异；
+  2. `vercel.json` 的 `Content-Security-Policy` 追加 `media-src 'self' https://vod.cc.163.com https://ali-video-wpjs.cc.netease.com;`；
+  3. `scripts/build-seo-pages.mjs` 新增 `skillVideoFacadeHtml()`：大招/SP 有视频时渲染 `.skill-overview--with-video`（左文右 16:9 封面触发式播放器，默认零 `<video>` 零首屏流量，大招优先复用去白边 `shareImage` 暗化封面，无图/SP 用毛玻璃微光底 + 居中播放按钮 + 「官方演示 · 点击播放」角标）；`seo-pages.css` 完成桌面/平板/手机全断点适配、加载中/失败态、浅色模式与 `prefers-reduced-motion`；`seo-pages.js` 新增 `initSkillVideos()` 实现点击加载真实 `<video controls autoplay playsinline preload="metadata" referrerpolicy="no-referrer">`、同页互斥暂停、失败重试与新窗口打开兜底；
+  4. 同步更新两份 `ace-racer-update/SKILL.md` 补充 `ult.video` / `sp.video` 同步与验收规范；`sw.js` 递增 `calc-shell-v183` → `calc-shell-v184`；重跑 `build-seo-pages.mjs` 重建 200 个 `cars/*.html`。
+- 涉及文件：`scripts/sync-car-wiki.mjs`、`data/car-wiki.json`、`vercel.json`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`sw.js`、`cars/*.html`（200 个）、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node scripts/build-seo-pages.mjs --check` 零差异通过；改动 JS 均通过 `node --check`；按 `vercel.json` 原样 CSP + `Referrer-Policy: no-referrer` 通过 Edge 无头真实播放验收：`10078` 大招 `readyState=4` / `1280×720`、`10017` 大招与 SP 均 `readyState=4` / `1280×724` 且互斥暂停生效、失败重试与键盘 Enter 触发通过、5 张多视口截图已逐张原生视觉核验无溢出无裂图。
+
+## 2026-12-22 播放键比例与 SP 封面优化、滚动动画回归合成器原生丝滑、手机顺序调整与全仓文档/Skill 审计（SW v185）
+
+- 改动：
+  1. 播放键与 SP 封面精修：三角 `polygon` 重算为质心 `(12, 12)` 的等边三角 `7.0 3.34 7.0 20.66 22.0 12.0`（桌面 SVG `36px` / 手机 `33px`，三角视觉高占圆直径 `40.59%` / `41.06%`，`dx=0, dy=0`）；`.skill-video-btn:hover .skill-video-play` 删除 `0 0 0 6px var(--acc-glow)` 外环，仅保留纯净微缩放与柔和投影；SP 与大招视频统一优先使用 `wiki.shareImage` 暗化封面并配左上角「大招演示」/「SP 演示」角标，无 `shareImage` 车型（如 `10017` 福特 GT）复用高清车身图展台封面，告别黑框；
+  2. 手机端（`<768px`）大招卡片严格顺序调整为：`.skill-desc` → `.skill-lv-diff`（Lv.1→Lv.10 成长）→ `.skill-video-box`（16:9 满宽）→ `.skill-sub-grid`（Lv.2/3/6/8 小卡），桌面/平板保持优雅双栏；
+  3. 根治刷新滚动动画掉帧卡顿：移除自控 `rAF` 逐帧 `window.scrollTo` 及每帧布局读取，改为高度稳定后单次调用浏览器合成器原生 `window.scrollTo({ top, behavior: 'smooth' })` 并通过 `scrollend` + 兜底收尾；`syncBottomHighlight` 改为 `rAF` 节流；
+  4. 全面审计更新过时文档与 Skill：更新 `AGENTS.md`、`UI-SPEC.md`（v3.1）、`README.md`、`PRODUCT.md`、`DOCS_INDEX.md`、`llms.txt`、`scripts/render-screenshots.py` 及两份 `ace-racer-update/SKILL.md`（哈希一致，新增图片/视频链接获取完整流程并清理私有路径默认残留），脱敏 `scripts/extract-cars.js` 与 `data/26-07-15_29734784_android/full/assets.json`；`sw.js` 递增 `calc-shell-v184` → `calc-shell-v185`；重跑 `build-seo-pages.mjs` 重建 201 页。
+- 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`csp-scripts/index-bindings.js`、`sw.js`、`scripts/extract-cars.js`、`scripts/render-screenshots.py`、`data/26-07-15_29734784_android/full/assets.json`、`AGENTS.md`、`UI-SPEC.md`、`README.md`、`PRODUCT.md`、`DOCS_INDEX.md`、`llms.txt`、`.agents/INDEX.md`、`.agents/skills/INDEX.md`、`.agents/skills/ace-racer-update/INDEX.md`、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`guide.html`、`cars/*.html`（200 个）、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check` 全部改动 JS、`build-seo-pages.mjs --check` 零差异通过；Edge 无头连续 2 次 `reload()` 实测：`index.html`（y=1400）第 2 次 `avgDt=5.07ms / maxDt=13.4ms / 掉帧 0 / 回跳 0`，`cars/12086.html`（y=1800）`avgDt=4.17ms / maxDt=7.2ms / 掉帧 0 / 回跳 0`；手机端 `390×844` 四块 `top` 严格递增；4 张播放键/hover/手机顺序/桌面截图均原生视觉验收通过。

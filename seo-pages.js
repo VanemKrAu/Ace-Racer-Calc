@@ -38,7 +38,9 @@
   var restoreCancel = null;
 
   function currentScrollY() {
-    return Math.max(0, Math.round(window.scrollY || window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0));
+    var y = window.scrollY;
+    if (typeof y !== 'number') y = window.pageYOffset;
+    return Math.max(0, Math.round(y || 0));
   }
 
   function scrollToYInstant(targetY) {
@@ -82,6 +84,7 @@
       // 卸载/隐藏瞬间部分浏览器会把 scrollY 临时归零，保住离开前的真实位置
       yToSave = lastObservedY;
     }
+    lastObservedY = curY;
     persistScrollState(yToSave, lastActivityTs);
   }
 
@@ -118,7 +121,6 @@
   }
 
   window.addEventListener('scroll', function () {
-    lastObservedY = currentScrollY();
     lastActivityTs = Date.now();
     recordActiveTs(false);
   }, { passive: true });
@@ -391,7 +393,15 @@
       targets.forEach(function (item) { io.observe(item.el); });
     }
 
-    window.addEventListener('scroll', syncBottomHighlight, { passive: true });
+    var bottomRaf = 0;
+    function scheduleBottomHighlight() {
+      if (bottomRaf) return;
+      bottomRaf = requestAnimationFrame(function () {
+        bottomRaf = 0;
+        syncBottomHighlight();
+      });
+    }
+    window.addEventListener('scroll', scheduleBottomHighlight, { passive: true });
     window.addEventListener('hashchange', activateFromHash);
     window.addEventListener('popstate', activateFromHash);
     syncBottomHighlight();
@@ -1501,36 +1511,48 @@
         return Boolean(prefersReduced) || Boolean(document.body && document.body.classList.contains('performance-mode'));
       }
 
-      var docEl = document.documentElement;
-      var prevInlineBehavior = docEl ? docEl.style.scrollBehavior : '';
       var rafId = 0;
       var cancelled = false;
+      var nativeSmoothActive = false;
+      var cancelNativeSmooth = null;
 
-      function cleanup(restoreBehavior) {
+      function stopNativeSmooth() {
+        if (!nativeSmoothActive) return;
+        nativeSmoothActive = false;
+        var docEl = document.documentElement;
+        var prevInline = docEl ? docEl.style.scrollBehavior : '';
+        if (docEl) docEl.style.scrollBehavior = 'auto';
+        try { window.scrollTo(0, currentScrollY()); } catch (_) {}
+        if (docEl) docEl.style.scrollBehavior = prevInline;
+      }
+
+      function cleanup() {
         cancelled = true;
         if (rafId) {
           cancelAnimationFrame(rafId);
           rafId = 0;
         }
-        if (restoreBehavior && docEl) docEl.style.scrollBehavior = prevInlineBehavior;
         restoreActive = false;
         restoreCancel = null;
         pendingRestoreY = 0;
       }
 
       restoreActive = true;
-      restoreCancel = function () { cleanup(true); };
+      restoreCancel = function () {
+        if (cancelNativeSmooth) cancelNativeSmooth();
+        else cleanup();
+      };
 
       var waitStart = (window.performance && performance.now) ? performance.now() : Date.now();
       var HEIGHT_WAIT_MS = 900;
 
       function beginAnimation(clampedY) {
-        if (cancelled || userInteractedScroll) { cleanup(true); return; }
-        if (clampedY <= 12) { cleanup(true); return; }
+        if (cancelled || userInteractedScroll) { cleanup(); return; }
+        if (clampedY <= 12) { cleanup(); return; }
         if (isReducedMotion()) {
           applyState(true, true, false);
           scrollToYInstant(clampedY);
-          cleanup(true);
+          cleanup();
           var settleLeft = 2;
           (function settleJump() {
             if (userInteractedScroll) return;
@@ -1539,44 +1561,59 @@
           })();
           return;
         }
+        lockHeroIntroAnim();
         measureCarMorph(true);
-        if (docEl) docEl.style.scrollBehavior = 'auto';
-        var startTime = (window.performance && performance.now) ? performance.now() : Date.now();
-        var duration = Math.min(680, Math.max(280, 240 + Math.sqrt(Math.max(0, clampedY)) * 8));
-        var lastMaxY = Math.max(clampedY, getMaxY());
+        nativeSmoothActive = true;
+        var smoothEnded = false;
+        var fallbackTimer = 0;
+        var scrollEndHandler = null;
 
-        function step() {
-          if (cancelled || userInteractedScroll) { cleanup(true); return; }
-          var now = (window.performance && performance.now) ? performance.now() : Date.now();
-          var p = (now - startTime) / duration;
-          if (p > 1) p = 1;
-          var eased = 1 - Math.pow(1 - p, 3);
-          var curMaxY = getMaxY();
-          if (curMaxY > lastMaxY) lastMaxY = curMaxY;
-          var dynamicTarget = Math.min(target, lastMaxY);
-          try { window.scrollTo(0, dynamicTarget * eased); } catch (_) {}
-          if (p < 1) {
-            rafId = requestAnimationFrame(step);
-          } else {
-            try { window.scrollTo(0, dynamicTarget); } catch (_) {}
-            cleanup(true);
+        function finishNativeSmooth(cancelledByUser) {
+          if (smoothEnded) return;
+          smoothEnded = true;
+          if (cancelledByUser) stopNativeSmooth();
+          nativeSmoothActive = false;
+          if (scrollEndHandler && 'onscrollend' in window) {
+            window.removeEventListener('scrollend', scrollEndHandler);
           }
+          if (fallbackTimer) {
+            clearTimeout(fallbackTimer);
+            fallbackTimer = 0;
+          }
+          cancelNativeSmooth = null;
+          cleanup();
         }
-        rafId = requestAnimationFrame(step);
+        cancelNativeSmooth = function () { finishNativeSmooth(true); };
+
+        if ('onscrollend' in window) {
+          scrollEndHandler = function () { finishNativeSmooth(false); };
+          window.addEventListener('scrollend', scrollEndHandler, { once: true });
+        }
+        fallbackTimer = setTimeout(function () {
+          finishNativeSmooth(false);
+        }, Math.min(2600, Math.max(1200, 700 + Math.sqrt(Math.max(0, clampedY)) * 24)));
+
+        try {
+          window.scrollTo({ top: clampedY, behavior: 'smooth' });
+        } catch (_) {
+          scrollToYInstant(clampedY);
+          finishNativeSmooth(false);
+        }
       }
 
       function waitHeight() {
-        if (cancelled || userInteractedScroll) { cleanup(true); return; }
+        if (cancelled || userInteractedScroll) { cleanup(); return; }
         var now = (window.performance && performance.now) ? performance.now() : Date.now();
         var maxY = getMaxY();
-        if (maxY >= target - 1 || (now - waitStart) >= HEIGHT_WAIT_MS) {
+        var pageLoaded = document.readyState === 'complete';
+        if ((maxY >= target - 1 && pageLoaded) || (now - waitStart) >= HEIGHT_WAIT_MS) {
           beginAnimation(Math.min(target, maxY));
           return;
         }
         rafId = requestAnimationFrame(waitHeight);
       }
 
-      // 先等两帧让首屏 DOM/字体布局落稳，再等待页面高度达标并执行单次自控平滑滚动
+      // 先等两帧让首屏 DOM/字体布局落稳，再等待页面高度达标并执行单次原生平滑滚动
       rafId = requestAnimationFrame(function () {
         rafId = requestAnimationFrame(waitHeight);
       });
@@ -1766,6 +1803,172 @@
     });
   }
 
+  // 12. 车辆详情页：技能官方演示视频（封面 Facade → 点击原地加载真实视频）
+  function initSkillVideos() {
+    if (!document.querySelector('.skill-video-btn')) return;
+    var ALLOWED_PREFIX = 'https://vod.cc.163.com/';
+    var LOAD_TIMEOUT_MS = 15000;
+
+    function isAllowedUrl(url) {
+      return typeof url === 'string' && url.indexOf(ALLOWED_PREFIX) === 0;
+    }
+
+    function pauseOtherVideos(except) {
+      [].forEach.call(document.querySelectorAll('video'), function (video) {
+        if (!video || video === except) return;
+        if (!video.paused) {
+          try { video.pause(); } catch (_) {}
+        }
+      });
+    }
+
+    function clearBox(box) {
+      while (box.firstChild) box.removeChild(box.firstChild);
+    }
+
+    function buildLoadingStatus() {
+      var status = document.createElement('div');
+      status.className = 'skill-video-status skill-video-status--loading';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      var spinner = document.createElement('span');
+      spinner.className = 'skill-video-spinner';
+      spinner.setAttribute('aria-hidden', 'true');
+      var label = document.createElement('span');
+      label.textContent = '正在加载演示…';
+      status.appendChild(spinner);
+      status.appendChild(label);
+      return status;
+    }
+
+    function buildErrorStatus(box, url, title) {
+      var status = document.createElement('div');
+      status.className = 'skill-video-status skill-video-status--error';
+      status.setAttribute('role', 'alert');
+      var heading = document.createElement('p');
+      heading.className = 'skill-video-error-title';
+      heading.textContent = '演示视频加载失败';
+      var sub = document.createElement('p');
+      sub.className = 'skill-video-error-sub';
+      sub.textContent = '视频源暂不可用或网络波动，可重试或在新窗口打开观看。';
+      var actions = document.createElement('div');
+      actions.className = 'skill-video-error-actions';
+      var retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'skill-video-retry';
+      retry.textContent = '重试';
+      retry.addEventListener('click', function () {
+        startPlayback(box, url, title);
+      });
+      var open = document.createElement('a');
+      open.className = 'skill-video-open';
+      open.href = url;
+      open.target = '_blank';
+      open.rel = 'noopener noreferrer';
+      open.textContent = '新窗口打开';
+      actions.appendChild(retry);
+      actions.appendChild(open);
+      status.appendChild(heading);
+      status.appendChild(sub);
+      status.appendChild(actions);
+      return status;
+    }
+
+    function showError(box, url, title) {
+      if (!box) return;
+      var video = box.querySelector('video.skill-video-el');
+      if (video && video.parentNode) video.parentNode.removeChild(video);
+      var oldStatus = box.querySelector('.skill-video-status');
+      if (oldStatus && oldStatus.parentNode) oldStatus.parentNode.removeChild(oldStatus);
+      box.classList.remove('is-loading');
+      box.classList.add('is-error');
+      box.appendChild(buildErrorStatus(box, url, title));
+    }
+
+    function startPlayback(box, url, title) {
+      if (!box || !isAllowedUrl(url)) return;
+      box.classList.remove('is-error');
+      var existing = box.querySelector('video.skill-video-el');
+      if (existing && existing.getAttribute('data-video-src') === url && existing.readyState >= 2 && !existing.error) {
+        pauseOtherVideos(existing);
+        try {
+          var replay = existing.play();
+          if (replay && replay.catch) replay.catch(function () {});
+        } catch (_) {}
+        return;
+      }
+
+      clearBox(box);
+      pauseOtherVideos(null);
+      box.classList.remove('is-ready');
+      box.classList.add('is-loading');
+      var loading = buildLoadingStatus();
+      box.appendChild(loading);
+
+      var video = document.createElement('video');
+      video.className = 'skill-video-el';
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.referrerPolicy = 'no-referrer';
+      video.setAttribute('playsinline', '');
+      video.setAttribute('referrerpolicy', 'no-referrer');
+      video.setAttribute('aria-label', (title || '技能') + '演示视频');
+      video.setAttribute('data-video-src', url);
+
+      var ready = false;
+      var failed = false;
+      var timer = 0;
+      function markReady() {
+        if (ready || failed) return;
+        ready = true;
+        if (timer) {
+          clearTimeout(timer);
+          timer = 0;
+        }
+        box.classList.remove('is-loading');
+        box.classList.add('is-ready');
+        if (loading.parentNode) loading.parentNode.removeChild(loading);
+      }
+      function markFailed() {
+        if (failed) return;
+        failed = true;
+        if (timer) {
+          clearTimeout(timer);
+          timer = 0;
+        }
+        showError(box, url, title);
+      }
+
+      ['loadeddata', 'canplay'].forEach(function (evName) {
+        video.addEventListener(evName, markReady);
+      });
+      video.addEventListener('error', markFailed);
+      timer = setTimeout(function () {
+        if (!ready && !failed) markFailed();
+      }, LOAD_TIMEOUT_MS);
+
+      video.src = url;
+      box.appendChild(video);
+      try {
+        var playPromise = video.play();
+        if (playPromise && playPromise.catch) playPromise.catch(function () {});
+      } catch (_) {}
+    }
+
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      var btn = target && target.closest ? target.closest('.skill-video-btn') : null;
+      if (!btn) return;
+      var box = btn.closest('.skill-video-box');
+      var url = (btn.getAttribute('data-video-url') || '').trim();
+      if (!box || !isAllowedUrl(url)) return;
+      e.preventDefault();
+      startPlayback(box, url, btn.getAttribute('data-video-title') || '');
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     [].forEach.call(document.querySelectorAll('.story-share-img'), function (img) {
       if (img.complete && img.naturalWidth === 0) degradeStoryShareImage(img);
@@ -1781,6 +1984,7 @@
     initBalanceFlow();
     initTopbarFloat();
     initStoryShareLightbox();
+    initSkillVideos();
     document.documentElement.classList.add('seo-smooth-ready');
   });
 })();

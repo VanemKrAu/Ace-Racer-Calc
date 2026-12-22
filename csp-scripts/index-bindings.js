@@ -38,7 +38,9 @@
   var restoreCancel = null;
 
   function currentScrollY() {
-    return Math.max(0, Math.round(window.pageYOffset || window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0));
+    var y = window.scrollY;
+    if (typeof y !== 'number') y = window.pageYOffset;
+    return Math.max(0, Math.round(y || 0));
   }
 
   function scrollToYInstant(targetY) {
@@ -82,6 +84,7 @@
       // 卸载/隐藏瞬间部分浏览器会把 scrollY 临时归零，保住离开前的真实位置
       yToSave = lastObservedY;
     }
+    lastObservedY = curY;
     persistScrollState(yToSave, lastActivityTs);
   }
 
@@ -118,7 +121,6 @@
   }
 
   window.addEventListener('scroll', function () {
-    lastObservedY = currentScrollY();
     lastActivityTs = Date.now();
     recordActiveTs(false);
   }, { passive: true });
@@ -712,36 +714,48 @@
         return Boolean(mq && mq.matches) || Boolean(document.body && document.body.classList.contains('performance-mode'));
       }
 
-      var docEl = document.documentElement;
-      var prevInlineBehavior = docEl ? docEl.style.scrollBehavior : '';
       var rafId = 0;
       var cancelled = false;
+      var nativeSmoothActive = false;
+      var cancelNativeSmooth = null;
 
-      function cleanup(restoreBehavior) {
+      function stopNativeSmooth() {
+        if (!nativeSmoothActive) return;
+        nativeSmoothActive = false;
+        var docEl = document.documentElement;
+        var prevInline = docEl ? docEl.style.scrollBehavior : '';
+        if (docEl) docEl.style.scrollBehavior = 'auto';
+        try { window.scrollTo(0, currentScrollY()); } catch (_) {}
+        if (docEl) docEl.style.scrollBehavior = prevInline;
+      }
+
+      function cleanup() {
         cancelled = true;
         if (rafId) {
           window.cancelAnimationFrame(rafId);
           rafId = 0;
         }
-        if (restoreBehavior && docEl) docEl.style.scrollBehavior = prevInlineBehavior;
         restoreActive = false;
         restoreCancel = null;
         pendingRestoreY = 0;
       }
 
       restoreActive = true;
-      restoreCancel = function () { cleanup(true); };
+      restoreCancel = function () {
+        if (cancelNativeSmooth) cancelNativeSmooth();
+        else cleanup();
+      };
 
       var waitStart = (window.performance && performance.now) ? performance.now() : Date.now();
       var HEIGHT_WAIT_MS = 900;
 
       function beginAnimation(clampedY) {
-        if (cancelled || userInteractedScroll) { cleanup(true); return; }
-        if (clampedY <= 12) { cleanup(true); return; }
+        if (cancelled || userInteractedScroll) { cleanup(); return; }
+        if (clampedY <= 12) { cleanup(); return; }
         if (isReducedMotion()) {
           applyState(true, true);
           scrollToYInstant(clampedY);
-          cleanup(true);
+          cleanup();
           var settleLeft = 2;
           (function settleJump() {
             if (userInteractedScroll) return;
@@ -750,44 +764,58 @@
           })();
           return;
         }
-        measureMorph();
-        if (docEl) docEl.style.scrollBehavior = 'auto';
-        var startTime = (window.performance && performance.now) ? performance.now() : Date.now();
-        var duration = Math.min(680, Math.max(280, 240 + Math.sqrt(Math.max(0, clampedY)) * 8));
-        var lastMaxY = Math.max(clampedY, getMaxY());
+        if (!metrics && !carMetrics) measureMorph();
+        nativeSmoothActive = true;
+        var smoothEnded = false;
+        var fallbackTimer = 0;
+        var scrollEndHandler = null;
 
-        function step() {
-          if (cancelled || userInteractedScroll) { cleanup(true); return; }
-          var now = (window.performance && performance.now) ? performance.now() : Date.now();
-          var p = (now - startTime) / duration;
-          if (p > 1) p = 1;
-          var eased = 1 - Math.pow(1 - p, 3);
-          var curMaxY = getMaxY();
-          if (curMaxY > lastMaxY) lastMaxY = curMaxY;
-          var dynamicTarget = Math.min(target, lastMaxY);
-          try { window.scrollTo(0, dynamicTarget * eased); } catch (_) {}
-          if (p < 1) {
-            rafId = window.requestAnimationFrame(step);
-          } else {
-            try { window.scrollTo(0, dynamicTarget); } catch (_) {}
-            cleanup(true);
+        function finishNativeSmooth(cancelledByUser) {
+          if (smoothEnded) return;
+          smoothEnded = true;
+          if (cancelledByUser) stopNativeSmooth();
+          nativeSmoothActive = false;
+          if (scrollEndHandler && 'onscrollend' in window) {
+            window.removeEventListener('scrollend', scrollEndHandler);
           }
+          if (fallbackTimer) {
+            clearTimeout(fallbackTimer);
+            fallbackTimer = 0;
+          }
+          cancelNativeSmooth = null;
+          cleanup();
         }
-        rafId = window.requestAnimationFrame(step);
+        cancelNativeSmooth = function () { finishNativeSmooth(true); };
+
+        if ('onscrollend' in window) {
+          scrollEndHandler = function () { finishNativeSmooth(false); };
+          window.addEventListener('scrollend', scrollEndHandler, { once: true });
+        }
+        fallbackTimer = setTimeout(function () {
+          finishNativeSmooth(false);
+        }, Math.min(2600, Math.max(1200, 700 + Math.sqrt(Math.max(0, clampedY)) * 24)));
+
+        try {
+          window.scrollTo({ top: clampedY, behavior: 'smooth' });
+        } catch (_) {
+          scrollToYInstant(clampedY);
+          finishNativeSmooth(false);
+        }
       }
 
       function waitHeight() {
-        if (cancelled || userInteractedScroll) { cleanup(true); return; }
+        if (cancelled || userInteractedScroll) { cleanup(); return; }
         var now = (window.performance && performance.now) ? performance.now() : Date.now();
         var maxY = getMaxY();
-        if (maxY >= target - 1 || (now - waitStart) >= HEIGHT_WAIT_MS) {
+        var pageLoaded = document.readyState === 'complete';
+        if ((maxY >= target - 1 && pageLoaded) || (now - waitStart) >= HEIGHT_WAIT_MS) {
           beginAnimation(Math.min(target, maxY));
           return;
         }
         rafId = window.requestAnimationFrame(waitHeight);
       }
 
-      // 先等两帧让首屏 DOM/草稿布局落稳，再等待页面高度达标并执行单次自控平滑滚动
+      // 先等两帧让首屏 DOM/草稿布局落稳，再等待页面高度达标并执行单次原生平滑滚动
       rafId = window.requestAnimationFrame(function () {
         rafId = window.requestAnimationFrame(waitHeight);
       });

@@ -3,12 +3,13 @@
 """重新渲染 PWA 截图（manifest.json 引用的那 6 张 WebP）。
 
 用法：
-    python scripts/render-screenshots.py                 # 默认截本地 http 服务（当前工作区代码）
+    python scripts/render-screenshots.py                 # 默认起本地静态服务，截当前工作区代码
     python scripts/render-screenshots.py --url <地址>     # 换地址（如线上 https://aceracercalc.top/）
     python scripts/render-screenshots.py --out <目录>     # 换输出目录（默认项目根目录）
     python scripts/render-screenshots.py --chrome <路径>  # 指定 Chromium / Edge 可执行文件
+    python scripts/render-screenshots.py --quality <1-100> # WebP 压缩质量（默认 88）
 
-输出（与 manifest.json 中的 sizes / type 声明一致）：
+输出（直接输出 WebP，不再输出 PNG；与 manifest.json 中的 sizes / type 声明一致）：
     screenshot-desktop-1.webp ~ 3.webp   2560×1516（1280×758 视口 @2x）
     screenshot-mobile-1.webp  ~ 3.webp   1440×3200（720×1600 视口 @2x）
 

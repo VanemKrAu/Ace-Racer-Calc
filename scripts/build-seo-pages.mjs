@@ -270,12 +270,38 @@ function skillIconBox(iconKey, alt) {
   return `<div class="skill-icon-wrap">${iconImgHtml(iconKey, { root: '../', cls: 'skill-icon-img', alt, decorative: false })}</div>`;
 }
 
+function skillVideoFacadeHtml({ videoUrl, title, ariaLabel, posterSrc = '', carStageHtml = '', kindLabel = '', kindClass = '', iconKey = '' }) {
+  if (!videoUrl) return '';
+  const hasCover = Boolean(posterSrc || carStageHtml);
+  let mediaHtml;
+  if (posterSrc) {
+    mediaHtml = `<span class="skill-video-media has-share-poster" aria-hidden="true"><img class="skill-video-poster" src="${esc(posterSrc)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`;
+  } else if (carStageHtml) {
+    mediaHtml = `<span class="skill-video-media is-car-stage" aria-hidden="true">${carStageHtml}</span>`;
+  } else {
+    mediaHtml = `<span class="skill-video-media is-fallback" aria-hidden="true">${iconKey ? iconImgHtml(iconKey, { root: '../', cls: 'skill-video-icon', decorative: true }) : ''}</span>`;
+  }
+  const kindHtml = kindLabel
+    ? `<span class="skill-video-kind${kindClass ? ` ${kindClass}` : ''}">${esc(kindLabel)}</span>`
+    : '';
+  return `<div class="skill-video-box">
+      <button type="button" class="skill-video-btn${hasCover ? ' has-poster' : ''}" data-video-url="${esc(videoUrl)}" data-video-title="${esc(title)}" aria-label="${esc(ariaLabel)}">
+        ${mediaHtml}
+        <span class="skill-video-scrim" aria-hidden="true"></span>
+        <span class="skill-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7.0 3.34 7.0 20.66 22.0 12.0"/></svg></span>
+        ${kindHtml}
+        <span class="skill-video-badge">官方演示 · 点击播放</span>
+      </button>
+    </div>`;
+}
+
 function buildSkillsSection(car, wiki, tagMap, globalTagMap) {
   const ult = wiki.ult || {};
   const sp = wiki.sp || null;
   const passive = wiki.passive || {};
   const panels = wiki.panels || {};
   const ultName = ult.name || `${car.name} 大招`;
+  const shareImage = typeof wiki.shareImage === 'string' ? wiki.shareImage.trim() : '';
   const threshold = ult.minChargePct ?? car.ult_threshold;
   const growth = ult.lvGrowth;
   let growthHtml = '';
@@ -303,17 +329,64 @@ function buildSkillsSection(car, wiki, tagMap, globalTagMap) {
       </div>`).join('\n      ')}
     </div>` : '';
   const spPanels = Array.isArray(panels.sp) ? panels.sp : [];
+  const ultVideoUrl = typeof ult.video === 'string' ? ult.video.trim() : '';
+  const spVideoUrl = sp && typeof sp.video === 'string' ? sp.video.trim() : '';
+  const spName = sp?.name || 'SP 技能';
+  const ultVideoHtml = ultVideoUrl
+    ? skillVideoFacadeHtml({
+      videoUrl: ultVideoUrl,
+      title: ultName,
+      ariaLabel: `播放${ultName}演示视频`,
+      posterSrc: shareImage,
+      carStageHtml: shareImage ? '' : carRenderImgHtml(car, { root: '../', cls: 'skill-video-car', decorative: true }),
+      kindLabel: '大招演示',
+      kindClass: 'is-ult',
+      iconKey: ult.icon || ''
+    })
+    : '';
+  const spVideoHtml = spVideoUrl
+    ? skillVideoFacadeHtml({
+      videoUrl: spVideoUrl,
+      title: spName,
+      ariaLabel: `播放${spName}演示视频`,
+      posterSrc: shareImage,
+      carStageHtml: shareImage ? '' : carRenderImgHtml(car, { root: '../', cls: 'skill-video-car', decorative: true }),
+      kindLabel: 'SP 演示',
+      kindClass: 'is-sp',
+      iconKey: sp?.icon || ''
+    })
+    : '';
+  const ultDescHtml = ult.desc ? `<p class="skill-desc">${wikiRichHtml(ult.desc, tagMap, globalTagMap)}</p>` : '';
+  const ultOverviewHtml = ultVideoHtml
+    ? `<div class="skill-overview skill-overview--with-video">
+        <div class="skill-overview-text">
+          ${ultDescHtml}
+          ${growthHtml}
+        </div>
+        ${ultVideoHtml}
+      </div>`
+    : `${ultDescHtml}
+      ${growthHtml}`;
+  const spDescHtml = sp?.desc ? `<p class="skill-desc">${wikiRichHtml(sp.desc, tagMap, globalTagMap)}</p>` : '';
+  const spOverviewHtml = spVideoHtml
+    ? `<div class="skill-overview skill-overview--with-video">
+        <div class="skill-overview-text">
+          ${spDescHtml}
+        </div>
+        ${spVideoHtml}
+      </div>`
+    : spDescHtml;
   const spHtml = sp && (sp.name || sp.desc || spPanels.length) ? `<article class="skill-card">
     <div class="skill-card-head">
       <div class="skill-card-title">
-        ${skillIconBox(sp.icon, `${sp.name || 'SP 技能'} 图标`)}
+        ${skillIconBox(sp.icon, `${spName} 图标`)}
         <div class="skill-title-stack">
           <span class="skill-kicker">SP SKILL · 特殊技能</span>
-          <h3>${esc(sp.name || 'SP 技能')}</h3>
+          <h3>${esc(spName)}</h3>
         </div>
       </div>
     </div>
-    ${sp.desc ? `<p class="skill-desc">${wikiRichHtml(sp.desc, tagMap, globalTagMap)}</p>` : ''}
+    ${spOverviewHtml}
     ${renderSkillPanels('SP 面板数值', spPanels, tagMap, globalTagMap)}
   </article>` : '';
   const extraNames = Array.isArray(passive.extraNames) ? passive.extraNames : [];
@@ -337,8 +410,7 @@ function buildSkillsSection(car, wiki, tagMap, globalTagMap) {
         </div>
         <span class="skill-meta-note">释放阈值 ${esc(fmt(threshold))}%</span>
       </div>
-      ${ult.desc ? `<p class="skill-desc">${wikiRichHtml(ult.desc, tagMap, globalTagMap)}</p>` : ''}
-      ${growthHtml}
+      ${ultOverviewHtml}
       ${subHtml}
       ${ultPanelsHtml}
     </article>
@@ -1337,7 +1409,8 @@ function buildGuidePage(cars, talents, datePublished = LAST_MOD) {
     { q: '为什么每次开大消耗不是阈值？', a: '每次开大固定清空一整管 100% 能量，阈值只决定能否释放；超出的部分才按 max(0, 能量 − 100) 带入下一大。' },
     { q: '先机和汇能怎么反算？', a: '在「先机汇能」模式里改动先机或汇能任意一项，另一项会按首发一大刚好达标自动反算，公式与「一气首大常用反算公式」一致；也可以直接在首页计算器里填好车辆与氮气规格后改任意一项，让另一项自动联动。' },
     { q: '为什么装了增益装置就不能选反制和赋能？', a: '单人竞速、组队竞速、巅峰赛是增益装置适用模式：装备装置后没有对手反制、赋能和队友辅助，页面会自动锁定并清空对应项，所以装置充能不再乘 0.82 或 1.05，也没有辅助核心的 1.3 倍。' },
-    { q: '缺一不可和复苏怎么算？', a: '缺一不可在满反下「己方完美」+0.8%/秒 × 0.82 = 0.656%/秒、「敌非完美」+1.2%/秒 × 0.82 = 0.984%/秒，两边同时吃满为 1.64%/秒，按整数秒计；复苏之泉在未超 260km/h 或耐久低于 25% 时触发，5 秒 × 2.5%/秒 = 12.5%，满反后 10.25%/次。二者都只受反制影响，不受充能效率影响。' }
+    { q: '缺一不可和复苏怎么算？', a: '缺一不可在满反下「己方完美」+0.8%/秒 × 0.82 = 0.656%/秒、「敌非完美」+1.2%/秒 × 0.82 = 0.984%/秒，两边同时吃满为 1.64%/秒，按整数秒计；复苏之泉在未超 260km/h 或耐久低于 25% 时触发，5 秒 × 2.5%/秒 = 12.5%，满反后 10.25%/次。二者都只受反制影响，不受充能效率影响。' },
+    { q: '车型详情页能看到哪些额外内容？', a: '每辆正式车都有独立详情页：除原技能与数值面板、Lv.1 → Lv.10 成长和技能词条释义气泡外，有官方演示视频的大招 / SP 技能可点击封面原地播放（不点播不加载视频），有官方分享图的车辆还可在车厂故事卡右侧查看并打开灯箱大图，另含出厂日期、S 型平衡性调整历史、获取途径与品级标签。' }
   ];
 
   const jsonLd = jsonLdScript({

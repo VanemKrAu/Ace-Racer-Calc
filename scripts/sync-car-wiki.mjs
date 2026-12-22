@@ -12,12 +12,12 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DEFAULT_PRIMARY_DIR = 'E:\\AceRacer\\RECA-private\\deploy\\community-export\\26-12-11_29949296_android\\full\\vehicles\\vehicles';
-const DEFAULT_BALANCE_FILE = 'E:\\AceRacer\\RECA-private\\deploy\\community-export\\26-12-11_29949296_android\\full\\balance\\balance.json';
-const DEFAULT_IMAGES_DIR = 'E:\\AceRacer\\RECA-private\\deploy\\community-export\\26-12-11_29949296_android\\full\\vehicles\\images';
-const DEFAULT_VEHICLES_FILE = 'E:\\AceRacer\\RECA-private\\deploy\\community-export\\26-12-11_29949296_android\\full\\vehicles\\vehicles.json';
-const FALLBACK_DIR = join(ROOT, 'data', '26-07-15_29734784_android', 'full', 'vehicles');
 const FALLBACK_ASSETS_DIR = join(ROOT, 'data', '26-07-15_29734784_android', 'full');
+const FALLBACK_DIR = join(FALLBACK_ASSETS_DIR, 'vehicles');
+const DEFAULT_PRIMARY_DIR = process.env.ACE_VEHICLES_DIR || FALLBACK_DIR;
+const DEFAULT_BALANCE_FILE = process.env.ACE_BALANCE_FILE || join(FALLBACK_ASSETS_DIR, 'balance', 'balance.json');
+const DEFAULT_IMAGES_DIR = process.env.ACE_IMAGES_DIR || join(FALLBACK_ASSETS_DIR, 'assets');
+const DEFAULT_VEHICLES_FILE = process.env.ACE_VEHICLES_FILE || join(FALLBACK_ASSETS_DIR, 'vehicles', 'vehicles.json');
 const ICON_ROOT = join(ROOT, 'data', 'icon');
 const SKILL_ICON_OUT = join(ICON_ROOT, 'skills');
 const OUT_FILE = join(ROOT, 'data', 'car-wiki.json');
@@ -517,6 +517,7 @@ function extractUlt(item, car, lvFirst, lvLast, panelMap, iconResolver) {
     name: cleanPlain(ultimate.name),
     icon: iconResolver(ultIconRaw),
     minChargePct,
+    video: extractSkillVideoUrl(item?.media?.skillVideo?.ultimate?.url, item?.id ?? car.id, 'ultimate'),
     desc: cleanRich(descRaw, panelMap),
     lvTitle: cleanPlain(lvLast?.level_title),
     lvGrowth: computeLvGrowth(lvFirst, lvLast),
@@ -539,6 +540,7 @@ function extractSp(item, panelMap, iconResolver) {
   return {
     name: cleanPlain(sp.name),
     icon: iconResolver(spIconRaw),
+    video: extractSkillVideoUrl(item?.media?.skillVideo?.sp?.url, item?.id, 'sp'),
     desc: cleanRich(descRaw, panelMap)
   };
 }
@@ -568,6 +570,17 @@ function extractPassive(item, lvLast, panelMap, iconResolver) {
 }
 
 const SHARE_IMAGE_ALLOWED_PREFIX = 'https://h65.gdl.netease.com/';
+const SKILL_VIDEO_ALLOWED_PREFIX = 'https://vod.cc.163.com/';
+
+function extractSkillVideoUrl(raw, carId, kind) {
+  const url = String(raw ?? '').trim();
+  if (!url) return '';
+  if (!url.startsWith(SKILL_VIDEO_ALLOWED_PREFIX)) {
+    console.warn(`[sync-car-wiki] warning: skipped non-whitelisted ${kind} skill video url for car ${carId}: ${url}`);
+    return '';
+  }
+  return url;
+}
 
 function extractShareImage(item) {
   const candidates = [
@@ -688,6 +701,9 @@ function main() {
   console.log(`[sync-car-wiki] obtain: ${obtainCars} cars, obtain tags: ${obtainTagCars} cars, obtain icons: ${obtainIconEntries} entries`);
   const shareImageCars = Object.values(sorted).filter((entry) => entry.shareImage).length;
   console.log(`[sync-car-wiki] share images: ${shareImageCars} cars`);
+  const ultVideoCars = Object.values(sorted).filter((entry) => entry.ult?.video).length;
+  const spVideoCars = Object.values(sorted).filter((entry) => entry.sp?.video).length;
+  console.log(`[sync-car-wiki] skill videos: ult=${ultVideoCars} cars, sp=${spVideoCars} cars`);
 }
 
 main();

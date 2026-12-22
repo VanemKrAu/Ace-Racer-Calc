@@ -1,7 +1,7 @@
 # 王牌竞速芯片计算器 · 网站 UI 设计与工程规范 (UI-SPEC)
 
-> **版本**：v3.0 (2026-12-16)
-> **适用范围**：本项目所有前端页面与脚本，包括主页面 `index.html`、样式（`style.css`、`community-plans.css`、`site-drawer.css`、`seo-pages.css`）、数据脚本（`car-database.js`、`data/talents-data.js`、`data/drawer-cars.js`、`cdn-icons.js`）、动态交互脚本（`csp-scripts/index-bindings.js`、`csp-scripts/index-01.js` ~ `index-14.js`、`v4.js`、`community-plans.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js`、`site-drawer.js`）以及静态 SEO 长尾页（`guide.html`、`cars/index.html`、`cars/<id>.html`）。
+> **版本**：v3.1 (2026-12-22)
+> **适用范围**：本项目所有前端页面与脚本，包括主页面 `index.html`、样式（`style.css`、`community-plans.css`、`site-drawer.css`、`seo-pages.css`）、数据脚本（`car-database.js`、`data/talents-data.js`、`data/drawer-cars.js`、`cdn-icons.js`）、构建期词条数据（`data/wiki-tips.json`、`data/wiki-tips-meta.json`）、动态交互脚本（`csp-scripts/index-bindings.js`、`csp-scripts/index-01.js` ~ `index-14.js`、`scroll-early.js`、`v4.js`、`community-plans.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js`、`site-drawer.js`）以及静态 SEO 长尾页（`guide.html`、`cars/index.html`、`cars/<id>.html`）。
 > **核心宗旨**：**所有后续开发人员与 Agent 必须 100% 遵守本规范，严禁凭主观臆想自创 UI 或随意打破既有排版平衡**。
 
 ---
@@ -247,7 +247,7 @@ if (shouldShut) {
   - `max-width: 640px`：方案库手机端标题栏/徽章/按钮等（`community-plans.css` 多数移动适配块）
   - `max-width: 599px`：开局连发三格纵向排布（`style.css`）
   - `max-width: 480px` / `400px` / `374px` / `600px` / `760px`：小屏与方案库局部微调
-  - `seo-pages.css`：`max-width: 980px` 与 `max-width: 720px` 两级静态页响应式
+  - `seo-pages.css`：详情页车身 FLIP 启动门槛 `min-width: 860px`，以及 `max-width: 1024px / 980px / 767px / 760px / 640px` 等静态页响应式（以文件实际规则为准）。
 - 断点变更须同时检查 `v4.js` 中 `isMobile()` / 850px 媒体查询监听（横竖屏切换时自动装/卸折叠机制）。
 
 ### 2. 移动端头部单行排布铁律
@@ -304,7 +304,7 @@ if (shouldShut) {
   4. **赛车目录**（`data-sd-section="cars"`）：常驻展开，头部为整行直达链接 `#sdCarsLink`（右侧配备朝右小三角 `.sd-sec-go` 提示跳转到 `cars/index.html`），内部配备目录专属搜索框 `#sdCarSearch`（含清除按钮与回车直达）+ 定位筛选 `sd-pos-pills` + 滚动列表，静态页数据来自 `data/drawer-cars.js`（`window.__DRAWER_CARS`）；
   5. **使用指南**（`data-sd-section="guide"`）：常驻展开，头部为整行直达链接 `#sdGuideLink`（右侧配备朝右小三角 `.sd-sec-go` 提示跳转到 `guide.html`），内部列出 8 个指南章节锚点；
   6. **底部固定「界面语言」切换栏**（`.sd-foot` / `#siteDrawerFoot`）：主站位于 `.sd-body` 下方并含安全区底部留白，将原顶栏 `#langToggleBtn`（保留 `#langBtnText`）封装为 `.sd-foot-card.sd-section` 水平语言卡片；静态 SEO 页无双语切换时保持隐藏。
-- 主站顶栏 `.top-bar` 改为固定顶栏（`position: fixed`，顶部未滚动时全透明无横框、`.top-right` 仅展示 `38×38px` 圆形 SVG 纯图标 `[使用指南 (guide.html)] → [赛车目录 (cars/index.html)] → [主题切换 (#themeBtn)]`）；向下滚动超过阈值（`scrollY > 44` 开启、`< 20` 关闭滞回防抖）切换 `.is-scrolled`（同步切换 `body.top-bar-scrolled`）后，`.top-bar-inner` 以 `.34s` 缓出曲线收敛为居中悬浮毛玻璃胶囊（通用 `720px`，选中赛车且 `≥860px` 平板横屏及桌面放宽至 `min(100%, 960px)`，背景置于 `::before` 伪元素以 `opacity: 0 → 1` 平滑淡入避免合成层闪顿，暗色回归 `v163` 上顶栏经典毛玻璃规范：`rgba(20, 23, 32, .36)`、`border: 1px solid rgba(255, 255, 255, .11)`、`box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55)`、`blur(24px) saturate(1.75)`；浅色使用 `rgba(255, 255, 255, .44)`、`rgba(255, 255, 255, .72)` 边框与 `inset 0 1px 0 rgba(255, 255, 255, .92)` 柔影），`.header` 中的 `60×60px` Logo 与 `<h1>` 在 `scrollY ∈ [0, 84]` 区间执行实时 Scroll-Linked FLIP 缩放平移动画（移除了 `.top-brand-clip`/`.top-brand-mini` 的透明度延迟并在胶囊收窄动画期实时追踪按钮屏幕坐标、前 86% 抵达坐标后原地 14% 互补淡入以实现平板/电脑零重影交接），最终合拢为左侧圆角 Logo 一键回顶按钮（`#topLogoBtn`：「王牌竞速计算器 / Ace Racer Calc」；`≥560px` 平板/桌面展示全称，`≤559px` 手机通过 `.top-brand-mid` 收起精简为「王牌计算器 / Ace Calc」且点击平滑逆向回顶）；同时在 `≥860px` 且已选车辆时（`body.has-calc-car-morph`），紧随 `#topLogoBtn` 右侧接入 1px 渐变细分隔线 `#topCarDivider` 与弹性车位 `#topCarBtn`（`72×38px` 车身图 + 车名），解除 `.car-hero` / `.car-stage` 的 `overflow: hidden` 与 `isolation` 限制，使选车展台 `#carImage` 与 `#carPreviewName` 随滚动实时 FLIP 飞入（支持动态追踪切车、教程折展及双语切换，点击平滑回顶）；右侧「使用指南」「赛车目录」同步横向展开说明文字（手机 `≤640px` 显示两字「指南」「目录」），而 `#themeBtn` 全端始终保留纯图标圆钮不展开文字；社区编辑悬浮条 `.cp-editing-bar` 在桌面滚动态自动下移至 `top: 70px`、抽屉开启时淡出，在移动端 `≤759px` 固定置于 `top: 62px` 并给 `.header` 让出 `padding-top: 62px` 防文字遮挡；带锚点/`pageshow` 首屏处于已滚动位置时以 `.is-instant` 无过渡直达最终态，5 分钟内短时刷新统一记录上次浏览纵坐标并于首屏从页面顶部平滑滚回原位（主站与静态 SEO 页一致，`prefers-reduced-motion` / `performance-mode` 直接瞬时定位），兼容深浅色、性能模式、`body.lt-snap-body` 导出长图与 `prefers-reduced-motion`。
+- 主站顶栏 `.top-bar` 改为固定顶栏（`position: fixed`，顶部未滚动时全透明无横框、`.top-right` 仅展示 `38×38px` 圆形 SVG 纯图标 `[使用指南 (guide.html)] → [赛车目录 (cars/index.html)] → [主题切换 (#themeBtn)]`）；向下滚动超过阈值（`scrollY > 44` 开启、`< 20` 关闭滞回防抖）切换 `.is-scrolled`（同步切换 `body.top-bar-scrolled`）后，`.top-bar-inner` 以 `.34s` 缓出曲线收敛为居中悬浮毛玻璃胶囊（通用 `720px`，选中赛车且 `≥860px` 平板横屏及桌面放宽至 `min(100%, 960px)`，背景置于 `::before` 伪元素以 `opacity: 0 → 1` 平滑淡入避免合成层闪顿，暗色回归 `v163` 上顶栏经典毛玻璃规范：`rgba(20, 23, 32, .36)`、`border: 1px solid rgba(255, 255, 255, .11)`、`box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 12px 28px -16px rgba(0, 0, 0, .55)`、`blur(24px) saturate(1.75)`；浅色使用 `rgba(255, 255, 255, .44)`、`rgba(255, 255, 255, .72)` 边框与 `inset 0 1px 0 rgba(255, 255, 255, .92)` 柔影），`.header` 中的 `60×60px` Logo 与 `<h1>` 在 `scrollY ∈ [0, 84]` 区间执行实时 Scroll-Linked FLIP 缩放平移动画（移除了 `.top-brand-clip`/`.top-brand-mini` 的透明度延迟并在胶囊收窄动画期实时追踪按钮屏幕坐标、前 86% 抵达坐标后原地 14% 互补淡入以实现平板/电脑零重影交接），最终合拢为左侧圆角 Logo 一键回顶按钮（`#topLogoBtn`：「王牌竞速计算器 / Ace Racer Calc」；`≥560px` 平板/桌面展示全称，`≤559px` 手机通过 `.top-brand-mid` 收起精简为「王牌计算器 / Ace Calc」且点击平滑逆向回顶）；同时在 `≥860px` 且已选车辆时（`body.has-calc-car-morph`），紧随 `#topLogoBtn` 右侧接入 1px 渐变细分隔线 `#topCarDivider` 与弹性车位 `#topCarBtn`（`72×38px` 车身图 + 车名），解除 `.car-hero` / `.car-stage` 的 `overflow: hidden` 与 `isolation` 限制，使选车展台 `#carImage` 与 `#carPreviewName` 随滚动实时 FLIP 飞入（支持动态追踪切车、教程折展及双语切换，点击平滑回顶）；右侧「使用指南」「赛车目录」同步横向展开说明文字（手机 `≤640px` 显示两字「指南」「目录」），而 `#themeBtn` 全端始终保留纯图标圆钮不展开文字；社区编辑悬浮条 `.cp-editing-bar` 在桌面滚动态自动下移至 `top: 70px`、抽屉开启时淡出，在移动端 `≤759px` 固定置于 `top: 62px` 并给 `.header` 让出 `padding-top: 62px` 防文字遮挡；带锚点/`pageshow` 首屏处于已滚动位置时以 `.is-instant` 无过渡直达最终态，5 分钟内短时刷新统一记录上次浏览纵坐标，由 `<head>` 极早期的 `scroll-early.js` 将 `history.scrollRestoration` 设为 `manual`（仅 `back_forward` 保留 `auto`），随后在页面高度与 `document.readyState === 'complete'` 稳定后调用**单次** `window.scrollTo({ top, behavior: 'smooth' })` 从顶部平滑滚回原位（主站与静态 SEO 页一致，`prefers-reduced-motion` / `performance-mode` 直接瞬时定位，用户滚轮 / 触屏 / 键盘输入立即中断恢复），兼容深浅色、性能模式、`body.lt-snap-body` 导出长图与 `prefers-reduced-motion`。
 - 抽屉内所有 `.sd-section` 在 PC 细指针下（`@media (hover: hover) and (pointer: fine)`）各自拥有**独立坐标系**的指针柔光与边框高光：`::before` 为 240px 径向柔光，`::after` 用 `padding: 1.5px` + `mask-composite: exclude` 镂空出 1.5px 镜面边框高光（含 `--acc` 混色描边）；`--sd-mx` / `--sd-my` / `--sd-scroll` 由 `site-drawer.js` 逐卡维护，滚动时打光随内容平移；`body.performance-mode` 与 `prefers-reduced-motion: reduce` 下自动关闭打光。
 - 行为约定：支持遮罩点击与 `Esc` 关闭；打开时以 `inert` 隔离背景且始终仅聚焦 `#siteDrawer` 容器（绝不自动聚焦任何搜索框或弹出输入法）；中英双语 `.sd-zh` / `.sd-en` 随 `body.en-mode` 切换，顶部搜索同时命中车名与指南章节，目录专属 `#sdCarSearch` 仅筛车辆列表。
 
@@ -337,6 +337,19 @@ if (shouldShut) {
 - 技能正文 `#tips` 词条与 Hero 特性标签 `.car-tag-chip` 改为带 `data-tip` 的语义 `<button>`，点击由 `seo-pages.js` 单例气泡弹出释义（不再依赖原生 `title`）。
 - 气泡为 `position: fixed; z-index: 90`，`max-width: min(296px, calc(100vw - 24px))`、`border-radius: 12px`，`overflow: visible`（不内部滚动，内容完整展开），`background: rgba(24, 26, 33, .62)` + `backdrop-filter: blur(28px) saturate(1.75)`，1px 细边 + 顶部内高光 + 投影；外置双层 CSS 三角指针（`::before` 描边 + `::after` 填充，紧贴气泡外缘不侵入内部）随 `.is-below` 上下翻转并指向触发元素，支持视口内自动避让、滚动跟随，并在超出触发元素视口时隐藏。
 - 交互约定：点击触发、`Esc` 或空白关闭；手机端详情页 `.panel-kv-grid`、底盘规格 `.dossier-kv-list` 与充能参数卡片 `.stat-grid` 保持统一双列等宽网格（仅 `≤330px` 极窄屏回退单列）。
+- 词条视觉元数据来自 `data/wiki-tips-meta.json`：每个词条 `{ cat, icon }`，`cat` 固定 5 个语义色系（`hit` 琥珀金 / `control` 玫红 / `speed` 天蓝 / `charge` 翡翠绿 / `state` 柔紫），`icon` 为 `seo-pages.js` 内置 `viewBox="0 0 16 16"` 极简矢量图标名；`data/wiki-tips.json` 仅提供 `#tips` 词条兜底释义（查表优先级：本车 `tagMap` → `globalTagMap` → `wiki-tips.json`）；新增词条必须同步补齐同名 meta，否则 `build-seo-pages.mjs` 直接报错。
+
+### 7. 车辆详情页官方分享图故事卡片与灯箱
+- 有官方分享图（`data/car-wiki.json` 的 `shareImage`，仅 `https://h65.gdl.netease.com/` 白名单）时，车厂故事区使用 `.story-card--with-share` 左右双栏：左侧文字 `.story-text`，右侧 `.story-share-wrap` 内嵌 `button.story-share-btn` 与 `img.story-share-img`；无分享图保持单栏全宽 `.story-card`、不留空框也不放占位图。
+- `.story-share-img` 置于 `overflow: hidden` 容器内并加 `transform: scale(1.035)`（悬停/聚焦 `scale(1.075)`）裁掉官方分享图四角白边；图片必须带 `referrerpolicy="no-referrer"`、`loading="lazy"`、`decoding="async"`。
+- 点击 `.story-share-btn` 打开全屏 `.share-lightbox` 大图灯箱（`seo-pages.js` 的 `initStoryShareLightbox()`），支持关闭 / `Esc`；图片加载失败时 `degradeStoryShareImage()` 自动降级为单栏全宽故事卡。CSP `img-src` 必须保留 `https://h65.gdl.netease.com`。
+
+### 8. 车辆详情页官方技能演示视频与手机端顺序
+- 大招 / SP 存在官方视频（`ult.video` / `sp.video`，仅 `https://vod.cc.163.com/` 白名单）时渲染封面触发式 Facade：`.skill-overview.skill-overview--with-video` 内 `.skill-video-box > button.skill-video-btn[data-video-url]`，**不点击不加载视频**。
+- 封面优先级：`.skill-video-poster`（该车 `shareImage`，同样 `scale(1.035)` 去白边）→ 无分享图时降级 `.skill-video-media.is-car-stage` 车身展台图（`carRenderImgHtml`）→ 仍无则 `.skill-video-media.is-fallback` 技能图标；`thumbnail` 字段不是 URL，禁止作为封面。
+- 版式：桌面与平板（`≥768px`）保持左右双栏——左列 `.skill-overview-text`（`.skill-desc` + `.skill-lv-diff`），右列 16:9 `.skill-video-box`；下方整宽放 `.skill-sub-grid`（Lv.2/3/6/8 子卡片）与 `.skill-panels-wrap`。
+- **手机端（`<768px`，`@media (max-width: 767px)`）必须单列严格顺序**：① `.skill-desc` → ② `Lv.1 → Lv.10 成长` 胶囊 `.skill-lv-diff` → ③ 大招演示视频 `.skill-video-box`（16:9 满宽，播放按钮 `58×58px`） → ④ `.skill-sub-grid` → ⑤ `.skill-panels-wrap`；SP 技能卡片手机端顺序为 `.skill-desc` → SP 视频 → SP 面板数值。严禁使用 `display: contents` 或 `order` 打乱该顺序。
+- 点击封面后由 `seo-pages.js` 的 `initSkillVideos()` 原地插入 `<video class="skill-video-el" controls autoplay playsinline referrerpolicy="no-referrer">`，同页视频互斥暂停；加载失败（`15s` 超时或 error）显示 `.skill-video-status--error` + 重试 / 新窗口打开；CSP `media-src` 必须放行 `https://vod.cc.163.com` 与重定向域 `https://ali-video-wpjs.cc.netease.com`。
 
 ---
 **遵循本规范是一切前端修改的最高前提。未经评审严禁违背上述任何一项规则。**

@@ -10,7 +10,7 @@ user-invocable: true
 项目路径: 仓库根目录 (clone 后进入项目目录)
 
 > ⚠ **改了这个文件本身，记得保持双端同步。**
-> 仓库内存档为 `Ace-Racer-Calc/.agents/skills/ace-racer-update/SKILL.md`；当前 Windows 工作区另有一份工作区级副本 `E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`（两份必须保持完全一致）。`scripts/sync-skill.sh` 默认同步到 `${SKILLS_DIR:-/skills}/ace-racer-update`，在本机可显式设置 `SKILLS_DIR` 指向实际目录，或手动复制后校验两份哈希一致。
+> 仓库内存档为 `.agents/skills/ace-racer-update/SKILL.md`；工作区级副本位于 `~/.agents/skills/ace-racer-update/SKILL.md`（由 `SKILLS_DIR` 指定，需与仓库内版本两份完全一致）。`scripts/sync-skill.sh` 默认同步到 `${SKILLS_DIR:-/skills}/ace-racer-update`，可显式设置 `SKILLS_DIR` 指向实际目录，或手动复制后校验两份哈希一致。
 
 ---
 
@@ -93,8 +93,9 @@ user-invocable: true
      ```
      说明：`sync-car-wiki.mjs --from <全量包full目录>/vehicles` 会读取 `vehicles.json` 的出厂时间，并自动向上查找 `../balance/balance.json`（也可显式加 `--balance <全量包full目录>/balance/balance.json`）；`build-seo-pages.mjs` 会重建 `guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml` 与 `data/drawer-cars.js`（内容无实质变化的页面跳过写入并保留原 `dateModified`，可用 `--check` 做零差异校验）；
    - 若 `sync-car-wiki.mjs` 本次新增或更新了图标文件，完成后再补跑一次 `node scripts/upload-bili.mjs` 与 `node scripts/update.mjs --cdn-only`，确保新图写入 `cdn-icons.js`；
-   - 车辆故事分享图同步：从车辆 JSON 读取 `item.media.shareImage.url`（优先）或 `item.media.shareImageAdvance.url`，仅接受 `https://h65.gdl.netease.com/` 官方图床直链（不需要转传自有图床），由 `node scripts/sync-car-wiki.mjs` 写入 `data/car-wiki.json` 的 `shareImage` 字段；查看日志 `[sync-car-wiki] share images: N cars` 确认新车已命中，如官方包暂无该车分享图则留空保持单栏全宽，不放占位图；
-   - 按本次改动影响面读取并递增 `sw.js` 的 `CACHE_NAME`（当前最新为 `calc-shell-v176`），并完成第 8 节 Git 3 项核查。
+   - 车辆故事分享图同步：从车辆 JSON 读取 `item.media.shareImage.url`（优先）或 `item.media.shareImageAdvance.url`，仅接受 `https://h65.gdl.netease.com/` 官方图床直链（不需要转传自有图床），由 `node scripts/sync-car-wiki.mjs` 写入 `data/car-wiki.json` 的 `shareImage` 字段；查看日志 `[sync-car-wiki] share images: N cars` 确认新车已命中，如官方包暂无该车分享图则留空保持单栏全宽，不放占位图；完整图文与视频链路见第 5.1 节；
+   - 技能演示视频同步：从车辆 JSON 读取 `item.media.skillVideo.ultimate.url` 与 `item.media.skillVideo.sp.url`，仅接受 `https://vod.cc.163.com/` 官方直链（非法域名告警并跳过；`thumbnail` 只是资源键不是 URL；播放重定向域 `ali-video-wpjs.cc.netease.com` 见 CSP），由 `node scripts/sync-car-wiki.mjs` 写入 `data/car-wiki.json` 的 `ult.video` / `sp.video` 字段；查看日志 `[sync-car-wiki] skill videos: ult=X cars, sp=Y cars` 确认新车已命中（无视频时大招为空字符串、无 SP 时 `sp` 保持 null，详情页不留空框）；详情页大招与 SP 技能卡片在存在视频时自动渲染封面触发式官方演示播放器（零首屏流量，无分享图时封面自动降级为车身展台图；完整说明见第 5.1 节 C）；
+   - 按本次改动影响面读取并递增 `sw.js` 的 `CACHE_NAME`（当前最新为 `calc-shell-v185`；绝不把视频或 `cars/*.html` 加入 `PRECACHE`），并完成第 8 节 Git 3 项核查。
 
 > 本节与第 1~6 节的 `single-*` 增量流程兼容；只提供单辆车的 `single-*` 目录时，仍直接走第 1 节。
 
@@ -181,8 +182,8 @@ node scripts/build-seo-pages.mjs   # 或 npm run build:seo；让裁决结果同�
   还会停留在第 1 步的未裁决版本。
 - **如果打印出 `⚠ 有 N 辆已入库的新车还没有人工裁决记录`，说明第 3、4 步没做完，
   回去补。**这条关卡就是为了不让没审过的车悄悄混进数据库。
-- **如果打印出 `⚠ 读不到 JSONL 原始数据包`**，说明当前机器没有
-  `E:\AceRacer\AceRacing-Workbench\data\26-12-03_29938408_android`（或未设置 `ACE_RAWDATA_DIR`），
+- **如果打印出 `⚠ 读不到 JSONL 原始数据包`**，说明当前机器没有该版本 JSONL 数据包
+  （`<RAW_PACKAGE>`，或未设置 `ACE_RAWDATA_DIR` 环境变量），
   `nitro_duration` 等字段会失真 —— **这种产物不要提交**，回开发机重跑。
 - 如果前面动过 CDN 映射但还没写入 `cdn-icons.js`，先跑 `node scripts/update.mjs --cdn-only`
   （它会同时重建静态 SEO 页）。
@@ -207,6 +208,7 @@ console.log(JSON.stringify(car, null, 2));
 4. 确认 `UPCOMING_CARS` 预告车**没有**生成 `cars/<id>.html`，也没有进入 `sitemap.xml`；
 5. `git status` / `git diff` 确认只改动了预期文件；如改了前端核心资产，按第 6.3 节递增 `sw.js` 缓存版本；
 6. 核对新车详情页 `cars/<id>.html` 故事卡片：右侧官方分享图（如官方包提供）正常加载、四角无白边露角，点击可打开灯箱查看大图；无官方分享图时保持单栏全宽无占位图；确认 `vercel.json` 的 CSP `img-src` 已放行 `https://h65.gdl.netease.com`。
+7. 核对新车详情页 `cars/<id>.html` 技能区：若官方包提供大招 / SP 演示视频，对应技能卡片渲染「官方演示 · 点击播放」封面；实际点击后原地加载真实 `<video>` 并播放，与页内其他视频互斥暂停，加载失败出现友好提示 +「重试」与「新窗口打开」；并确认 `vercel.json` CSP `media-src` 已放行 `https://vod.cc.163.com` 与 `https://ali-video-wpjs.cc.netease.com`。
 
 ---
 
@@ -336,7 +338,7 @@ agent 的经验只有落进 `data/car-overrides.json` 才不会丢。这张表�
 | 来源 | 路径 | 用途 |
 |------|------|------|
 | 车辆 JSON | `data/26-07-15_29734784_android/full/vehicles/{id}.json` | 主数据源，每辆车一个文件 |
-| JSONL 原始数据 (可选) | 默认按脚本位置推算 `<仓库>/../../../AceRacer/AceRacing-Workbench/data/<RAW_PACKAGE>`（当前 `RAW_PACKAGE = '26-12-03_29938408_android'`，本机即 `E:\AceRacer\AceRacing-Workbench\data\26-12-03_29938408_android`）；可用环境变量 `ACE_RAWDATA_DIR` 覆盖 | 补充 `nitro_duration`、`额外起步充能` 等（**仅开发机上有**，缺了会在生成时告警且相关字段失真） |
+| JSONL 原始数据 (可选) | 默认按脚本位置推算 `<仓库>/data/raw/<RAW_PACKAGE>`（当前 `RAW_PACKAGE = '26-12-03_29938408_android'`）；可用环境变量 `ACE_RAWDATA_DIR` 指向实际数据包目录覆盖 | 补充 `nitro_duration`、`额外起步充能` 等（**仅开发机上有**，缺了会在生成时告警且相关字段失真） |
 | 百度 pinyin 包 | `npm install` 后位于 `node_modules/` | 中文→拼音，用于搜索 |
 
 ### 字段解析规则
@@ -508,12 +510,76 @@ node scripts/extract-cars.js
 node scripts/build-seo-pages.mjs   # 或 npm run build:seo
 ```
 
-### ⚠️ 官方分享图同步（车辆故事配图）
+## 5.1 · 🖼️ 新车图片与视频链接获取完整流程（车身图 / 官方分享图 / 官方技能视频 / 词条）
 
-- 数据源：新车 JSON 的 `item.media.shareImage.url`（优先）或 `item.media.shareImageAdvance.url`；仅接受 `https://h65.gdl.netease.com/` 官方图床直链，不需要转传自有图床；
-- 运行 `node scripts/sync-car-wiki.mjs`（`--from <车辆 JSON 目录>` 按现场数据源传入）自动写入 `data/car-wiki.json` 的 `shareImage` 字段，注意查看日志 `[sync-car-wiki] share images: N cars` 确认新车已命中；
-- 如官方包暂无该车分享图，`shareImage` 留空，详情页故事卡片保持单栏全宽，不放占位图；
-- 验收时核对新车详情页 `cars/<id>.html` 故事卡片右侧分享图正常加载、四角无白边露角、点击灯箱可查看大图，并确认 `vercel.json` CSP `img-src` 已放行 `https://h65.gdl.netease.com`。
+> 本节是「一辆新车从官方导出包到详情页图文与视频全链路」的照做清单。所有媒体 URL 一律由 `scripts/sync-car-wiki.mjs` 从官方车辆 JSON 的 `item.media` 读取并做域名白名单校验，再由 `scripts/build-seo-pages.mjs` 生成静态详情页；**不要手拼 URL、不要引用非白名单域**。
+
+### A. 车身图（选车列表 / 计算器车图 / 详情页展台）
+
+- **从哪里找**：导出包内 `body/<id>_m.png`（旧布局 `single-{id}/assets/...`，新布局 `single-{id}/vehicles/images/<车名>_<id>/body/<id>_m.png`）。
+- **复制与重建**：`node scripts/update.mjs [--from <导出根>] [车ID...]` 会把车身图同步进仓库、重建 `car-database.js`，Step 4.5 自动重建静态页。
+- **上传 B 站 CDN（硬性）**：`node scripts/upload-bili.mjs` 上传新图并写入 `data/bili-url-mapping.json` → `node scripts/update.mjs --cdn-only` 调 `scripts/cdn-code.mjs` 生成 `cdn-icons.js`（`_CAR_IMG[<车ID>]` 指向 `https://i0.hdslb.com/...`，`_ICONS` 同步图标映射）。无 cookie 会直接退出，必须向用户要 `SESSDATA` + `bili_jct` 后再继续，不能只放本地图就结束。
+- **本地兜底**：车身图同时提交进仓库；`index.html` 加载 `cdn-icons.js`，CDN 失效时由 `csp-scripts/index-bindings.js` 捕获 error / `#carImage` 的 `onerror` 逐级回退到本地资源（静态页由 `seo-pages.js` 按 `data-local-src` 回退 `data/icon/`）。
+- **验收**：`cdn-icons.js` 的 `_CAR_IMG[<车ID>]` 能查到 `i0.hdslb.com` URL；`curl -sI <CDN_URL>` 返回 200 且 `content-type: image/png`。
+
+### B. 官方故事分享图（详情页车厂故事右侧大图 + 灯箱）
+
+- **从哪里找**：车辆 JSON 的 `item.media.shareImage.url`（优先）；为空时回退 `item.media.shareImageAdvance.url`。`scripts/sync-car-wiki.mjs` 的 `extractShareImage()` 按这个顺序读取。
+- **白名单**：仅接受 `https://h65.gdl.netease.com/` 前缀；非白名单会打印 `warning: skipped non-whitelisted share image url for car <id>` 并跳过，**不要绕过**。
+- **同步**：`node scripts/sync-car-wiki.mjs --from <车辆 JSON 目录> [--balance <balance.json>]` 写入 `data/car-wiki.json` 每车 `shareImage` 字段；核对日志 `[sync-car-wiki] share images: N cars`（截至 2026-12-22 实测：167/200 辆）。
+- **无分享图**：`shareImage` 留空（不写占位图），详情页故事卡片自动退为单栏全宽 `.story-card`；不要外链非白名单图片。
+- **渲染与去白边**：`build-seo-pages.mjs` 为有图车型生成 `.story-card--with-share`（左文右图）、`.story-share-btn[data-share-img]` 与 `.story-share-img`；`seo-pages.css` 对 `.story-share-img` 做容器裁切并加 `transform: scale(1.035)` 放大 3.5% 去掉官方图四角白边；图片带 `referrerpolicy="no-referrer"`、`loading="lazy"`；点击由 `seo-pages.js` 的 `initStoryShareLightbox()` 打开 `.share-lightbox` 灯箱。
+- **CSP 与验收**：`vercel.json` 的 `img-src` 必须保留 `https://h65.gdl.netease.com`。验收时核对 `cars/<id>.html` 故事卡右侧分享图正常加载、四角无白边露角、点击打开灯箱；无分享图车辆保持单栏且无 404/占位图。
+
+### C. 官方技能演示视频（大招 / SP）
+
+- **从哪里找**：车辆 JSON 的 `item.media.skillVideo`：
+  - 大招：`item.media.skillVideo.ultimate.url`；
+  - SP：`item.media.skillVideo.sp.url`（仅带 SP 技能的车才有）。
+  - ⚠ `thumbnail`（例如 `"table_video_img_10017"` / `"table_video_img_10017sp"`）只是资源/表键，**不是 URL**，不要拼进 `src`、`poster` 或 `data-video-url`。
+- **白名单**：仅接受 `https://vod.cc.163.com/` 前缀（`SKILL_VIDEO_ALLOWED_PREFIX`）；非白名单打印 `[sync-car-wiki] warning: skipped non-whitelisted <ultimate|sp> skill video url for car <id>` 并置空。
+  - 播放时 `vod.cc.163.com` 可能重定向到 CDN 域 `https://ali-video-wpjs.cc.netease.com`，`vercel.json` 的 `media-src` 必须同时保留 `https://vod.cc.163.com` 与 `https://ali-video-wpjs.cc.netease.com`。
+- **同步**：`node scripts/sync-car-wiki.mjs ...` 写入 `data/car-wiki.json` 的 `ult.video`（无视频为空字符串 `""`）与 `sp.video`（无 SP 时 `sp` 保持 `null`）；核对日志 `[sync-car-wiki] skill videos: ult=X cars, sp=Y cars`（截至 2026-12-22 实测：ult=200 / sp=20）。
+- **渲染（封面 Facade，零首屏视频流量）**：`build-seo-pages.mjs` 的 `skillVideoFacadeHtml()` 只输出按钮封面 `.skill-video-btn[data-video-url]`：
+  - 封面优先使用该车 `shareImage`（`.skill-video-poster`，同样用 `scale(1.035)` 裁掉四角白边）；
+  - **无分享图时自动降级为车身展台图**（`carRenderImgHtml` → `.skill-video-media.is-car-stage`）；再无资源才退回技能图标 `.skill-video-icon`；
+  - 点击后由 `seo-pages.js` 的 `initSkillVideos()` 原地插入真实 `<video class="skill-video-el" controls autoplay playsinline referrerpolicy="no-referrer">`；同页视频互斥暂停，加载失败显示提示 +「重试」/「新窗口打开」。
+  - 技能卡片布局：桌面/平板 `.skill-overview--with-video` 左列 `.skill-overview-text`（`skill-desc` + `skill-lv-diff`）、右列 `.skill-video-box`；手机 `<768px` 单列严格按 技能说明 → `Lv.1 → Lv.10 成长` → 大招视频 → `Lv.2/3/6/8` 子卡片排布；SP 技能卡片手机端为 技能说明 → SP 视频 → SP 面板数值（`seo-pages.css` `@media (max-width: 767px)`）。
+- **验收**：打开新车 `cars/<id>.html` 技能区确认「官方演示 · 点击播放」；点击封面后视频真实加载播放、页内视频互斥暂停、失败态可重试；有分享图时封面用分享图、无分享图时显示车身展台图；并检查 `vercel.json` CSP `media-src` 已放行 `https://vod.cc.163.com` 与 `https://ali-video-wpjs.cc.netease.com`。
+
+### D. 技能词条释义气泡（`#tips` 文本与视觉元数据）
+
+- `data/wiki-tips.json`：全局兜底词条词典（`词条名 -> 释义`，`\n` 换行）。截至 2026-12-22 共有 13 条补齐词条（锁定类、加速推进、直接命中、充能效率、触碰类、放置类、封禁、震击、立即生效、完美阵容、实体放置类、隐形、共享）。
+- `data/wiki-tips-meta.json`：词条视觉元数据 `词条名 -> { cat, icon }`，`cat` 限定 5 个语义色系（`hit` 琥珀金 / `control` 玫红 / `speed` 天蓝 / `charge` 翡翠绿 / `state` 柔紫），`icon` 为 `seo-pages.js` 内置 `viewBox="0 0 16 16"` SVG 图标名；截至 2026-12-22 共 27 个词条的定义（其中 13 个有 `wiki-tips.json` 释义、其余来自车辆 `tagMap` / `globalTagMap`）。
+- `scripts/build-seo-pages.mjs` 的 `wikiRichHtml()` 查表优先级：本车 `tagMap` → `globalTagMap` → `WIKI_TIPS`；当文本出现 `#tips[词条]` / `#tipsnoicon[词条]` 且有释义时，会生成 `<button class="wiki-tip" data-tip="..." data-tip-cat="..." data-tip-icon="...">`，并**强制要求 `data/wiki-tips-meta.json` 存在同名 `{cat, icon}`**，缺失会直接报 `缺少词条视觉元数据（data/wiki-tips-meta.json）：<词条>`。
+- **维护方式**：新车/平衡更新出现新股词条时，读原文确认释义后补进 `wiki-tips.json`（只写释义），同时在 `wiki-tips-meta.json` 补齐 `{cat, icon}`（沿用既有 5 色系与已有图标名，不新增随意颜色/图标）；前端由 `seo-pages.js` 的 `initTipPopover()` 驱动 `.seo-tip-popover`（点击 `.wiki-tip` / `.car-acquire-pill` / `.car-tag-chip` 打开，`Esc`/空白关闭）。
+- **验收**：重跑 `node scripts/build-seo-pages.mjs`，确认 `cars/*.html` 中对应 `.wiki-tip` 带有正确的 `data-tip` / `data-tip-cat` / `data-tip-icon`，且无构建报错。
+
+### E. `scroll-early.js` 与刷新滚动恢复（页面 `<head>` 早期脚本）
+
+- `scroll-early.js` 必须在 `index.html` 与 `build-seo-pages.mjs` 生成的所有静态页（`guide.html`、`cars/index.html`、`cars/<id>.html`）`<head>` 中、样式表与主脚本之前同步加载（`renderPage` 已自动输出 `<script src="${root}scroll-early.js"></script>`；`sw.js` 的 `PRECACHE` 已预缓存 `/scroll-early.js`）。
+- 作用：按 `performance.getEntriesByType('navigation')` 判定 `navType` 并写入 `window.__arcNavType`；非 `back_forward` 导航将 `history.scrollRestoration = 'manual'`，避免浏览器原生恢复与站内恢复双触发。
+- 站内恢复由 `csp-scripts/index-bindings.js` 与 `seo-pages.js` 各自维护：5 分钟内短时刷新且 `savedScrollY > 12` 时，等页面高度稳定且 `document.readyState === 'complete'` 后调用 **一次** `window.scrollTo({ top, behavior: 'smooth' })`（原生合成器滚动；不再逐帧 rAF），用户 `wheel` / `touchmove` / `keydown` / `pointerdown` 立即中断；超过 5 分钟或常规打开则回顶。**不要改回每帧 `rAF + scrollTo`**。
+- 改动了 `scroll-early.js`、`index-bindings.js`、`seo-pages.js` 的滚动逻辑或静态页模板后，必须重跑 `node scripts/build-seo-pages.mjs` 生成静态页并递增 `sw.js` 的 `CACHE_NAME`。
+
+### F. `scripts/render-screenshots.py` 使用（PWA 展示截图）
+
+- 命令：`python scripts/render-screenshots.py [--url <地址>] [--out <目录>] [--chrome <路径>] [--quality <1-100>]`
+- 默认行为：不传 `--url` 时自动起本地静态服务（`QuietLocalHandler` 拦截 `/api/*` 返回空 `site_meta`，禁用公告与个人信息引导弹窗）截取当前工作区代码；传 `--url https://aceracercalc.top/` 则截线上版本。
+- 输出（全部为 `.webp`，**不再输出 `.png`**，与 `manifest.json` 声明一致；默认 quality=88）：
+  - `screenshot-desktop-1.webp` ~ `-3.webp`：2560×1516（1280×758 视口 @2x）；
+  - `screenshot-mobile-1.webp` ~ `-3.webp`：1440×3200（720×1600 视口 @2x）。
+- 依赖与固定状态：Python + Playwright + Pillow，自动探测本机 Edge/Chrome；脚本固定选择「炎龙驹」、先机 30 / 汇能 45、释放一大所需氮气 1 个、大招内释放氮气 2 个、勾选「能源回收」赋能，并强制断言无 `#cpAnnouncementModal` / `.cp-modal-overlay` / `.cp-loading-box`。界面改版或计算流程变化后需重跑并一起提交这 6 张图。
+
+### G. `sync-car-wiki.mjs` + `build-seo-pages.mjs` 日志核对要点
+
+- `node scripts/sync-car-wiki.mjs --from <车辆 JSON 目录> [--balance <balance.json>]`
+  - 若源目录不在仓库内，可用环境变量 `ACE_VEHICLES_DIR` / `ACE_BALANCE_FILE` / `ACE_IMAGES_DIR` / `ACE_VEHICLES_FILE` 指定；未显式指定时默认回退仓库 `data/26-07-15_29734784_android/full/` 兜底。
+  - 必看日志：`[sync-car-wiki] wrote N official cars -> data/car-wiki.json`（当前 200）、`[sync-car-wiki] SP cars: N`（当前 20）、`[sync-car-wiki] share images: N cars`（当前 167）、`[sync-car-wiki] skill videos: ult=X cars, sp=Y cars`（当前 200 / 20）、以及 `icons referenced` / `fallback used` / `balance source` / `release source` / `obtain` 各统计；任何 `skipped non-whitelisted ...` 警告都要核对域变化或脏数据，不能静默忽略。
+- `node scripts/build-seo-pages.mjs`（或 `npm run build:seo`）
+  - 输出 `[build-seo-pages] generated guide.html, cars/index.html, N car pages, sitemap.xml (YYYY-MM-DD)`，核对 `N` = 正式车数（不含 `UPCOMING_CARS`），且 `cars/<id>.html` 已生成；内容无实质变化时跳过写入并保留原 `dateModified` 与 `sitemap.xml` `<lastmod>`。
+  - 必须跑 `node scripts/build-seo-pages.mjs --check` 确认零差异退出；如报 `缺少词条视觉元数据` / `UPCOMING_CARS 含未脱敏字段` / `芯片槽位非法` 等，先修对应数据/词条表再重跑。
+  - 静态页变化后确认 `node scripts/verify-guide-formulas.mjs` 与 `python scripts/test-ace-core.py` 通过；按影响面递增 `sw.js` 的 `CACHE_NAME`（不把视频/分享图/`cars/*.html` 塞进 `PRECACHE`），并一起提交 `cars/*.html`、`cars/index.html`、`guide.html`、`sitemap.xml`。
 
 ### 验证数据是否提取正确
 
@@ -557,7 +623,7 @@ console.log(JSON.stringify(car, null, 2));
 
 ### 6.3 缓存更新与上线转正
 
-- 当前 `sw.js` 的 `CACHE_NAME = 'calc-shell-v176'`。每次改动前端核心资产（`index.html`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`community-plans.js`、`liquid-theme.js`、`desk.js`、`profile.js`、预缓存清单等）需读取实际值并递增 `CACHE_NAME`；新图标如属于离线首屏核心资源则加入 `PRECACHE`（`data/drawer-cars.js` 为静态页抽屉数据，当前已在 `PRECACHE` 中）。
+- 当前 `sw.js` 的 `CACHE_NAME = 'calc-shell-v185'`。每次改动前端核心资产（`index.html`、`scroll-early.js`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`community-plans.js`、`liquid-theme.js`、`desk.js`、`profile.js`、预缓存清单等）需读取实际值并递增 `CACHE_NAME`；新图标如属于离线首屏核心资源则加入 `PRECACHE`（`data/drawer-cars.js` 为静态页抽屉数据，当前已在 `PRECACHE` 中）。
 - **不要把 200+ 个 `cars/*.html`（以及 `guide.html`、`cars/index.html`）塞进 `sw.js` 的 `PRECACHE`**：它们不是核心计算器壳；`sw.js` 对同源 GET 采用网络优先 + 成功回写策略，导航离线时才回退 `/index.html` 或 `OFFLINE_HTML`，静态 SEO 页在访问后按需运行时缓存即可。
 - `vercel.json` 已为 `/sw.js` 设置 `no-cache, must-revalidate`，为 `/(robots\.txt|sitemap\.xml|llms\.txt)` 设置 `public, max-age=0, must-revalidate`；如新增 `data/` 下非 `vehicles/` 静态图片，确认 `.vercelignore` 未意外排除该路径（`data/icon/` 及子目录 `data/icon/skills/`、`data/icon/brands/`、`data/icon/obtain/`、`data/icon/ui/` 未被排除；`data/*/full/vehicles/`、`full/assets` 下 skins/skill-icons/small body、`data/*/full/*.json` 等被排除）。
 - 全站所有图片遵循「优先 B 站 CDN，CDN 失效自动回退仓库本地」两层防范：
@@ -603,7 +669,7 @@ git push origin main
 - **不要盲目执行 `git add -A`**（`scripts/update.mjs` 末尾的示例命令也仅是旧提示）：工作区可能含本地未跟踪文件（如 `.local/` 备份、`video/`、`video-community/`、`Claude outputs/`、`.agent_tmp/` 等），一律按 `git status` 显式暂存目标文件（含生成的 `cars/*.html`、`cars/index.html`、`guide.html`、`sitemap.xml`）。
 - 公开仓库防呆校验禁止提交后端源码目录、内部交接/管理文档、环境配置、密钥证书以及任何令牌/cookie 数据（具体规则见 `.github/workflows/public-safety-guard.yml`）。
 - 推送前核对暂存区清单，确认没有 `.env` / `.pem` / `.key` / `credentials.json` / 后端私有路径或敏感信息。
-- ★ 如本次修改了 `SKILL.md` 本身，务必确保 `E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md` 与 `Ace-Racer-Calc\.agents\skills\ace-racer-update\SKILL.md` 两份内容保持同步一致。
+- ★ 如本次修改了 `SKILL.md` 本身，务必确保仓库内 `.agents/skills/ace-racer-update/SKILL.md` 与工作区级副本（`~/.agents/skills/ace-racer-update/SKILL.md`，由 `SKILLS_DIR` 指定）两份内容保持同步一致。
 
 ---
 
@@ -614,31 +680,34 @@ git push origin main
 | `scripts/update.mjs` | 主工作流脚本：扫描/复制 `single-*` 数据（`--from` 指定源目录、`--cdn-only` 仅重建 CDN 与 SEO 映射与静态页）→ 重建数据库 → 上传图片 → 生成 `cdn-icons.js` → Step 4.5 运行 `build-seo-pages.mjs` |
 | `scripts/extract-cars.js` | 从 `full/vehicles/*.json`（+ 可选 JSONL）提取数据生成 `car-database.js`；顶部 `ADDED_AT` 登记入库时间、`RELEASE_PATCH` 补排期、`FIELD_OVERRIDE` 为早期覆盖存档（**不要再往里加条目**）、`ASSIST_OVERRIDE` 辅助充能补充表；输出块维护 `UPCOMING_CARS` |
 | `scripts/cdn-code.mjs` | `generateCDNBlock(icons, carImages)`：根据 `data/bili-url-mapping.json` 生成 `cdn-icons.js`（`_ICONS` / `_CAR_IMG`，车辆 ID 按数字降序），由 `update.mjs` 调用 |
-| `scripts/build-seo-pages.mjs` | SEO / GEO 静态页生成器：只读 `CAR_DATABASE` 正式车、`data/talents-data.js` 与 `data/car-wiki.json`，生成 `guide.html`、`cars/index.html`、`cars/<id>.html`、`sitemap.xml` 与 `data/drawer-cars.js`；车辆故事卡片读取 `car-wiki.json` 的 `shareImage`，有则渲染左文右图 + 大图灯箱，无则保持单栏全宽；含数据合法性校验；`UPCOMING_CARS` 仅经字段白名单校验后在 `cars/index.html` 顶部渲染脱敏占位，`UPCOMING_CHIPS` 仅在 `guide.html` 渲染即将上线芯片占位，均不生成详情页、不进入 `sitemap.xml`；仅在内容有实质变化时写入并保留原 `dateModified`，支持 `--check` 只读校验（`npm run build:seo` 可单独运行） |
+| `scripts/build-seo-pages.mjs` | SEO / GEO 静态页生成器：只读 `CAR_DATABASE` 正式车、`data/talents-data.js`、`data/car-wiki.json`、`data/wiki-tips.json` 与 `data/wiki-tips-meta.json`，生成 `guide.html`、`cars/index.html`、`cars/<id>.html`、`sitemap.xml` 与 `data/drawer-cars.js`；车辆故事卡片读取 `car-wiki.json` 的 `shareImage`，有则渲染左文右图 `.story-card--with-share` + 大图灯箱，无则保持单栏全宽；大招 / SP 存在 `ult.video` / `sp.video` 时输出封面触发式 `.skill-video-btn`（封面优先分享图、无分享图降级车身展台图）；`#tips[词条]` 生成 `.wiki-tip`（缺 `wiki-tips-meta.json` 元数据直接报错）；含数据合法性校验；`UPCOMING_CARS` 仅经字段白名单校验后在 `cars/index.html` 顶部渲染脱敏占位，`UPCOMING_CHIPS` 仅在 `guide.html` 渲染即将上线芯片占位，均不生成详情页、不进入 `sitemap.xml`；仅在内容有实质变化时写入并保留原 `dateModified`，支持 `--check` 只读校验（`npm run build:seo` 可单独运行） |
 | `scripts/verify-guide-formulas.mjs` | 只读校验脚本：从 `csp-scripts/index-11.js` 提取装置/辅助核心/拒绝溢出/赋能等常量，重算 `guide.html` 全部示例数字并断言旧错误值与旧用词不再出现 |
-| `scripts/sync-car-wiki.mjs` | 从全量导出包抽取 200 辆正式车的全量技能、被动、SP、面板、档案、克制、故事、出厂日期、平衡性调整历史（`balanceHistory`）、获取方式与品级标签、官方分享图 `shareImage`（优先 `media.shareImage.url`、其次 `media.shareImageAdvance.url`，仅放行 `https://h65.gdl.netease.com/` 官方图床直链；日志 `[sync-car-wiki] share images: N cars`）及技能/套件图标（拷贝去重 PNG 至 `data/icon/skills/`）写入 `data/car-wiki.json`（严格跳过预告车）；支持 `--from <车辆 JSON 目录>`（默认 `E:\AceRacer\RECA-private\deploy\community-export\26-12-11_29949296_android\full\vehicles`，兜底本地 `data/26-07-15_29734784_android/full/vehicles`）与 `--balance <balance.json>` |
-| `data/car-wiki.json` | 200 辆正式车结构化全量百科数据（技能/被动/SP/面板/档案/故事、出厂时间、平衡历史、获取方式与品级标签；仅构建期使用，已列入 `.vercelignore`） |
-| `seo-pages.css` | 静态 SEO 页共享样式（`Noto Sans SC`、统一 14px 按钮圆角、目录卡片景深与车头清晰浮现、固定透明无横框顶栏 → 滚动居中 `780px` 毛玻璃悬浮胶囊及手机两字短标签、`.guide-toc` / `.car-quick-nav` 清透毛玻璃、手电筒鼠标高光、详情页整页 `.seo-ambient` + 桌面宽展厅 `.seo-car-stage`、品级角标与获取途径胶囊、S 型平衡历史曲线时间线、原技能置顶无胶囊标眉排版与移动端栈表） |
-| `seo-pages.js` | 静态 SEO 页无内联 CSP 交互脚本（图床失效本地兜底、滚动揭露、顶栏 `44/20px` 滞回悬浮态切换、WAAPI 折叠与目录筛选抽屉、Sticky 目录跟踪、详情页 `#seoAmbientCanvas` 与 PC 手电筒打光、`.seo-tip-popover` 词条释义气泡、S 型平衡曲线描边绘制） |
+| `scripts/sync-car-wiki.mjs` | 从全量导出包抽取 200 辆正式车的全量技能、被动、SP、面板、档案、克制、故事、出厂日期、平衡性调整历史（`balanceHistory`）、获取方式与品级标签、官方分享图 `shareImage`（优先 `media.shareImage.url`、其次 `media.shareImageAdvance.url`，仅放行 `https://h65.gdl.netease.com/` 官方图床直链；日志 `[sync-car-wiki] share images: N cars`）、官方技能演示视频 `ult.video` / `sp.video`（`media.skillVideo.ultimate.url` / `media.skillVideo.sp.url`，仅放行 `https://vod.cc.163.com/` 官方直链；`thumbnail` 不是 URL；日志 `[sync-car-wiki] skill videos: ult=X cars, sp=Y cars`）及技能/套件图标（拷贝去重 PNG 至 `data/icon/skills/`）写入 `data/car-wiki.json`（严格跳过预告车）；支持 `--from <车辆 JSON 目录>` 与 `--balance <balance.json>`，也可用环境变量 `ACE_VEHICLES_DIR` / `ACE_BALANCE_FILE` / `ACE_IMAGES_DIR` / `ACE_VEHICLES_FILE`；未指定时默认回退仓库 `data/26-07-15_29734784_android/full/` 兜底 |
+| `data/car-wiki.json` | 200 辆正式车结构化全量百科数据（技能/被动/SP/面板/档案/故事、出厂时间、平衡历史、获取方式与品级标签、官方分享图与技能演示视频；截至 2026-12-22：分享图 167、大招视频 200、SP 视频 20；仅构建期使用，已列入 `.vercelignore`） |
+| `seo-pages.css` | 静态 SEO 页共享样式（`Noto Sans SC`、统一 14px 按钮圆角、目录卡片景深与车头清晰浮现、固定透明无横框顶栏 → 滚动居中 `780px` 毛玻璃悬浮胶囊及手机两字短标签、`.guide-toc` / `.car-quick-nav` 清透毛玻璃、手电筒鼠标高光、详情页整页 `.seo-ambient` + 桌面宽展厅 `.seo-car-stage`、品级角标与获取途径胶囊、S 型平衡历史曲线时间线、原技能置顶无胶囊标眉排版与移动端栈表、车厂故事 `.story-card--with-share` + `.story-share-img` 的 `scale(1.035)` 去白边与 `.share-lightbox` 灯箱、大招/SP 技能演示视频封面 Facade 及全断点响应（桌面/平板左文右视频，手机 `≤767px` 说明 → 成长 → 视频 → 子卡片，SP 说明 → 视频 → 面板）、`.wiki-tip` 5 色系词条气泡与浅色/减弱动效适配） |
+| `seo-pages.js` | 静态 SEO 页无内联 CSP 交互脚本（图床失效本地兜底、滚动揭露、顶栏 `44/20px` 滞回悬浮态切换、WAAPI 折叠与目录筛选抽屉、Sticky 目录跟踪、详情页 `#seoAmbientCanvas` 与 PC 手电筒打光、`.seo-tip-popover` 词条释义气泡、S 型平衡曲线描边绘制、官方分享图灯箱、技能演示视频点击原地加载/互斥暂停/失败重试、短时刷新单次原生 smooth 滚动恢复与用户输入立即取消） |
 | `site-drawer.js` | 全站左侧滑出抽屉交互（主站与静态 SEO 页共用；主站接管顶部个人信息卡片与底部固定语言切换并同步红点提示，共享偏好与链接、计算器直达、赛车目录搜索/定位筛选、使用指南章节，支持遮罩/Esc 关闭与桌面指针打光坐标） |
 | `site-drawer.css` | 全站抽屉样式（340px 毛玻璃面板与深浅主题变量；包含顶部个人信息卡、底部固定语言栏及 `.sd-section` 独立坐标系指针柔光与 1.5px 镜面边框高光，性能模式/减弱动效自动关闭） |
 | `data/drawer-cars.js` | 由 `build-seo-pages.mjs` 生成的抽屉赛车索引（`window.__DRAWER_CARS`：id/name/pos/q/py），供静态页 `site-drawer.js` 搜索与按定位筛选 |
 | `data/icon/obtain/` | 获取方式（`commonnew_*.png`）与官方品级标签（`item_tag_icon_*.png`）公共 UI 图，供详情页品级角标与获取途径胶囊使用 |
-| `data/icon/ui/` | 静态 SEO 页公共背景与装饰素材（`hero-cars-bg.jpg`、`hero-guide-bg.jpg`、`rk-*.webp` 等） |
+| `data/icon/ui/` | 静态 SEO 页公共背景与装饰素材（`hero-cars-bg.jpg`、`hero-guide-bg.jpg`、`noise-170.webp`、`rk-*.webp` 等；`noise-170.webp` 为静态页全局噪点纹理，已列入 `sw.js` `PRECACHE`） |
 | `cdn-icons.js` | 自动生成的 CDN 映射脚本（`var _BILI_CDN = true; var _ICONS = {...}; var _CAR_IMG = {...};`），由 `index.html` 引入；不要手改，由 `update.mjs` 重建 |
 | `scripts/dump-car-skills.mjs` | **证据包生成器** —— 把一辆车的技能原文摊开（含灰色条件小字）+ 打印当前库值 + 归属自检。`--added` / `--unaudited` 可批量 |
 | `scripts/upload-bili.mjs` | 上传新图片到 B站 CDN，保存 `data/bili-url-mapping.json`（已存在映射会 SKIP） |
-| `scripts/sync-skill.sh` | 把仓库 `.agents/skills/ace-racer-update/` 复制到 `${SKILLS_DIR:-/skills}/ace-racer-update` 并校验字节一致；默认目标为旧容器 `/skills`，本机工作区请显式设 `SKILLS_DIR`（如 `E:/WorkSpace/.agents/skills`）或手动同步至 `E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md` |
+| `scripts/sync-skill.sh` | 把仓库 `.agents/skills/ace-racer-update/` 复制到 `${SKILLS_DIR:-/skills}/ace-racer-update` 并校验字节一致；默认目标为旧容器 `/skills`，本机工作区请显式设 `SKILLS_DIR`（例如指向工作区级 `.agents/skills` 目录）或手动同步并校验两份哈希一致 |
+| `scroll-early.js` | `<head>` 极早期滚动恢复控制：写入 `window.__arcNavType`，非 `back_forward` 将 `history.scrollRestoration` 设为 `manual`，避免浏览器原生恢复与站内恢复双触发；由 `index.html` 与 `build-seo-pages.mjs` 生成页 `<head>` 同步加载，已列入 `sw.js` `PRECACHE` |
 | `scripts/test-ace-core.py` | 离线 Playwright 核心回归（王牌核心固定满级、旧配装兼容、倍率、独立槽位、分享链接、开局连发；使用本机 Chrome，不访问线上服务） |
 | `scripts/test-identity-sync.py` | 离线 Playwright 回归（本人方案同步、通知隔离、并发与旧身份回落、离线身份隔离、昵称提示频率、配置链接解析） |
-| `scripts/render-screenshots.py` | Playwright 渲染 PWA 截图（默认截线上站点，支持 `--url` / `--out` / `--chrome`；输出 PNG，尺寸与 `manifest.json` 声明对应） |
+| `scripts/render-screenshots.py` | Playwright 渲染 PWA 截图（不传 `--url` 时默认起本地服务截当前工作区，支持 `--url` / `--out` / `--chrome` / `--quality`；输出 `.webp`：`screenshot-desktop-1..3.webp` 2560×1516、`screenshot-mobile-1..3.webp` 1440×3200，与 `manifest.json` 声明一致） |
+| `data/wiki-tips.json` | 技能 `#tips` 词条全局兜底释义（截至 2026-12-22 共 13 条补齐词条）：`词条名 -> 释义`，构建期读取（`build-seo-pages.mjs`），车辆 `tagMap`/`globalTagMap` 优先于本表 |
 | `data/car-overrides.json` | **人工裁决表** —— agent 读原文后的结论与依据，生成时优先级最高 |
 | `data/bili-url-mapping.json` | 本地路径 → CDN URL 映射表（`data/icon/...` 与 `full/...` 两类键） |
 | `data/talents-data.js` | 全量 24 项赋能数据字典（`window.TALENTS_DATA`，4 派系各 6 项，含 `is_sp` / `is_calc`），供首页与 `build-seo-pages.mjs` 读取 |
+| `data/wiki-tips-meta.json` | 词条视觉元数据（截至 2026-12-22 共 27 个词条）：`词条名 -> { cat, icon }`，`cat` 为 `hit` / `control` / `speed` / `charge` / `state` 5 个语义色系，`icon` 为 `seo-pages.js` 内置 `16×16` SVG 图标名；与 `#tips` 同名词条缺失时 `build-seo-pages.mjs` 直接报错 |
 | `car-database.js` | 全部车辆数据（生成物，勿手改）；含 `CAR_DATABASE` 与末尾 `UPCOMING_CARS` |
 | `data/26-07-15_29734784_android/full/vehicles/` | 车辆 JSON 源文件（主数据源） |
 | `data/26-07-15_29734784_android/full/assets/` | 车辆图片源文件（站点只用 `body/*_m.png`） |
-| `sw.js` | Service Worker（当前 `CACHE_NAME = 'calc-shell-v176'`），预缓存核心壳、首屏图标与静态数据；不预缓存 `cars/*.html`；每次修改前端核心壳资源后须读取实际值并顺延递增 |
-| `vercel.json` | 重写 `/api/plans`、`/api/vote`、`/v1`、`/v2`；配置 CSP/安全头（CSP `img-src` 已放行 `https://h65.gdl.netease.com` 官方分享图）与静态资源缓存策略（`scripts/` 与 `*.md` 由 `.vercelignore` 排除） |
+| `sw.js` | Service Worker（当前 `CACHE_NAME = 'calc-shell-v185'`），预缓存核心壳、首屏图标、`scroll-early.js` 与静态数据；不预缓存 `cars/*.html`、分享图与任何视频；每次修改前端核心壳资源后须读取实际值并顺延递增 |
+| `vercel.json` | 重写 `/api/plans`、`/api/vote`、`/v1`、`/v2`；配置 CSP/安全头（CSP `img-src` 已放行 `https://h65.gdl.netease.com` 官方分享图，`media-src` 已放行 `https://vod.cc.163.com` 与 `https://ali-video-wpjs.cc.netease.com` 官方演示视频）与静态资源缓存策略（`scripts/` 与 `*.md` 由 `.vercelignore` 排除） |
 | `.github/workflows/public-safety-guard.yml` | 公开前端仓库安全守卫：拒绝非前端/凭据路径并执行 gitleaks 扫描 |
 | `package.json` | 依赖 `pinyin`；脚本 `build:seo` → `node scripts/build-seo-pages.mjs` |

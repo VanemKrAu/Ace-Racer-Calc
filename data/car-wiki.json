@@ -31,6 +31,7 @@
       "name": "龙卷冲锋",
       "icon": "skills/ui_skill15_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6053127d4dd6e773794e1c99?source=27&protocol=https",
       "desc": "跃起一段高度并在空中旋转，伴随周边生成的龙卷风加速前进:\n·期间极速提升60km/h\n·保持#tips[自动巡航]\n·滞空时间与腾空高度有关\n落地后加速效果变为60km/h，并延长下一次氮气，落地加速时长和氮气延时与滞空期间车辆旋转的圈数有关。\n\n#acacac“能够打败保时捷的，只有保时捷自己”",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -305,6 +306,7 @@
       "name": "空中巡航",
       "icon": "skills/ui_skill01_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/605311875655da4e8810ecbf?source=27&protocol=https",
       "desc": "飞到低空，加速飞行并#tips[自动巡航]，持续6秒。\n·期间极速提升25km/h\n·持续给500米内全体非辅助位队友补充大招能量\n·每秒提供5%的大招充能\n·巡航会在转向时自动减速，可以随时落地恢复正常行驶。\n\n#acacac“福特，进无止境”",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -478,6 +480,7 @@
       "name": "刀片跑法",
       "icon": "skills/ui_skill20_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/60851972309f22b8aa27d528?source=27&protocol=https",
       "desc": "加速前进，极速提升50km/h，持续7.5秒，期间：\n·保持#tips[自动巡航]\n·每次超过其他车辆会延长2.5秒持续时间\n·首次点击方向键时，会倾斜车身\n·若转向方向与倾斜方向一致，过弯时不会减速。\n\n#acacac“排水渠过弯是极限吗？”",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -656,6 +659,7 @@
       "name": "双闪",
       "icon": "skills/ui_skill03_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6053120a4dd6e773794e1c8f?source=27&protocol=https",
       "desc": "以极高的速度穿梭到前方短距离位置，速度之快让人认为是#tips[闪现]。\n·闪现至前方30米处\n·每次充能可以释放两次",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -839,6 +843,7 @@
       "name": "加速映射",
       "icon": "skills/ui_skill04_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/611b781875882ab495517e11?source=27&protocol=https",
       "desc": "立即给500米内的友方非辅助车辆提供30%大招充能，同时在前方映射一个#dd9aff加速光墙#ffffff：\n·自己和队友穿过时可获得加速效果\n·自身穿过光墙时，加速效果更为强力。\n\n#acacac“越尽山丘雪峰，才发现你们都已回家大修”",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -1036,6 +1041,7 @@
       "name": "天马行空",
       "icon": "skills/ui_skill128_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/66b195ec5a2007fe1dc3bd8f?source=27&protocol=https",
       "desc": "加速推进，极速提升35km/h，持续7秒。加速开始时召唤飞马：\n·飞马在赛道中以285km/h的速度飞行10秒\n·飞行期间持续击落25米范围内处于飞行状态的敌方\n·飞行期间使25米范围内的一名敌方进入持续3秒的幻想状态（撞墙可解除）\n·幻想状态中的车辆方向键效果对调。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -1313,6 +1319,7 @@
       "name": "电动力场",
       "icon": "skills/ui_skill06_4.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/605311966a37ca8252e83c63?source=27&protocol=https",
       "desc": "开启同步电机，#tips[加速推进]并进入持续20秒的长时间加速，期间集气无阈值并产生#dd9aff电场#ffffff干扰周围敌方车辆：\n·极速降低-8km/h\n·每隔5秒损失12%大招充能",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -1566,6 +1573,7 @@
       "name": "纳米科技",
       "icon": "skills/ui_skill17_04.png",
       "minChargePct": 70,
+      "video": "https://vod.cc.163.com/file/60d2da5ab8a81f8fa07a8c43?source=27&protocol=https",
       "desc": "500米范围内全队缩小车型，持续5秒。自身保持加速，并持续为附近50米内的全体非辅助位队友每秒充能15%，持续5秒。车型缩小时，质量并不会减少。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -1761,6 +1769,7 @@
       "name": "黑夜领域",
       "icon": "skills/ui_skill157_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/68b69beeeeb4f4bff16b45b1?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续10秒。加速期间：\n·每2次进入漂移时自充能6%\n·若大招期间漂移达到4次，则大招结束后进入10秒黑夜领域\n·在黑夜领域中大招键消失，极速+70km/h且每次使用氮气时获得一个氮气。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -2002,6 +2011,7 @@
       "name": "闪充",
       "icon": "skills/ui_skill57_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/663996a984b6510e484f0cdc?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升15km/h，持续10秒。加速期间每秒自动获得2000点集气。使用大招后首次集满一管氮气时#tips[净化]自身负面效果。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -2238,6 +2248,7 @@
       "name": "扰流系统",
       "icon": "skills/ui_skill10_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/605311d2bb70f109e34131bd?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升45km/h并且在车辆周身制造混乱的#dd9aff气体湍流#ffffff干扰50米内的敌方车辆：\n·极速降低-25km/h\n·#tips[封禁]氮气效果，并失去芯片、尾流效果\n#acacac被动：开局25秒内，敌方车辆失去尾流效果且只能通过漂移获得集气量。\n\n#acacac“首个夺得WTCR赛事冠军的中国品牌汽车”",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -2470,6 +2481,7 @@
       "name": "质量效应",
       "icon": "skills/ui_skill11_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/611b782748e27490891d9858?source=27&protocol=https",
       "desc": "迅速向前跃起并高速前进：\n·期间保持#tips[自动巡航]\n·极速提升60km/h\n·最多持续3秒\n落地时激起#dd9aff震荡波#ffffff震飞周围敌方车辆：\n·损失60点耐久值并被#tips[震击]\n·成功命中目标时，自充能50%",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -2720,6 +2732,7 @@
       "name": "龙卷冲锋",
       "icon": "skills/ui_skill15_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61512dd875882ab49552d751?source=27&protocol=https",
       "desc": "跃起一段高度并在空中旋转，伴随周边生成的龙卷风加速前进:\n·期间极速提升\n·保持#tips[自动巡航]\n·滞空时间与腾空高度有关\n落地后加速效果变为60km/h，并延长下一次氮气，落地加速时长和氮气延时与滞空期间车辆旋转的圈数有关。\n\n#acacac“能够打败保时捷的，只有保时捷自己”",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -2880,6 +2893,7 @@
       "name": "杂耍戏法",
       "icon": "skills/ui_skill19_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/60a79b8eb647e504b51fbd6c?source=27&protocol=https",
       "desc": "#tips[加速推进]并使队友获得#tips[隐身]。\n·加速期间如果发生碰撞（车墙或者车车），将会结束加速，并且旋转跳跃到路面前方位置\n·加速开始时给1200米内全体非辅助位队友补充35%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -3085,6 +3099,7 @@
       "name": "巨化光束",
       "icon": "skills/ui_skill27_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/617ff0ef48e2749089200808?source=27&protocol=https",
       "desc": "发射巨化光束干扰80米范围内敌方赛车，命中的敌方会#dd9aff变大#ffffff15秒，期间：\n·极速降低20km/h\n·体积变为原来的800%\n·只能通过漂移获得集气量\n发射光束后15秒内自身极速+15km/h（上限叠加至30km/h）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -3272,6 +3287,7 @@
       "name": "奋起直追",
       "icon": "skills/ui_skill107_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/65aa3285b0e5a479dd2e534e?source=27&protocol=https",
       "desc": "加速推进，极速提升55km/h，持续4秒。大招期间：\n·首次超车前获得双倍加速效果\n·50米范围内存在其它车辆时立即消除SP技能冷却时间。\n#acacac大招被动：可在更大范围内获得尾流。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -3300,6 +3316,7 @@
     "sp": {
       "name": "乘胜追击",
       "icon": "skills/ui_skill106_04.png",
+      "video": "https://vod.cc.163.com/file/65aa326ab0e5a479dd2e533e?source=27&protocol=https",
       "desc": "#acacac冷却时间：15秒#ffffff\n#tips[净化]自身负面效果且3秒内极速+50km/h。"
     },
     "passive": {
@@ -3544,6 +3561,7 @@
       "name": "能量迸发",
       "icon": "skills/ui_skill49_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/621cc98975882ab49557a227?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升23km/h持续6秒，并为1000米范围内非辅助位队友充能33%。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -3744,6 +3762,7 @@
       "name": "盛气凌人",
       "icon": "skills/ui_skill200_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6aa0c731920a9657da70e768?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续7秒。\n·加速开始时使500米范围内敌方非辅助位车辆进入7秒忍气吞声状态\n·忍气吞声状态中每次使用氮气时损失11%大招能量和11点耐久值。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -3939,6 +3958,7 @@
       "name": "奇异电流",
       "icon": "skills/ui_skill118_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6668075a5a2007fe1d4fec37?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续8秒。加速开始时为300米范围内非辅助的友方提供5%大招充能，并使他们立即获得一个额外大招充能，这个额外大招的持续时间只有50%。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -4171,6 +4191,7 @@
       "name": "硬汉模式",
       "icon": "skills/ui_skill05_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/62821e28b8a81f8fa0857d43?source=27&protocol=https",
       "desc": "#tips[加速推进]并进入持续的#dd9aff硬汉模式#ffffff：\n·极速提升70km/h\n·每次与敌方车辆发生碰撞时，会使其损失耐久并被#tips[震击]\n·每次前方出现可见的放置物时，可以将其撞毁并永久提升极速。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -4361,6 +4382,7 @@
       "name": "三重推进",
       "icon": "skills/ui_skill07_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6053128b5655da4e8810ecc5?source=27&protocol=https",
       "desc": "激活多级推进加速，#tips[加速推进]并提升极速。\n持续期间再次点击大招可以升级推进强度，最多可提升两次。\n升级推进后加速效果更强，但持续时间更短，最大可提升极速80km/h。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -4587,6 +4609,7 @@
       "name": "空中巡航",
       "icon": "skills/ui_skill01_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6053117624ab4b37378f28e0?source=27&protocol=https",
       "desc": "展开螺旋翼飞到低空，加速飞行并#tips[自动巡航]，持续。\n·期间极速提升25km/h\n·持续给500米内全体非辅助位队友补充大招能量\n·每秒提供5%的大招充能\n·巡航会在转向时自动减速，可以随时落地恢复正常行驶。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -4787,6 +4810,7 @@
       "name": "直排喷火",
       "icon": "skills/ui_skill18_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6745802367f67637537ef9bf?source=27&protocol=https",
       "desc": "喷射出灼热的火焰并推进车辆加速，极速提升60km/h，持续6秒。火焰会在车尾扩散使接触到的敌方车辆被#dd9aff灼烧#ffffff10秒：\n·极速降低25km/h\n·失去尾流和芯片效果（V型芯片除外）。\n大招期间长按大招（达到0.5秒及以上）可获得#dd9aff爆发推进#ffffff：\n·获得22km/h的额外加速\n·火焰灼烧范围扩大到100米并转换为#tips[锁定类]\n·自身每秒额外消耗10%大招能量。\n\n#acacac“汽油？电力？对不起，我的能源来自核聚变。”",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -5052,6 +5076,7 @@
       "name": "扰流系统",
       "icon": "skills/ui_skill10_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/605311c0bb70f109e34131bb?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升45km/h并且在车辆周身制造混乱的#dd9aff气体湍流#ffffff干扰50米内的敌方车辆：\n·极速降低\n·#tips[封禁]氮气效果，并失去芯片、尾流效果\n#acacac被动：开局25秒内，敌方车辆失去尾流效果且只能通过漂移获得集气量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -5301,6 +5326,7 @@
       "name": "人车合一",
       "icon": "skills/ui_skill21_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6053123dbb70f109e34131bf?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升40km/h并进入#dd9aff人车合一状态:#ffffff\n·开启时和每秒极速+7km/h，最大可叠加至70km/h。\n·加速持续8秒，如果撞墙则大招会提前结束。\n·大招结束时获得充能，生效时间越长充能越多，最多可获得24%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -5568,6 +5594,7 @@
       "name": "电动力场",
       "icon": "skills/ui_skill06_4.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/605311a76a37ca8252e83c65?source=27&protocol=https",
       "desc": "开启同步电机，#tips[加速推进]并进入持续20秒的长时间加速，期间集气无阈值并产生#dd9aff电场#ffffff干扰周围敌方车辆：\n·极速降低\n·每隔损失12%大招充能",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -5840,6 +5867,7 @@
       "name": "未来位面",
       "icon": "skills/ui_skill09_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6099e9ab48e27490891a9adc?source=27&protocol=https",
       "desc": "穿越到另一个位面，加速并持续为1000米内全体非辅助位队友每秒补充6%大招充能。\n加速期间进入#tips[隐身]状态，如果和其他车辆接触，为队友提供额外5000集气（上限1次）并激活涡轮。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -6101,6 +6129,7 @@
       "name": "杂耍戏法",
       "icon": "skills/ui_skill19_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/60a79b5fb8a81f8fa0799eaf?source=27&protocol=https",
       "desc": "#tips[加速推进]并使队友获得#tips[隐身]。\n·加速期间如果发生碰撞（车墙或者车车），将会结束加速，并且旋转跳跃到路面前方位置\n·加速开始时给1200米内全体非辅助位队友补充35%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -6318,6 +6347,7 @@
       "name": "能量回溯",
       "icon": "skills/ui_skill115_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6614a64bbb51252949152931?source=27&protocol=https",
       "desc": "加速推进，极速提升36km/h，持续6秒。加速开始时为300米范围内非辅助位队友提供20%大招能量：\n·如果队友在收到辅助能量后的6秒内使用了大招，则在第6秒时将能量回溯至收到辅助能量时。\n·大招期间如果两名队友均使用了大招，则使自身下一次大招具有回溯效果，在开启大招7秒后将能量回溯至大招开启时。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -6603,6 +6633,7 @@
       "name": "闪充",
       "icon": "skills/ui_skill57_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6085161ab8a81f8fa078ef8d?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升，持续。加速期间每秒自动获得2000点集气。使用大招后首次集满一管氮气时#tips[净化]自身负面效果。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -6863,6 +6894,7 @@
       "name": "质量效应",
       "icon": "skills/ui_skill11_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/611b7855b647e504b522708c?source=27&protocol=https",
       "desc": "迅速向前跃起并高速前进：\n·期间保持#tips[自动巡航]\n·极速提升60km/h\n·最多持续\n落地时激起#dd9aff震荡波#ffffff震飞周围敌方车辆：\n·损失60点耐久值并被#tips[震击]\n·成功命中目标时，自充能50%",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -7154,6 +7186,7 @@
       "name": "超级马力",
       "icon": "skills/ui_skill56_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/60851964b8a81f8fa078efa9?source=27&protocol=https",
       "desc": "获得长时间的加速推进，极速提升10km/h同时动力大幅度提升，持续10秒。\n大招期间#tips[无法选中]且每次漂移会延长1秒大招时间并使本局内极速+5km/h（上限叠加至45km/h）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -7372,6 +7405,7 @@
       "name": "纳米科技",
       "icon": "skills/ui_skill17_04.png",
       "minChargePct": 70,
+      "video": "https://vod.cc.163.com/file/60d2da6bb8a81f8fa07a8c47?source=27&protocol=https",
       "desc": "500米范围内全队缩小车型，持续5秒。自身保持加速，并持续为附近50米内的全体非辅助位队友每秒充能15%，持续。车型缩小时，质量并不会减少。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -7561,6 +7595,7 @@
       "name": "双闪",
       "icon": "skills/ui_skill03_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61512cf3b8a81f8fa07dbf0d?source=27&protocol=https",
       "desc": "以极高的速度穿梭到前方短距离位置，速度之快让人认为是#tips[闪现]。\n·闪现至前方处\n·每次充能可以释放两次",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -7742,6 +7777,7 @@
       "name": "加速映射",
       "icon": "skills/ui_skill04_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/605311696a37ca8252e83c61?source=27&protocol=https",
       "desc": "立即给500米内的友方非辅助车辆提供30%大招充能，同时在前方映射一个#dd9aff加速光墙#ffffff：\n·自己和队友穿过时可获得加速效果\n·自身穿过光墙时，加速效果更为强力。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -8023,6 +8059,7 @@
       "name": "龙卷冲锋",
       "icon": "skills/ui_skill15_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/60628552b647e504b51e7e7e?source=27&protocol=https",
       "desc": "跃起一段高度并在空中旋转，伴随周边生成的龙卷风加速前进:\n·期间极速提升\n·保持#tips[自动巡航]\n·滞空时间与腾空高度有关\n落地后加速效果变为60km/h，并延长下一次氮气，落地加速时长和氮气延时与滞空期间车辆旋转的圈数有关。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -8164,6 +8201,7 @@
       "name": "无尽冲锋",
       "icon": "skills/ui_skill70_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/639192cb14bbb3ad979fedb4?source=27&protocol=https",
       "desc": "#tips[加速推进]并获得5000集气量，并进入持续7.5秒的#dd9aff无尽冲锋状态#ffffff：\n·期间极速提升25km/h\n·每次使用氮气将立即获得一个氮气\n·每次使用涡轮也将立即获得一个涡轮\n·若开启大招时已处于氮气加速状态，则额外获得持续7.5秒的22km/h加速和#tips[隐身]效果",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -8556,6 +8594,7 @@
       "name": "扰流系统",
       "icon": "skills/ui_skill10_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/606284f3b647e504b51e7e78?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升45km/h并且在车辆周身制造混乱的#dd9aff气体湍流#ffffff干扰50米内的敌方车辆：\n·极速降低\n·#tips[封禁]氮气效果，并失去芯片、尾流效果\n#acacac被动：开局25秒内，敌方车辆失去尾流效果且只能通过漂移获得集气量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -8772,6 +8811,7 @@
       "name": "刀片跑法",
       "icon": "skills/ui_skill20_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6053122b6a37ca8252e83c69?source=27&protocol=https",
       "desc": "加速前进，极速提升，持续7.5秒，期间：\n·保持#tips[自动巡航]\n·每次超过其他车辆会延长2.5秒持续时间\n·首次点击方向键时，会倾斜车身\n·若转向方向与倾斜方向一致，过弯时不会减速。\n\n#acacac“排水渠过弯是极限吗？”",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -8989,6 +9029,7 @@
       "name": "巨化光束",
       "icon": "skills/ui_skill27_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/611b7a99b8a81f8fa07c5f9f?source=27&protocol=https",
       "desc": "发射巨化光束干扰80米范围内敌方赛车，命中的敌方会#dd9aff变大#ffffff15秒，期间：\n·极速降低20km/h\n·体积变为原来的800%\n·只能通过漂移获得集气量\n发射光束后15秒内自身极速+15km/h（上限叠加至30km/h）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -9175,6 +9216,7 @@
       "name": "风之律动",
       "icon": "skills/ui_skill32_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61512df975882ab49552d753?source=27&protocol=https",
       "desc": "进入持续7秒的高速推进模式：\n·极速提升60km/h并大幅度提升动力\n·大招持续期间可暂停1次。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -9402,6 +9444,7 @@
       "name": "加速映射",
       "icon": "skills/ui_skill04_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61ada9bd48e274908921089e?source=27&protocol=https",
       "desc": "立即给500米内的友方非辅助车辆提供30%大招充能，同时在前方映射一个#dd9aff加速光墙#ffffff：\n·自己和队友穿过时可获得加速效果\n·自身穿过光墙时，加速效果更为强力。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -9600,6 +9643,7 @@
       "name": "折跃伏击",
       "icon": "skills/ui_skill22_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6643207184b6510e48575a2f?source=27&protocol=https",
       "desc": "向前#tips[闪现]35米并潜伏于未知的时空中，进入最多持续10秒的#tips[隐身]状态。取消潜伏状态或者持续时间结束时，将会折跃回现实位面，这一瞬间产生的空间涟漪将使自身再次向前#tips[闪现]35米，并让60米范围内距离最近的敌方车辆#tips[后退]-40米。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -9836,6 +9880,7 @@
       "name": "流星冲刺",
       "icon": "skills/ui_skill23_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/611b7b43b647e504b52270b0?source=27&protocol=https",
       "desc": "赛车化身流星，提升转向能力并获得时间无限制的加速效果，加速期间：\n·极速提升20km/h\n·获得#tips[隐身]效果\n·持续清空50米范围的可见放置物\n·每次进入漂移状态会119.99%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -10162,6 +10207,7 @@
       "name": "极限氮气",
       "icon": "skills/ui_skill35_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/617ff15748e274908920080e?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升36km/h，持续8秒。\n加速期间每秒获得2000点#tips[立即生效]的集气，每次漂移会额外获得500点立即生效的集气。\n#acacac被动：紫色氮气速度提升50%，氮气期间进入漂移时获得一个涡轮，使用涡轮时立即结束漂移状态。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -10426,6 +10472,7 @@
       "name": "幽灵闪烁",
       "icon": "skills/ui_skill24_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/611b7845b8a81f8fa07c5f81?source=27&protocol=https",
       "desc": "进入#dd9aff幽灵#ffffff状态，获得长达15秒的加速效果，期间：\n·极速提升20km/h\n·每次发生碰撞时，向前#tips[闪现]38米并减少3秒大招持续时间。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -10691,6 +10738,7 @@
       "name": "过载引擎",
       "icon": "skills/ui_skill25_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61512cfdb8a81f8fa07dbf0f?source=27&protocol=https",
       "desc": "过载自身发动机，获得6秒爆发性冲刺加速，极速提升。当过载结束后，副作用会导致耐久降低。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -10940,6 +10988,7 @@
       "name": "再燃装置",
       "icon": "skills/ui_skill29_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61512dbab8a81f8fa07dbf13?source=27&protocol=https",
       "desc": "#tips[净化]自身负面效果，收起轮胎漂浮在空中，持续8秒，期间：\n·极速提升40km/h且每秒获得一个涡轮\n·提升转向能力并降低碰撞速度损失",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -11191,6 +11240,7 @@
       "name": "电光疾闪",
       "icon": "skills/ui_skill26_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/610122ccb8a81f8fa07bae23?source=27&protocol=https",
       "desc": "向前#tips[闪现]40米，如果闪现过程中超越其他车辆，立即获得3000集气量并自充能90%。\n#acacac被动：每次使用大招本局内极速+2km/h（上限叠加至30km/h）但充能效率降低2%。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -11438,6 +11488,7 @@
       "name": "折跃伏击",
       "icon": "skills/ui_skill22_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6643206184b6510e48575a23?source=27&protocol=https",
       "desc": "向前#tips[闪现]35米并潜伏于未知的时空中，进入最多持续10秒的#tips[隐身]状态。取消潜伏状态或者持续时间结束时，将会折跃回现实位面，这一瞬间产生的空间涟漪将使自身再次向前#tips[闪现]35米，并让60米范围内距离最近的敌方车辆#tips[后退]。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -11623,6 +11674,7 @@
       "name": "漆黑魅影",
       "icon": "skills/ui_skill31_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61512ce675882ab49552d74b?source=27&protocol=https",
       "desc": "加速推进，并持续使前方敌方车辆进入#dd9aff魅影状态#ffffff：\n·减速25km/h且视线会被黑影干扰\n·每次碰撞会损失大招能量\n·视线干扰会随着进入魅影状态次数的增加而减弱。\n加速期间每次超越或被超越时，自身本局内极速+2km/h（上限叠加至20km/h）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -11941,6 +11993,7 @@
       "name": "纳米科技",
       "icon": "skills/ui_skill17_04.png",
       "minChargePct": 70,
+      "video": "https://vod.cc.163.com/file/60d2da84b8a81f8fa07a8c49?source=27&protocol=https",
       "desc": "500米范围内全队缩小车型，持续5秒。自身保持加速，并持续为附近50米内的全体非辅助位队友每秒充能15%，持续。车型缩小时，质量并不会减少。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -12152,6 +12205,7 @@
       "name": "紧急制动",
       "icon": "skills/ui_skill30_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61512e0e75882ab49552d755?source=27&protocol=https",
       "desc": "与260米范围内随机两台敌方车辆同时减速5秒。未命中敌方时，自身减速取消。\n敌方车辆开始减速时损失5000集气，减速结束后耐久降低60。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -12382,6 +12436,7 @@
       "name": "减速慢行",
       "icon": "skills/ui_skill44-04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61e667ce75882ab495563303?source=27&protocol=https",
       "desc": "加速推进，极速提升15km/h，持续6秒。加速开始时在100米范围内全部敌方车辆前方铺设存在7秒的减速带，干扰触碰到的敌方车辆：\n·5秒内极速降低30km/h\n·每隔1秒损失800集气量。\n每次使用大招自身本局内极速+15km/h（上限叠加至60km/h）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -12644,6 +12699,7 @@
       "name": "养精蓄锐",
       "icon": "skills/ui_skill38_04.png",
       "minChargePct": 50,
+      "video": "https://vod.cc.163.com/file/61ad7ef1b647e504b525ce58?source=27&protocol=https",
       "desc": "#tips[加速推进]并进入长达12秒的养精蓄锐模式：\n·极速提升40km/h\n·每秒恢复4点耐久\n·开启时#tips[净化]自身负面效果\n·加速结束时获得5000集气量\n\n#acacac“能够打败保时捷的，只有保时捷自己”",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -12859,6 +12915,7 @@
       "name": "旗舰支援",
       "icon": "skills/ui_skill36_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/617ff17148e2749089200812?source=27&protocol=https",
       "desc": "加速推进并进入持续6秒的#dd9aff旗舰支援#ffffff状态：\n每次使用氮气，将永久提升自身速度并为800米范围内所有非辅助位队友提供3000集气量和5%大招充能。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -13182,6 +13239,7 @@
       "name": "乍梦乍回",
       "icon": "skills/ui_skill28_04.png",
       "minChargePct": 70,
+      "video": "https://vod.cc.163.com/file/61512dc675882ab49552d74f?source=27&protocol=https",
       "desc": "立即#tips[净化]600米范围内非辅助位队友，并为其提供31%大招充能。自身进入最多持续10秒的#dd9aff梦境状态#ffffff：\n·极速提升25km/h\n·保持#tips[自动巡航]\n·每秒获得500集气\n·每秒恢复5点耐久",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -13494,6 +13552,7 @@
       "name": "压缩气体",
       "icon": "skills/ui_skill39_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61ad7f27b8a81f8fa07fd17b?source=27&protocol=https",
       "desc": "进入持续5秒的#tips[隐身]状态，并结束当前氮气或消耗一管氮气（未满一管时消耗当前全部集气量）进行压缩强化，使下一次使用的氮气：\n·动力额外提升\n·极速额外提升39km/h\n·持续时间延长5秒\n·获得500%额外充能\n从第二次压缩强化开始，每次压缩将额外提升9km/h（上限叠加至45km/h）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -13522,6 +13581,7 @@
     "sp": {
       "name": "高效压缩",
       "icon": "skills/ui_skill130_04.png",
+      "video": "https://vod.cc.163.com/file/66e4f48a6ba236b1d54f90b5?source=27&protocol=https",
       "desc": "#acacac冷却时间：8秒#ffffff\n立即获得5000集气量，恢复20点耐久值并进入10秒高效压缩状态，期间极速+20km/h且每次进行氮气压缩时获得5000集气量和20%大招能量。"
     },
     "passive": {
@@ -13759,6 +13819,7 @@
       "name": "幽冥之影",
       "icon": "skills/ui_skill33_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/617ff13a75882ab49553e493?source=27&protocol=https",
       "desc": "加速推进7秒并持续释放幽冥之影附着于320米范围内敌方车辆，使其充能效率降低15%且每次点击大招时损失23.99%能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -14193,6 +14254,7 @@
       "name": "无人机配送",
       "icon": "skills/ui_skill34_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/617ff10f75882ab49553e48d?source=27&protocol=https",
       "desc": "加速前进并放出两台无人机为800米范围内的非辅助位车辆配送补给，同时侦察范围内的敌方车辆，使其失去#tips[隐身]效果。收到补给的车辆：\n·获得35%大招充能\n·下一次大招期间极速额外提升20km/h\n·若配送范围内只有一台车辆，则其得到双重补给",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -14421,6 +14483,7 @@
       "name": "乍梦乍回",
       "icon": "skills/ui_skill28_04.png",
       "minChargePct": 70,
+      "video": "https://vod.cc.163.com/file/61e667bbb647e504b5271816?source=27&protocol=https",
       "desc": "立即#tips[净化]范围内非辅助位队友，并为其提供31%大招充能。自身进入最多持续10秒的#dd9aff梦境状态#ffffff：\n·极速提升25km/h\n·保持#tips[自动巡航]\n·每秒获得500集气\n·每秒恢复5点耐久",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -14753,6 +14816,7 @@
       "name": "直线赋能",
       "icon": "skills/ui_skill40_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61ad7eb5b647e504b525ce54?source=27&protocol=https",
       "desc": "赛车爆发出惊人的能量，加速推进并使自身和200米范围内非辅助位队友进入持续10秒的#dd9aff直线赋能#ffffff状态：\n·立即获得一个涡轮且每次使用涡轮后会立即获得一个涡轮\n·期间首次进入漂移时立即获得21%大招充能并结束直线赋能状态",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -15014,6 +15078,7 @@
       "name": "能量透支",
       "icon": "skills/ui_skill61_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/62be923dc6dfd1bb76edfd42?source=27&protocol=https",
       "desc": "获得长时间的爆发加速，爆发结束后进入2.5秒透支状态，处于透支状态时无法使用大招。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -15300,6 +15365,7 @@
       "name": "硬汉模式",
       "icon": "skills/ui_skill05_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/62821e1ab647e504b52b4ff0?source=27&protocol=https",
       "desc": "#tips[加速推进]并进入持续6秒的#dd9aff硬汉模式#ffffff：\n·极速提升70km/h\n·每次与敌方车辆发生碰撞时，会使其损失耐久并被#tips[震击]\n·每次前方出现可见的放置物时，可以将其撞毁并永久提升极速。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -15572,6 +15638,7 @@
       "name": "圣印冲刺",
       "icon": "skills/ui_skill37_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61ad7f4275882ab49554e2c1?source=27&protocol=https",
       "desc": "获得5秒爆发加速，极速提升50km/h并触发已解锁的圣印效果。\n#acacac圣印-充能：第1次使用大招时解锁，获得22%大招能量。\n圣印-恢复：第1次发生碰撞时解锁，恢复15点耐久。\n圣印-集气：第3次使用氮气时解锁，获得5000集气量。\n圣印-净化：第5次进入漂移时解锁，净化自身负面效果。\n圣印-涡轮：第7次使用涡轮时解锁，额外获得一个涡轮。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -15884,6 +15951,7 @@
       "name": "超尘逐电",
       "icon": "skills/ui_skill46_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61e667a748e2749089225c2a?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升50km/h，持续6秒。\n·若加速期间实现超车或进入漂移，则下次使用大招时额外获得40km/h的加速。\n·若大招期间超过300km/h，立即自充能37%。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -16216,6 +16284,7 @@
       "name": "空间漫游",
       "icon": "skills/ui_skill42_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61e67b3b75882ab4955633df?source=27&protocol=https",
       "desc": "大招#feec71竞速#ffffff：在前方50米处制造持续存在4秒的空间漩涡，自身穿过空间漩涡时向前方#tips[闪现]50米。\n大招#afd3df辅助#ffffff：队友穿过空间漩涡后6秒内，首次使用氮气时额外向前闪现30米。\n大招#fe7ab7干扰#ffffff：敌方穿过空间漩涡后6秒内，首次使用氮气时额外#tips[后退]30米。\n#acacac被动：干扰和辅助效果对场上其他空间漫游虎不生效。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -16241,6 +16310,7 @@
     "sp": {
       "name": "空间裂隙",
       "icon": "skills/ui_skill105_04.png",
+      "video": "https://vod.cc.163.com/file/65d85db8ca010d1dd4422497?source=27&protocol=https",
       "desc": "#acacac冷却时间：25秒#ffffff\n通过空间裂隙瞬移至前方距离最近车辆的位置（上限60米）。\n#acacac（瞬移视作固定距离的#tips[闪现]，不受闪现增幅影响）"
     },
     "passive": {
@@ -16421,6 +16491,7 @@
       "name": "乘风破浪",
       "icon": "skills/ui_skill47_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/621cc9a4b8a81f8fa082a149?source=27&protocol=https",
       "desc": "高速冲浪，极速提升40km/h，持续7秒。冲浪期间再次点击大招时在车尾掀起巨浪，巨浪将持续存在7秒，敌方车辆穿过巨浪时损失当前大招能量值的30%且5秒内快速出弯失效。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -16813,6 +16884,7 @@
       "name": "机械钩爪",
       "icon": "skills/ui_skill41_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61d41121b8a81f8fa080b07f?source=27&protocol=https",
       "desc": "#tips[加速推进]并释放3只机械爪分别攻击60米范围内耐久最低、距离最近、速度最慢的敌方车辆：\n·进入5秒的混乱状态\n·期间每秒3点损失耐久\n·混乱状态下的车辆进行辅助时会辅助敌方，进行干扰时会干扰友方。（仅对非开局触发的范围锁定类技能生效）",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -17074,6 +17146,7 @@
       "name": "势如破竹",
       "icon": "skills/ui_skill45_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61e6676575882ab4955632f9?source=27&protocol=https",
       "desc": "获得爆发加速，6秒内极速提升80km/h。加速期间转向能力和动力大幅提升并进入#tips[隐身]状态。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -17343,6 +17416,7 @@
       "name": "喜事成双",
       "icon": "skills/ui_skill43_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/61e6677b75882ab4955632fd?source=27&protocol=https",
       "desc": "加速推进并使600米范围内的非辅助位队友恢复50点耐久和持续3秒的加速。\n队友在加速开始前获得24%充能，若队友在加速期间点击大招，则额外获得32%充能并结束加速状态。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -17671,6 +17745,7 @@
       "name": "双重形态",
       "icon": "skills/ui_skill50_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/62821caa75882ab4955a7563?source=27&protocol=https",
       "desc": "加速推进，6秒内极速提升30km/h，开启大招时若处于冲锋形态：\n·6秒内额外获得50km/h的极速提升\n·期间每次使用氮气将永久提升5km/h极速（上限叠加至50km/h）\n开启大招时若处于迅捷形态：\n·额外获得6秒大招时间\n·获得持续12秒的#tips[隐身]状态并大幅提升动力\n#acacac被动：开局时，若极速大于等于耐久值的2倍，进入冲锋形态；若极速小于耐久值的2倍，进入迅捷形态。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -17696,6 +17771,7 @@
     "sp": {
       "name": "形态切换",
       "icon": "skills/ui_skill104_04.png",
+      "video": "https://vod.cc.163.com/file/656ebe46a4e3663d5694a000?source=27&protocol=https",
       "desc": "#acacac冷却时间：15秒#ffffff\n进行冲锋形态和迅捷形态之间的切换。"
     },
     "passive": {
@@ -17960,6 +18036,7 @@
       "name": "过载引擎",
       "icon": "skills/ui_skill25_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6220223cb647e504b52896c2?source=27&protocol=https",
       "desc": "过载自身发动机，获得6秒爆发性冲刺加速，极速提升100km/h。当过载结束后，副作用会导致耐久降低。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -18166,6 +18243,7 @@
       "name": "时空穿梭",
       "icon": "skills/ui_skill48_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/621cc99748e274908923d21a?source=27&protocol=https",
       "desc": "开启曲率引擎，穿梭至未知时空加速推进并在原地留下残影。\n时空穿梭持续5秒，期间极速提升50km/h且#tips[无法选中]，加速结束时根据在未知时空中行驶的距离穿梭回赛道中的对应位置。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -18379,6 +18457,7 @@
       "name": "净化心灵",
       "icon": "skills/ui_skill53_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/62552783b647e504b52a0f54?source=27&protocol=https",
       "desc": "加速推进并立即#tips[净化]全部友方。\n加速期间极速提升60km/h，持续6秒。\n加速结束时开启持续存在15秒的心灵之门，队友穿过时会被净化并获得10%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -18614,6 +18693,7 @@
       "name": "扫清障碍",
       "icon": "skills/ui_skill52_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/62592cee48e2749089257eaa?source=27&protocol=https",
       "desc": "加速推进并为1000米范围内的非辅助位队友提供34%大招能量。\n加速期间持续清空200米范围内可见的放置物，每次成功清空将会获得20%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -18875,6 +18955,7 @@
       "name": "双倍奉还",
       "icon": "skills/ui_skill54_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/62592cfbb8a81f8fa08451dd?source=27&protocol=https",
       "desc": "高速推进，极速提升40km/h，持续7秒。\n·加速期间若被敌方车辆的#tips[锁定类]干扰技能选中为目标，则免疫该干扰效果并将其#tips[反弹]给随机两名敌方。\n·若大招期间没有进行反弹，则返还12%大招能量。\n·#tips[放置类]干扰技能和#tips[触碰类]干扰技能不会触发反弹效果。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -19173,6 +19254,7 @@
       "name": "进化",
       "icon": "skills/ui_skill55_04.png",
       "minChargePct": 50,
+      "video": "https://vod.cc.163.com/file/62a160fb6b13db499d049dc3?source=27&protocol=https",
       "desc": "获得持续3秒的爆发加速，极速提升60km/h，大招效果将随使用次数的增加而进化。\n·一阶进化：从第2次使用大招起，大招时间延长3秒\n·二阶进化：从第3次使用大招起，6秒内极速+35km/h并获得#tips[隐身]效果\n·终阶进化：从第5次使用大招起，6秒内每秒自充能8%",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -19408,6 +19490,7 @@
       "name": "扬沙",
       "icon": "skills/ui_skill58_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/62a160e7a240f794f8c13ebf?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续8秒。加速期间持续扬起沙尘：使75米范围内的敌方车辆无法获得和使用涡轮并失去芯片效果。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -19618,6 +19701,7 @@
       "name": "力场反推",
       "icon": "skills/ui_skill60_04.png",
       "minChargePct": 72,
+      "video": "https://vod.cc.163.com/file/62be9223a240f794f8c230e7?source=27&protocol=https",
       "desc": "降低自身速度并为1200米范围内非辅助位队友提供27%大招能量，同时使队友向前闪现距离加成15%，持续6秒。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -19869,6 +19953,7 @@
       "name": "隐秘陷阱",
       "icon": "skills/ui_skill59_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/62be92316b13db499d058b6d?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续8秒。加速开始时布置未在场上的全部陷阱。\n\n#dd9aff陷阱-以逸待劳#ffffff：全部敌方累计使用10次涡轮时，自身本局内极速+6km/h。（上限30km/h）\n#dd9aff陷阱-坐享其成#ffffff：全部敌方累计使用12次氮气时，获得2500集气量和20%大招能量。\n#dd9aff陷阱-欲速不达#ffffff：全部敌方累计使用8次大招时，距离最近的敌方#tips[后退]40米。\n#dd9aff陷阱-引蛇出洞#ffffff（8级解锁）：自身受到封禁或变形效果时，#tips[净化]友方全体。\n#acacac被动（10级解锁）：开局5秒内处于#tips[隐身]状态，开局5秒时布置陷阱-引蛇出洞。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -20162,6 +20247,7 @@
       "name": "能量结界",
       "icon": "skills/ui_skill62_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/62e2319ae6c041f2578a3a4a?source=27&protocol=https",
       "desc": "加速推进，极速提升60km/h，持续6秒，并在前方180米处生成#dd9aff能量结界#ffffff：\n自身穿过结界时：\n·极速永久+2km/h（上限叠加至40km/h）\n·获得15%大招能量\n·再次在前方生成能量结界\n队友穿过结界时：\n·获得1000集气量。\n大招期间若未穿过任何一个能量结界，获得15%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -20478,6 +20564,7 @@
       "name": "星移电掣",
       "icon": "skills/ui_skill63_04.png",
       "minChargePct": 80,
+      "video": "https://vod.cc.163.com/file/630604c26b13db499d082fb3?source=27&protocol=https",
       "desc": "向前瞬移至第1名所在位置（单次瞬移的距离上限为160米，下限为100米），若开启大招时已处于第1名则向前瞬移100米。\n#acacac（瞬移视作固定距离的#tips[闪现]，不受闪现增幅影响）",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -20619,6 +20706,7 @@
       "name": "记录跑法",
       "icon": "skills/ui_skill65_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/62e231a66b13db499d06d91b?source=27&protocol=https",
       "desc": "记录全场出现过的最高速度，并在开启大招后提升至此速度（上限450km/h），持续6秒。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -20784,6 +20872,7 @@
       "name": "氮气护体",
       "icon": "skills/ui_skill64_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/63058aca6b13db499d082a05?source=27&protocol=https",
       "desc": "加速推进并为500米范围内非辅助位队友提供23%大招能量。加速开始时强化自身和辅助范围内非辅助位队友的下一次氮气：使用时额外充能8%并#tips[净化]自身负面效果。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -20970,6 +21059,7 @@
       "name": "舍我其谁",
       "icon": "skills/ui_skill51_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/63244605a240f794f8c5d895?source=27&protocol=https",
       "desc": "加速推进并为1000米范围内非辅助位队友提供30%大招能量，大招持续期间在队友被敌方锁定为干扰目标时，代替队友承担#tips[锁定类]干扰效果。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -21203,6 +21293,7 @@
       "name": "奔逸绝尘",
       "icon": "skills/ui_skill69_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6360cc0ec6dfd1bb76f3addc?source=27&protocol=https",
       "desc": "获得爆发加速，极速提升50km/h，持续6秒。加速期间车辆#tips[无法选中]。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -21462,6 +21553,7 @@
       "name": "旗舰支援",
       "icon": "skills/ui_skill36_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/632807bba240f794f8c5f861?source=27&protocol=https",
       "desc": "加速推进并进入持续的#dd9aff旗舰支援#ffffff状态：\n每次使用氮气，将永久提升自身速度并为800米范围内所有非辅助位队友提供3000集气量和5%大招充能。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -21769,6 +21861,7 @@
       "name": "动能释放",
       "icon": "skills/ui_skill67_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/63231f4aa240f794f8c5d11d?source=27&protocol=https",
       "desc": "将储存的动能释放，加速推进，极速提升55km/h，持续7秒。每次使用氮气后若（至少一个）大招已经就绪，将会对下一次大招进行一次强化：\n·延长10%大招时间\n·额外提供25km/h大招加速\n·每个大招最多被强化两次。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -22103,6 +22196,7 @@
       "name": "天降正义",
       "icon": "skills/ui_skill66_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/63231f21a240f794f8c5d119?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续8秒。\n·加速开始时挥动前铲砸向地面产生冲击波，180米范围内的敌方车辆将受到冲击波影响损失40点耐久值\n·再次点击大招时猛抬前铲使20米范围内的敌方车辆被铲飞10米。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -22331,6 +22425,7 @@
       "name": "泰山压顶",
       "icon": "skills/ui_skill68_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/63231f3e6b13db499d091da1?source=27&protocol=https",
       "desc": "加速推进，极速提升25km/h，持续6秒。\n加速期间持续压扁25米范围内的敌方车辆：\n·极速降低30km/h\n·#tips[封禁]漂移功能。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -22527,6 +22622,7 @@
       "name": "雪落寒霜",
       "icon": "skills/ui_skill73_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/636c9c73e6c041f2578ed998?source=27&protocol=https",
       "desc": "加速推进并在100米范围内的敌方车辆前方50米处召唤暴风雪：\n·穿越暴风雪的敌方车辆失去全部额外速度和动力增益（涡轮、氮气、大招的基础加速和动力不受影响）\n·被冰霜附着5秒（已被冰霜附着的车辆立即结束附着）\n·冰霜使敌方车辆减速10km/h，附着结束时若敌方车辆仍处于前3名则额外被冻结1秒。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -22816,6 +22912,7 @@
       "name": "骇入",
       "icon": "skills/ui_skill72_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/636c9c68a240f794f8c833ab?source=27&protocol=https",
       "desc": "加速推进，极速提升48km/h，持续7秒。\n加速期间持续侵入125米范围内敌方车辆的推进系统，使其下两次使用氮气时获得的加速效果变为减速效果。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -23098,6 +23195,7 @@
       "name": "能量迸发",
       "icon": "skills/ui_skill49_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/636c9c52a240f794f8c833a5?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升持续6秒，并为1000米范围内非辅助位队友充能33%。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -23268,6 +23366,7 @@
       "name": "灵狐形态",
       "icon": "skills/ui_skill71_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/636c9c5ca240f794f8c833a7?source=27&protocol=https",
       "desc": "加速推进，并进入持续7秒的灵狐形态：\n·期间极速提升55km/h\n·获得#tips[集气无阈值]效果\n·每次受敌方干扰或被友方辅助会延长7秒大招时间（CD7秒）",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -23529,6 +23628,7 @@
       "name": "神车之翼",
       "icon": "skills/ui_skill76_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/63bcc3c251ec67db08a25591?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h并展开双翼飞行9秒，飞行期间：\n·过弯无速度衰减\n·进入#tips[无法选中]状态\n·速度上限变为305km/h\n·每秒自动获得1200集气量\n·下2次点击大招可提升飞行高度，每次可提升15km/h限速并缩短2秒大招时间。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -23554,6 +23654,7 @@
     "sp": {
       "name": "赛道信仰",
       "icon": "skills/ui_skill77_04.png",
+      "video": "https://vod.cc.163.com/file/63bcc3d451ec67db08a25595?source=27&protocol=https",
       "desc": "#acacac冷却时间：7秒#ffffff\n随机获得一个场上其他赛车的速度或动力增益效果，10秒内极速+80km/h，加速结束时失去全部额外速度和动力增益。"
     },
     "passive": {
@@ -23844,6 +23945,7 @@
       "name": "动力喷薄",
       "icon": "skills/ui_skill74_04.png",
       "minChargePct": 80,
+      "video": "https://vod.cc.163.com/file/63b3d80429279d2f4acdcbbd?source=27&protocol=https",
       "desc": "立即获得一个涡轮并强化接下来3次涡轮：\n·使用后#tips[净化]自身，6秒内极速+45km/h并大幅提升动力\n·3次强化涡轮提供的加速可叠加。\n#acacac被动（摩托专属）：每次使用氮气后短时间内使用涡轮或大招将触发抬头冲锋加速，抬头冲锋期间进入漂移会使加速立即结束。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -24069,6 +24171,7 @@
       "name": "兔飞猛进",
       "icon": "skills/ui_skill80_04.png",
       "minChargePct": 90,
+      "video": "https://vod.cc.163.com/file/63bd16eeb6be4c86431de2ea?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升25km/h，持续8秒。\n加速开始时派出随机3只仙兔跳向200米范围内的车辆：\n·雄仙兔只以敌方为目标，雌仙兔只以友方为目标\n·仙兔在跳向首个目标后会继续跳向100米范围内的第二个目标\n·雄仙兔会使敌方车辆损失4%大招能量且#tips[封禁]氮气5秒\n·雌仙兔会使友方车辆先损失20%大招能量而后恢复30%大招能量。\n#acacac被动：月宫圣使不会成为大招兔飞猛进的目标。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -24347,6 +24450,7 @@
       "name": "切断补给",
       "icon": "skills/ui_skill79_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/63bd04aa51ec67db08a25839?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升35km/h，持续7秒。\n加速开始时干扰700米范围内的敌方车辆：\n·辅助车的辅助范围变为100米且充能效率降低12%\n·非辅助车#tips[充能效率]降低20%\n·负面效果持续7秒",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -24628,6 +24732,7 @@
       "name": "动力封锁",
       "icon": "skills/ui_skill78_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/63bbdaff51ec67db08a24d71?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升20km/h并大幅度提升自身动力，持续8秒。\n加速开始时干扰100米范围内敌方车辆，使其动力大幅度降低。\n#acacac被动（摩托专属）：每次使用氮气后短时间内使用涡轮或大招将触发抬头冲锋加速，抬头冲锋期间进入漂移会使加速立即结束。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -24798,6 +24903,7 @@
       "name": "月之鼓舞",
       "icon": "skills/ui_skill75_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/63bd16c929279d2f4ace1ccf?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升45km/h，持续7秒。\n加速开始时鼓舞600米范围内非辅助位队友，为其提供19%大招能量并使其极速永久提升5km/h（上限25km/h）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -25080,6 +25186,7 @@
       "name": "直线赋能",
       "icon": "skills/ui_skill40_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/63e36c6251ec67db08a4005d?source=27&protocol=https",
       "desc": "赛车爆发出惊人的能量，加速推进并使自身和范围内非辅助位队友进入持续10秒的#dd9aff直线赋能#ffffff状态：\n·立即获得一个涡轮且每次使用涡轮后会立即获得一个涡轮\n·期间首次进入漂移时立即获得21%大招充能并结束直线赋能状态",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -25297,6 +25404,7 @@
       "name": "麒麟献瑞",
       "icon": "skills/ui_skill81_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/64097a01a4c8d7621c3fdeb4?source=27&protocol=https",
       "desc": "加速推进并为1000米范围内非辅助位队友带来#dd9aff祥瑞#ffffff：\n·使其获得30%大招能量\n·3秒内#tips[无法选中]且不受非实体放置物影响",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -25539,6 +25647,7 @@
       "name": "强制变速",
       "icon": "skills/ui_skill83_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/642ac849ef3bb6958bac4128?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升45km/h，持续7秒。加速开始时将随机一台敌方车辆的平跑速度永久变为和自身1级平跑速度相同（200km/h），已被变速的车辆不会被再次变速。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -25825,6 +25934,7 @@
       "name": "吞噬光阴",
       "icon": "skills/ui_skill82_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/641959ae30b22e79bccc058d?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升30km/h，持续8秒。加速开始时干扰200米范围内敌方车辆，使其本局比赛完成时间+0.3秒。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -26099,6 +26209,7 @@
       "name": "极致动力",
       "icon": "skills/ui_skill84_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/643df33fbe8fedb9a5819473?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升25km/h，持续6秒。大招期间每次使用氮气：\n·进入2秒#tips[隐身]\n·延长大招1.2秒\n·大招加速额外+8km/h（上限叠加至40km/h）",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -26390,6 +26501,7 @@
       "name": "化蝶",
       "icon": "skills/ui_skill85_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6461ffc34a9932810599d1a0?source=27&protocol=https",
       "desc": "化身为蝴蝶加速飞行，蝴蝶形态最多持续10秒：\n·极速提升20km/h并保持#tips[自动巡航]\n·飞行期间若超越队友，则提前结束飞行\n·飞行结束时回归赛车形态并使300米范围内非辅助位队友4秒内#tips[充能效率]翻倍",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -26695,6 +26807,7 @@
       "name": "灵鹤归云",
       "icon": "skills/ui_skill86_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/646b01ebbee534a3943f7704?source=27&protocol=https",
       "desc": "加速推进并获得一个涡轮，极速提升35km/h，持续11秒，加速期间：\n·冲破面前可见的#tips[放置物]\n·前3次使用涡轮时，向前#tips[闪现]25米并刷新涡轮\n·开启大招时若未处于第一名，则期间闪现距离加成20%",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -27063,6 +27176,7 @@
       "name": "飞云掣电",
       "icon": "skills/ui_skill88_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/64b5374cef3bb6958bb32ac2?source=27&protocol=https",
       "desc": "加速推进，极速提升50km/h，持续8秒。大招期间首次进入漂移前每秒额外提升15km/h（上限60km/h）并恢复10点耐久值。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -27088,6 +27202,7 @@
     "sp": {
       "name": "风驰电掣",
       "icon": "skills/ui_skill89_04.png",
+      "video": "https://vod.cc.163.com/file/64b53759c31a9c0f3611ac5e?source=27&protocol=https",
       "desc": "#acacac冷却时间：5秒#ffffff\n#tips[净化]自身负面效果，5秒内极速+60km/h并将速度上限变为400km/h。SP技能加速期间内大招的额外加速效果不会因进入漂移而提前停止叠加。"
     },
     "passive": {
@@ -27359,6 +27474,7 @@
       "name": "乘风破浪",
       "icon": "skills/ui_skill47_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/647d8a46c31a9c0f360d9364?source=27&protocol=https",
       "desc": "高速冲浪，极速提升，持续7秒。冲浪期间再次点击大招时在车尾掀起巨浪，巨浪将持续存在7秒，敌方车辆穿过巨浪时损失当前大招能量值的30%且5秒内快速出弯失效。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -27723,6 +27839,7 @@
       "name": "雷霆万钧",
       "icon": "skills/ui_skill87_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/647d9b71ef3bb6958baf060a?source=27&protocol=https",
       "desc": "加速推进，极速提升70km/h，持续8秒。\n·开启大招时每落后于第1名一个名次，8秒内额外加速8km/h。\n·加速开始和加速期间每次超越其它车辆时，召唤雷霆惩戒150米范围内全部敌方，使其失去全部额外速度和动力增益并损失13点耐久值。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -27961,6 +28078,7 @@
       "name": "枪出如龙",
       "icon": "skills/ui_skill96_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/65015b76f7dd10400850a14c?source=27&protocol=https",
       "desc": "加速推进，极速提升60km/h，持续7秒。开启大招时300米范围内每有一台其它车辆，7秒内自身极速+12km/h（上限叠加至60km/h）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -28238,6 +28356,7 @@
       "name": "闪耀萌星",
       "icon": "skills/ui_skill90_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/64b0bd2dc31a9c0f361155cc?source=27&protocol=https",
       "desc": "加速推进，极速提升55km/h，持续7秒。开启大招时处于偶数名次的友方车辆将进入持续7秒的#dd9aff闪耀状态#ffffff：\n·获得#tips[隐身]效果\n·每秒自充能4%。开启大招时处于奇数名次的友方车辆将随机获得闪耀状态两种增益中的一种。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -28430,6 +28549,7 @@
       "name": "黑龙波",
       "icon": "skills/ui_skill161_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/691a8b4041ecc39632c80128?source=27&protocol=https",
       "desc": "化身黑龙加速推进，7秒内极速提升30km/h。\n·黑魔龙使用时7秒内极速额外提升24km/h\n·持续使触碰到的非辅助位敌方车辆的大招替换为黑龙波（1级）\n·被替换大招的车辆使用黑龙波时不触发大招计次，使用后恢复。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -28769,6 +28889,7 @@
       "name": "心之所向",
       "icon": "skills/ui_skill91_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/64b0bd20c31a9c0f361155ca?source=27&protocol=https",
       "desc": "加速推进并进入#tips[隐身]状态，极速提升35km/h，持续7秒。开启大招时将消耗全部极速之心获得额外加速：\n·每消耗一颗7秒内极速+18km/h\n·若消耗了三颗极速之心则7秒内每秒自充能2%。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -29078,6 +29199,7 @@
       "name": "超音突击",
       "icon": "skills/ui_skill92_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/64b0bd15ef3bb6958bb2d152?source=27&protocol=https",
       "desc": "向前闪现60米并使敌方车辆限速330km/h，重复命中将使该限速降低10km/h（最低降至280km/h）。\n#acacac被动：开局25秒内干扰效果#tips[必定命中]敌方目标。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -29317,6 +29439,7 @@
       "name": "超弹力果冻",
       "icon": "skills/ui_skill93_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/64900ab5c31a9c0f360ee2a4?source=27&protocol=https",
       "desc": "加速推进并为1000米范围内非辅助位队友提供31%大招能量。开启大招时在友方全体前方80米处生成超弹力果冻：\n·触碰到的车辆5秒内极速+40km/h\n·果冻触碰时额外向前#tips[闪现]25米\n·5秒内果冻首次碰撞时再次向前闪现25米。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -29601,6 +29724,7 @@
       "name": "均衡发展",
       "icon": "skills/ui_skill94_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/64b0bd08c31a9c0f361155c4?source=27&protocol=https",
       "desc": "加速推进，极速提升70km/h，持续7秒。加速开始时使友方车辆辅助范围在7秒内变为900米，同时使敌方车辆干扰范围在7秒内变为30米。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -29920,6 +30044,7 @@
       "name": "怒意燃烧",
       "icon": "skills/ui_skill97_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/650a69baf708df9159e9e32b?source=27&protocol=https",
       "desc": "加速推进并进入#tips[隐身]状态，极速提升70km/h，持续8秒。加速开始时损失当前50%耐久值。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -30215,6 +30340,7 @@
       "name": "无限连击",
       "icon": "skills/ui_skill98_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/65405cf8f708df9159ed4732?source=27&protocol=https",
       "desc": "加速推进，极速提升45km/h，持续7秒。加速开始时获得8%大招能量并对随机一名敌方进行干扰：\n·损失17%大招能量\n·损失17点耐久值\n·本局内极速-1km/h（上限叠加至50km/h）\n·每进行一次干扰后有50%概率再对随机一名敌方进行干扰并获得8%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -30436,6 +30562,7 @@
       "name": "氮气任务",
       "icon": "skills/ui_skill100_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/65fd20e695446edbdc182e8c?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续8秒。加速期间：\n·敌方全体每累计使用3次氮气则自身极速+4km/h（上限叠加至40km/h）\n·友方全体每累计使用3次氮气则自充能8%（CD4秒）。\n#acacac被动：\n第3次使用氮气后，获得#tips[集气无阈值]效果。\n第6次使用氮气后，本局内极速+10km/h。\n第9次使用氮气后，每次使用氮气时#tips[净化]自身。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -30629,6 +30756,7 @@
       "name": "极速幻音",
       "icon": "skills/ui_skill95_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/64edbf1df7dd1040084f8246?source=27&protocol=https",
       "desc": "幻音响彻星穹，极速提升30km/h，持续7秒。加速期间幻音持续干扰180米范围内的敌方车辆，使其进入持续6秒的#tips[混乱]状态并减速27km/h。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -30869,6 +30997,7 @@
       "name": "排水渠过弯",
       "icon": "skills/ui_skill108_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/65810176346ed5f97f74944d?source=27&protocol=https",
       "desc": "加速推进并大幅提升动力，极速提升35km/h，持续12秒。大招期间：\n·处于漂移过程中时每秒自充能6%\n·漂移过程中超越其它车辆将永久提升5km/h极速（上限叠加至20km/h）\n·若大招期间未碰撞，则结束时自充能33%\n·若碰撞4次及以上，则额外损失40点耐久值",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -31059,6 +31188,7 @@
       "name": "否极泰来",
       "icon": "skills/ui_skill114_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/65aa329f072a23ee67d627ac?source=27&protocol=https",
       "desc": "加速推进，极速提升35km/h，持续10秒。\n·大招期间进入#tips[隐身]状态。\n·大招期间将获得额外加速和持续自充能，开启大招时排名越低效果越强。\n·开启大招时若耐久百分比低于50%则恢复25点耐久值。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -31314,6 +31444,7 @@
       "name": "冰封之心",
       "icon": "skills/ui_skill112_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/65aa3294b0e5a479dd2e5354?source=27&protocol=https",
       "desc": "向前闪现80米，而后冻结敌方全体0.6秒并从距离最近的敌方车辆处吸取15km/h极速，使自身和队友极速+5km/h。\n#acacac被动：开局前30秒冰封自身，期间无法获得大招能量并进入#tips[隐身]状态，开局30秒时获得100%大招能量，使用3次大招后大招无干扰效果且闪现距离降低50%。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -31506,6 +31637,7 @@
       "name": "聚宝盆",
       "icon": "skills/ui_skill113_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/65aa32c4b0e5a479dd2e536b?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，并复制随机一个场上其他赛车的额外速度或动力增益，持续9秒。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -31648,6 +31780,7 @@
       "name": "乍梦乍回",
       "icon": "skills/ui_skill28_04.png",
       "minChargePct": 70,
+      "video": "https://vod.cc.163.com/file/65129bc6f7dd104008518df1?source=27&protocol=https",
       "desc": "立即#tips[净化]范围内非辅助位队友，并为其提供31%大招充能。自身进入最多持续10秒的#dd9aff梦境状态#ffffff：\n·极速提升25km/h\n·保持#tips[自动巡航]\n·每秒获得500集气\n·每秒恢复5点耐久",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -31942,6 +32075,7 @@
       "name": "遇强则强",
       "icon": "skills/ui_skill99_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/65080095f7dd1040085100a8?source=27&protocol=https",
       "desc": "无法获得大招能量，本大招无需主动释放。\n大招被动：敌方每累计使用5次大招时，本局内极速加20km/h（上限叠加3次）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -32116,6 +32250,7 @@
       "name": "振翮云霄",
       "icon": "skills/ui_skill101_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/65fd20f24281064355f96313?source=27&protocol=https",
       "desc": "加速推进，极速提升50km/h，持续7秒。加速期间每次腾空本局内极速+3km/h（上限叠加至30km/h）。\n觉醒后：获得开启大招时清空100米范围内可见放置物的额外效果。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -32141,6 +32276,7 @@
     "sp": {
       "name": "命运改写",
       "icon": "skills/ui_skill102_04.png",
+      "video": "https://vod.cc.163.com/file/65fd21104281064355f96337?source=27&protocol=https",
       "desc": "#acacac使用次数上限：1次#ffffff\n觉醒前：使用后若本局组队赛获得第一名并完成比赛，则获得比赛胜利。\n觉醒后：效果变为友方全体立即获得60%大招能量且平跑速度变为230km/h。"
     },
     "passive": {
@@ -32317,6 +32453,7 @@
       "name": "电能释放",
       "icon": "skills/ui_skill156_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/68a682d16c6c9d75479a0baa?source=27&protocol=https",
       "desc": "将储存的电能释放，加速推进，极速提升40km/h，持续8秒。加速开始时：\n·使随机一台敌方车辆进入感电状态8秒\n·感电状态中的车辆耐久损失+50%且集气量获取减少28%。\n#acacac被动：每次使用氮气后若（至少一个）大招已经就绪，将会对下一次大招进行一次强化：额外提供20km/h大招加速；额外命中一台敌方车辆。每个大招最多被强化两次。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -32578,6 +32715,7 @@
       "name": "养精蓄锐",
       "icon": "skills/ui_skill38_04.png",
       "minChargePct": 50,
+      "video": "https://vod.cc.163.com/file/6553216ee5db3c43c22a2c1d?source=27&protocol=https",
       "desc": "#tips[加速推进]并进入长达的养精蓄锐模式：\n·极速提升\n·每秒恢复4点耐久\n·开启时#tips[净化]自身负面效果\n·加速结束时获得5000集气量",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -32754,6 +32892,7 @@
       "name": "团子力场",
       "icon": "skills/ui_skill103_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/66bda2545a2007fe1dcd7c33?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，加速持续5.5秒。开启大招时自身周围生成一个团子力场：\n·力场内的非辅助位友方车辆每秒可获得10%大招能量并#tips[隐身]1秒。\n·力场以团子为中心并跟随移动，辅助范围为200米，持续5.5秒。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -32958,6 +33097,7 @@
       "name": "竞速精神",
       "icon": "skills/ui_skill125_04.png",
       "minChargePct": 30,
+      "video": "https://vod.cc.163.com/file/668b83ac5a2007fe1da257b8?source=27&protocol=https",
       "desc": "获得长时间的加速，极速提升30km/h，持续12秒。加速期间#tips[无法选中]，大招开始时刷新氮气和涡轮中最近使用的那一个。\n#acacac被动：大招能量达到30%时即可使用。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -33137,6 +33277,7 @@
       "name": "饿龙咆哮",
       "icon": "skills/ui_skill111_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/65aa325f072a23ee67d6278a?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续7.5秒。\n加速开始时吞食345米范围内所有敌方车辆的大招键、氮气键和小地图中的随机一个，并在5.5秒后吐出。\n#acacac(被吞食的功能会被隐藏且无法点击)",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -33397,6 +33538,7 @@
       "name": "游龙之佑",
       "icon": "skills/ui_skill109_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/65afa15e072a23ee67d79465?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续7秒。开启大招时召唤#dd9aff游龙#ffffff：\n·游龙将在赛道中遨游10秒\n·游龙持续辅助自身周围600米内非辅助位队友\n·使其#tips[净化]负面效果并获得7.5%大招能量（CD：3秒）",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -33422,6 +33564,7 @@
     "sp": {
       "name": "鲤跃龙门",
       "icon": "skills/ui_skill110_04.png",
+      "video": "https://vod.cc.163.com/file/65afa152b0e5a479dd2fc3b0?source=27&protocol=https",
       "desc": "#acacac冷却时间：15秒#ffffff\n在自身和队友前方50米处召唤持续存在1秒的龙门，每次成功穿过龙门本局内极速+5km/h（上限叠加至25km/h）。"
     },
     "passive": {
@@ -33630,6 +33773,7 @@
       "name": "雷厉风行",
       "icon": "skills/ui_skill119_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/66543b1afd0ad14d84742ee1?source=27&protocol=https",
       "desc": "加速推进，极速提升50km/h，持续7秒，大招期间：\n·获得#tips[集气无阈值]效果\n·#7eedff#tips[自动集气]#ffffff效率翻倍\n·每次获得集气量时获得等同于集气量15%的大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -33818,6 +33962,7 @@
       "name": "一骑绝尘",
       "icon": "skills/ui_skill117_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/667d25205a2007fe1d70d5c7?source=27&protocol=https",
       "desc": "加速推进并获得超长时间的爆发加速，极速提升90km/h，持续20秒。加速结束后进入#tips[无法选中]状态。\n#acacac被动：每局比赛大招使用次数上限为1次。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -33984,6 +34129,7 @@
       "name": "道具百宝箱",
       "icon": "skills/ui_skill116_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/667172935a2007fe1d60b0ee?source=27&protocol=https",
       "desc": "加速推进，极速提升20km/h，持续7秒。开启大招时为800米范围内非辅助位队友提供35%大招能量，并在自身和辅助范围内的非辅助位队友前方80米处随机生成下列道具中的一种：\n·牛奶：触碰后5秒内车身缩小并#tips[隐身]\n·传送门：触碰后下一次氮气附加向前#tips[闪现]50米效果\n·鞋子：触碰后5秒内极速+25km/h",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -34227,6 +34373,7 @@
       "name": "隐秘地刺",
       "icon": "skills/ui_skill122_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6694c7ecb181b89298c2a8a1?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续7秒。再次点击大招时在身后铺设持续存在50秒的地刺：\n·地刺仅在刚被铺设的4秒内可见，而后地刺进入#ffa8b1#tips[隐形]#ffffff状态\n·踩上地刺的敌方车辆若未处于漂移状态则会失控，进入漂移状态0.3秒，漂移方向随机；若处于漂移状态则0.6秒内无法通过漂移集气。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -34252,6 +34399,7 @@
     "sp": {
       "name": "地刺回收",
       "icon": "skills/ui_skill123_04.png",
+      "video": "https://vod.cc.163.com/file/6694c7fdb181b89298c2a8be?source=27&protocol=https",
       "desc": "#acacac冷却时间：15秒#ffffff\n回收场上所有自身铺设的地刺，每回收一个获得25%大招能量。"
     },
     "passive": {
@@ -34547,6 +34695,7 @@
       "name": "命运连结",
       "icon": "skills/ui_skill124_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6786092867f6763753ce6f73?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续7秒。开启大招时：\n·和排名最靠前的敌方车辆命运连结\n·连结后该敌方车辆获得集气量和能量时自身获得等量集气量和能量\n·自身受到#tips[锁定类]干扰效果时由该敌方车辆承担\n·同时和排名最靠后的友方车辆命运连结\n·连结后该友方车辆获得自身16%的大招加速效果\n·大招结束时，命运连结消失。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -34755,6 +34904,7 @@
       "name": "不朽传奇",
       "icon": "skills/ui_skill152_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/68623affb2bcd8a337c3e8de?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续8秒。加速期间进入#tips[隐身]状态且在每次漂移结束时立即到达当前速度上限。\n#acacac被动：开启大招后首次进入漂移前极速+30km/h。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -34948,6 +35098,7 @@
       "name": "易四方",
       "icon": "skills/ui_skill120_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6659874efd0ad14d84789ffc?source=27&protocol=https",
       "desc": "开启大招时获得加速（极速+60km/h）并提升转向能力并原地掉头在赛道中反向行驶5秒：\n·未避让的敌方车辆将受到冲击侧移15米\n·若敌方车辆侧移撞墙则额外损失25%大招能量\n·大招结束时回到开启大招时的位置并向前瞬移反向行驶的距离，而后进入1.5秒#tips[自动巡航]状态\n·大招期间再次点击大招可使大招立即结束。\n#acacac（瞬移视作固定距离的#tips[闪现]，不受闪现增幅影响）",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -35137,6 +35288,7 @@
       "name": "勠力同心",
       "icon": "skills/ui_skill121_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/668b83bbb181b89298ba48ab?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续8秒。开启大招时：\n·破除敌方全体#tips[隐身]效果\n·友方干扰车立即获得5%大招能量\n·友方辅助车立即获得2500集气量\n·如果友方为#ffd700#tips[完美阵容]#ffffff则这两项辅助效果翻倍且自身8秒内额外加速33km/h。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -35355,6 +35507,7 @@
       "name": "芯片突破",
       "icon": "skills/ui_skill127_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/66a7378cb181b89298d3189d?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续7秒。加速开始时使1000米范围内非辅助位队友：\n·芯片效果7秒内加成50%（核心芯片&V型芯片除外）\n·获得21%大招充能。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -35541,6 +35694,7 @@
       "name": "极品飞车",
       "icon": "skills/ui_skill126_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/66836c9fb181b89298af144d?source=27&protocol=https",
       "desc": "旋转车身加速飞行并#tips[自动巡航]，极速提升30km/h，持续6秒。开启大招时若处于第3名及以后名次，则6秒内极速+40km/h。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -35693,6 +35847,7 @@
       "name": "混沌初开",
       "icon": "skills/ui_skill134_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/67330ddc67f676375370c6af?source=27&protocol=https",
       "desc": "开局时将根据比赛模式、队伍阵容和本局赛道变为适合本局比赛的1级大招。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -35718,6 +35873,7 @@
     "sp": {
       "name": "千变万化",
       "icon": "skills/ui_skill135_04.png",
+      "video": "https://vod.cc.163.com/file/67330dfc67f676375370c6c4?source=27&protocol=https",
       "desc": "#acacac冷却时间：25秒#ffffff\n根据队伍阵容和赛道将大招变为其它适合本局比赛的大招（大招持续期间内SP技能无法使用）。"
     },
     "passive": {
@@ -35839,6 +35995,7 @@
       "name": "合体冲锋",
       "icon": "skills/ui_skill140_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/675fd41267f676375392933f?source=27&protocol=https",
       "desc": "加速推进，极速提升50km/h，持续7秒。大招期间180米范围内的一台友方干扰车和一台友方辅助车可以主动选择合体进入合体冲锋状态：\n·每有一名队友合体则大招期间极速+10km/h\n·大招结束时解除合体并为合体的队友提供2500集气量\n·若大招期间未成功合体，则大招结束时自充能40%\n·队友脱离合体范围时，合体按键消失。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -36084,6 +36241,7 @@
       "name": "障碍重重",
       "icon": "skills/ui_skill131_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/66e4f4566ba236b1d54f909e?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续7秒。开始大招时在800米范围内排名最前的敌方车辆前方放置墙体阻挡：\n·墙体类型随机（1.遮挡赛道中央10米；2.遮挡赛道左侧；3.遮挡赛道右侧）\n·墙体持续存在7秒，可以被清障效果清除\n·撞击到墙体的敌方车辆将在0.2秒后清除周围15米范围内的放置物。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -36340,6 +36498,7 @@
       "name": "跃马烙印",
       "icon": "skills/ui_skill195_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6aa7c56b920a9657da71c470?source=27&protocol=https",
       "desc": "加速推进，极速提升55km/h，持续10秒。\n·每次使用大招后可闪避一次#tips[锁定类]干扰效果\n·加速期间每次进入漂移时本次大招极速-10km/h（上限叠加至-40km/h）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -36365,6 +36524,7 @@
     "sp": {
       "name": "剃刀切线",
       "icon": "skills/ui_skill196_04.png",
+      "video": "https://vod.cc.163.com/file/6aa8c8a6920a9657da71e2d9?source=27&protocol=https",
       "desc": "#acacac冷却时间：5秒#ffffff\n漂移期间无法使用，使用后3秒内漂移键消失并获得30km/h加速，加速期间自动集气翻倍且每秒自充能6%。"
     },
     "passive": {
@@ -36513,6 +36673,7 @@
       "name": "空气切割",
       "icon": "skills/ui_skill142_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6786093967f6763753ce6f95?source=27&protocol=https",
       "desc": "加速推进，极速提升50km/h，持续8秒。大招期间生成空气利刃和空气屏障：\n·空气利刃可粉碎20米范围内可见的#tips[放置物]\n·空气屏障有50%概率闪避来自敌方的#tips[锁定类]干扰效果\n·每次成功清障和闪避可延长2秒大招时间。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -36704,6 +36865,7 @@
       "name": "过五关斩六将",
       "icon": "skills/ui_skill132_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/66e4f43f6ba236b1d54f908e?source=27&protocol=https",
       "desc": "关羽进入冲锋姿态，极速提升50km/h，持续7.5秒。大招期间每次超越其它车辆时：\n·本次大招极速+6km/h（上限叠加至30km/h）\n·当前持续时间延长1.5秒\n·6秒内重复超过同一车辆不会再次触发超车效果。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -36729,6 +36891,7 @@
     "sp": {
       "name": "刮骨疗毒",
       "icon": "skills/ui_skill133_04.png",
+      "video": "https://vod.cc.163.com/file/66e4f4697df6a4df764fd55d?source=27&protocol=https",
       "desc": "#acacac冷却时间：12秒#ffffff\n解除自身负面效果并获得13%大招能量，下一次撞墙不会使一骑当千状态结束。"
     },
     "passive": {
@@ -36986,6 +37149,7 @@
       "name": "闪速奇袭",
       "icon": "skills/ui_skill144_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6786095467f6763753ce6fb3?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续7秒。开启大招时在前方45米处召唤曼巴蛇：\n·曼巴蛇在赛道中以245km/h的速度移动7秒\n·曼巴蛇持续为75米范围内友方车辆提供鳞片保护（CD7秒，已有鳞片保护的车辆不会再次获得）\n·鳞片保护持续存在5秒，可以闪避一次来自敌方的#tips[锁定类]干扰效果\n·大招期间自身首次点击大招可以与曼巴蛇互换位置并将氮气和涡轮染色5秒。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -37189,6 +37353,7 @@
       "name": "腾云驾雾",
       "icon": "skills/ui_skill129_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/66bad8ea4db0df8424d60e98?source=27&protocol=https",
       "desc": "腾云飞行，极速提升20km/h并#tips[自动巡航]，持续7秒。开启大招时:\n·为1000米范围内非辅助位队友提供25%大招能量\n·收到辅助能量的队友在下一次腾空时额外获得15%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -37383,6 +37548,7 @@
       "name": "锦上添花",
       "icon": "skills/ui_skill136_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/66e4f4797df6a4df764fd56d?source=27&protocol=https",
       "desc": "加速推进，极速提升20km/h，持续7秒。开启大招时为1000米范围内非辅助位车辆提供27%大招能量，若队友收到辅助能量前大招已就绪，则额外为队友提供15%向前闪现距离加成和15km/h的加速，持续7秒。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -37553,6 +37719,7 @@
       "name": "泡泡冲击",
       "icon": "skills/ui_skill137_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/66e561af7df6a4df76502a5e?source=27&protocol=https",
       "desc": "加速推进，极速提升20km/h，持续7秒。开启大招时发射泡泡：\n·攻击40米范围内距离最近的敌方车辆\n·目标速度清零并原地腾空5米\n·达到最高点时会额外滞空0.2秒。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -37755,6 +37922,7 @@
       "name": "茶韵悠长",
       "icon": "skills/ui_skill138_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/67171875d2e33ee70a021cac?source=27&protocol=https",
       "desc": "加速推进，极速提升25km/h，持续7秒。加速开始时：\n·为900米范围内非辅助位队友提供26%大招能量\n·立即消除自身和受辅助队友的SP技能冷却时间。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -37780,6 +37948,7 @@
     "sp": {
       "name": "沁人心脾",
       "icon": "skills/ui_skill139_04.png",
+      "video": "https://vod.cc.163.com/file/67171852d2e33ee70a021c89?source=27&protocol=https",
       "desc": "#acacac冷却时间：15秒#ffffff\n#tips[净化]自身负面效果并获得2500集气量。"
     },
     "passive": {
@@ -37961,6 +38130,7 @@
       "name": "源远流长",
       "icon": "skills/ui_skill143_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6786096567f6763753ce6fc6?source=27&protocol=https",
       "desc": "加速推进，极速提升20km/h，持续7秒。加速开始时为1200米范围内非辅助位友方提供35%大招能量并使其恢复20点耐久值。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -38137,6 +38307,7 @@
       "name": "精英对决",
       "icon": "skills/ui_skill147_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/67e36ab2accd3e9629e64231?source=27&protocol=https",
       "desc": "加速推进，极速提升60km/h，持续8秒。队友每有一台真实阵营车辆，大招期间极速+15km/h（上限叠加至30km/h），敌方每有一台真实阵营车辆，大招期间每秒自充能1.8%并获得180集气量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -38313,6 +38484,7 @@
       "name": "合家欢乐",
       "icon": "skills/ui_skill141_04.png",
       "minChargePct": 85,
+      "video": "https://vod.cc.163.com/file/67330dee67f676375370c6ba?source=27&protocol=https",
       "desc": "加速推进，极速提升20km/h，持续7秒。加速开始时为1000米范围内非辅助位队友提供14%大招能量。友方全体累计使用15次涡轮、15次氮气、15次大招后，开启大招时都将额外提供一次辅助。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -38495,6 +38667,7 @@
       "name": "猛毒奇袭",
       "icon": "skills/ui_skill145_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6786091667f6763753ce6f4e?source=27&protocol=https",
       "desc": "加速推进，极速提升35km/h，持续7秒。大招持续期间持续使160米范围的敌方车辆进入恐惧状态，持续6秒。恐惧状态中的车辆在使用大招时有50%概率失效。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -38696,6 +38869,7 @@
       "name": "皎月之狩",
       "icon": "skills/ui_skill149_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/682c72eaaccd3e9629305086?source=27&protocol=https",
       "desc": "加速推进，极速提升55km/h，持续7秒。\n加速开始时将一名敌方标记为猎物并清除600米范围内召唤物（无论是否可见），每成功清除一个召唤物自充能50%。\n大招结束时：\n·使750米范围内全部敌方7秒内无法闪现\n·已被标记的敌方受到#tips[充能效率]永久降低和#tips[封禁]漂移的额外干扰效果并清除猎物标记。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -38995,6 +39169,7 @@
       "name": "炽日之眼",
       "icon": "skills/ui_skill150_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/68552089b2bcd8a337b70841?source=27&protocol=https",
       "desc": "加速推进，极速提升50km/h，持续7秒。开启大招时：\n·获得一个涡轮和3500集气量\n·期间首次使用的涡轮或氮气视为对360米范围内每名敌方下一次按键的预测\n·每次预测成功将#tips[封禁]这名敌方对应的按键6秒。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -39223,6 +39398,7 @@
       "name": "人品爆发",
       "icon": "skills/ui_skill146_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6786094767f6763753ce6fa5?source=27&protocol=https",
       "desc": "加速推进，极速提升55km/h，持续8秒。加速期间进入#tips[隐身]状态，加速开始时有概率人品爆发获得双倍加速。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -39367,6 +39543,7 @@
       "name": "追风逐影",
       "icon": "skills/ui_skill155_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/687f3e3eb2bcd8a337de7ffd?source=27&protocol=https",
       "desc": "加速推进，极速提升50km/h并获得#tips[隐身]效果，大招开始时：\n·在前方180米处生成赛车光影\n·光影以180km/h速度自动巡航，持续存在7秒\n·大招期间超越光影后则大招结束时获得100%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -39587,6 +39764,7 @@
       "name": "地狱烈焰",
       "icon": "skills/ui_skill148_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/680b4b14b2bcd8a3376f97fa?source=27&protocol=https",
       "desc": "加速推进，极速提升35km/h，持续7秒。加速开始时释放地狱烈焰灼烧500米范围内敌方：\n·损失35点耐久值并永久减速3km/h\n·若敌方在被灼烧后的4秒内经历了修复过程，则修复完成时失去所有额外速度和动力效果并永久降低5%#tips[充能效率]\n·开启大招时若自身耐久值百分比不高于60%，则本次干扰#ffa8b1#tips[必定命中]#ffffff范围内的敌方目标。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -39789,6 +39967,7 @@
       "name": "鬼斧神工",
       "icon": "skills/ui_skill174_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6979b06774ebf985bf7c3a22?source=27&protocol=https",
       "desc": "加速推进，极速提升20km/h，持续7秒。加速开始时使900米范围内非辅助位队友进入7秒的鬼斧神工状态：\n·鬼斧神工状态期间大招能量达到50%即可使用\n·鬼斧神工状态开始和结束时获得13%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -39951,6 +40130,7 @@
       "name": "风回电激",
       "icon": "skills/ui_skill151_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6864a587b2bcd8a337c60eb2?source=27&protocol=https",
       "desc": "加速推进，极速提升80km/h，持续6秒。每个大招可使本局内极速+5km/h，最多叠加至30km/h：\n·首次叠至满层后在本局剩余时间内获得反弹、反哺效果\n·在敌方为自身施加#tips[锁定类]干扰效果时将干扰效果反弹给敌方全体\n·在队友为自己提供锁定类辅助效果时使队友也获得该辅助效果。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -40171,6 +40351,7 @@
       "name": "针锋相对",
       "icon": "skills/ui_skill153_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/686f956fb2bcd8a337cf8f9e?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续8秒。\n·敌方每有一台幻想车，自身8秒内极速额外+30km/h\n·大招期间持续使敌方幻想车极速-30km/h，持续8秒。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -40409,6 +40590,7 @@
       "name": "惊涛骇浪",
       "icon": "skills/ui_skill160_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/69084f866c6246e80fa2050b?source=27&protocol=https",
       "desc": "激发海啸加速推进，极速提升55km/h，持续7秒。\n·被海啸袭击的敌方车辆会侧移或后退25米\n·每次大招期间造成的干扰效果保持一致\n·大招开始时若处于第3名及以后名次，7秒内极速+45km/h。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -40652,6 +40834,7 @@
       "name": "御风而行",
       "icon": "skills/ui_skill159_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/68db830a6c6c9d7547cbb02f?source=27&protocol=https",
       "desc": "加速推进并#tips[净化]自身负面效果，极速提升45km/h，持续9秒。\n·加速期间长按大招0.3秒可进入飞行状态\n·飞行时#tips[自动巡航]，氮气按键消失且每秒额外消耗4%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -40879,6 +41062,7 @@
       "name": "坚强后盾",
       "icon": "skills/ui_skill162_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/691d6a864340d837b55c4f7f?source=27&protocol=https",
       "desc": "加速推进，极速提升20km/h，持续7秒。加速开始时辅助1350米范围内非辅助位队友：\n·若队友处于大招期间或大招已就绪则在大招结束后立即充满一管大招能量\n·若队友未处于大招期间且大招未就绪则立即充满一管大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -41094,6 +41278,7 @@
       "name": "烈焰疾驰",
       "icon": "skills/ui_skill167_04.png",
       "minChargePct": 70,
+      "video": "https://vod.cc.163.com/file/6989a6c074ebf985bf8ce44c?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续11秒。加速开始和结束时获得一个涡轮并恢复15点耐久值。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -41119,6 +41304,7 @@
     "sp": {
       "name": "火力全开",
       "icon": "skills/ui_skill168_04.png",
+      "video": "https://vod.cc.163.com/file/6989a6a4863e5a473bff94cc?source=27&protocol=https",
       "desc": "#acacac冷却时间：8秒（开局冷却时间：3秒）#ffffff\n获得一个涡轮，将蓝色涡轮和氮气变为紫色涡轮和氮气。"
     },
     "passive": {
@@ -41278,6 +41464,7 @@
       "name": "我都想要",
       "icon": "skills/ui_skill154_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/684fd975b2bcd8a337b1ca04?source=27&protocol=https",
       "desc": "加速推进，极速提升50km/h，持续7秒。加速开始时在前方出现持续存在5秒的超市：\n·每次经过超市时随机获得鸡蛋、鸡腿、蛋糕中的一种\n·鸡蛋、鸡腿、蛋糕会分别提供可叠加的额外极速\n·大招结束时若已经全部集齐，则立即获得100%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -41456,6 +41643,7 @@
       "name": "荣耀同行",
       "icon": "skills/ui_skill163_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/69451ae5863e5a473b8ae25a?source=27&protocol=https",
       "desc": "加速推进，极速提升75km/h，持续9秒。加速结束时若友方为完美阵容则使：\n·干扰位队友下一次干扰效果必定命中范围内敌方目标\n·辅助位队友下一次大招达到85%能量即可使用。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -41647,6 +41835,7 @@
       "name": "深渊魔器",
       "icon": "skills/ui_skill165_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/695e37ba863e5a473ba84241?source=27&protocol=https",
       "desc": "加速推进，极速提升35km/h，持续7秒。大招开始时使用深渊魔器攻击敌方，使350米范围内随机一名敌方损失25%大招能量和2500集气量，自身则根据装备魔器获得增益：\n·狂魔镰-自充能50%\n·三叉戟-恢复15点耐久值并#tips[净化]自身\n·瘟疫剑-7秒内极速+25km/h\n·索魂刀-获得10000集气量并将涡轮和氮气染色5秒（涡轮、氮气变为紫色）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -41672,6 +41861,7 @@
     "sp": {
       "name": "魔器切换",
       "icon": "skills/ui_skill166_04.png",
+      "video": "https://vod.cc.163.com/file/6965b5b2863e5a473bdaed56?source=27&protocol=https",
       "desc": "#acacac冷却时间：1秒#ffffff\n按狂魔镰、三叉戟、瘟疫剑、索魂刀的顺序对魔器进行一次切换。"
     },
     "passive": {
@@ -41848,6 +42038,7 @@
       "name": "破风斩",
       "icon": "skills/ui_skill170_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6979b055863e5a473beee3ed?source=27&protocol=https",
       "desc": "加速推进，极速提升50km/h，持续7秒。加速期间：\n·首次超越敌方车辆前极速额外+20km/h\n·每次超越敌方车辆时使友方全体#tips[充能效率]提升2%\n·被超越的敌方3秒内封禁氮气\n·若超越的是被龙卷风环绕的敌方车辆，则使龙卷风提前结束环绕、击飞敌方并继续传递。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -42050,6 +42241,7 @@
       "name": "白驹过隙",
       "icon": "skills/ui_skill171_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/698ad26574ebf985bf8ddf25?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续5秒。使用大招时若80米范围内没有其它车辆，则本次大招加速翻倍并获得40%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -42210,6 +42402,7 @@
       "name": "创时代",
       "icon": "skills/ui_skill169_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/696eec8874ebf985bf7182dc?source=27&protocol=https",
       "desc": "加速推进，极速提升55km/h，持续8秒。加速期间超越其它车辆时或被超越时获得2000集气量和10%大招能量并恢复10点耐久值。\n#acacac被动：大招能量不足时可超前使用大招，在偿还完超前使用的能量前大招键消失且每秒自充能2%。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -42451,6 +42644,7 @@
       "name": "扶摇直上",
       "icon": "skills/ui_skill158_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/68d100e7eeb4f4bff184b46e?source=27&protocol=https",
       "desc": "加速推进，极速提升35km/h，持续7秒。\n·加速期间获得#tips[隐身]和#tips[集气无阈值]效果\n·每次使用大招时本局内极速+4km/h（上限叠加至40km/h）\n·若使用大招时处于前3名则额外叠加一层\n·首次叠加至满层后每次大招结束时使队友获得3500集气量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -42694,6 +42888,7 @@
       "name": "沧溟之声",
       "icon": "skills/ui_skill175_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/69b8c072863e5a473b2c4fa5?source=27&protocol=https",
       "desc": "加速推进，极速提升25km/h，持续7秒。加速开始时：\n·为900米范围内非辅助位队友提供27%大招能量\n·使自身和非辅助位队友7秒内在特殊地形中不减速。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -42719,6 +42914,7 @@
     "sp": {
       "name": "汐之歌",
       "icon": "skills/ui_skill176_04.png",
+      "video": "https://vod.cc.163.com/file/69b8c6dd863e5a473b2c5501?source=27&protocol=https",
       "desc": "#acacac冷却时间：12秒#ffffff\n#tips[净化]队友的负面效果，永久提升自身2%#tips[充能效率]。"
     },
     "passive": {
@@ -42890,6 +43086,7 @@
       "name": "光之翼",
       "icon": "skills/ui_skill178_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/69e5922474ebf985bfd8dda9?source=27&protocol=https",
       "desc": "加速推进，极速提升50km/h，持续8秒。加速期间：\n·敌方全体每累计使用3次大招，则展开光之翼\n·使自身和非竞速位队友获得5000集气量并永久提升6km/h极速（上限叠加至30km/h）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -43129,6 +43326,7 @@
       "name": "天行焕能",
       "icon": "skills/ui_skill164_04.png",
       "minChargePct": 90,
+      "video": "https://vod.cc.163.com/file/69660d2374ebf985bf68ab73?source=27&protocol=https",
       "desc": "加速推进，极速提升20km/h，持续8秒。大招开始时在友方全体前方建设存在8秒的换电站：\n·蔚来ET9通过换电站时获得2000集气量并恢复10点耐久值\n·其它非辅助位车辆通过时获得18%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -43304,6 +43502,7 @@
       "name": "优雅非凡",
       "icon": "skills/ui_skill201_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6afad162e7539c0480c81b6b?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升30km/h，持续7秒。\n加速开始时：\n·为1000米范围内非辅助位队友提供24%大招能量和3500集气量\n·破除敌方#tips[隐身]效果\n·使队友的蓝色氮气和涡轮变为紫色氮气和涡轮，持续5秒",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -43491,6 +43690,7 @@
       "name": "一波三折",
       "icon": "skills/ui_skill204_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6b177314e7539c0480ca9cc6?source=27&protocol=https",
       "desc": "#tips[加速推进]，极速提升50km/h，持续7秒。\n加速开始时：\n·使随机1名敌方本局内极速-5km/h（上限叠加至-30km/h）\n·使随机1名敌方本局内充能效率-3%\n·使随机1名敌方立即损失2000集气量\n当敌方受到2项干扰时这2种干扰效果均施加2次，当敌方受到3项干扰时这3种干扰效果均施加3次，大招造成的干扰效果无法净化。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -43672,6 +43872,7 @@
       "name": "快意恩仇",
       "icon": "skills/ui_skill185_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6a27c5d174ebf985bf0c6d60?source=27&protocol=https",
       "desc": "加速推进，极速提升65km/h，持续10秒。加速期间：\n·每次受到#tips[锁定类]干扰效果后与进行干扰的敌方同归于尽（使进行干扰的敌方也受到相同干扰效果）\n·每次受到干扰或辅助时本局内极速+3km/h（上限30km/h）\n·首次叠加至满层后，每次使用大招时友方全体恢复15点耐久值。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -43860,6 +44061,7 @@
       "name": "人仰马翻",
       "icon": "skills/ui_skill172_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6989a6e674ebf985bf8ce46b?source=27&protocol=https",
       "desc": "扛起马加速奔跑，极速提升60km/h，持续7秒。\n·若处于策划马形态，使随机一名敌方大招键消失7秒\n·若处于代码马形态，7秒内额外+40km/h\n·若处于美术马形态，则为全部队友提供30%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -43885,6 +44087,7 @@
     "sp": {
       "name": "车水马龙",
       "icon": "skills/ui_skill173_04.png",
+      "video": "https://vod.cc.163.com/file/6989a6d2863e5a473bff94f6?source=27&protocol=https",
       "desc": "#acacac冷却时间：5秒#ffffff\n随机进行一次形态切换（也可能不变）。"
     },
     "passive": {
@@ -44035,6 +44238,7 @@
       "name": "人间烟火",
       "icon": "skills/ui_skill194_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6aa0c718920a9657da70e762?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续7秒。加速开始时并为场上随机3台赛车绽放盛世人间烟火：\n·若照亮自身则立即获得100%大招能量且5秒内极速+25km/h\n·若照亮队友则#tips[净化]队友并使其5秒内每秒自动获得1500集气量\n·若照亮敌方则使其被烟气环绕，5秒内漂移集气效率降低40%。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -44198,6 +44402,7 @@
       "name": "噩梦降临",
       "icon": "skills/ui_skill197_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6ae061ba5b33d15d2c038260?source=27&protocol=https",
       "desc": "加速推进，7秒内极速提升40km/h。加速开始时使距离最近的敌方目标陷入梦魇，梦魇随机造成如下4种效果之一：\n·1秒内方向键消失\n·2秒内漂移键消失\n·4秒内氮气键消失\n·8秒内刹车键消失",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -44223,6 +44428,7 @@
     "sp": {
       "name": "如影随形",
       "icon": "skills/ui_skill198_04.png",
+      "video": "https://vod.cc.163.com/file/6ae0625d5b33d15d2c03826f?source=27&protocol=https",
       "desc": "#acacac冷却时间：13秒#ffffff\n立即瞬移至前一名身边（上限600米，对战影子时无效）。"
     },
     "passive": {
@@ -44403,6 +44609,7 @@
       "name": "暴力美学",
       "icon": "skills/ui_skill177_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/69e5925e74ebf985bfd8dddb?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续7秒。加速开始时若处于怒燃状态：\n·则获得3倍加速效果\n·大招期间能量损失和消耗降低80%。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -44592,6 +44799,7 @@
       "name": "天地智行",
       "icon": "skills/ui_skill183_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6a0bdcf674ebf985bff36d8b?source=27&protocol=https",
       "desc": "加速推进，极速提升25km/h，持续7秒。\n·加速期间进入#tips[无法选中]状态\n·加速开始时为1100米范围内非辅助位队友提供32%大招能量。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -44745,6 +44953,7 @@
       "name": "历久弥坚",
       "icon": "skills/ui_skill184_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6a3a61802c5fe7a06c08fa41?source=27&protocol=https",
       "desc": "获得无时间限制的加速推进，极速提升70km/h。大招开启8秒后首次成为第1名时，大招加速将会在3秒后结束。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -44910,6 +45119,7 @@
       "name": "灵魂锁链",
       "icon": "skills/ui_skill191_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6a7ac84c2c5fe7a06c34d43e?source=27&protocol=https",
       "desc": "加速推进，极速提升50km/h，持续10秒。加速开始时：\n·使用灵魂锁链随机使两名敌方或两名队友建立灵魂链接，持续7秒\n·灵魂链接期间，两名队友#ffd700#tips[共享]#ffffff50%充能，两名敌方共享50%扣能。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -45103,6 +45313,7 @@
       "name": "星痕破晓",
       "icon": "skills/ui_skill181_04.png",
       "minChargePct": 75,
+      "video": "https://vod.cc.163.com/file/6a4871c42c5fe7a06c146518?source=27&protocol=https",
       "desc": "加速推进，极速提升30km/h，持续8秒。加速开始时：\n·若SP技能使用次数少于4次，则进入#tips[隐身]状态8秒并增加2次SP技能使用次数\n·否则#tips[净化]自身并增加1次SP技能使用次数。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -45128,6 +45339,7 @@
     "sp": {
       "name": "飞火流星",
       "icon": "skills/ui_skill182_04.png",
+      "video": "https://vod.cc.163.com/file/6a4871b48896cbf7d0d2ec9e?source=27&protocol=https",
       "desc": "#acacac冷却时间：0.3秒#ffffff\n#acacac存储上限：7次#ffffff\n在有使用次数时才可使用，获得1700集气量和6%大招能量并向前#tips[闪现]35米。"
     },
     "passive": {
@@ -45291,6 +45503,7 @@
       "name": "不忘初心",
       "icon": "skills/ui_skill186_04.png",
       "minChargePct": 95,
+      "video": "https://vod.cc.163.com/file/6a3a61728896cbf7d0c77abc?source=27&protocol=https",
       "desc": "加速推进，极速提升20km/h，持续7秒。加速开始时：\n·为900米范围内非辅助位队友提供28%大招能量\n·使500米范围内非辅助队友7秒内不会被驱散额外速度增益\n·同时使500米范围内敌方7秒内无法#tips[净化]。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -45478,6 +45691,7 @@
       "name": "浩然剑阵",
       "icon": "skills/ui_skill187_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6a311ad48896cbf7d0bfe5b4?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续8秒。加速开始时在600米范围内敌方全体前方50米随机落下一种持续存在7秒的剑阵：\n·紫电剑阵：触碰后7秒内只能通过漂移获取集气量\n·青冥剑阵：7秒内耐久损失翻倍\n·玉衡剑阵：7秒内闪现距离降低50%。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -45503,6 +45717,7 @@
     "sp": {
       "name": "万剑归宗",
       "icon": "skills/ui_skill188_04.png",
+      "video": "https://vod.cc.163.com/file/6a311ae62c5fe7a06c016d7d?source=27&protocol=https",
       "desc": "#acacac冷却时间：15秒#ffffff\n5秒内极速+40km/h并进入御剑飞行状态#tips[自动巡航]，期间过弯不减速。"
     },
     "passive": {
@@ -45666,6 +45881,7 @@
       "name": "音速传说",
       "icon": "skills/ui_skill189_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6a3a61988896cbf7d0c77adb?source=27&protocol=https",
       "desc": "加速推进，极速提升70km/h，持续8秒。加速期间：\n·敌方车辆每次使用大招时为自身提供5%大招能量\n·敌方车辆每5次使用氮气时为自身提供3500集气量\n·敌方车辆每10次使用涡轮时将自身氮气和涡轮染色5秒。\n#acacac被动：开局5秒时获得13%大招能量，脉冲激活期间每次使用大招本局内极速+12km/h（上限叠加至60km/h）。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -45870,6 +46086,7 @@
       "name": "不讲鹉德",
       "icon": "skills/ui_skill190_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6a5b1bc62c5fe7a06c2395f0?source=27&protocol=https",
       "desc": "加速推进，极速提升60km/h，持续7秒。加速开始时：\n·破除300米范围内敌方的#tips[隐身]效果\n·若附近30米范围内没有其它车辆则7秒内额外+30km/h。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -46039,6 +46256,7 @@
       "name": "牛气冲天",
       "icon": "skills/ui_skill192_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6a54e2672c5fe7a06c1e87c9?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续7秒。加速开始时召唤蛮牛：\n·蛮牛在赛道中以320km/h的速度狂奔7秒\n·狂奔期间持续使触碰到的的敌方车辆5秒内刹车键和涡轮键消失。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -46251,6 +46469,7 @@
       "name": "货从天降",
       "icon": "skills/ui_skill193_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6a7ac83d8896cbf7d0f35db0?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续7秒：\n·加速开始时和大招期间第一次点击大招时在赛道中放置永久存在的货箱\n·货箱随机为实体货箱和空货箱\n·敌方撞击实体货箱时将会被阻挡0.3秒\n·撞击空货箱时将不受影响。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {
@@ -46424,6 +46643,7 @@
       "name": "封魔斩",
       "icon": "skills/ui_skill199_04.png",
       "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6aa7c55a980339276c99205e?source=27&protocol=https",
       "desc": "加速推进，极速提升40km/h，持续7秒。\n·使180米范围内敌方全体4.5秒内SP技能消失且平跑速度上限变为180km/h\n·若使用大招时处于前3名，则本次大招的干扰效果无视#tips[隐身]并在7秒内每秒自动获得1000集气量。\n#acacac被动（摩托专属）：每次使用氮气后短时间内使用涡轮或大招将触发抬头冲锋加速，抬头冲锋期间进入漂移会使加速立即结束。",
       "lvTitle": "大招强化 IV",
       "lvGrowth": {

@@ -1,6 +1,6 @@
 # Agent 开工守则与避坑指南 (Ace-Racer-Calc)
 
-> **适用范围**：进入 `E:\WorkSpace\Ace-Racer-Calc` 仓库的所有 AI Agent（包括 Codex、Claude Code、Antigravity、Cursor、DSH 等）。  
+> **适用范围**：进入本仓库（`Ace-Racer-Calc`）的所有 AI Agent（包括 Codex、Claude Code、Antigravity、Cursor、DSH 等）。  
 > **最高指令**：在执行任何代码修改之前，**必须通读本文件与根目录前端设计规范 [UI-SPEC.md](UI-SPEC.md)**，严格执行以下红线。
 
 ---
@@ -92,7 +92,7 @@
 
 ### 1. 本地查看、PWA 缓存与静态缓存更新
 - 核心计算器与本地方案模块为无后端依赖的纯静态前端，使用本地任意静态 HTTP 服务（如 `npx serve .`）或现代浏览器打开 `index.html` 即可调试（在线社区库通过同源 `/api/plans`、`/api/vote` 重写到外部服务，本地离线时不启用；CSP 由 `vercel.json` 配置，`script-src` 不含 `'unsafe-inline'`）；
-- 每次修改涉及核心前端资产（`index.html`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js` 或 `sw.js` 预缓存清单）时，**必须先读取并递增 `sw.js` 当前实际的 `CACHE_NAME`**（当前为 `calc-shell-v176`），避免 PWA 客户端命中旧缓存；
+- 每次修改涉及核心前端资产（`index.html`、`scroll-early.js`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js` 或 `sw.js` 预缓存清单）时，**必须先读取并递增 `sw.js` 当前实际的 `CACHE_NAME`**（当前为 `calc-shell-v185`），避免 PWA 客户端命中旧缓存；
 - **严禁把 200+ 个 `cars/*.html`（以及 `guide.html`、`cars/index.html`）塞进 `sw.js` 的 `PRECACHE`**：`sw.js` 只预缓存核心壳与首屏图标/数据；静态 SEO 页在访问后由运行时缓存按需回写，离线导航回退 `/index.html` / `OFFLINE_HTML`；
 - `vercel.json` 已配置 `/sw.js` 与 `/(robots\.txt|sitemap\.xml|llms\.txt)` 为 `no-cache, must-revalidate`，`/crawler.html` 与 `/v1`、`/v2` 为 `noindex, nofollow`。
 
@@ -101,10 +101,10 @@
   - `llms.txt`：面向搜索引擎与 AI 助手的站点概览（核心能力、入口、FAQ）；
   - `robots.txt`：显式允许主流爬虫并给出 `Sitemap: https://aceracercalc.top/sitemap.xml`；
   - `sitemap.xml`：首页、`guide.html`、`cars/` 与全部正式车 `cars/<id>.html`；
-  - `seo-pages.css` 与 `seo-pages.js`：`guide.html` 与 `cars/` 静态长尾页共享样式（深色玻璃 + `body[data-quality]` 强调色 + Noto Sans SC 字体 + `--r-md: 14px` 按钮 + `.seo-car-stage` 桌面宽展厅舞台）及无内联 CSP 交互脚本（CDN 失败本地兜底、WAAPI 折叠、Sticky TOC、目录默认收起筛选栏与详情页 PC 手电筒高光）；已包含固定透明顶栏 `.seo-topbar`（`.seo-brand-logo` 站点圆角 Logo，顶部透明无横框且左上展示完整站点标题，右侧 `38×38px` SVG 纯图标，滚动后收敛为居中 `780px` 悬浮毛玻璃胶囊并展开说明文字；平板/桌面 `≥560px` 保留完整「王牌竞速计算器」，手机 `≤559px` 滚动态精简为「王牌计算器」+ 右栏两字短标签）/ `.guide-toc` / `.car-quick-nav` 清透毛玻璃、赛车目录卡片景深（Desktop 3 列 / Tablet 600–1024px 2 列 / Mobile ≤599px 1 列）、详情页 `.car-grade-emblem` 品级角标、`.car-detail-info > .meta-row` 内的 `.car-acquire-pill` 带图标获取途径胶囊（与同排 `.pill` 等高对齐，图标 Desktop/Mobile 17px、Tablet 18px）、配合克制 `.restraint-car-grid`（Tablet 3 列 / Mobile 2 列）、S 型平衡历史 SVG 曲线时间线与 `.seo-tip-popover` 词条释义气泡；
+  - `seo-pages.css` 与 `seo-pages.js`：`guide.html` 与 `cars/` 静态长尾页共享样式（深色玻璃 + `body[data-quality]` 强调色 + Noto Sans SC 字体 + `--r-md: 14px` 按钮 + `.seo-car-stage` 桌面宽展厅舞台）及无内联 CSP 交互脚本（CDN 失败本地兜底、WAAPI 折叠、Sticky TOC、目录默认收起筛选栏与详情页 PC 手电筒高光）；已包含固定透明顶栏 `.seo-topbar`（`.seo-brand-logo` 站点圆角 Logo，顶部透明无横框且左上展示完整站点标题，右侧 `38×38px` SVG 纯图标，滚动后收敛为居中 `780px` 悬浮毛玻璃胶囊并展开说明文字；平板/桌面 `≥560px` 保留完整「王牌竞速计算器」，手机 `≤559px` 滚动态精简为「王牌计算器」+ 右栏两字短标签）/ `.guide-toc` / `.car-quick-nav` 清透毛玻璃、赛车目录卡片景深（Desktop 3 列 / Tablet 600–1024px 2 列 / Mobile ≤599px 1 列）、详情页 `.car-grade-emblem` 品级角标、`.car-detail-info > .meta-row` 内的 `.car-acquire-pill` 带图标获取途径胶囊（与同排 `.pill` 等高对齐，图标 Desktop/Mobile 17px、Tablet 18px）、配合克制 `.restraint-car-grid`（Tablet 3 列 / Mobile 2 列）、S 型平衡历史 SVG 曲线时间线、车厂故事官方分享图卡片（`.story-card--with-share`，`.story-share-img` 容器裁切 + `scale(1.035)` 去白边）与 `.share-lightbox` 大图灯箱、技能演示视频封面 Facade（大招 / SP；桌面/平板左文右视频，手机 `≤767px` 顺序为 说明 → `Lv.1→Lv.10 成长` → 视频 → `Lv.2/3/6/8` 子卡片，SP 为 说明 → 视频 → 面板；无分享图时封面自动降级车身展台图，点击封面才原地加载 `<video>`）、`.seo-tip-popover` 词条释义气泡（`.wiki-tip` 5 色系，释义见 `data/wiki-tips.json`、视觉元数据见 `data/wiki-tips-meta.json`）；
   - `site-drawer.js` 与 `site-drawer.css`：主站 `index.html` 与静态 SEO 页共用的全站左侧滑出玻璃抽屉（主站顶部插入 `#profileBtn` 个人信息名片卡、中部为「偏好与链接」置顶卡片/计算器直达/常驻展开的「赛车目录」（头部整行 `#sdCarsLink` + 朝右小三角直达 `cars/index.html`，内置目录专属搜车框 `#sdCarSearch`、定位筛选与滚动列表）/常驻展开的「使用指南」（头部整行 `#sdGuideLink` + 朝右小三角直达 `guide.html` 与 8 章节锚点）、底部固定 `.sd-foot` 语言切换卡片，同步未读红点至 `#authorBtn`；打开抽屉强制重置 `.sd-body.scrollTop = 0` 并仅在 `#sdCarList` 内局部滚至当前车；所有 `.sd-section` 支持 PC 独立坐标系指针柔光与 1.5px 镜面边框高光，性能模式/减弱动效自动关闭）；主站顶栏 `.top-bar` 支持顶部透明纯图标 → 滚动期间 `.header` Logo 与 `<h1>` 一镜到底 FLIP 缩入居中悬浮胶囊（`720px`、左侧显现 `#topLogoBtn` 一键平滑回顶、平板/桌面保留完整标题、手机端精简为「王牌计算器」+ 右侧两字「指南 / 目录」，`#themeBtn` 始终纯图标），并与 `.cp-editing-bar` 保持分层避让（桌面滚动态下移 70px / 移动 ≤759px 固定 62px 且 `.header` 下移留空）；静态页通过 `data/drawer-cars.js`（由 `build-seo-pages.mjs` 生成，`window.__DRAWER_CARS`）提供抽屉赛车索引；
   - `guide.html`、`cars/index.html`、`cars/<id>.html`：由 `scripts/build-seo-pages.mjs` 生成的静态 SEO/GEO 页面；
-  - `scripts/build-seo-pages.mjs`（`npm run build:seo`）：只读取 `car-database.js` 的正式车 `CAR_DATABASE`（及末尾 `UPCOMING_CARS` 脱敏占位，经字段白名单校验）、`data/talents-data.js` 的 `window.TALENTS_DATA` 与 `data/car-wiki.json`（含出厂时间、平衡历史、获取方式与品级标签、全量技能/面板/档案/故事），并校验车辆定位/品质/专精/芯片槽/充能数值合法性；输出 `guide.html`、`cars/index.html`、`cars/<id>.html`、`sitemap.xml` 与 `data/drawer-cars.js`；仅在内容有实质变化时写入并保留原 `dateModified`（`sitemap.xml` 的 `<lastmod>` 取对应页面保留的真实日期），支持 `node scripts/build-seo-pages.mjs --check` 零差异校验，`scripts/verify-guide-formulas.mjs` 校验指南公式示例与 `index-11.js` 常量一致；
+  - `scripts/build-seo-pages.mjs`（`npm run build:seo`）：只读取 `car-database.js` 的正式车 `CAR_DATABASE`（及末尾 `UPCOMING_CARS` 脱敏占位，经字段白名单校验）、`data/talents-data.js` 的 `window.TALENTS_DATA` 与 `data/car-wiki.json`（含出厂时间、平衡历史、获取方式与品级标签、全量技能/面板/档案/故事、官方分享图 `shareImage` 与技能演示视频 `ult.video`/`sp.video`）及 `data/wiki-tips.json` / `data/wiki-tips-meta.json`（技能 `#tips` 词条释义与 5 色系视觉元数据，缺失同名 meta 直接报错），并校验车辆定位/品质/专精/芯片槽/充能数值合法性；输出 `guide.html`、`cars/index.html`、`cars/<id>.html`、`sitemap.xml` 与 `data/drawer-cars.js`；仅在内容有实质变化时写入并保留原 `dateModified`（`sitemap.xml` 的 `<lastmod>` 取对应页面保留的真实日期），支持 `node scripts/build-seo-pages.mjs --check` 零差异校验，`scripts/verify-guide-formulas.mjs` 校验指南公式示例与 `index-11.js` 常量一致；
   - `scripts/update.mjs` 的 **Step 4.5** 会自动调用 `build-seo-pages.mjs`；新车正式入库或裁决后重跑 `extract-cars.js` 时，必须同步重跑 `build-seo-pages.mjs` 并一并提交生成的 `cars/*.html`、`cars/index.html`、`guide.html`、`sitemap.xml`；
   - **`UPCOMING_CARS` 预告车只作脱敏占位，绝不允许生成详情页或进入 `sitemap.xml` 与抽屉索引**（`loadCars()` 在 `const UPCOMING_CARS` 前截断 `CAR_DATABASE`；`loadUpcomingCars()` 单独读取预告车，经字段白名单校验后在 `cars/index.html` 顶部「即将上线」占位区渲染；预告芯片在 `guide.html` 通过 `UPCOMING_CHIPS` 脱敏占位展示）。
 - **首页底部折叠 FAQ（`.seo-faq-section`）**：
@@ -121,7 +121,8 @@
 - 仓库自带 Python Playwright 回归/截图脚本（依赖本机 Chrome：`C:\Program Files\Google\Chrome\Application\chrome.exe`）：
   - `python scripts/test-ace-core.py`：离线核心回归（王牌核心固定满级、旧配装兼容、倍率、独立槽位、分享链接、开局连发；拦截全部 http/https 请求）；
   - `python scripts/test-identity-sync.py`：离线验证本人方案同步、通知隔离、并发与旧身份回落、离线身份隔离、昵称提示频率与 `?cfg=` 解析；
-  - `python scripts/render-screenshots.py [--url <地址>] [--out <目录>] [--chrome <路径>]`：重渲 PWA 截图（默认截线上 `https://aceracercalc.top/`；输出 PNG，尺寸与 `manifest.json` 声明对应）。
+  - `python scripts/render-screenshots.py [--url <地址>] [--out <目录>] [--chrome <路径>] [--quality <1-100>]`：重渲 PWA 截图（不传 `--url` 时默认起本地静态服务截当前工作区代码；输出 6 张 `.webp`：`screenshot-desktop-1..3.webp` 2560×1516、`screenshot-mobile-1..3.webp` 1440×3200，与 `manifest.json` 声明一致）。
+  - 车辆数据更新环境变量：`sync-car-wiki.mjs` / `extract-cars.js` 支持 `ACE_VEHICLES_DIR`、`ACE_BALANCE_FILE`、`ACE_IMAGES_DIR`、`ACE_VEHICLES_FILE`、`ACE_RAWDATA_DIR` 指定仓库外全量包目录；未指定时仅使用仓库内 `data/` 兜底数据，公开仓不写本机绝对路径。
 - 自写探针/截图脚本统一放工作区 `.agent_tmp/`，测试完成后必须走删除六步法彻底清理；
 - 真实布局/动效核验可用 Playwright（`channel="chrome"` 或上述 Chrome 路径）检查 PC 端（1440×900）与移动端（375×812）渲染和几何尺寸；
 - 常用静态检查：`node --check sw.js`、`node --check <改动的 js>`、`node scripts/build-seo-pages.mjs`（或 `npm run build:seo`）、`node scripts/build-seo-pages.mjs --check`、`node scripts/verify-guide-formulas.mjs`、`node scripts/extract-cars.js`、`node scripts/dump-car-skills.mjs <车ID>`、`git diff --check`。
@@ -134,8 +135,8 @@
 
 ### 5. 目录与模块速查
 - 入口与样式：`index.html`、`style.css`、`community-plans.css`、`site-drawer.css`、`seo-pages.css`；
-- 业务脚本：`csp-scripts/index-bindings.js` + `csp-scripts/index-01.js` ~ `index-14.js`、`v4.js`、`view.js`、`community-plans.js`、`profile.js`、`liquid-theme.js`、`desk.js`、`site-drawer.js`；
-- 数据与映射：`car-database.js`（生成物，勿手改）、`cdn-icons.js`（生成物，勿手改）、`data/talents-data.js`、`data/car-overrides.json`、`data/car-wiki.json`（静态百科构建期数据，勿直接手改）、`data/drawer-cars.js`（生成物，勿手改）、`data/bili-url-mapping.json`、`data/icon/obtain/`（获取方式与品级标签图）、`data/icon/ui/`（静态页公共背景/装饰素材）、`data/26-07-15_29734784_android/full/`；
+- 业务脚本：`csp-scripts/index-bindings.js` + `csp-scripts/index-01.js` ~ `index-14.js`、`scroll-early.js`（`<head>` 极早期滚动恢复控制：`scrollRestoration = manual`）、`v4.js`、`view.js`、`community-plans.js`、`profile.js`、`liquid-theme.js`、`desk.js`、`site-drawer.js`；
+- 数据与映射：`car-database.js`（生成物，勿手改）、`cdn-icons.js`（生成物，勿手改）、`data/talents-data.js`、`data/car-overrides.json`、`data/car-wiki.json`（静态百科构建期数据，勿直接手改）、`data/wiki-tips.json`（技能 `#tips` 词条兜底释义，当前 13 条，构建期读取）、`data/wiki-tips-meta.json`（词条 5 色系视觉元数据 `{cat, icon}`，当前 27 条，缺失同名 meta 构建报错）、`data/drawer-cars.js`（生成物，勿手改）、`data/bili-url-mapping.json`、`data/icon/obtain/`（获取方式与品级标签图）、`data/icon/ui/`（静态页公共背景/装饰素材，含 `noise-170.webp` 噪点纹理、`rk-*.webp`、`hero-*-bg.jpg`）、`data/26-07-15_29734784_android/full/`；
 - 更新脚本：`scripts/update.mjs`、`scripts/extract-cars.js`、`scripts/dump-car-skills.mjs`、`scripts/upload-bili.mjs`、`scripts/cdn-code.mjs`、`scripts/build-seo-pages.mjs`、`scripts/verify-guide-formulas.mjs`、`scripts/sync-car-wiki.mjs`、`scripts/sync-skill.sh`；
 - 测试与构建：`scripts/test-ace-core.py`、`scripts/test-identity-sync.py`、`scripts/render-screenshots.py`、`package.json`（`build:seo`）、`sw.js`、`vercel.json`、`.github/workflows/public-safety-guard.yml`、`.vercelignore`、`.gitignore`；
 - 文档：`README.md`、`AGENTS.md`、`UI-SPEC.md`、`PRODUCT.md`、`DOCS_INDEX.md`、`LOG.md`、`LOG-INDEX.md`、`.agents/skills/ace-racer-update/SKILL.md`、`llms.txt`。
