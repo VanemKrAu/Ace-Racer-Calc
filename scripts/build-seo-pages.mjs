@@ -144,8 +144,42 @@ function loadCarWiki() {
   return data;
 }
 
+function loadWikiTips() {
+  const file = join(ROOT, 'data', 'wiki-tips.json');
+  if (!existsSync(file)) return Object.create(null);
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new Error('data/wiki-tips.json 格式非法');
+  }
+  const tips = Object.create(null);
+  for (const [word, value] of Object.entries(data)) {
+    const text = String(value ?? '').replace(/\r\n?/g, '\n').trim();
+    if (text) tips[word] = text;
+  }
+  return tips;
+}
+
+function loadWikiTipsMeta() {
+  const file = join(ROOT, 'data', 'wiki-tips-meta.json');
+  if (!existsSync(file)) throw new Error('缺少 data/wiki-tips-meta.json');
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new Error('data/wiki-tips-meta.json 格式非法');
+  }
+  const meta = Object.create(null);
+  for (const [word, value] of Object.entries(data)) {
+    const cat = String(value?.cat ?? '').trim();
+    const icon = String(value?.icon ?? '').trim();
+    if (!cat || !icon) throw new Error(`data/wiki-tips-meta.json 缺少 cat 或 icon：${word}`);
+    meta[word] = { cat, icon };
+  }
+  return meta;
+}
+
 const MEDIA = loadMediaManifest();
 const CUTOUT_CHIP_ICONS = loadCutoutChipIcons();
+const WIKI_TIPS = loadWikiTips();
+const WIKI_TIPS_META = loadWikiTipsMeta();
 
 function esc(value) {
   return String(value ?? '')
@@ -179,10 +213,13 @@ function wikiRichHtml(raw, tagMap, globalTagMap) {
   }
   fillLookup(tagMap);
   fillLookup(globalTagMap);
+  fillLookup(WIKI_TIPS);
   html = html.replace(/#tips(?:noicon)?\[([^\]]+)\]/g, (_, word) => {
     const desc = lookup[word];
     if (!desc) return `<span class="wiki-kw">${word}</span>`;
-    return `<button type="button" class="wiki-tip" data-tip="${formatTipAttr(desc)}" aria-expanded="false">${word}</button>`;
+    const meta = WIKI_TIPS_META[word];
+    if (!meta) throw new Error(`缺少词条视觉元数据（data/wiki-tips-meta.json）：${word}`);
+    return `<button type="button" class="wiki-tip" data-tip="${formatTipAttr(desc)}" data-tip-cat="${esc(meta.cat)}" data-tip-icon="${esc(meta.icon)}" aria-expanded="false">${word}</button>`;
   });
   function renderLine(line) {
     let out = '';

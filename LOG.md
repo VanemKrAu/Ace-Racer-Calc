@@ -830,3 +830,13 @@
   2. `sw.js` 递增 `calc-shell-v178` → `calc-shell-v179`。
 - 涉及文件：`style.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Edge 无头 `rAF` 逐帧采样兰博基尼 Urus 草稿刷新（308 帧）：`semi_after_reveal=0`（退出 `draft-boot` 后全程 `opacity: 1`）、`anim_frames=31`（`pvCarEnter@0` 至 `pvCarEnter@358`）；动画启动 40ms 截屏原生视觉核验车身扎实饱满不透底。
+
+## 2026-12-22 补齐全部车辆技能词条弹窗并上线分级配色与专属 SVG 图标（SW v180）
+
+- 改动：
+  1. 新增 `data/wiki-tips.json` 补齐 13 个缺失 `#tips` 词条（锁定类、加速推进、直接命中、充能效率、触碰类、放置类、封禁、震击、立即生效、完美阵容、实体放置类、隐形、共享），修正「充能效率」「立即生效」表述并对齐「开局起步基础充能」用词；查表优先级为本车 `tagMap` → `globalTagMap` → `data/wiki-tips.json`；
+  2. 新增 `data/wiki-tips-meta.json`，将全站 27 个词条分为 5 个语义色系（`hit` 琥珀金、`control` 玫红、`speed` 天蓝、`charge` 翡翠绿、`state` 柔紫，深浅双主题均 ≥ AA 4.5:1），并为每个词条配置唯一原创 `viewBox="0 0 16 16"` 极简矢量图标；
+  3. `scripts/build-seo-pages.mjs` 加载两份词典并校验元数据完整性，给 `.wiki-tip` 输出 `data-tip-cat` / `data-tip-icon`；`seo-pages.css` 采用 CSS `mask-image` + data-URI SVG 绘制微底色圆标与图标（首屏零 JS 立现、HTML 零内联 SVG 膨胀，并内置浅色模式色板与弹窗样式）；`seo-pages.js` 新增 `applyTipMeta()` 同步/清理弹窗与标题栏的分类和图标（兼容 `.car-tag-chip` / `.car-acquire-pill` 无空占位）；
+  4. 重跑 `scripts/build-seo-pages.mjs` 重新生成 172 个 `cars/*.html` 及 `sitemap.xml`（`index.html` 仅自动更新 JSON-LD `dateModified` 至 `2026-12-22`）；`sw.js` 递增 `calc-shell-v179` → `calc-shell-v180`。
+- 涉及文件：`data/wiki-tips.json`、`data/wiki-tips-meta.json`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`sw.js`、`index.html`、`sitemap.xml`、`cars/*.html`（172 个）、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node scripts/build-seo-pages.mjs --check` 零差异通过；改动 JS 均通过 `node --check`；全站 `<span class="wiki-kw">` 由 188 处（13 词）降为 0，351 处 `.wiki-tip` 全量覆盖；Edge 无头 4 场景（复仇者 `10078` 深色「触碰类」、深色「反弹」、浅色「锁定类」、移动 `390×844`「触碰类」）零报错、零 404，并已逐张原生视觉验收通过。

@@ -750,6 +750,20 @@
     var scrollRaf = 0;
     var handledEvents = new WeakSet();
 
+    function applyTipMeta(btn) {
+      var cat = btn ? (btn.getAttribute('data-tip-cat') || '') : '';
+      var icon = btn ? (btn.getAttribute('data-tip-icon') || '') : '';
+      if (cat) {
+        pop.setAttribute('data-tip-cat', cat);
+        titleEl.setAttribute('data-tip-cat', cat);
+      } else {
+        pop.removeAttribute('data-tip-cat');
+        titleEl.removeAttribute('data-tip-cat');
+      }
+      if (icon) titleEl.setAttribute('data-tip-icon', icon);
+      else titleEl.removeAttribute('data-tip-icon');
+    }
+
     function closePopover(restoreFocus) {
       if (scrollRaf) {
         cancelAnimationFrame(scrollRaf);
@@ -758,6 +772,7 @@
       if (pop.hidden) return;
       pop.classList.remove('is-open');
       pop.hidden = true;
+      applyTipMeta(null);
       var trigger = activeTrigger;
       if (trigger) {
         trigger.classList.remove('is-active');
@@ -819,6 +834,7 @@
       activeTrigger.classList.add('is-active');
       activeTrigger.setAttribute('aria-expanded', 'true');
       titleEl.textContent = btn.textContent.trim();
+      applyTipMeta(btn);
       bodyEl.textContent = tipText;
       positionPopover(btn);
       if (fromKeyboard) {
