@@ -892,3 +892,9 @@
 - 改动：`seo-pages.css` 新增全局 `button { font-family: inherit; }` 兜底，并在 `.skill-video-btn`、`.skill-video-kind`（「大招演示」「SP 演示」）、`.skill-video-badge`（「官方演示 · 点击播放」）、`.story-share-btn`、`.story-share-badge`（「查看大图」）与 `.share-lightbox-close` 显式指定 `font-family: var(--sans);`；`sw.js` 递增 `calc-shell-v186` → `calc-shell-v187`。
 - 涉及文件：`seo-pages.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Edge 无头实测 `cars/12104.html` 与 `cars/10017.html`（`Noto Sans SC` 400/500/700 已加载）：`.skill-video-btn`、`.skill-video-kind.is-ult`、`.skill-video-kind.is-sp`、`.skill-video-badge`、`.story-share-btn`、`.story-share-badge`、`.share-lightbox-title`、`.share-lightbox-open`、`.share-lightbox-close` 的 `fontFamily` 均与 `body` 一致命中 `"Noto Sans SC"`；3 张 2x 渲染截图原生验收通过。
+
+## 2026-12-23 统一 SP 视频左上角胶囊配色（SW v188）
+
+- 改动：移除 `seo-pages.css` 中 `.skill-video-kind.is-sp` 深色与浅色两段紫色覆盖规则，使「SP 演示」与「大招演示」完全复用统一的 `.skill-video-kind` 胶囊配色；`sw.js` 递增 `calc-shell-v187` → `calc-shell-v188`。
+- 涉及文件：`seo-pages.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Edge 无头实测 `cars/10017.html` 深色与浅色模式下 `.skill-video-kind.is-sp` 与 `.skill-video-kind.is-ult` 的背景色、边框色、文字色及字体（`Noto Sans SC`）完全一致（`DARK match: True`、`LIGHT match: True`）；2x 渲染截图原生验收通过。

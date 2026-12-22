@@ -2837,12 +2837,6 @@ body.light-mode .seo-tip-popover.is-below::after {
   pointer-events: none;
 }
 
-.skill-video-kind.is-sp {
-  color: #f0c8ff;
-  background: rgba(38, 18, 56, .58);
-  border-color: rgba(192, 132, 252, .38);
-}
-
 .skill-video-badge {
   position: absolute;
   right: 10px;
@@ -3084,13 +3078,6 @@ body.light-mode .skill-video-kind {
   background: rgba(255, 255, 255, .78);
   border-color: rgba(17, 19, 28, .14);
   color: #1a1d28;
-}
-
-html.light-mode .skill-video-kind.is-sp,
-body.light-mode .skill-video-kind.is-sp {
-  background: rgba(245, 232, 255, .82);
-  border-color: rgba(124, 58, 237, .28);
-  color: #4c1d95;
 }
 
 html.light-mode .skill-video-icon,
