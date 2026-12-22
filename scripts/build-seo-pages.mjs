@@ -426,6 +426,21 @@ function buildStorySection(car, wiki, tagMap, globalTagMap) {
     ? brandImgHtml(wiki.manufacturer, { root: '../', cls: 'story-brand-logo', decorative: true })
     : '';
   const kickerText = (rawTitle && !/^厂商[:：]/.test(rawTitle) && rawTitle !== makerName) ? rawTitle : '制造厂商';
+  const shareImage = typeof wiki.shareImage === 'string' ? wiki.shareImage.trim() : '';
+  const storyTextHtml = `<div class="story-text">${wikiRichHtml(story.content, tagMap, globalTagMap)}</div>`;
+  const storyCardHtml = shareImage
+    ? `<article class="card story-card story-card--with-share">
+    ${storyTextHtml}
+    <div class="story-share-wrap">
+      <button type="button" class="story-share-btn" data-share-img="${esc(shareImage)}" data-share-title="${esc(car.name)}" aria-label="查看${esc(car.name)}官方分享图大图">
+        <img class="story-share-img" src="${esc(shareImage)}" alt="${esc(car.name)}官方分享图" width="1390" height="782" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        <span class="story-share-badge"><svg class="story-share-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.8-3.8M11 8.2v5.6M8.2 11h5.6"/></svg>查看大图</span>
+      </button>
+    </div>
+  </article>`
+    : `<article class="card">
+    ${storyTextHtml}
+  </article>`;
   return `<section id="sec-story" class="section" data-reveal>
   <div class="story-hero-head">
     ${brandHtml ? `<div class="story-emblem">${brandHtml}</div>` : ''}
@@ -434,9 +449,7 @@ function buildStorySection(car, wiki, tagMap, globalTagMap) {
       <h2 class="story-brand-title">${esc(makerName)}</h2>
     </div>
   </div>
-  <article class="card">
-    <div class="story-text">${wikiRichHtml(story.content, tagMap, globalTagMap)}</div>
-  </article>
+  ${storyCardHtml}
 </section>`;
 }
 

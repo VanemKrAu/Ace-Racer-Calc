@@ -101,6 +101,21 @@
     applyImageFallback(e.target);
   }, true);
 
+  // 1.1 车辆故事官方分享图加载失败时优雅降级为单栏全宽卡片
+  function degradeStoryShareImage(img) {
+    if (!img || img.tagName !== 'IMG' || !img.classList || !img.classList.contains('story-share-img')) return;
+    if (img.getAttribute('data-share-degraded') === '1') return;
+    img.setAttribute('data-share-degraded', '1');
+    var wrap = img.closest ? img.closest('.story-share-wrap') : null;
+    if (wrap) wrap.hidden = true;
+    var card = img.closest ? img.closest('.story-card--with-share') : null;
+    if (card) card.classList.remove('story-card--with-share');
+  }
+
+  document.addEventListener('error', function (e) {
+    degradeStoryShareImage(e.target);
+  }, true);
+
   [].forEach.call(document.querySelectorAll('link[data-async-font]'), function (lnk) {
     if (lnk.media === 'all') return;
     var flip = function () { if (lnk.media !== 'all') lnk.media = 'all'; };
@@ -1514,7 +1529,146 @@
     if (shouldSmoothReloadRestore) runSmoothReloadRestore();
   }
 
+  // 11. 车辆故事官方分享图灯箱
+  function initStoryShareLightbox() {
+    if (!document.querySelector('.story-share-btn')) return;
+    var ALLOWED_PREFIX = 'https://h65.gdl.netease.com/';
+    var lb = document.createElement('div');
+    lb.className = 'share-lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', '官方分享图大图');
+    lb.hidden = true;
+
+    var inner = document.createElement('div');
+    inner.className = 'share-lightbox-inner';
+
+    var bar = document.createElement('div');
+    bar.className = 'share-lightbox-bar';
+    var titleEl = document.createElement('span');
+    titleEl.className = 'share-lightbox-title';
+    var actions = document.createElement('div');
+    actions.className = 'share-lightbox-actions';
+    var openLink = document.createElement('a');
+    openLink.className = 'share-lightbox-open';
+    openLink.target = '_blank';
+    openLink.rel = 'noopener noreferrer';
+    openLink.textContent = '新窗口打开原图';
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'share-lightbox-close';
+    closeBtn.setAttribute('aria-label', '关闭大图');
+    closeBtn.textContent = '×';
+    actions.appendChild(openLink);
+    actions.appendChild(closeBtn);
+    bar.appendChild(titleEl);
+    bar.appendChild(actions);
+
+    var img = document.createElement('img');
+    img.className = 'share-lightbox-img';
+    img.alt = '';
+    img.decoding = 'async';
+    img.setAttribute('referrerpolicy', 'no-referrer');
+
+    var frame = document.createElement('div');
+    frame.className = 'share-lightbox-frame';
+    frame.appendChild(img);
+
+    inner.appendChild(bar);
+    inner.appendChild(frame);
+    lb.appendChild(inner);
+    document.body.appendChild(lb);
+
+    var activeTrigger = null;
+    var closeTimer = 0;
+    var isOpen = false;
+
+    function isAllowedUrl(url) {
+      return typeof url === 'string' && url.indexOf(ALLOWED_PREFIX) === 0;
+    }
+
+    function closeLightbox(restoreFocus) {
+      if (!isOpen && lb.hidden) return;
+      isOpen = false;
+      lb.classList.remove('is-open');
+      document.documentElement.classList.remove('lightbox-open');
+      var trigger = activeTrigger;
+      activeTrigger = null;
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = 0;
+      }
+      if (prefersReduced) {
+        lb.hidden = true;
+      } else {
+        closeTimer = setTimeout(function () {
+          closeTimer = 0;
+          if (!isOpen) lb.hidden = true;
+        }, 210);
+      }
+      if (restoreFocus && trigger && document.contains(trigger)) {
+        try {
+          trigger.focus({ preventScroll: true });
+        } catch (_) {
+          trigger.focus();
+        }
+      }
+    }
+
+    function openLightbox(btn) {
+      var url = btn.getAttribute('data-share-img') || '';
+      if (!isAllowedUrl(url)) return;
+      var title = btn.getAttribute('data-share-title') || '';
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = 0;
+      }
+      activeTrigger = btn;
+      titleEl.textContent = title ? title + ' · 官方分享图' : '官方分享图';
+      img.src = url;
+      img.alt = title ? title + '官方分享图' : '官方分享图';
+      openLink.href = url;
+      lb.hidden = false;
+      isOpen = true;
+      document.documentElement.classList.add('lightbox-open');
+      void lb.offsetWidth;
+      lb.classList.add('is-open');
+      try {
+        closeBtn.focus({ preventScroll: true });
+      } catch (_) {
+        closeBtn.focus();
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      var btn = target && target.closest ? target.closest('.story-share-btn') : null;
+      if (btn) {
+        e.preventDefault();
+        openLightbox(btn);
+        return;
+      }
+      if (!isOpen) return;
+      if (target && target.closest && target.closest('.share-lightbox-close')) {
+        e.preventDefault();
+        closeLightbox(true);
+        return;
+      }
+      if (target === lb) closeLightbox(true);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) {
+        e.preventDefault();
+        closeLightbox(true);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    [].forEach.call(document.querySelectorAll('.story-share-img'), function (img) {
+      if (img.complete && img.naturalWidth === 0) degradeStoryShareImage(img);
+    });
     initReveals();
     initAccordions();
     initGuideToc();
@@ -1525,5 +1679,6 @@
     initTipPopover();
     initBalanceFlow();
     initTopbarFloat();
+    initStoryShareLightbox();
   });
 })();

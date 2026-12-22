@@ -840,3 +840,14 @@
   4. 重跑 `scripts/build-seo-pages.mjs` 重新生成 172 个 `cars/*.html` 及 `sitemap.xml`（`index.html` 仅自动更新 JSON-LD `dateModified` 至 `2026-12-22`）；`sw.js` 递增 `calc-shell-v179` → `calc-shell-v180`。
 - 涉及文件：`data/wiki-tips.json`、`data/wiki-tips-meta.json`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`sw.js`、`index.html`、`sitemap.xml`、`cars/*.html`（172 个）、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node scripts/build-seo-pages.mjs --check` 零差异通过；改动 JS 均通过 `node --check`；全站 `<span class="wiki-kw">` 由 188 处（13 词）降为 0，351 处 `.wiki-tip` 全量覆盖；Edge 无头 4 场景（复仇者 `10078` 深色「触碰类」、深色「反弹」、浅色「锁定类」、移动 `390×844`「触碰类」）零报错、零 404，并已逐张原生视觉验收通过。
+
+## 2026-12-22 车辆详情页故事卡片上线官方分享图与灯箱大图（SW v182）
+
+- 改动：
+  1. `scripts/sync-car-wiki.mjs` 新增 `extractShareImage()`（优先 `media.shareImage.url`，其次 `media.shareImageAdvance.url`，仅放行 `https://h65.gdl.netease.com/` 官方图床直链）；同步写入 `data/car-wiki.json` 覆盖 167/200 辆正式车（161 + 6 互斥），其余字段零变动；
+  2. `vercel.json` 的 `Content-Security-Policy` `img-src` 放行 `https://h65.gdl.netease.com`；
+  3. `scripts/build-seo-pages.mjs` 更新 `buildStorySection()`：有分享图车型渲染左文右图 `.story-card--with-share`（16:9 高清图 + `referrerpolicy="no-referrer"` + `loading="lazy"` + 极简磨砂放大镜「查看大图」角标），无分享图 33 辆车保持单栏全宽不留空框；
+  4. `seo-pages.css` 完成桌面（≥1024px `clamp(320px,34%,400px)` 右栏、`align-items: start` 顶对齐、左栏 `.story-text` `16px/1.82`）/平板（768~1023px `minmax(240px,42%)`、`15px/1.78`）/手机（<768px 满宽堆叠、`14.5px/1.75`）全断点适配、浅色模式兼容及沉浸式 `.share-lightbox` 灯箱；经实测全量 167 张分享图四边浅色相框约 `7~8px`，缩略图与灯箱 `.share-lightbox-frame` 均采用 `scale(1.035)` 安全裁边（缩略图 hover `scale(1.06)`），彻底消除四角露白；`seo-pages.js` 实现单实例灯箱（遮罩/Esc/关闭按钮、焦点归还、滚动锁定）与图片加载失败自动退回单栏降级；
+  5. 同步更新两份 `ace-racer-update/SKILL.md`（工作区与仓库内），补充新车分享图提取与验收规范；`sw.js` 递增 `calc-shell-v180` → `calc-shell-v182`（不预缓存分享图或 `cars/*.html`）；重跑 `scripts/build-seo-pages.mjs` 更新 167 个 `cars/*.html` 及 `sitemap.xml`。
+- 涉及文件：`scripts/sync-car-wiki.mjs`、`data/car-wiki.json`、`vercel.json`、`scripts/build-seo-pages.mjs`、`seo-pages.css`、`seo-pages.js`、`sw.js`、`sitemap.xml`、`cars/*.html`（167 个）、`.agents/skills/ace-racer-update/SKILL.md`、`E:\WorkSpace\.agents\skills\ace-racer-update\SKILL.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node scripts/build-seo-pages.mjs --check` 零差异通过；改动 JS 均通过 `node --check`；Edge 无头多轮截图（`12086` 桌面/灯箱/平板/手机、`10078` 桌面、`10001` 无图桌面）均零报错、零裂图（`naturalWidth === 1390`），灯箱与失败降级实测通过；原生看图核验四角无白边、PC 左文饱满顶对齐。

@@ -567,6 +567,25 @@ function extractPassive(item, lvLast, panelMap, iconResolver) {
   };
 }
 
+const SHARE_IMAGE_ALLOWED_PREFIX = 'https://h65.gdl.netease.com/';
+
+function extractShareImage(item) {
+  const candidates = [
+    item?.media?.shareImage?.url,
+    item?.media?.shareImageAdvance?.url
+  ];
+  for (const raw of candidates) {
+    const url = String(raw ?? '').trim();
+    if (!url) continue;
+    if (!url.startsWith(SHARE_IMAGE_ALLOWED_PREFIX)) {
+      console.warn(`[sync-car-wiki] warning: skipped non-whitelisted share image url for car ${item?.id}: ${url}`);
+      continue;
+    }
+    return url;
+  }
+  return '';
+}
+
 function extractStory(item, panelMap) {
   const title = cleanPlain(item.richText?.story_title || item.story?.story_title);
   const contentSource = toText(item.richText?.story)
@@ -607,7 +626,8 @@ function buildWikiEntry(car, item, officialIds, imageDirMap, iconStats, releaseI
       match: filterRestraintIds(restraints.match, officialIds),
       beRestraint: filterRestraintIds(restraints.be_restraint, officialIds)
     },
-    story: extractStory(item, panelMap)
+    story: extractStory(item, panelMap),
+    shareImage: extractShareImage(item)
   };
 }
 
@@ -666,6 +686,8 @@ function main() {
   const obtainTagCars = Object.values(sorted).filter((entry) => entry.obtainTag?.img).length;
   const obtainIconEntries = Object.values(sorted).reduce((sum, entry) => sum + (Array.isArray(entry.obtain) ? entry.obtain.filter((item) => item.icon).length : 0), 0);
   console.log(`[sync-car-wiki] obtain: ${obtainCars} cars, obtain tags: ${obtainTagCars} cars, obtain icons: ${obtainIconEntries} entries`);
+  const shareImageCars = Object.values(sorted).filter((entry) => entry.shareImage).length;
+  console.log(`[sync-car-wiki] share images: ${shareImageCars} cars`);
 }
 
 main();

@@ -2900,11 +2900,345 @@ button.car-acquire-pill:focus-visible {
 }
 
 .story-text {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.85;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.82;
   color: var(--ink-2);
-  max-width: 72ch;
+  max-width: 78ch;
+}
+
+/* ---------- 车辆故事官方分享图与沉浸灯箱 ---------- */
+.story-card--with-share {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 34%, 400px);
+  gap: 28px;
+  align-items: start;
+}
+
+.story-card--with-share .story-text {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.story-share-wrap {
+  min-width: 0;
+}
+
+.story-share-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .03);
+  cursor: zoom-in;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+
+.story-share-btn:hover,
+.story-share-btn:focus-visible {
+  border-color: color-mix(in oklab, var(--acc) 55%, rgba(255, 255, 255, .22));
+  box-shadow: 0 16px 36px -18px rgba(0, 0, 0, .72), 0 0 0 1px color-mix(in oklab, var(--acc) 22%, transparent);
+  transform: translateY(-1px);
+}
+
+.story-share-btn:focus-visible {
+  outline: 2px solid var(--acc-ink);
+  outline-offset: 3px;
+}
+
+.story-share-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.035);
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1);
+}
+
+.story-share-btn:hover .story-share-img,
+.story-share-btn:focus-visible .story-share-img {
+  transform: scale(1.06);
+}
+
+.story-share-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  background: rgba(10, 12, 18, .55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(245, 247, 252, .92);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  opacity: .78;
+  pointer-events: none;
+  transition: opacity .2s ease, background-color .2s ease;
+}
+
+.story-share-zoom {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.story-share-btn:hover .story-share-badge,
+.story-share-btn:focus-visible .story-share-badge {
+  opacity: 1;
+  background: rgba(10, 12, 18, .72);
+}
+
+html.light-mode .story-share-btn,
+body.light-mode .story-share-btn {
+  border-color: rgba(16, 22, 34, .14);
+  background: rgba(16, 22, 34, .04);
+}
+
+html.light-mode .story-share-btn:hover,
+body.light-mode .story-share-btn:hover,
+html.light-mode .story-share-btn:focus-visible,
+body.light-mode .story-share-btn:focus-visible {
+  border-color: color-mix(in oklab, var(--acc) 55%, rgba(16, 22, 34, .24));
+  box-shadow: 0 16px 34px -18px rgba(16, 22, 34, .35), 0 0 0 1px color-mix(in oklab, var(--acc) 22%, transparent);
+}
+
+html.light-mode .story-share-badge,
+body.light-mode .story-share-badge {
+  background: rgba(10, 12, 18, .62);
+  border-color: rgba(255, 255, 255, .22);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .story-text {
+    font-size: 15px;
+    line-height: 1.78;
+  }
+
+  .story-card--with-share {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 42%);
+    gap: 20px;
+    align-items: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .story-text {
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  .story-card--with-share {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .story-share-badge {
+    opacity: .95;
+    background: rgba(10, 12, 18, .66);
+  }
+}
+
+html.lightbox-open,
+html.lightbox-open body {
+  overflow: hidden;
+}
+
+.share-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+  background: rgba(5, 6, 10, .86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+
+.share-lightbox[hidden] {
+  display: none !important;
+}
+
+.share-lightbox.is-open {
+  opacity: 1;
+}
+
+.share-lightbox-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(92vw, 1390px);
+  max-height: 100%;
+  min-height: 0;
+  transform: scale(.96);
+  transition: transform .22s cubic-bezier(.16, 1, .3, 1);
+}
+
+.share-lightbox.is-open .share-lightbox-inner {
+  transform: scale(1);
+}
+
+.share-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.share-lightbox-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: rgba(245, 247, 252, .9);
+}
+
+.share-lightbox-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.share-lightbox-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  color: rgba(245, 247, 252, .94);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+
+.share-lightbox-open:hover,
+.share-lightbox-open:focus-visible {
+  background: rgba(255, 255, 255, .16);
+  border-color: rgba(255, 255, 255, .32);
+}
+
+.share-lightbox-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+  color: rgba(245, 247, 252, .94);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+
+.share-lightbox-close:hover,
+.share-lightbox-close:focus-visible {
+  background: rgba(255, 255, 255, .18);
+  border-color: rgba(255, 255, 255, .32);
+}
+
+.share-lightbox-frame {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: min(92vw, 1390px);
+  max-height: calc(100dvh - 120px);
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, .22);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, .65);
+}
+
+.share-lightbox-img {
+  display: block;
+  max-width: min(92vw, 1390px);
+  max-height: calc(100dvh - 120px);
+  width: auto;
+  height: auto;
+  flex: none;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  transform: scale(1.035);
+  transform-origin: center;
+}
+
+html.light-mode .share-lightbox,
+body.light-mode .share-lightbox {
+  background: rgba(5, 6, 10, .82);
+}
+
+@media (max-width: 480px) {
+  .share-lightbox {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+  }
+
+  .share-lightbox-inner {
+    width: 100%;
+    gap: 9px;
+  }
+
+  .share-lightbox-title {
+    font-size: 12.5px;
+  }
+
+  .share-lightbox-open {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+
+  .share-lightbox-close {
+    width: 32px;
+    height: 32px;
+  }
+
+  .share-lightbox-frame {
+    max-width: 100%;
+    max-height: calc(100dvh - 96px);
+  }
+
+  .share-lightbox-img {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 96px);
+  }
 }
 
 /* ---------- 桌面端指针手电筒打光与 1.5px 边框折射（对齐主站 style.css） ---------- */
@@ -3713,6 +4047,19 @@ html.seo-js-ready .balance-stage[data-reveal] {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
+    transform: none !important;
+  }
+  .story-share-btn,
+  .story-share-btn:hover,
+  .story-share-btn:focus-visible {
+    transform: none !important;
+  }
+  .story-share-btn:hover .story-share-img,
+  .story-share-btn:focus-visible .story-share-img {
+    transform: scale(1.035) !important;
+  }
+  .share-lightbox-inner,
+  .share-lightbox.is-open .share-lightbox-inner {
     transform: none !important;
   }
   *, *::before, *::after {
