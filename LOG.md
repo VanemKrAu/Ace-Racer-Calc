@@ -822,3 +822,11 @@
   4. `sw.js` 递增 `calc-shell-v177` → `calc-shell-v178`。
 - 涉及文件：`csp-scripts/index-04.js`、`csp-scripts/index-08.js`、`csp-scripts/index-09.js`、`community-plans.js`、`style.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check` 全部改动 JS 通过；Edge 无头 4 组实测通过——桌面与移动端有草稿刷新均 `sawDraftBoot=true`、`placeholderSeenVisible=false`、`placeholderImageRequests=[]`、退出 `draft-boot` 同刻实测运行 `pvCarEnter` + `pvMetaEnter` 动画且 `blackFlashCount=0`；无草稿首开占位图正常可见；关动画（`animFx=off`）+ 有草稿刷新正常揭露不卡透明。
+
+## 2026-12-22 消除车身图入场半透明拖尾，改为全程实心弹性落位（SW v179）
+
+- 改动：
+  1. `style.css` 将 `pvCarEnter` / `pvCarEnterB` 从 `opacity: 0 → 1`（`0.38s`）改为全程 `opacity: 1` 的 GPU 合成位移缩放落位（`translate3d(0, 14px, 0) scale(.93) → none`，`.36s cubic-bezier(.16, 1, .3, 1)`），彻底消除刷新/切车中途车身半透明混入背景与 `LEGEND` 描边字的问题；`pvMetaEnter` / `pvMetaEnterB` 收紧为 `.28s` 轻快上浮淡入；
+  2. `sw.js` 递增 `calc-shell-v178` → `calc-shell-v179`。
+- 涉及文件：`style.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Edge 无头 `rAF` 逐帧采样兰博基尼 Urus 草稿刷新（308 帧）：`semi_after_reveal=0`（退出 `draft-boot` 后全程 `opacity: 1`）、`anim_frames=31`（`pvCarEnter@0` 至 `pvCarEnter@358`）；动画启动 40ms 截屏原生视觉核验车身扎实饱满不透底。

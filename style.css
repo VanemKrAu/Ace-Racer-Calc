@@ -2829,25 +2829,25 @@ body[data-calc-mode="team"] .chip-card .chip-t-team { display: inline; }
 /* ---------- 全站动效补齐与曲线升级 ---------- */
 /* 1) 选车舞台与车辆信息换车入场动画（双 keyframes 交替重播，避免 void offsetWidth 强制同步重排） */
 @keyframes pvCarEnter {
-  from { opacity: 0; transform: translateY(7px) scale(.965); }
+  from { opacity: 1; transform: translate3d(0, 14px, 0) scale(.93); }
   to { opacity: 1; transform: none; }
 }
 @keyframes pvCarEnterB {
-  from { opacity: 0; transform: translateY(7px) scale(.965); }
+  from { opacity: 1; transform: translate3d(0, 14px, 0) scale(.93); }
   to { opacity: 1; transform: none; }
 }
 @keyframes pvMetaEnter {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
   to { opacity: 1; transform: none; }
 }
 @keyframes pvMetaEnterB {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
   to { opacity: 1; transform: none; }
 }
-.ds-c #carImgWrap.pv-car-enter { animation: pvCarEnter .38s cubic-bezier(.2, .8, .2, 1); }
-.ds-c #carImgWrap.pv-car-enter-b { animation: pvCarEnterB .38s cubic-bezier(.2, .8, .2, 1); }
-.ds-c .car-meta .pv-meta-enter { animation: pvMetaEnter .34s cubic-bezier(.2, .8, .2, 1); }
-.ds-c .car-meta .pv-meta-enter-b { animation: pvMetaEnterB .34s cubic-bezier(.2, .8, .2, 1); }
+.ds-c #carImgWrap.pv-car-enter { animation: pvCarEnter .36s cubic-bezier(.16, 1, .3, 1); }
+.ds-c #carImgWrap.pv-car-enter-b { animation: pvCarEnterB .36s cubic-bezier(.16, 1, .3, 1); }
+.ds-c .car-meta .pv-meta-enter { animation: pvMetaEnter .28s cubic-bezier(.2, .8, .2, 1); }
+.ds-c .car-meta .pv-meta-enter-b { animation: pvMetaEnterB .28s cubic-bezier(.2, .8, .2, 1); }
 
 /* 3) 赋能超限拦截轻巧抖动反馈 */
 @keyframes pvShakeA {
