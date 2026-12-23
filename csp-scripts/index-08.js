@@ -566,22 +566,28 @@
             + '<span style="flex:1;"><span style="opacity:0.5;"><svg class=\"ico pv-q\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17v.01\"/></svg></span> ' + _("未上线车辆", "Unreleased Car") + '</span>'
             + '<span style="font-size:11px;color:var(--text-muted);">' + _("手动填写", "Manual Input") + '</span>'
             + '</div>';
-        // 即将上线车辆（脱敏占位，不可选中）
+        // 即将上线车辆（脱敏占位，不可选中，统一置顶排在未上线车辆之后、已上线车辆之前）
+        var seenUpcoming = {};
         var upcoming = _arcAllUpcomingCars();
         for (var ui = 0; ui < upcoming.length; ui++) {
             var uc = upcoming[ui];
             if (!uc || getCarVisibility(uc.id) === 'hidden') continue;
+            if (seenUpcoming[uc.id]) continue;
+            seenUpcoming[uc.id] = 1;
             html += '<div class=\"dropdown-option is-coming-soon\" data-upcoming-id=\"' + uc.id + '\" aria-disabled=\"true\">'
                 + '<span class=\"pv-opt-name\" style=\"flex:1;\">' + _n(uc) + '</span>'
                 + '<span class=\"pv-soon-badge\">' + _("即将上线", "Coming Soon") + '</span>'
                 + '</div>';
         }
         var sortedCars = sortCarsByAdded();
+        var onlineHtml = '';
         for (var i = 0; i < sortedCars.length; i++) {
             var c = sortedCars[i];
             var cVis = getCarVisibility(c.id);
             if (cVis === 'hidden') continue;
             if (cVis === 'upcoming') {
+                if (seenUpcoming[c.id]) continue;
+                seenUpcoming[c.id] = 1;
                 html += '<div class=\"dropdown-option is-coming-soon\" data-upcoming-id=\"' + c.id + '\" aria-disabled=\"true\">'
                     + '<span class=\"pv-opt-name\" style=\"flex:1;\">' + _n(c) + '</span>'
                     + '<span class=\"pv-soon-badge\">' + _("即将上线", "Coming Soon") + '</span>'
@@ -595,11 +601,12 @@
             if (specIcon) icons += '<img src=\"' + specIcon + '\" style=\"width:18px;height:18px;vertical-align:middle;margin-left:4px;\">';
             var sel = (_selectedCarId === c.id) ? ' selected' : '';
             var selQ = (_selectedCarId === c.id) ? (_SEL_Q_MAP[c.quality] || '') : '';
-            html += '<div class=\"dropdown-option' + sel + selQ + '\" data-id=\"' + c.id + '\" data-pos=\"' + (c.position||'') + '\" data-spec=\"' + (c.specialization||'') + '\">'
+            onlineHtml += '<div class=\"dropdown-option' + sel + selQ + '\" data-id=\"' + c.id + '\" data-pos=\"' + (c.position||'') + '\" data-spec=\"' + (c.specialization||'') + '\">'
                 + '<span style=\"flex:1;\">' + icons + ' ' + _n(c) + '</span>'
                 + '<span style=\"font-size:11px;color:var(--text-muted);\">[' + (c.ace_charge || '?') + ']' + (c.ult_duration ? ' ' + c.ult_duration + 's' : '') + '</span>'
                 + '</div>';
         }
+        html += onlineHtml;
         list.innerHTML = html;
         if (!list.__cspCarClickBound) {
             list.__cspCarClickBound = true;

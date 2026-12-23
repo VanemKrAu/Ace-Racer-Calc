@@ -717,31 +717,27 @@
   function renderCars() {
     if (!els.carList) return;
     els.carList.textContent = '';
-    for (var i = 0; i < state.cars.length; i++) {
-      var car = state.cars[i];
-      var carVis = getCarVisibility(car.id);
-      if (carVis === 'hidden') continue;
-      if (carVis === 'upcoming' || car.comingSoon === true) {
-        var soonItem = document.createElement('div');
-        soonItem.className = 'sd-car-item is-coming-soon';
-        soonItem.setAttribute('data-id', String(car.id));
-        soonItem.setAttribute('data-pos', car.position);
-        soonItem.setAttribute('data-search', car.search);
-        soonItem.setAttribute('aria-disabled', 'true');
-        var soonMain = document.createElement('span');
-        soonMain.className = 'sd-car-main';
-        var soonName = document.createElement('span');
-        soonName.className = 'sd-car-name';
-        soonName.textContent = car.name;
-        soonMain.appendChild(soonName);
-        soonItem.appendChild(soonMain);
-        var soonBadge = document.createElement('span');
-        soonBadge.className = 'sd-soon-badge';
-        soonBadge.textContent = '即将上线';
-        soonItem.appendChild(soonBadge);
-        els.carList.appendChild(soonItem);
-        continue;
-      }
+    function appendSoon(car) {
+      var soonItem = document.createElement('div');
+      soonItem.className = 'sd-car-item is-coming-soon';
+      soonItem.setAttribute('data-id', String(car.id));
+      soonItem.setAttribute('data-pos', '');
+      soonItem.setAttribute('data-search', [car.name || '', car.nameEn || '', car.id].join(' ').toLowerCase());
+      soonItem.setAttribute('aria-disabled', 'true');
+      var soonMain = document.createElement('span');
+      soonMain.className = 'sd-car-main';
+      var soonName = document.createElement('span');
+      soonName.className = 'sd-car-name';
+      soonName.textContent = car.name;
+      soonMain.appendChild(soonName);
+      soonItem.appendChild(soonMain);
+      var soonBadge = document.createElement('span');
+      soonBadge.className = 'sd-soon-badge';
+      soonBadge.textContent = '即将上线';
+      soonItem.appendChild(soonBadge);
+      els.carList.appendChild(soonItem);
+    }
+    function appendPublic(car) {
       var a = document.createElement('a');
       a.className = 'sd-car-item';
       a.href = joinRoot('cars/' + car.id + '.html');
@@ -777,6 +773,19 @@
       }
       a.appendChild(meta);
       els.carList.appendChild(a);
+    }
+    // 即将上线车辆统一置顶分组展示（脱敏占位，不含定位/品质/链接）
+    for (var i = 0; i < state.cars.length; i++) {
+      var car = state.cars[i];
+      var carVis = getCarVisibility(car.id);
+      if (carVis === 'hidden') continue;
+      if (carVis === 'upcoming' || car.comingSoon === true) appendSoon(car);
+    }
+    for (var j = 0; j < state.cars.length; j++) {
+      var pc = state.cars[j];
+      var pcVis = getCarVisibility(pc.id);
+      if (pcVis === 'hidden' || pcVis === 'upcoming' || pc.comingSoon === true) continue;
+      appendPublic(pc);
     }
     syncCurrentCar();
   }

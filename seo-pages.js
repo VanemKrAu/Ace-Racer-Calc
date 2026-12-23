@@ -414,6 +414,8 @@
   var UNSAFE_CHIP_KEYS = ['__proto__', 'constructor', 'prototype'];
   var directoryApplyFilter = null;
   var directoryInitialized = false;
+  var metaUpcomingGroupEl = null;
+  var metaUpcomingCardEls = Object.create(null);
   var guideVaultListsKnown = false;
   var siteMetaVersionChecked = false;
 
@@ -685,6 +687,18 @@
     return out;
   }
 
+  function isVaultUpcomingCarId(id) {
+    var n = parseInt(id, 10);
+    if (!n || n <= 0) return false;
+    var vault = window.__ARC_VAULT_UPCOMING;
+    var list = (vault && typeof vault === 'object' && Array.isArray(vault.cars)) ? vault.cars : [];
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (item && parseInt(item.id, 10) === n) return true;
+    }
+    return false;
+  }
+
   function getCarVisibility(id) {
     var n = parseInt(id, 10);
     if (!n || n <= 0) return 'public';
@@ -694,6 +708,7 @@
       if (v === 'upcoming' || v === 'hidden') return v;
     }
     if (isHiddenCarId(n)) return 'hidden';
+    if (isVaultUpcomingCarId(n)) return 'upcoming';
     return 'public';
   }
 
@@ -820,6 +835,27 @@
     releaseEarlyLock();
   }
 
+  function backupCardVisibilityAttrs(card) {
+    if (card.__metaOrigAttrs) return;
+    card.__metaOrigAttrs = {
+      pos: card.getAttribute('data-pos'),
+      quality: card.getAttribute('data-quality'),
+      spec: card.getAttribute('data-spec'),
+      vcount: card.getAttribute('data-vcount'),
+      search: card.getAttribute('data-search')
+    };
+  }
+
+  function restoreCardVisibilityAttrs(card) {
+    var orig = card.__metaOrigAttrs;
+    if (!orig) return;
+    if (orig.pos === null) card.removeAttribute('data-pos'); else card.setAttribute('data-pos', orig.pos);
+    if (orig.quality === null) card.removeAttribute('data-quality'); else card.setAttribute('data-quality', orig.quality);
+    if (orig.spec === null) card.removeAttribute('data-spec'); else card.setAttribute('data-spec', orig.spec);
+    if (orig.vcount === null) card.removeAttribute('data-vcount'); else card.setAttribute('data-vcount', orig.vcount);
+    if (orig.search === null) card.removeAttribute('data-search'); else card.setAttribute('data-search', orig.search);
+  }
+
   function applyCardVisibilityState(card, state) {
     if (!card) return;
     var st = (state === 'hidden' || state === 'upcoming') ? state : 'public';
@@ -828,9 +864,11 @@
         card.innerHTML = card.__metaUpcomingHtml;
       }
       card.__metaUpcomingActive = false;
+      restoreCardVisibilityAttrs(card);
     }
     if (st === 'upcoming') {
       if (!card.__metaUpcomingActive) {
+        backupCardVisibilityAttrs(card);
         if (typeof card.__metaUpcomingHtml !== 'string') card.__metaUpcomingHtml = card.innerHTML;
         var ghost = card.querySelector('.car-card-ghost');
         var scrim = card.querySelector('.car-card-scrim');
@@ -838,6 +876,10 @@
         var enEl = card.querySelector('.car-card-en');
         var nameText = nameEl ? (nameEl.textContent || '').trim() : '';
         var enText = enEl ? (enEl.textContent || '').trim() : '';
+        var cardId = resolveCardCarId(card);
+        card.__metaUpcomingName = nameText;
+        card.__metaUpcomingNameEn = enText;
+        card.__metaUpcomingSearch = (nameText + ' ' + enText + ' ' + (cardId > 0 ? cardId : '')).trim().toLowerCase();
         var ghostClone = ghost ? ghost.cloneNode(true) : null;
         var scrimClone = scrim ? scrim.cloneNode(true) : null;
         while (card.firstChild) card.removeChild(card.firstChild);
@@ -872,7 +914,12 @@
         card.appendChild(mid);
         card.__metaUpcomingActive = true;
       }
-      card.classList.add('is-meta-upcoming');
+      card.removeAttribute('data-pos');
+      card.removeAttribute('data-quality');
+      card.removeAttribute('data-spec');
+      card.removeAttribute('data-vcount');
+      card.setAttribute('data-search', card.__metaUpcomingSearch || '');
+      card.classList.add('is-meta-upcoming', 'is-coming-soon');
       card.classList.remove('is-meta-hidden');
       card.setAttribute('data-meta-visibility', 'upcoming');
       return;
@@ -880,11 +927,217 @@
     restore();
     if (st === 'hidden') {
       card.classList.add('is-meta-hidden');
-      card.classList.remove('is-meta-upcoming');
+      card.classList.remove('is-meta-upcoming', 'is-coming-soon');
       card.setAttribute('data-meta-visibility', 'hidden');
     } else {
-      card.classList.remove('is-meta-hidden', 'is-meta-upcoming');
+      card.classList.remove('is-meta-hidden', 'is-meta-upcoming', 'is-coming-soon');
       card.removeAttribute('data-meta-visibility');
+    }
+  }
+
+  function releaseDirEarlyVis() {
+    var docEl = document.documentElement;
+    if (docEl) docEl.classList.remove('arc-dir-early-vis');
+    var styleEl = document.getElementById('arcDirEarlyVisStyle');
+    if (styleEl && styleEl.parentNode) styleEl.parentNode.removeChild(styleEl);
+  }
+
+  function ensureMetaUpcomingGroup(root) {
+    var existing = document.getElementById('metaUpcomingGroup');
+    if (existing) {
+      metaUpcomingGroupEl = existing;
+      return existing;
+    }
+    var group = document.createElement('section');
+    group.className = 'car-group car-group-upcoming';
+    group.id = 'metaUpcomingGroup';
+    var head = document.createElement('div');
+    head.className = 'car-group-head';
+    var headLeft = document.createElement('div');
+    headLeft.className = 'car-group-head-left';
+    var icon = document.createElement('span');
+    icon.className = 'group-pos-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg>';
+    var h2 = document.createElement('h2');
+    h2.appendChild(document.createTextNode('即将上线 '));
+    var count = document.createElement('span');
+    count.className = 'pill car-group-count';
+    count.textContent = '0 辆';
+    h2.appendChild(count);
+    headLeft.appendChild(icon);
+    headLeft.appendChild(h2);
+    head.appendChild(headLeft);
+    var grid = document.createElement('div');
+    grid.className = 'car-grid';
+    group.appendChild(head);
+    group.appendChild(grid);
+    root.insertBefore(group, root.firstChild);
+    metaUpcomingGroupEl = group;
+    return group;
+  }
+
+  function placeCardInUpcomingGroup(card, root) {
+    if (!card.__arcOrigParent) {
+      card.__arcOrigParent = card.parentNode;
+      card.__arcOrigNext = card.nextSibling || null;
+      var placeholder = document.createComment('arc-upcoming-slot');
+      card.__arcOrigPlaceholder = placeholder;
+      if (card.parentNode) card.parentNode.insertBefore(placeholder, card);
+    }
+    var group = ensureMetaUpcomingGroup(root);
+    var grid = group.querySelector('.car-grid');
+    if (grid && card.parentNode !== grid) grid.appendChild(card);
+  }
+
+  function restoreCardToOrigin(card) {
+    var parent = card.__arcOrigParent;
+    if (!parent) return;
+    var placeholder = card.__arcOrigPlaceholder;
+    var next = card.__arcOrigNext;
+    if (placeholder && placeholder.parentNode === parent) {
+      parent.insertBefore(card, placeholder);
+      parent.removeChild(placeholder);
+    } else if (next && next.parentNode === parent) {
+      parent.insertBefore(card, next);
+    } else if (card.parentNode !== parent) {
+      parent.appendChild(card);
+    }
+    card.__arcOrigParent = null;
+    card.__arcOrigNext = null;
+    card.__arcOrigPlaceholder = null;
+  }
+
+  function buildVaultUpcomingCard(car) {
+    var id = parseInt(car.id, 10);
+    var name = car.name || car.name_en || ('车辆 ID ' + id);
+    var nameEn = car.name_en || car.name || ('车辆 ID ' + id);
+    var search = (name + ' ' + nameEn + ' ' + id).toLowerCase();
+    var card = document.createElement('article');
+    card.className = 'car-card is-coming-soon is-meta-upcoming';
+    card.setAttribute('data-coming-soon', '1');
+    card.setAttribute('data-car-id', String(id));
+    card.setAttribute('data-meta-visibility', 'upcoming');
+    card.setAttribute('data-search', search);
+    card.setAttribute('aria-disabled', 'true');
+    card.__arcVaultUpcoming = true;
+    card.__metaUpcomingName = name;
+    card.__metaUpcomingNameEn = nameEn;
+    card.__metaUpcomingSearch = search;
+    var ghost = document.createElement('div');
+    ghost.className = 'car-card-ghost';
+    ghost.setAttribute('aria-hidden', 'true');
+    card.appendChild(ghost);
+    var scrim = document.createElement('div');
+    scrim.className = 'car-card-scrim';
+    scrim.setAttribute('aria-hidden', 'true');
+    card.appendChild(scrim);
+    var top = document.createElement('div');
+    top.className = 'car-card-top';
+    var h3 = document.createElement('h3');
+    h3.className = 'car-card-name';
+    var nameSpan = document.createElement('span');
+    nameSpan.textContent = name;
+    h3.appendChild(nameSpan);
+    top.appendChild(h3);
+    var enP = document.createElement('p');
+    enP.className = 'car-card-en';
+    enP.textContent = nameEn;
+    top.appendChild(enP);
+    var tags = document.createElement('div');
+    tags.className = 'car-card-tags';
+    var badge = document.createElement('span');
+    badge.className = 'badge is-soon';
+    badge.textContent = '即将上线';
+    tags.appendChild(badge);
+    top.appendChild(tags);
+    card.appendChild(top);
+    var mid = document.createElement('div');
+    mid.className = 'car-card-mid';
+    var note = document.createElement('p');
+    note.className = 'car-card-soon-note';
+    note.textContent = '车型参数即将公布，敬请期待。';
+    mid.appendChild(note);
+    card.appendChild(mid);
+    return card;
+  }
+
+  function syncVaultUpcomingCards(root) {
+    var vault = window.__ARC_VAULT_UPCOMING;
+    var list = (vault && typeof vault === 'object' && Array.isArray(vault.cars)) ? vault.cars : [];
+    var active = Object.create(null);
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      if (!c || typeof c !== 'object') continue;
+      var cid = parseInt(c.id, 10);
+      if (!(cid > 0)) continue;
+      if (!c.name && !c.name_en) continue;
+      if (active[String(cid)]) continue;
+      active[String(cid)] = c;
+    }
+    var existingKeys = Object.keys(metaUpcomingCardEls);
+    for (var k = 0; k < existingKeys.length; k++) {
+      var key = existingKeys[k];
+      var el = metaUpcomingCardEls[key];
+      var stillActive = Boolean(active[key]);
+      var hasStatic = false;
+      if (stillActive) {
+        var matches = root.querySelectorAll('.car-card[data-car-id="' + key + '"]');
+        for (var m = 0; m < matches.length; m++) {
+          if (matches[m] !== el) { hasStatic = true; break; }
+        }
+      }
+      if (!stillActive || hasStatic) {
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+        delete metaUpcomingCardEls[key];
+      }
+    }
+    var addKeys = Object.keys(active);
+    for (var j = 0; j < addKeys.length; j++) {
+      var addId = addKeys[j];
+      if (metaUpcomingCardEls[addId]) continue;
+      if (root.querySelector('.car-card[data-car-id="' + addId + '"]')) continue;
+      var card = buildVaultUpcomingCard(active[addId]);
+      metaUpcomingCardEls[addId] = card;
+      root.appendChild(card);
+    }
+  }
+
+  function organizeDirectoryVisibility(root) {
+    if (!root) return;
+    syncVaultUpcomingCards(root);
+    var cards = [].slice.call(root.querySelectorAll('.car-card'));
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var synthetic = card.__arcVaultUpcoming === true;
+      var cid = resolveCardCarId(card);
+      var vis = cid > 0 ? getCarVisibility(cid) : 'public';
+      if (synthetic) {
+        if (vis !== 'hidden') vis = 'upcoming';
+        card.classList.toggle('is-meta-hidden', vis === 'hidden');
+        card.hidden = vis === 'hidden';
+        if (vis === 'upcoming') placeCardInUpcomingGroup(card, root);
+        continue;
+      }
+      applyCardVisibilityState(card, vis);
+      if (vis === 'upcoming') {
+        placeCardInUpcomingGroup(card, root);
+      } else {
+        restoreCardToOrigin(card);
+      }
+      card.hidden = vis === 'hidden';
+    }
+    var group = document.getElementById('metaUpcomingGroup');
+    if (group) {
+      var grid = group.querySelector('.car-grid');
+      if (!grid || !grid.querySelector('.car-card')) {
+        if (group.parentNode) group.parentNode.removeChild(group);
+        metaUpcomingGroupEl = null;
+      } else {
+        var upcomingCount = grid.querySelectorAll('.car-card:not(.is-meta-hidden)').length;
+        var badge = group.querySelector('.car-group-count');
+        if (badge) badge.textContent = upcomingCount + ' 辆';
+      }
     }
   }
 
@@ -929,14 +1182,9 @@
       if (directoryInitialized && typeof directoryApplyFilter === 'function') {
         directoryApplyFilter();
       } else {
-        var cards = root.querySelectorAll('.car-card');
-        for (var i = 0; i < cards.length; i++) {
-          var cardId = resolveCardCarId(cards[i]);
-          var st = cardId > 0 ? getCarVisibility(cardId) : 'public';
-          applyCardVisibilityState(cards[i], st);
-          cards[i].hidden = st === 'hidden';
-        }
+        organizeDirectoryVisibility(root);
       }
+      releaseDirEarlyVis();
     }
     var detailId = getDetailCarId();
     if (detailId > 0) ensureCarDetailOverlay(getCarVisibility(detailId), detailId);
@@ -1157,9 +1405,7 @@
     var toggleBtn = document.getElementById('dirFilterToggle');
     var filterPanel = document.getElementById('dirFilterPanel');
     var activeBadge = document.getElementById('dirActiveBadge');
-    var cards = [].slice.call(root.querySelectorAll('.car-card'));
-    var groups = [].slice.call(root.querySelectorAll('.car-group'));
-    cards.forEach(function (card) { resolveCardCarId(card); });
+    [].forEach.call(root.querySelectorAll('.car-card'), function (card) { resolveCardCarId(card); });
     var state = { q: '', pos: '', qual: '', spec: '', vslot: '' };
 
     function setFilterPanelOpen(open) {
@@ -1215,32 +1461,43 @@
 
     function applyFilter() {
       var q = state.q.trim().toLowerCase();
+      var hasParamFilter = Boolean(state.pos || state.qual || state.spec || state.vslot);
+      organizeDirectoryVisibility(root);
+      var allCards = [].slice.call(root.querySelectorAll('.car-card'));
       var matched = 0;
       var totalCount = 0;
-      cards.forEach(function (card) {
+      allCards.forEach(function (card) {
+        var synthetic = card.__arcVaultUpcoming === true;
         var cid = resolveCardCarId(card);
         var vis = cid > 0 ? getCarVisibility(cid) : 'public';
-        applyCardVisibilityState(card, vis);
+        if (synthetic && vis !== 'hidden') vis = 'upcoming';
         var hiddenByMeta = vis === 'hidden';
         if (!hiddenByMeta) totalCount += 1;
         var ok = !hiddenByMeta;
         if (ok && vis === 'upcoming') {
-          // 即将上线仅保留脱敏占位：维度筛选与搜索仅按原始 data 属性匹配，不改动脱敏结构
-        }
-        if (ok && state.pos && card.getAttribute('data-pos') !== state.pos) ok = false;
-        if (ok && state.qual && card.getAttribute('data-quality') !== state.qual) ok = false;
-        if (ok && state.spec && card.getAttribute('data-spec') !== state.spec) ok = false;
-        if (ok && state.vslot === 'dual' && card.getAttribute('data-vcount') !== '2') ok = false;
-        if (ok && q) {
-          var hay = card.getAttribute('data-search') || '';
-          if (hay.indexOf(q) === -1) ok = false;
+          // 脱敏即将上线卡片：参数筛选下自动隐藏，搜索仅按车名/英文名/ID 匹配，不暴露任何参数
+          if (hasParamFilter) {
+            ok = false;
+          } else if (q) {
+            var uHay = synthetic ? (card.getAttribute('data-search') || '') : (card.__metaUpcomingSearch || '');
+            if (uHay.indexOf(q) === -1) ok = false;
+          }
+        } else if (ok) {
+          if (state.pos && card.getAttribute('data-pos') !== state.pos) ok = false;
+          if (state.qual && card.getAttribute('data-quality') !== state.qual) ok = false;
+          if (state.spec && card.getAttribute('data-spec') !== state.spec) ok = false;
+          if (state.vslot === 'dual' && card.getAttribute('data-vcount') !== '2') ok = false;
+          if (q) {
+            var hay = card.getAttribute('data-search') || '';
+            if (hay.indexOf(q) === -1) ok = false;
+          }
         }
         card.hidden = !ok;
         if (hiddenByMeta) card.classList.add('is-meta-hidden');
         if (ok) matched += 1;
       });
 
-      groups.forEach(function (group) {
+      [].forEach.call(root.querySelectorAll('.car-group'), function (group) {
         var visibleInGroup = 0;
         var list = group.querySelectorAll('.car-card');
         for (var i = 0; i < list.length; i += 1) {
@@ -1266,6 +1523,7 @@
         activeBadge.textContent = String(dimCount);
         activeBadge.hidden = dimCount === 0;
       }
+      releaseDirEarlyVis();
     }
 
     [].forEach.call(document.querySelectorAll('[data-filter-group]'), function (btn) {

@@ -1186,7 +1186,7 @@ function carCardHtml(car, { root = '../', wiki = null } = {}) {
   const posKey = POS_ICON_KEY[car.position];
   const specKey = SPEC_ICON_KEY[car.specialization];
   const qCls = qualityClass(car.quality);
-  return `<article class="car-card" data-quality="${esc(qCls)}" data-pos="${esc(car.position)}" data-spec="${esc(car.specialization)}" data-vcount="${vCount >= 2 ? '2' : '1'}" data-search="${esc(searchTermsForCar(car, wiki))}">
+  return `<article class="car-card" data-car-id="${esc(car.id)}" data-quality="${esc(qCls)}" data-pos="${esc(car.position)}" data-spec="${esc(car.specialization)}" data-vcount="${vCount >= 2 ? '2' : '1'}" data-search="${esc(searchTermsForCar(car, wiki))}">
   <div class="car-card-ghost" aria-hidden="true">
     ${carRenderImgHtml(car, { root, cls: 'car-card-ghost-img', decorative: true })}
   </div>
