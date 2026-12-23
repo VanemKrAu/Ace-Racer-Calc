@@ -796,6 +796,47 @@ const CAR_DATABASE = [
     "assist_note_en": "Granted when the ally drives through the swap station"
   },
   {
+    "id": 12083,
+    "name": "雅典娜",
+    "name_en": "Athena",
+    "position": "干扰位",
+    "specialization": "场地",
+    "quality": "传说",
+    "ace_charge": 2600,
+    "ult_duration": 7,
+    "ult_type": "N2O_ATHENA",
+    "cost_ratio": 1428,
+    "has_sp": false,
+    "chip_slots": "○○△◇◇V",
+    "speed_limit": 191,
+    "speedup_ratio": 1.07,
+    "drift_coef": 600,
+    "drift_min": 1200,
+    "drift_max": 6000,
+    "init_ratio": null,
+    "drift_extra_charge": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1800
+      ]
+    ],
+    "nitro_duration": 5.4,
+    "ult_threshold": 100,
+    "nitro_charge": null,
+    "ult_charge_first": null,
+    "ult_charge_loop": null,
+    "per_sec_charge": null,
+    "sp_charge": null,
+    "search_text": "yadianna ydn athena,战争女神",
+    "asset_dir": "assets/雅典娜_12083",
+    "added_at": 1798015379458,
+    "release_at": 1798732800000
+  },
+  {
     "id": 12082,
     "name": "光天使",
     "name_en": "Light Angel",
@@ -8369,13 +8410,4 @@ const CAR_DATABASE = [
     "release_at": null
   }
 ];
-const UPCOMING_CARS = [
-  {
-    "id": 12083,
-    "name": "雅典娜",
-    "name_en": "Athena",
-    "search_text": "yadianna ydn",
-    "img": "data/icon/upcoming_12083.png",
-    "comingSoon": true
-  }
-];
+const UPCOMING_CARS = [];

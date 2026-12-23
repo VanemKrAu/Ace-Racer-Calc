@@ -748,6 +748,17 @@
         "大招「一波三折」": "feature_desc：「加速推进，极速提升50km/h，持续7秒。加速开始时使随机1名敌方极速-5km/h、充能效率-3%、立即损失2000集气量；敌方受到2/3项干扰时各施加2/3次」。纯干扰加速大招，无自身充能或友方充能，不填 ult_charge_loop / custom_charge。",
         "两次充能与专精被动": "richText.ace_time_effect「一波三折可以充能两次」为通用存两管大招措辞，不设 ult_chain；special_passive「偷梁换柱」（氮气速度-50%，开局使敌方氮气时间和速度与自身相同）与「空气动力学套件」尾流集气均无大招充能；ace_time_charge_condition（城市赛道专精使用氮气获额外大招充能）由前端勾选「赛道专精 +10%」处理，不填 nitro_charge。故全部额外自充能字段保持 null。"
       }
+    },
+    "12083": {
+      "name": "雅典娜",
+      "audited_at": "2026-12-23",
+      "fields": {},
+      "evidence": {
+        "结论": "通读 26-12-22 数据版本导出的 12083.json 全文、skillPanelGroups（共 13 条）与 vehicle_data.jsonl 确认脚本提取基础字段正确：传说干扰位、场地专精、ace_charge=2600（26%）、speed_limit=191、speedup_ratio=1.07、init_ratio=null（skills.ultimate.init_ratio=null）、ult_duration=7、cost_ratio=1428、ult_threshold=100（min_charge=10000）、nitro_duration=5.4、chip_slots=○○△◇◇V、has_sp=false。skillPanelGroups 的 ultimate(7)、passive(5)、other(1) 均无任何充能数值条目（仅 other 含「大招充能次数 +1」存两管说明）。",
+        "大招「智勇双全」": "feature_desc：「加速推进，极速提升 60km/h，持续7秒。加速期间触碰到的非辅助位敌方车辆将失去控制，持续4秒：·强制进入自动巡航状态 ·涡轮、氮气、大招和SP按键消失」。指令表仅有一条 209751「大招加速」duration=7、cost_ratio=1428，控制与按键隐藏指令（17300001 / 6901501）均为 duration=4，无二段连发描述，故不设 ult_chain、不翻倍时长；纯加速+干扰大招，无自身充能或友方充能，不填 ult_charge_loop / custom_charge。",
+        "被动「运筹帷幄」与「封禁尾流」": "special_passive_skill_desc：「开局35秒后，极速+12km/h并使敌方车辆无法进入隐身状态」，无充能；slipstream 为通用尾流集气说明「跟随在车辆后方将获得尾流，产生持续的氮气充能效果」，不填任何充能字段；车辆标签为「触碰干扰 / 强制巡航 / 按键消失 / 极速提升 / 充能次数」，不含任何自充能标签。",
+        "两次充能与专精被动": "richText.ace_time_effect「智勇双全可以充能两次」与面板「大招充能次数 +1」均为通用存两管大招措辞，不设 ult_chain；ace_time_charge_condition「在场地赛道，使用氮气时获得额外大招充能并在落后第一名超过一定距离时获得速度提升效果」属全车通用赛道专精句式（由前端勾选「赛道专精 +10%」处理），不填 nitro_charge。干扰位非辅助位，无 assist 字段；故全部额外自充能字段保持 null。"
+      }
     }
   }
 }

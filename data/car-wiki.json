@@ -43286,6 +43286,198 @@
       }
     ]
   },
+  "12083": {
+    "id": 12083,
+    "manufacturer": "混沌",
+    "season": "S36",
+    "releaseDate": "2027-01-01",
+    "releaseTimestamp": 1798732800,
+    "summary": "让敌方失去赛车控制权",
+    "maxDurability": 115,
+    "speedLimit": 191,
+    "speedupRatio": 1.07,
+    "tags": [
+      {
+        "text": "触碰干扰",
+        "desc": "·自身或技能效果触碰到敌方时命中\n·不受*混乱*、*反弹*、*闪避*效果影响\n·无法命中具有*隐身*、*无法选中*的敌方"
+      },
+      {
+        "text": "强制巡航",
+        "desc": "使敌方进入不可取消的自动巡航"
+      },
+      {
+        "text": "按键消失",
+        "desc": "使敌方的按键消失"
+      },
+      {
+        "text": "极速提升",
+        "desc": "技能可额外提升极速"
+      },
+      {
+        "text": "充能次数",
+        "desc": "大招获得额外充能次数"
+      }
+    ],
+    "ult": {
+      "name": "智勇双全",
+      "icon": "skills/ui_skill205_04.png",
+      "minChargePct": 100,
+      "video": "https://vod.cc.163.com/file/6694c7ecb181b89298c2a8a1?source=27&protocol=https",
+      "desc": "#tips[加速推进]，极速提升60km/h，持续7秒。\n加速期间触碰到的非辅助位敌方车辆将失去控制，持续4秒：\n·强制进入#tips[自动巡航]状态\n·涡轮、氮气、大招和SP按键消失",
+      "lvTitle": "大招强化 IV",
+      "lvGrowth": {
+        "labels": [
+          "智勇双全加速"
+        ],
+        "lv1Values": [
+          "60公里/小时"
+        ],
+        "lv10Values": [
+          "80公里/小时"
+        ]
+      },
+      "slipstream": "跟随在车辆后方将获得尾流，产生持续的氮气充能效果",
+      "slipstreamIcon": "skills/new_carport_icon_14.png",
+      "trackSpec": "在场地赛道，使用氮气时获得额外大招充能并在落后第一名超过一定距离时获得速度提升效果",
+      "trackSpecIcon": "new_carport_icon_court.png",
+      "unlockNitro": "解锁1x6磅，2x3磅，3x2磅氮气",
+      "unlockNitroIcon": "skills/new_carport_icon_nos_03.png",
+      "recuUnlock": "智勇双全可以充能两次",
+      "recuUnlockIcon": "skills/new_carport_icon_10430.png"
+    },
+    "sp": null,
+    "passive": {
+      "title": "运筹帷幄",
+      "icon": "skills/new_carport_icon_10431.png",
+      "desc": "开局35秒后，极速+12km/h并使敌方车辆无法进入隐身状态",
+      "extraNames": [
+        "封禁尾流"
+      ]
+    },
+    "panels": {
+      "ultimate": [
+        {
+          "label": "极速提升",
+          "value": "60km/h"
+        },
+        {
+          "label": "加速动力",
+          "value": "高"
+        },
+        {
+          "label": "加速时长",
+          "value": "7秒"
+        },
+        {
+          "label": "命中类型",
+          "value": "#tips[触碰类]"
+        },
+        {
+          "label": "作用范围",
+          "value": "20米"
+        },
+        {
+          "label": "强制巡航",
+          "value": "4秒"
+        },
+        {
+          "label": "按键消失",
+          "value": "4秒"
+        }
+      ],
+      "sp": [],
+      "passive": [
+        {
+          "label": "触发时间",
+          "value": "开局35秒后"
+        },
+        {
+          "label": "极速提升",
+          "value": "12km/h"
+        },
+        {
+          "label": "命中类型",
+          "value": "#tips[锁定类]"
+        },
+        {
+          "label": "作用范围",
+          "value": "6000米"
+        },
+        {
+          "label": "干扰效果",
+          "value": "无法进入隐身状态"
+        }
+      ],
+      "other": [
+        {
+          "label": "大招充能次数",
+          "value": "+1"
+        }
+      ]
+    },
+    "report": [
+      {
+        "label": "车辆类型",
+        "value": "幻想阵营"
+      },
+      {
+        "label": "厂商",
+        "value": "混沌"
+      },
+      {
+        "label": "能源类型",
+        "value": "汽油"
+      },
+      {
+        "label": "驱动方式",
+        "value": "后置后驱"
+      },
+      {
+        "label": "车重",
+        "value": "1460kg"
+      },
+      {
+        "label": "等级合规检查",
+        "value": "芯片等级未高于RECU等级"
+      },
+      {
+        "label": "能量控制单元",
+        "value": "五代RECU，工作正常"
+      },
+      {
+        "label": "NOS",
+        "value": "氮氧加速系统已安装"
+      }
+    ],
+    "obtain": [
+      {
+        "label": "王牌补给",
+        "desc": "参与王牌补给获取",
+        "icon": "commonnew_acesupply"
+      }
+    ],
+    "obtainTag": {
+      "img": "item_tag_icon_14",
+      "label": "首发限定"
+    },
+    "restraints": {
+      "match": [
+        12085,
+        10072
+      ],
+      "beRestraint": [
+        12004,
+        10033,
+        10097
+      ]
+    },
+    "story": {
+      "title": "厂商：混沌",
+      "content": "混沌车厂以智慧和战争女神雅典娜为灵感，精心打造了十二神系列赛车雅典娜。雅典娜拥有强大的控场能力，能在关键时刻使对手失去对赛车的控制权，为团队赢得优势。其流线型车身和强大的动力系统，使其在速度与灵活性上都表现出色。雅典娜，是赛道上的策略之神，每一次出击都精准无误。"
+    },
+    "shareImage": "https://h65.gdl.netease.com/web_res_list_20261216/share_12083.webp",
+    "balanceHistory": []
+  },
   "12084": {
     "id": 12084,
     "manufacturer": "蔚来",

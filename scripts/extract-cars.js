@@ -14,6 +14,7 @@ const rawDataDir = process.env.ACE_RAWDATA_DIR
 // 车辆添加时间登记表（新增车辆时在此登记，用于列表"新车在上"排序）
 // 时间戳 = 该车加入网站的时间 (Date.now())
 const ADDED_AT = {
+  12083: 1798015379458, // 雅典娜 (2026-12-23)
   12086: 1796732535419, // 奥迪 RS e-tron GT (2026-12-08)
   12085: 1795011102055, // 兰博基尼 Urus
   12090: 1793097114796, // 终焉梦魇
@@ -656,7 +657,7 @@ for (const file of files) {
           '速面': 'Swift Noodle', '真的好马': 'Good Steed',
           '王牌方程式': 'Ace Formula', '王牌方程式 EVO': 'Ace Formula EVO',
           '王牌速面': 'Ace Noodle', '仰望U8': 'Yangwang U8',
-          '仰望U9': 'Yangwang U9',
+          '仰望U9': 'Yangwang U9', '雅典娜': 'Athena',
         };
         if (overrides[n]) return overrides[n];
         // Try brand replacement
@@ -843,6 +844,7 @@ for (const file of files) {
           'MINI Buggy': 'mini',
           '英菲尼迪 Prototype': '肥皂,鼠标',
           '终焉梦魇': '梦魇',
+          '雅典娜': 'athena,战争女神',
         };
         if (aliases[v.name]) result += ' ' + aliases[v.name];
         return result;
@@ -881,16 +883,7 @@ const jsContent = `// Auto-generated car database - DO NOT EDIT MANUALLY
 const CAR_DATABASE = ${JSON.stringify(cars, null, 2)};
 `;
 
-const UPCOMING_CARS = [
-  {
-    id: 12083,
-    name: '雅典娜',
-    name_en: 'Athena',
-    search_text: 'yadianna ydn',
-    img: 'data/icon/upcoming_12083.png',
-    comingSoon: true
-  }
-];
+const UPCOMING_CARS = [];
 
 const jsOutput = jsContent + `const UPCOMING_CARS = ${JSON.stringify(UPCOMING_CARS, null, 2)};\n`;
 fs.writeFileSync(outputFile, jsOutput, 'utf-8');

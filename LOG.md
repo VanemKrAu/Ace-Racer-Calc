@@ -898,3 +898,12 @@
 - 改动：移除 `seo-pages.css` 中 `.skill-video-kind.is-sp` 深色与浅色两段紫色覆盖规则，使「SP 演示」与「大招演示」完全复用统一的 `.skill-video-kind` 胶囊配色；`sw.js` 递增 `calc-shell-v187` → `calc-shell-v188`。
 - 涉及文件：`seo-pages.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Edge 无头实测 `cars/10017.html` 深色与浅色模式下 `.skill-video-kind.is-sp` 与 `.skill-video-kind.is-ult` 的背景色、边框色、文字色及字体（`Noto Sans SC`）完全一致（`DARK match: True`、`LIGHT match: True`）；2x 渲染截图原生验收通过。
+
+## 2026-12-23 雅典娜（12083）预告转正正式入库（SW v189）
+
+- 改动：
+  1. `scripts/extract-cars.js`：`UPCOMING_CARS` 移除 `12083`（变为空数组），`ADDED_AT` 登记 `12083`（2026-12-23），补充英文名 `Athena` 与搜索别名 `athena,战争女神`；
+  2. 以 **26-12-22** 最新数据版本的雅典娜 `12083.json`（含大招 4 秒强制巡航与按键消失、完整 13 条技能面板、5 枚标签「触碰干扰 / 强制巡航 / 按键消失 / 极速提升 / 充能次数」、配合与克制关系、`releaseDate: 2027-01-01` 及官方分享图 `https://h65.gdl.netease.com/web_res_list_20261216/share_12083.webp`）及车身图、3 个新技能图标入库并上传 B 站 CDN（`_CAR_IMG[12083]` 指向 `https://i0.hdslb.com/`）；`data/car-overrides.json` 新增 `12083` 人工裁决记录（通读原文与 13 条面板确认无额外充能数值，`智勇双全可以充能两次` 与「大招充能次数 +1」为通用存两管措辞，赛道专精通用句不填 `nitro_charge`，干扰位无 `assist_*`，`fields: {}`）；
+  3. 重建 `car-database.js`（201 辆，旧 200 辆零差异，人工裁决 65 条无未裁决警告）；同步 `data/car-wiki.json` 至 201 辆（SP 20、分享图 167 → 168、大招视频 201、SP 视频 20、发布日期 200，旧 200 辆零差异）；重建 `guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml` 与 `data/drawer-cars.js`（`cars/index.html` 即将上线车辆占位清空、`cars/12083.html` 正式页已生成并含官方分享图与大招演示视频）；`sw.js` 递增 `calc-shell-v188` → `calc-shell-v189`。
+- 涉及文件：`scripts/extract-cars.js`、`data/car-overrides.json`、`data/car-wiki.json`、`car-database.js`、`cdn-icons.js`、`data/bili-url-mapping.json`、`data/icon/skills/`（3 个新图标）、`data/26-07-15_29734784_android/full/vehicles/12083.json`、`data/26-07-15_29734784_android/full/assets/雅典娜_12083/`、`cars/12083.html`、`cars/*.html`、`cars/index.html`、`guide.html`、`sitemap.xml`、`data/drawer-cars.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node scripts/dump-car-skills.mjs 12083` 归属自检零矛盾；`node scripts/build-seo-pages.mjs --check` 零差异通过；`node scripts/verify-guide-formulas.mjs` 通过；`python scripts/test-ace-core.py` 通过；旧 200 辆车在 `car-database.js` 与 `car-wiki.json` 均实测 0 差异；官方分享图 `share_12083.webp` 实测 `200 OK`、B 站 CDN `_CAR_IMG[12083]` 实测 `200 OK`；`cars/12083.html` 首屏、大招与视频封面、故事卡与分享图 3 张 2x 截图原生验收通过；公开仓库防呆校验通过。
