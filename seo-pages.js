@@ -411,8 +411,26 @@
   // 4.5 站点元配置车辆显隐（静态百科页轻量应用，缓存 60 秒内零网络请求）
   var SITE_META_CACHE_KEY = 'arc_site_meta_cache_v1';
   var SITE_META_CACHE_TTL_MS = 60000;
+  var UNSAFE_CHIP_KEYS = ['__proto__', 'constructor', 'prototype'];
   var directoryApplyFilter = null;
   var directoryInitialized = false;
+  var guideVaultListsKnown = false;
+  var siteMetaVersionChecked = false;
+
+  function isUnsafeChipKey(id) {
+    return UNSAFE_CHIP_KEYS.indexOf(String(id || '').toLowerCase()) >= 0;
+  }
+  function normalizeConfigVersion(raw) {
+    if (typeof raw === 'number' && isFinite(raw)) return String(raw);
+    if (typeof raw !== 'string') return '';
+    return raw.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 128);
+  }
+  function pickServerConfigVersion(json) {
+    if (!json || typeof json !== 'object') return '';
+    var sm = (json.site_meta && typeof json.site_meta === 'object' && !Array.isArray(json.site_meta)) ? json.site_meta : {};
+    var raw = Object.prototype.hasOwnProperty.call(json, 'config_version') ? json.config_version : sm.config_version;
+    return normalizeConfigVersion(raw);
+  }
 
   function normalizeHiddenCarIdList(raw) {
     var out = [];
@@ -423,6 +441,260 @@
       if (out.indexOf(n) === -1) out.push(n);
     }
     return out;
+  }
+
+  function normalizeCarVisibilityMap(rawVis, rawHidden) {
+    var map = {};
+    if (rawVis && typeof rawVis === 'object' && !Array.isArray(rawVis)) {
+      var keys = Object.keys(rawVis);
+      for (var i = 0; i < keys.length; i++) {
+        var key = String(keys[i]).trim();
+        if (!/^\d+$/.test(key)) continue;
+        var n = parseInt(key, 10);
+        if (!(n > 0)) continue;
+        var val = rawVis[keys[i]];
+        if (val === 'upcoming' || val === 'hidden') map[String(n)] = val;
+      }
+    }
+    var hidden = normalizeHiddenCarIdList(rawHidden);
+    for (var j = 0; j < hidden.length; j++) {
+      var hk = String(hidden[j]);
+      if (!map[hk]) map[hk] = 'hidden';
+    }
+    return map;
+  }
+
+  function normalizeChipVisibilityMap(raw) {
+    var map = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return map;
+    var keys = Object.keys(raw);
+    for (var i = 0; i < keys.length; i++) {
+      var key = String(keys[i]).trim().toLowerCase();
+      if (!/^[a-z0-9_-]{1,32}$/.test(key) || isUnsafeChipKey(key)) continue;
+      var val = raw[keys[i]];
+      if (val === 'upcoming' || val === 'hidden') map[key] = val;
+    }
+    return map;
+  }
+
+  var VAULT_CHIP_CATEGORIES = { core: true, heroine: true, supreme: true, overclock: true };
+  var VAULT_CAR_STR_LIMITS = {
+    name: 120, name_en: 120, position: 24, specialization: 24, quality: 24,
+    chip_slots: 16, ult_type: 60, search_text: 240, asset_dir: 160,
+    assist_kind: 24, assist_note: 400, assist_note_en: 400
+  };
+  var VAULT_CAR_NUM_LIMITS = {
+    ace_charge: 1000000, init_ratio: 1000000, ult_duration: 1000, cost_ratio: 1000000,
+    speed_limit: 10000, speedup_ratio: 1000, drift_coef: 1000000, drift_min: 1000000,
+    drift_max: 1000000, nitro_duration: 1000, ult_threshold: 10000, nitro_charge: 1000000,
+    ult_charge_first: 1000000, ult_charge_loop: 1000000, per_sec_charge: 1000000,
+    sp_charge: 1000000, custom_charge: 1000000, custom_charge_every: 1000000,
+    assist_charge: 1000000, assist_hits: 10000, added_at: 1e16, release_at: 1e16
+  };
+
+  function vaultSanitizeText(raw, maxLen) {
+    if (typeof raw !== 'string') return '';
+    var s = raw.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+    if (maxLen > 0 && s.length > maxLen) s = s.slice(0, maxLen);
+    return s;
+  }
+  function vaultSanitizeLang(raw, maxLen) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    var zh = vaultSanitizeText(raw.zh, maxLen);
+    var en = vaultSanitizeText(raw.en, maxLen);
+    if (!zh && !en) return null;
+    return { zh: zh || en, en: en || zh };
+  }
+  function vaultClampNumber(raw, min, max) {
+    if (typeof raw !== 'number' || !Number.isFinite(raw)) return undefined;
+    var n = raw;
+    if (typeof min === 'number' && n < min) n = min;
+    if (typeof max === 'number' && n > max) n = max;
+    return n;
+  }
+  function vaultPositiveIntList(raw, maxItems) {
+    var out = [];
+    if (!Array.isArray(raw)) return out;
+    for (var i = 0; i < raw.length && out.length < maxItems; i++) {
+      var n = raw[i];
+      if (typeof n !== 'number' || !Number.isFinite(n) || Math.floor(n) !== n || n <= 0) continue;
+      if (out.indexOf(n) === -1) out.push(n);
+    }
+    return out;
+  }
+  function vaultSanitizeCar(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    var idRaw = raw.id;
+    var id = (typeof idRaw === 'number' && Number.isFinite(idRaw) && Math.floor(idRaw) === idRaw && idRaw > 0) ? idRaw : 0;
+    if (!id) return null;
+    var name = vaultSanitizeText(raw.name, 120);
+    var nameEn = vaultSanitizeText(raw.name_en, 120);
+    if (!name && !nameEn) return null;
+    var out = { id: id, name: name || nameEn, name_en: nameEn || name };
+    var strKeys = Object.keys(VAULT_CAR_STR_LIMITS);
+    for (var i = 0; i < strKeys.length; i++) {
+      var sk = strKeys[i];
+      if (typeof raw[sk] === 'string') out[sk] = vaultSanitizeText(raw[sk], VAULT_CAR_STR_LIMITS[sk]);
+    }
+    out.name = name || nameEn;
+    out.name_en = nameEn || name;
+    var numKeys = Object.keys(VAULT_CAR_NUM_LIMITS);
+    for (var j = 0; j < numKeys.length; j++) {
+      var nk = numKeys[j];
+      if (raw[nk] === null) out[nk] = null;
+      else {
+        var lim = VAULT_CAR_NUM_LIMITS[nk];
+        var n = vaultClampNumber(raw[nk], -lim, lim);
+        if (n !== undefined) out[nk] = n;
+      }
+    }
+    if (typeof raw.has_sp === 'boolean') out.has_sp = raw.has_sp;
+    if (typeof raw.ult_chain === 'boolean') out.ult_chain = raw.ult_chain;
+    if (Array.isArray(raw.drift_extra_charge)) {
+      var extra = [];
+      for (var e = 0; e < raw.drift_extra_charge.length && extra.length < 20; e++) {
+        var pair = raw.drift_extra_charge[e];
+        if (!Array.isArray(pair) || pair.length !== 2) continue;
+        var k0 = vaultClampNumber(pair[0], -100000, 100000);
+        var k1 = vaultClampNumber(pair[1], -1000000, 1000000);
+        if (k0 !== undefined && k1 !== undefined) extra.push([k0, k1]);
+      }
+      out.drift_extra_charge = extra;
+    }
+    return out;
+  }
+  function vaultSanitizeFormula(raw) {
+    var out = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    if (raw.scale === 'DE' || raw.scale === 'D' || raw.scale === 'none') out.scale = raw.scale;
+    var cycle = vaultClampNumber(raw.cycle, 1, 10);
+    if (cycle !== undefined) out.cycle = Math.floor(cycle);
+    var ranges = {
+      firstCharge: [0, 100], efficiencyBonus: [0, 2], ultThreshold: [0, 100],
+      ultDurationMult: [0.2, 5], ultChargeEnd: [0, 100], ultCostCurrentPct: [0, 50],
+      assistBonus: [0, 2], assistBonusSelf: [0, 2], raceTimeDelta: [-3600, 3600]
+    };
+    var keys = Object.keys(ranges);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (!Object.prototype.hasOwnProperty.call(raw, k)) continue;
+      var v = vaultClampNumber(raw[k], ranges[k][0], ranges[k][1]);
+      if (v !== undefined) out[k] = v;
+    }
+    if (Array.isArray(raw.assistCarIds)) out.assistCarIds = vaultPositiveIntList(raw.assistCarIds, 200);
+    return out;
+  }
+  function vaultSanitizeChip(raw, includePublic) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    var id = vaultSanitizeText(raw.id, 32);
+    if (!/^[a-z0-9_-]{1,32}$/.test(id) || isUnsafeChipKey(id)) return null;
+    var name = vaultSanitizeLang(raw.name, 120);
+    if (!name) return null;
+    var category = (typeof raw.category === 'string' && VAULT_CHIP_CATEGORIES[raw.category]) ? raw.category : '';
+    if (!category) return null;
+    var out = { id: id, name: name, category: category };
+    if (raw.slotType === 'core' || raw.slotType === 'v') out.slotType = raw.slotType;
+    if (typeof raw.icon === 'string' && /^[a-z0-9_.-]+\.(png|webp)$/i.test(raw.icon)) out.icon = raw.icon;
+    else if (includePublic) out.icon = '';
+    var shape = vaultSanitizeText(raw.shape, 40);
+    if (shape) out.shape = shape;
+    if (includePublic) {
+      out.desc = vaultSanitizeLang(raw.desc, 4000) || { zh: '', en: '' };
+      var stats = [];
+      if (Array.isArray(raw.stats)) {
+        for (var i = 0; i < raw.stats.length && stats.length < 12; i++) {
+          var st = vaultSanitizeLang(raw.stats[i], 200);
+          if (st) stats.push(st);
+        }
+      }
+      out.stats = stats;
+      var al = vaultSanitizeLang(raw.allowLabel, 160);
+      if (al) out.allowLabel = al;
+      out.allowedCarIds = vaultPositiveIntList(raw.allowedCarIds, 200);
+      out.formula = vaultSanitizeFormula(raw.formula);
+    }
+    return out;
+  }
+  function normalizeVaultUpcoming(raw) {
+    var out = { cars: [], chips: [] };
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    if (Array.isArray(raw.cars)) {
+      var seenCars = {};
+      for (var i = 0; i < raw.cars.length && out.cars.length < 200; i++) {
+        var c = raw.cars[i];
+        if (!c || typeof c !== 'object' || Array.isArray(c)) continue;
+        var id = c.id;
+        if (typeof id !== 'number' || !Number.isFinite(id) || Math.floor(id) !== id || id <= 0) continue;
+        if (seenCars[id]) continue;
+        var name = vaultSanitizeText(c.name, 120);
+        var nameEn = vaultSanitizeText(c.name_en, 120);
+        if (!name && !nameEn) continue;
+        seenCars[id] = 1;
+        out.cars.push({ id: id, name: name || nameEn, name_en: nameEn || name, comingSoon: true });
+      }
+    }
+    if (Array.isArray(raw.chips)) {
+      var seenChips = {};
+      for (var j = 0; j < raw.chips.length && out.chips.length < 100; j++) {
+        var chip = vaultSanitizeChip(raw.chips[j], false);
+        if (!chip || seenChips[chip.id]) continue;
+        seenChips[chip.id] = 1;
+        var up = { id: chip.id, name: chip.name, category: chip.category };
+        up.slotType = chip.slotType || 'v';
+        if (chip.shape) up.shape = chip.shape;
+        if (chip.icon) up.icon = chip.icon;
+        out.chips.push(up);
+      }
+    }
+    return out;
+  }
+  function normalizeVaultPublic(raw) {
+    var out = { cars: [], chips: [] };
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    if (Array.isArray(raw.cars)) {
+      var seenCars = {};
+      for (var i = 0; i < raw.cars.length && out.cars.length < 200; i++) {
+        var car = vaultSanitizeCar(raw.cars[i]);
+        if (!car || seenCars[car.id]) continue;
+        seenCars[car.id] = 1;
+        out.cars.push(car);
+      }
+    }
+    if (Array.isArray(raw.chips)) {
+      var seenChips = {};
+      for (var j = 0; j < raw.chips.length && out.chips.length < 100; j++) {
+        var chip = vaultSanitizeChip(raw.chips[j], true);
+        if (!chip || seenChips[chip.id]) continue;
+        seenChips[chip.id] = 1;
+        out.chips.push(chip);
+      }
+    }
+    return out;
+  }
+
+  function hiddenIdsFromVisibility(carVis) {
+    var out = [];
+    if (!carVis || typeof carVis !== 'object') return out;
+    var keys = Object.keys(carVis);
+    for (var i = 0; i < keys.length; i++) {
+      if (carVis[keys[i]] === 'hidden') {
+        var n = parseInt(keys[i], 10);
+        if (n > 0) out.push(n);
+      }
+    }
+    return out;
+  }
+
+  function getCarVisibility(id) {
+    var n = parseInt(id, 10);
+    if (!n || n <= 0) return 'public';
+    var map = window.__ARC_CAR_VISIBILITY;
+    if (map && typeof map === 'object') {
+      var v = map[String(n)];
+      if (v === 'upcoming' || v === 'hidden') return v;
+    }
+    if (isHiddenCarId(n)) return 'hidden';
+    return 'public';
   }
 
   function isHiddenCarId(id) {
@@ -473,18 +745,38 @@
     return 0;
   }
 
-  function ensureCarDetailHiddenOverlay(show, carId) {
+  function releaseEarlyLock() {
+    var docEl = document.documentElement;
+    if (docEl) {
+      docEl.classList.remove('arc-early-lock');
+      docEl.removeAttribute('data-arc-early-lock');
+    }
+    var styleEl = document.getElementById('arcEarlyLockStyle');
+    if (styleEl && styleEl.parentNode) styleEl.parentNode.removeChild(styleEl);
+  }
+
+  function ensureCarDetailOverlay(state, carId) {
+    var normalized = (state === 'hidden' || state === 'upcoming') ? state : 'public';
     var existing = document.getElementById('seoCarHiddenOverlay');
-    if (!show) {
+    if (normalized === 'public') {
       if (existing) existing.remove();
       if (document.body) document.body.classList.remove('seo-car-hidden-lock');
+      releaseEarlyLock();
       return;
     }
-    if (existing) return;
+    if (existing && existing.getAttribute('data-state') === normalized) {
+      if (carId > 0 && !existing.getAttribute('data-car-id')) existing.setAttribute('data-car-id', String(carId));
+      if (document.body) document.body.classList.add('seo-car-hidden-lock');
+      releaseEarlyLock();
+      return;
+    }
+    if (existing) existing.remove();
     if (!document.body) return;
+    var isUpcoming = normalized === 'upcoming';
     var overlay = document.createElement('div');
     overlay.id = 'seoCarHiddenOverlay';
-    overlay.className = 'seo-car-hidden-overlay';
+    overlay.className = 'seo-car-hidden-overlay' + (isUpcoming ? ' is-upcoming' : '');
+    overlay.setAttribute('data-state', normalized);
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-labelledby', 'seoCarHiddenTitle');
@@ -494,14 +786,18 @@
     var icon = document.createElement('span');
     icon.className = 'seo-car-hidden-ico';
     icon.setAttribute('aria-hidden', 'true');
-    icon.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/><path d="M12 15v2"/></svg>';
+    icon.innerHTML = isUpcoming
+      ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>'
+      : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/><path d="M12 15v2"/></svg>';
     var title = document.createElement('h1');
     title.id = 'seoCarHiddenTitle';
     title.className = 'seo-car-hidden-title';
-    title.textContent = '该车型暂未公开展示';
+    title.textContent = isUpcoming ? '该车型即将上线' : '该车型暂未公开展示';
     var desc = document.createElement('p');
     desc.className = 'seo-car-hidden-desc';
-    desc.textContent = '该车型信息已暂时下线或尚未正式公开，请返回赛车目录查看其他赛车。';
+    desc.textContent = isUpcoming
+      ? '该车型正在筹备中，正式上线后将开放完整参数与测算。'
+      : '该车型信息已暂时下线或尚未正式公开，请返回赛车目录查看其他赛车。';
     var actions = document.createElement('div');
     actions.className = 'seo-car-hidden-actions';
     var back = document.createElement('a');
@@ -521,9 +817,113 @@
     overlay.appendChild(card);
     document.body.appendChild(overlay);
     document.body.classList.add('seo-car-hidden-lock');
+    releaseEarlyLock();
   }
 
-  function applyHiddenCarsToDom() {
+  function applyCardVisibilityState(card, state) {
+    if (!card) return;
+    var st = (state === 'hidden' || state === 'upcoming') ? state : 'public';
+    function restore() {
+      if (card.__metaUpcomingActive && typeof card.__metaUpcomingHtml === 'string') {
+        card.innerHTML = card.__metaUpcomingHtml;
+      }
+      card.__metaUpcomingActive = false;
+    }
+    if (st === 'upcoming') {
+      if (!card.__metaUpcomingActive) {
+        if (typeof card.__metaUpcomingHtml !== 'string') card.__metaUpcomingHtml = card.innerHTML;
+        var ghost = card.querySelector('.car-card-ghost');
+        var scrim = card.querySelector('.car-card-scrim');
+        var nameEl = card.querySelector('.car-card-name');
+        var enEl = card.querySelector('.car-card-en');
+        var nameText = nameEl ? (nameEl.textContent || '').trim() : '';
+        var enText = enEl ? (enEl.textContent || '').trim() : '';
+        var ghostClone = ghost ? ghost.cloneNode(true) : null;
+        var scrimClone = scrim ? scrim.cloneNode(true) : null;
+        while (card.firstChild) card.removeChild(card.firstChild);
+        if (ghostClone) card.appendChild(ghostClone);
+        if (scrimClone) card.appendChild(scrimClone);
+        var top = document.createElement('div');
+        top.className = 'car-card-top';
+        var h3 = document.createElement('h3');
+        h3.className = 'car-card-name';
+        var nameSpan = document.createElement('span');
+        nameSpan.textContent = nameText;
+        h3.appendChild(nameSpan);
+        top.appendChild(h3);
+        var enP = document.createElement('p');
+        enP.className = 'car-card-en';
+        enP.textContent = enText;
+        top.appendChild(enP);
+        var tags = document.createElement('div');
+        tags.className = 'car-card-tags';
+        var badge = document.createElement('span');
+        badge.className = 'badge is-soon';
+        badge.textContent = '即将上线';
+        tags.appendChild(badge);
+        top.appendChild(tags);
+        card.appendChild(top);
+        var mid = document.createElement('div');
+        mid.className = 'car-card-mid';
+        var note = document.createElement('p');
+        note.className = 'car-card-soon-note';
+        note.textContent = '车型参数即将公布，敬请期待。';
+        mid.appendChild(note);
+        card.appendChild(mid);
+        card.__metaUpcomingActive = true;
+      }
+      card.classList.add('is-meta-upcoming');
+      card.classList.remove('is-meta-hidden');
+      card.setAttribute('data-meta-visibility', 'upcoming');
+      return;
+    }
+    restore();
+    if (st === 'hidden') {
+      card.classList.add('is-meta-hidden');
+      card.classList.remove('is-meta-upcoming');
+      card.setAttribute('data-meta-visibility', 'hidden');
+    } else {
+      card.classList.remove('is-meta-hidden', 'is-meta-upcoming');
+      card.removeAttribute('data-meta-visibility');
+    }
+  }
+
+  function applyGuideChipVisibility() {
+    var cards = document.querySelectorAll('.item-card.is-coming-soon[data-chip-id]');
+    if (!cards.length) return;
+    var authoritative = (window.__ARC_SITE_META_LOADED === true) && guideVaultListsKnown;
+    var pubList = (window.__ARC_VAULT_PUBLIC && Array.isArray(window.__ARC_VAULT_PUBLIC.chips)) ? window.__ARC_VAULT_PUBLIC.chips : [];
+    var upList = (window.__ARC_VAULT_UPCOMING && Array.isArray(window.__ARC_VAULT_UPCOMING.chips)) ? window.__ARC_VAULT_UPCOMING.chips : [];
+    var pubIds = Object.create(null);
+    var upIds = Object.create(null);
+    for (var i = 0; i < pubList.length; i++) {
+      var pid = String((pubList[i] && pubList[i].id) || '').trim().toLowerCase();
+      if (pid) pubIds[pid] = 1;
+    }
+    for (var j = 0; j < upList.length; j++) {
+      var uid = String((upList[j] && upList[j].id) || '').trim().toLowerCase();
+      if (uid) upIds[uid] = 1;
+    }
+    var chipVis = (window.__ARC_CHIP_VISIBILITY && typeof window.__ARC_CHIP_VISIBILITY === 'object' && !Array.isArray(window.__ARC_CHIP_VISIBILITY)) ? window.__ARC_CHIP_VISIBILITY : {};
+    var visible = 0;
+    for (var k = 0; k < cards.length; k++) {
+      var card = cards[k];
+      var cid = String(card.getAttribute('data-chip-id') || '').trim().toLowerCase();
+      var hide = false;
+      if (authoritative && cid) {
+        hide = (!pubIds[cid] && !upIds[cid]) || chipVis[cid] === 'hidden';
+      }
+      card.hidden = hide;
+      card.classList.toggle('is-meta-hidden', hide);
+      if (!hide) visible++;
+    }
+    var countBadge = document.querySelector('[data-upcoming-chips-count]');
+    if (countBadge) countBadge.textContent = '即将上线 ' + visible + ' 颗';
+    var pill = document.querySelector('[data-upcoming-chips-pill]');
+    if (pill) pill.textContent = '即将上线 ' + visible + ' 颗芯片';
+  }
+
+  function applySiteVisibilityToDom() {
     var root = document.getElementById('carDirectoryRoot');
     if (root) {
       if (directoryInitialized && typeof directoryApplyFilter === 'function') {
@@ -532,77 +932,188 @@
         var cards = root.querySelectorAll('.car-card');
         for (var i = 0; i < cards.length; i++) {
           var cardId = resolveCardCarId(cards[i]);
-          if (cardId > 0 && isHiddenCarId(cardId)) {
-            cards[i].hidden = true;
-            cards[i].classList.add('is-meta-hidden');
-          }
+          var st = cardId > 0 ? getCarVisibility(cardId) : 'public';
+          applyCardVisibilityState(cards[i], st);
+          cards[i].hidden = st === 'hidden';
         }
       }
     }
     var detailId = getDetailCarId();
-    if (detailId > 0) ensureCarDetailHiddenOverlay(isHiddenCarId(detailId), detailId);
+    if (detailId > 0) ensureCarDetailOverlay(getCarVisibility(detailId), detailId);
+    applyGuideChipVisibility();
   }
 
-  function applyHiddenCarList(rawList) {
-    var list = normalizeHiddenCarIdList(rawList);
+  function applySiteVisibility(raw) {
+    var input = raw || {};
+    var carVis = normalizeCarVisibilityMap(input.car_visibility, input.hidden_cars);
+    var hiddenIds = hiddenIdsFromVisibility(carVis);
+    var chipVis = normalizeChipVisibilityMap(input.chip_visibility);
+    var hasVaultIn = Object.prototype.hasOwnProperty.call(input, 'vault_upcoming') || Object.prototype.hasOwnProperty.call(input, 'vault_public');
+    var vaultUpcoming = normalizeVaultUpcoming(hasVaultIn ? input.vault_upcoming : window.__ARC_VAULT_UPCOMING);
+    var vaultPublic = normalizeVaultPublic(hasVaultIn ? input.vault_public : window.__ARC_VAULT_PUBLIC);
+    var cfgVerRaw = Object.prototype.hasOwnProperty.call(input, 'config_version') ? input.config_version : window.__ARC_CONFIG_VERSION;
+    var cfgVer = normalizeConfigVersion(cfgVerRaw);
+    if (hasVaultIn) guideVaultListsKnown = true;
     try {
-      if (typeof Set === 'function') window.__ARC_HIDDEN_CARS = new Set(list);
-      else window.__ARC_HIDDEN_CARS = list.slice();
+      if (typeof Set === 'function') window.__ARC_HIDDEN_CARS = new Set(hiddenIds);
+      else window.__ARC_HIDDEN_CARS = hiddenIds.slice();
     } catch (_) {
-      window.__ARC_HIDDEN_CARS = list.slice();
+      window.__ARC_HIDDEN_CARS = hiddenIds.slice();
     }
-    applyHiddenCarsToDom();
+    window.__ARC_CAR_VISIBILITY = carVis;
+    window.__ARC_CHIP_VISIBILITY = chipVis;
+    window.__ARC_VAULT_UPCOMING = vaultUpcoming;
+    window.__ARC_VAULT_PUBLIC = vaultPublic;
+    if (cfgVer) window.__ARC_CONFIG_VERSION = cfgVer;
+    applySiteVisibilityToDom();
     try {
-      window.dispatchEvent(new CustomEvent('arc:hidden-cars', { detail: list.slice() }));
+      window.dispatchEvent(new CustomEvent('arc:site-visibility', {
+        detail: {
+          hidden_cars: hiddenIds.slice(),
+          car_visibility: Object.assign({}, carVis),
+          chip_visibility: Object.assign({}, chipVis),
+          vault_upcoming: vaultUpcoming,
+          vault_public: vaultPublic,
+          config_version: cfgVer
+        }
+      }));
     } catch (_) {}
-    return list;
+    try {
+      window.dispatchEvent(new CustomEvent('arc:hidden-cars', { detail: hiddenIds.slice() }));
+    } catch (_) {}
+    return { hidden_cars: hiddenIds, car_visibility: carVis, chip_visibility: chipVis, vault_upcoming: vaultUpcoming, vault_public: vaultPublic, config_version: cfgVer };
   }
 
-  function readSiteMetaCacheForHidden() {
+  function readSiteMetaCache() {
     try {
       var raw = localStorage.getItem(SITE_META_CACHE_KEY);
       if (!raw) return null;
       var obj = JSON.parse(raw);
       if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
-      if (!Array.isArray(obj.hidden_cars)) return null;
+      var sm = (obj.site_meta && typeof obj.site_meta === 'object' && !Array.isArray(obj.site_meta)) ? obj.site_meta : {};
+      var rawHidden = Array.isArray(obj.hidden_cars) ? obj.hidden_cars : sm.hidden_cars;
+      var rawCarVis = (obj.car_visibility && typeof obj.car_visibility === 'object' && !Array.isArray(obj.car_visibility)) ? obj.car_visibility : sm.car_visibility;
+      var rawChipVis = (obj.chip_visibility && typeof obj.chip_visibility === 'object' && !Array.isArray(obj.chip_visibility)) ? obj.chip_visibility : sm.chip_visibility;
+      var rawVaultUpcoming = obj.vault_upcoming !== undefined ? obj.vault_upcoming : sm.vault_upcoming;
+      var rawVaultPublic = obj.vault_public !== undefined ? obj.vault_public : sm.vault_public;
+      if (!Array.isArray(rawHidden) && !rawCarVis && !rawChipVis && rawVaultUpcoming === undefined && rawVaultPublic === undefined) return null;
+      var carVis = normalizeCarVisibilityMap(rawCarVis, rawHidden);
+      var chipVis = normalizeChipVisibilityMap(rawChipVis);
+      var configVersionRaw = Object.prototype.hasOwnProperty.call(obj, 'config_version') ? obj.config_version : sm.config_version;
+      var configVersion = normalizeConfigVersion(configVersionRaw);
       var ts = Number(obj.ts);
+      var validTs = isFinite(ts) && ts > 0 ? ts : 0;
+      var age = Date.now() - validTs;
+      var fresh = validTs > 0 && age >= 0 && age < SITE_META_CACHE_TTL_MS;
+      if (window.__ARC_CONFIG_VERSION && configVersion && window.__ARC_CONFIG_VERSION !== configVersion) fresh = false;
       return {
-        ts: isFinite(ts) && ts > 0 ? ts : 0,
-        hidden_cars: normalizeHiddenCarIdList(obj.hidden_cars)
+        ts: validTs,
+        fresh: fresh,
+        has_vault_lists: obj.vault_lists_known !== undefined
+          ? obj.vault_lists_known === true
+          : (rawVaultUpcoming !== undefined || rawVaultPublic !== undefined),
+        config_version: configVersion,
+        hidden_cars: hiddenIdsFromVisibility(carVis),
+        car_visibility: carVis,
+        chip_visibility: chipVis,
+        vault_upcoming: normalizeVaultUpcoming(rawVaultUpcoming),
+        vault_public: normalizeVaultPublic(rawVaultPublic)
       };
     } catch (_) {
       return null;
     }
   }
 
-  function writeSiteMetaCacheForHidden(hiddenList, rawAnnouncement) {
-    var ids = normalizeHiddenCarIdList(hiddenList);
+  function writeSiteMetaCache(vis, rawAnnouncement, configVersion, vaultListsKnown) {
+    var carVis = normalizeCarVisibilityMap(vis && vis.car_visibility, vis && vis.hidden_cars);
+    var hiddenIds = hiddenIdsFromVisibility(carVis);
+    var chipVis = normalizeChipVisibilityMap(vis && vis.chip_visibility);
+    var vaultUpcoming = normalizeVaultUpcoming(vis && vis.vault_upcoming);
+    var vaultPublic = normalizeVaultPublic(vis && vis.vault_public);
+    var knownVaultLists = vaultListsKnown !== false;
+    var announcement = rawAnnouncement;
+    if (announcement === undefined) {
+      try {
+        var prev = JSON.parse(localStorage.getItem(SITE_META_CACHE_KEY) || 'null');
+        if (prev && prev.site_meta && prev.site_meta.announcement && typeof prev.site_meta.announcement === 'object') {
+          announcement = prev.site_meta.announcement;
+        }
+      } catch (_) {}
+    }
+    var version = normalizeConfigVersion(configVersion);
+    if (configVersion === undefined) {
+      try {
+        var prevVer = JSON.parse(localStorage.getItem(SITE_META_CACHE_KEY) || 'null');
+        if (prevVer) version = normalizeConfigVersion(prevVer.config_version !== undefined ? prevVer.config_version : (prevVer.site_meta && prevVer.site_meta.config_version));
+      } catch (_) {}
+    }
+    var siteMeta = {
+      config_version: version,
+      hidden_cars: hiddenIds.slice(),
+      car_visibility: Object.assign({}, carVis),
+      chip_visibility: Object.assign({}, chipVis),
+      vault_upcoming: vaultUpcoming,
+      vault_public: vaultPublic,
+      announcement: (announcement && typeof announcement === 'object') ? announcement : null
+    };
     try {
-      var siteMeta = { hidden_cars: ids };
-      if (rawAnnouncement && typeof rawAnnouncement === 'object') {
-        siteMeta.announcement = rawAnnouncement;
-      }
       localStorage.setItem(SITE_META_CACHE_KEY, JSON.stringify({
         ts: Date.now(),
-        hidden_cars: ids,
+        config_version: version,
+        vault_lists_known: knownVaultLists,
+        hidden_cars: hiddenIds.slice(),
+        car_visibility: Object.assign({}, carVis),
+        chip_visibility: Object.assign({}, chipVis),
+        vault_upcoming: vaultUpcoming,
+        vault_public: vaultPublic,
         site_meta: siteMeta
       }));
     } catch (_) {}
-    return ids;
+    return { hidden_cars: hiddenIds, car_visibility: carVis, chip_visibility: chipVis, vault_upcoming: vaultUpcoming, vault_public: vaultPublic, config_version: version };
+  }
+
+  function stripStaleVaultPublic(cached) {
+    return Object.assign({}, cached || {}, { vault_upcoming: { cars: [], chips: [] }, vault_public: { cars: [], chips: [] } });
+  }
+
+  function clearStaleVaultPublicInCache() {
+    try {
+      var raw = localStorage.getItem(SITE_META_CACHE_KEY);
+      if (!raw) return;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return;
+      obj.vault_upcoming = { cars: [], chips: [] };
+      obj.vault_public = { cars: [], chips: [] };
+      if (obj.site_meta && typeof obj.site_meta === 'object' && !Array.isArray(obj.site_meta)) {
+        obj.site_meta.vault_upcoming = { cars: [], chips: [] };
+        obj.site_meta.vault_public = { cars: [], chips: [] };
+      }
+      localStorage.setItem(SITE_META_CACHE_KEY, JSON.stringify(obj));
+    } catch (_) {}
   }
 
   function initHiddenCarsMeta() {
-    var cached = readSiteMetaCacheForHidden();
+    var cached = readSiteMetaCache();
+    var cachedVersion = '';
+    var hadFreshCache = false;
     if (cached) {
-      var age = Date.now() - cached.ts;
-      if (cached.ts && age >= 0 && age < SITE_META_CACHE_TTL_MS) {
-        applyHiddenCarList(cached.hidden_cars);
-        return;
+      cachedVersion = cached.config_version;
+      if (cached.fresh) {
+        hadFreshCache = true;
+        if (cached.has_vault_lists) {
+          guideVaultListsKnown = true;
+          window.__ARC_SITE_META_LOADED = true;
+        }
+        applySiteVisibility(cached);
+      } else {
+        clearStaleVaultPublicInCache();
+        applySiteVisibility(stripStaleVaultPublic(cached));
       }
-      applyHiddenCarList(cached.hidden_cars);
     }
     if (typeof fetch !== 'function') return;
-    fetch('/api/plans?meta=site_config', { method: 'GET', credentials: 'same-origin' })
+    if (siteMetaVersionChecked) return;
+    siteMetaVersionChecked = true;
+    fetch('/api/plans?meta=site_config', { method: 'GET', credentials: 'same-origin', cache: 'no-store' })
       .then(function (res) {
         if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 0));
         return res.json();
@@ -610,10 +1121,29 @@
       .then(function (json) {
         var meta = json && json.site_meta;
         if (!meta || typeof meta !== 'object') return;
-        var ids = writeSiteMetaCacheForHidden(meta.hidden_cars, meta.announcement);
-        applyHiddenCarList(ids);
+        var serverVersion = pickServerConfigVersion(json);
+        if (hadFreshCache && serverVersion && cachedVersion && serverVersion === cachedVersion) return;
+        var effectiveVersion = serverVersion || cachedVersion;
+        window.__ARC_SITE_META_LOADED = true;
+        var payload = {
+          hidden_cars: meta.hidden_cars,
+          car_visibility: meta.car_visibility,
+          chip_visibility: meta.chip_visibility,
+          config_version: effectiveVersion
+        };
+        if (meta.vault_upcoming !== undefined || meta.vault_public !== undefined) {
+          payload.vault_upcoming = meta.vault_upcoming;
+          payload.vault_public = meta.vault_public;
+        }
+        writeSiteMetaCache(payload, meta.announcement, effectiveVersion, Object.prototype.hasOwnProperty.call(payload, 'vault_upcoming') || Object.prototype.hasOwnProperty.call(payload, 'vault_public'));
+        applySiteVisibility(payload);
       })
-      .catch(function () {});
+      .catch(function () {
+        var cachedNow = readSiteMetaCache();
+        if (!cachedNow || cachedNow.fresh) return;
+        clearStaleVaultPublicInCache();
+        applySiteVisibility(stripStaleVaultPublic(cachedNow));
+      });
   }
 
   // 5. 赛车目录页：即时多维筛选（无原生 <select>，全量静态 HTML 兜底保留给爬虫）
@@ -688,9 +1218,15 @@
       var matched = 0;
       var totalCount = 0;
       cards.forEach(function (card) {
-        var hiddenByMeta = isHiddenCarId(resolveCardCarId(card));
+        var cid = resolveCardCarId(card);
+        var vis = cid > 0 ? getCarVisibility(cid) : 'public';
+        applyCardVisibilityState(card, vis);
+        var hiddenByMeta = vis === 'hidden';
         if (!hiddenByMeta) totalCount += 1;
         var ok = !hiddenByMeta;
+        if (ok && vis === 'upcoming') {
+          // 即将上线仅保留脱敏占位：维度筛选与搜索仅按原始 data 属性匹配，不改动脱敏结构
+        }
         if (ok && state.pos && card.getAttribute('data-pos') !== state.pos) ok = false;
         if (ok && state.qual && card.getAttribute('data-quality') !== state.qual) ok = false;
         if (ok && state.spec && card.getAttribute('data-spec') !== state.spec) ok = false;
@@ -700,7 +1236,7 @@
           if (hay.indexOf(q) === -1) ok = false;
         }
         card.hidden = !ok;
-        card.classList.toggle('is-meta-hidden', hiddenByMeta);
+        if (hiddenByMeta) card.classList.add('is-meta-hidden');
         if (ok) matched += 1;
       });
 
@@ -2184,11 +2720,21 @@
     });
   }
 
+  window.addEventListener('arc:site-visibility', function (ev) {
+    var detail = ev && ev.detail;
+    if (!detail || typeof detail !== 'object') return;
+    var hasVault = Object.prototype.hasOwnProperty.call(detail, 'vault_upcoming') || Object.prototype.hasOwnProperty.call(detail, 'vault_public');
+    if (hasVault) guideVaultListsKnown = true;
+    if (hasVault || Object.prototype.hasOwnProperty.call(detail, 'chip_visibility')) {
+      applyGuideChipVisibility();
+    }
+  });
+
   initHiddenCarsMeta();
 
   document.addEventListener('DOMContentLoaded', function () {
     var detailIdAfterInit = getDetailCarId();
-    if (detailIdAfterInit > 0) ensureCarDetailHiddenOverlay(isHiddenCarId(detailIdAfterInit), detailIdAfterInit);
+    if (detailIdAfterInit > 0) ensureCarDetailOverlay(getCarVisibility(detailIdAfterInit), detailIdAfterInit);
     [].forEach.call(document.querySelectorAll('.story-share-img'), function (img) {
       if (img.complete && img.naturalWidth === 0) degradeStoryShareImage(img);
     });

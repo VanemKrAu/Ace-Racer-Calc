@@ -18,7 +18,12 @@
   function render() {
     var car = null;
     if (info.style.display !== 'none' && typeof _selectedCarId === 'number' && _selectedCarId > 0) {
-      for (var i = 0; i < CAR_DATABASE.length; i++) if (CAR_DATABASE[i].id === _selectedCarId) { car = CAR_DATABASE[i]; break; }
+      try {
+        if (typeof window.__arcCarById === 'function') car = window.__arcCarById(_selectedCarId);
+      } catch (e) {}
+      if (!car) {
+        for (var i = 0; i < CAR_DATABASE.length; i++) if (CAR_DATABASE[i].id === _selectedCarId) { car = CAR_DATABASE[i]; break; }
+      }
     }
     if (!car) {
       box.hidden = true; box.innerHTML = '';
@@ -53,6 +58,7 @@
   }
   new MutationObserver(render).observe(info, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
   document.addEventListener('pv-lang', render);
+  window.addEventListener('arc:site-visibility', render);
   if (MQ.addEventListener) MQ.addEventListener('change', placeNote); else if (MQ.addListener) MQ.addListener(placeNote);
   placeNote(); render();
 })();

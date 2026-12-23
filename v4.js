@@ -525,6 +525,12 @@
   var qualFilter = '';
   var sheet, mask, proxy, listHost, toolsHost, qualRow, home = {};
   function carById(id) {
+    try {
+      if (typeof window.__arcCarById === 'function') {
+        var rc = window.__arcCarById(id);
+        if (rc) return rc;
+      }
+    } catch (e) {}
     if (!window.__carMap && typeof CAR_DATABASE !== 'undefined') {
       var m = {};
       for (var i = 0; i < CAR_DATABASE.length; i++) {
@@ -544,6 +550,16 @@
     if (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) {
       for (var ui = 0; ui < UPCOMING_CARS.length; ui++) uMap[UPCOMING_CARS[ui].id] = UPCOMING_CARS[ui];
     }
+    try {
+      if (typeof window.__arcUpcomingCars === 'function') {
+        var runtimeUpcoming = window.__arcUpcomingCars();
+        if (Array.isArray(runtimeUpcoming)) {
+          for (var ru = 0; ru < runtimeUpcoming.length; ru++) {
+            if (runtimeUpcoming[ru] && runtimeUpcoming[ru].id) uMap[runtimeUpcoming[ru].id] = runtimeUpcoming[ru];
+          }
+        }
+      }
+    } catch (e) {}
     [].forEach.call(document.querySelectorAll('#carDropdown .dropdown-option'), function (o) {
       if (o.querySelector('.pv-thumb')) return;
       var upId = parseInt(o.getAttribute('data-upcoming-id'), 10);
@@ -556,7 +572,7 @@
         src = (typeof _CAR_IMG !== 'undefined' && _CAR_IMG[upId]) || localSrc;
       } else if (id > 0) {
         var carObj = carById(id);
-        localSrc = (carObj && carObj.asset_dir) ? ('data/26-07-15_29734784_android/full/' + encodeURI(carObj.asset_dir + '/body/' + id + '_m.png')) : '';
+        localSrc = (carObj && carObj.asset_dir) ? ('data/26-07-15_29734784_android/full/' + encodeURI(carObj.asset_dir + '/body/' + id + '_m.png')) : (carObj && carObj.img ? String(carObj.img) : '');
         src = (typeof _CAR_IMG !== 'undefined' && _CAR_IMG[id]) || localSrc;
       } else {
         localSrc = 'data/icon/icon_mhyck_m.png';
@@ -597,9 +613,10 @@
   }
   function paintQual() {
     var counts = {};
-    CAR_DATABASE.forEach(function (c) { counts[c.quality] = (counts[c.quality] || 0) + 1; });
+    var allCars = (typeof window.__arcRuntimeCars === 'function') ? window.__arcRuntimeCars() : (typeof CAR_DATABASE !== 'undefined' ? CAR_DATABASE : []);
+    allCars.forEach(function (c) { counts[c.quality] = (counts[c.quality] || 0) + 1; });
     var html = QUAL.map(function (q) {
-      var n = q[0] ? (counts[q[0]] || 0) : CAR_DATABASE.length;
+      var n = q[0] ? (counts[q[0]] || 0) : allCars.length;
       return '<button type="button" class="pv-qchip' + (q[0] === qualFilter ? ' on' : '') + '" data-q="' + q[0] + '">' + L(q[1], q[2]) + '<span>' + n + '</span></button>';
     }).join('');
     if (qualRow && sheetKind !== 'mate') qualRow.innerHTML = html;

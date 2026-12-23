@@ -239,7 +239,6 @@
     '2019': {"name":"至美：羞花","nameEn":"Peerless: Shy Blossom","kind":"exclusive","shape":"V","desc":"大招能量达到88%即可使用，开局时获得25%大招能量，所有陷阱触发次数要求降低2次，陷阱获得的增益效果加成50%","descEn":"Ult usable at 88%; start with 25% Ult energy. Traps need two fewer triggers and grant 50% stronger buffs","calcId":"xiuhua"},
     '2020': {"name":"反弹极速","nameEn":"Reflect Top Speed","kind":"exclusive","shape":"V","desc":"充能效率10%，每次使用大招时和成功反弹干扰效果时本局内极速+3km/h（上限叠加5次）并获得2500集气量","descEn":"+10% charge efficiency; each Ult or successful reflect grants +3 km/h (up to 5 stacks) and 2,500 nitro charge"},
     '2021': {"name":"开局万集","nameEn":"10K Start Charge","kind":"exclusive","shape":"V","desc":"开局时获得10000集气量，辅助范围变为700米","descEn":"Start with 10,000 nitro charge; extend support range to 700 m"},
-    '2022': {"name":"大招返能","nameEn":"Ult Energy Refund","kind":"exclusive","shape":"V","desc":"每次使用大招时损失20%当前大招能量，每次大招结束时获得24%大招能量","descEn":"Lose 20% of current Ult energy on activation; gain 24% when the Ult ends"},
     '3001': {"name":"修炼：神速","nameEn":"Training: Swift","kind":"boost","shape":"V","desc":"每3次使用氮气，本局内极速2.3km/h，上限叠加3次","descEn":"Gain +2.3 km/h top speed per 3 nitros used (up to 3 stacks)","iconFile":"chip_icon_ssxp_ssxp_4.png"},
     '3002': {"name":"修炼：冲刺","nameEn":"Training: Dash","kind":"boost","shape":"V","desc":"向前闪现距离20%","descEn":"Blink 20% farther","iconFile":"chip_icon_ccxp_ccxp_4.png"},
     '3003': {"name":"修炼：累积","nameEn":"Training: Stack","kind":"boost","shape":"V","desc":"每5次点击大招时获得5000集气量且本局内极速5km/h，上限叠加4次","descEn":"Every 5 Ult taps grant 5,000 nitro charge and +5 km/h top speed (up to 4 stacks)","iconFile":"chip_icon_ljxp_ljxp_4.png"},
@@ -251,8 +250,7 @@
     '4001': {"name":"圣骑士之芯","nameEn":"Paladin Core","kind":"exclusive","shape":"V","desc":"使用大招后5秒内将蓝色涡轮和氮气变为紫色涡轮和氮气，每4次使用涡轮、氮气或大招极速3km/h，上限叠加3次","descEn":"Blue turbos and nitros turn purple for 5s after an Ult; every 4 turbo, nitro, or Ult uses grant +3 km/h (up to 3 stacks)"},
     '4002': {"name":"神剑号之芯","nameEn":"Excalibur Core","kind":"exclusive","shape":"V","desc":"每次点击大招时立即结束漂移状态，开局前33秒内获得集气无阈值效果且每次点击大招时获得900集气量","descEn":"Ult taps end drifts immediately; for the first 33s, remove the nitro charge cap and gain 900 nitro charge per Ult tap"},
     '4003': {"name":"猫眠梦之芯","nameEn":"Catnap Dream Chip","kind":"exclusive","shape":"V","desc":"每6秒获得1200集气量并恢复6点耐久值，大招达到90%能量即可使用（猫眠梦装备时改为66%）","descEn":"Gain 1,200 nitro charge and 6 durability every 6s; Ult usable at 90% (66% on Catnap Dream)","calcId":"catnap"},
-    '4004': {"name":"隐匿猎手之芯","nameEn":"Hidden Hunter Chip","kind":"exclusive","shape":"V","desc":"极速18km/h但每次使用涡轮-0.5km/h（上限减少30次，加速不会被驱散，减速无法净化），每2次使用大招时充能16%（隐匿猎手装备时同时清空芯片减速）","descEn":"+18 km/h top speed, minus 0.5 per turbo (up to 30); neither effect can be removed. Every second Ult grants 16% charge and resets the penalty on Hidden Hunter","calcId":"hunter"},
-    '4005': {"name":"缩减赛时","nameEn":"Time Saver Core","kind":"exclusive","shape":"V","desc":"完成比赛时间-1秒，收到的辅助能量加成20%（烛龙装备时变为30%）。","descEn":"-1s finish time and +20% energy received from support (+30% on Zhulong)"}
+    '4004': {"name":"隐匿猎手之芯","nameEn":"Hidden Hunter Chip","kind":"exclusive","shape":"V","desc":"极速18km/h但每次使用涡轮-0.5km/h（上限减少30次，加速不会被驱散，减速无法净化），每2次使用大招时充能16%（隐匿猎手装备时同时清空芯片减速）","descEn":"+18 km/h top speed, minus 0.5 per turbo (up to 30); neither effect can be removed. Every second Ult grants 16% charge and resets the penalty on Hidden Hunter","calcId":"hunter"}
   };
 
   var OFFICIAL_TIER_OPTIONS = [
@@ -795,6 +793,8 @@
       turnstile_required: true,
       announcement: null,
       hidden_cars: [],
+      car_visibility: {},
+      chip_visibility: {},
       notifications: []
     },
     hiddenCars: [],
@@ -1557,7 +1557,11 @@
       }
       var draft = Utils.getStorage(STORAGE_KEYS.DRAFT, null);
       if (draft && draft.car_id && draft.car_id !== -1 && draft.params) {
-        if (typeof window.__arcIsCarHidden === 'function' && window.__arcIsCarHidden(draft.car_id)) {
+        var draftCarState = 'public';
+        if (typeof window.__arcGetCarVisibility === 'function') draftCarState = window.__arcGetCarVisibility(draft.car_id);
+        else if (typeof window.__arcIsCarHidden === 'function' && window.__arcIsCarHidden(draft.car_id)) draftCarState = 'hidden';
+        else draftCarState = getCarVisibilityLocal(draft.car_id);
+        if (draftCarState !== 'public') {
           var prevHiddenRestoring = window.isRestoringConfig;
           state._isRestoringDraft = true;
           window.isRestoringConfig = true;
@@ -1781,6 +1785,23 @@
     return '';
   }
 
+  var UNSAFE_CHIP_KEYS = ['__proto__', 'constructor', 'prototype'];
+  function isUnsafeChipKey(id) {
+    return UNSAFE_CHIP_KEYS.indexOf(String(id || '').toLowerCase()) >= 0;
+  }
+  var SITE_META_CACHE_TTL_MS = 60000;
+  function normalizeConfigVersion(raw) {
+    if (typeof raw === 'number' && isFinite(raw)) return String(raw);
+    if (typeof raw !== 'string') return '';
+    return raw.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 128);
+  }
+  function pickServerConfigVersion(json) {
+    if (!json || typeof json !== 'object') return '';
+    var sm = (json.site_meta && typeof json.site_meta === 'object' && !Array.isArray(json.site_meta)) ? json.site_meta : {};
+    var raw = Object.prototype.hasOwnProperty.call(json, 'config_version') ? json.config_version : sm.config_version;
+    return normalizeConfigVersion(raw);
+  }
+
   function normalizeHiddenCarIds(raw) {
     var out = [];
     if (!Array.isArray(raw)) return out;
@@ -1792,17 +1813,292 @@
     return out;
   }
 
+  function normalizeCarVisibilityMap(rawVis, rawHidden) {
+    var map = {};
+    if (rawVis && typeof rawVis === 'object' && !Array.isArray(rawVis)) {
+      var keys = Object.keys(rawVis);
+      for (var i = 0; i < keys.length; i++) {
+        var key = String(keys[i]).trim();
+        if (!/^\d+$/.test(key)) continue;
+        var n = parseInt(key, 10);
+        if (!(n > 0)) continue;
+        var val = rawVis[keys[i]];
+        if (val === 'upcoming' || val === 'hidden') map[String(n)] = val;
+      }
+    }
+    var hidden = normalizeHiddenCarIds(rawHidden);
+    for (var j = 0; j < hidden.length; j++) {
+      var hk = String(hidden[j]);
+      if (!map[hk]) map[hk] = 'hidden';
+    }
+    return map;
+  }
+
+  function normalizeChipVisibilityMap(raw) {
+    var map = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return map;
+    var keys = Object.keys(raw);
+    for (var i = 0; i < keys.length; i++) {
+      var key = String(keys[i]).trim().toLowerCase();
+      if (!/^[a-z0-9_-]{1,32}$/.test(key) || isUnsafeChipKey(key)) continue;
+      var val = raw[keys[i]];
+      if (val === 'upcoming' || val === 'hidden') map[key] = val;
+    }
+    return map;
+  }
+
+  var VAULT_CHIP_CATEGORIES = { core: true, heroine: true, supreme: true, overclock: true };
+  var VAULT_CAR_STR_LIMITS = {
+    name: 120, name_en: 120, position: 24, specialization: 24, quality: 24,
+    chip_slots: 16, ult_type: 60, search_text: 240, asset_dir: 160,
+    assist_kind: 24, assist_note: 400, assist_note_en: 400
+  };
+  var VAULT_CAR_NUM_LIMITS = {
+    ace_charge: 1000000, init_ratio: 1000000, ult_duration: 1000, cost_ratio: 1000000,
+    speed_limit: 10000, speedup_ratio: 1000, drift_coef: 1000000, drift_min: 1000000,
+    drift_max: 1000000, nitro_duration: 1000, ult_threshold: 10000, nitro_charge: 1000000,
+    ult_charge_first: 1000000, ult_charge_loop: 1000000, per_sec_charge: 1000000,
+    sp_charge: 1000000, custom_charge: 1000000, custom_charge_every: 1000000,
+    assist_charge: 1000000, assist_hits: 10000, added_at: 1e16, release_at: 1e16
+  };
+
+  function vaultSanitizeText(raw, maxLen) {
+    if (typeof raw !== 'string') return '';
+    var s = raw.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+    if (maxLen > 0 && s.length > maxLen) s = s.slice(0, maxLen);
+    return s;
+  }
+
+  function vaultSanitizeLang(raw, maxLen) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    var zh = vaultSanitizeText(raw.zh, maxLen);
+    var en = vaultSanitizeText(raw.en, maxLen);
+    if (!zh && !en) return null;
+    return { zh: zh || en, en: en || zh };
+  }
+
+  function vaultClampNumber(raw, min, max) {
+    if (typeof raw !== 'number' || !Number.isFinite(raw)) return undefined;
+    var n = raw;
+    if (typeof min === 'number' && n < min) n = min;
+    if (typeof max === 'number' && n > max) n = max;
+    return n;
+  }
+
+  function vaultPositiveIntList(raw, maxItems) {
+    var out = [];
+    if (!Array.isArray(raw)) return out;
+    for (var i = 0; i < raw.length && out.length < maxItems; i++) {
+      var n = raw[i];
+      if (typeof n !== 'number' || !Number.isFinite(n) || Math.floor(n) !== n || n <= 0) continue;
+      if (out.indexOf(n) === -1) out.push(n);
+    }
+    return out;
+  }
+
+  function vaultSanitizeCar(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    var idRaw = raw.id;
+    var id = (typeof idRaw === 'number' && Number.isFinite(idRaw) && Math.floor(idRaw) === idRaw && idRaw > 0) ? idRaw : 0;
+    if (!id) return null;
+    var name = vaultSanitizeText(raw.name, 120);
+    var nameEn = vaultSanitizeText(raw.name_en, 120);
+    if (!name && !nameEn) return null;
+    var out = { id: id, name: name || nameEn, name_en: nameEn || name };
+    var strKeys = Object.keys(VAULT_CAR_STR_LIMITS);
+    for (var i = 0; i < strKeys.length; i++) {
+      var sk = strKeys[i];
+      if (typeof raw[sk] === 'string') out[sk] = vaultSanitizeText(raw[sk], VAULT_CAR_STR_LIMITS[sk]);
+    }
+    out.name = name || nameEn;
+    out.name_en = nameEn || name;
+    var numKeys = Object.keys(VAULT_CAR_NUM_LIMITS);
+    for (var j = 0; j < numKeys.length; j++) {
+      var nk = numKeys[j];
+      if (raw[nk] === null) out[nk] = null;
+      else {
+        var lim = VAULT_CAR_NUM_LIMITS[nk];
+        var n = vaultClampNumber(raw[nk], -lim, lim);
+        if (n !== undefined) out[nk] = n;
+      }
+    }
+    if (typeof raw.has_sp === 'boolean') out.has_sp = raw.has_sp;
+    if (typeof raw.ult_chain === 'boolean') out.ult_chain = raw.ult_chain;
+    if (Array.isArray(raw.drift_extra_charge)) {
+      var extra = [];
+      for (var e = 0; e < raw.drift_extra_charge.length && extra.length < 20; e++) {
+        var pair = raw.drift_extra_charge[e];
+        if (!Array.isArray(pair) || pair.length !== 2) continue;
+        var k0 = vaultClampNumber(pair[0], -100000, 100000);
+        var k1 = vaultClampNumber(pair[1], -1000000, 1000000);
+        if (k0 !== undefined && k1 !== undefined) extra.push([k0, k1]);
+      }
+      out.drift_extra_charge = extra;
+    }
+    return out;
+  }
+
+  function vaultSanitizeFormula(raw) {
+    var out = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    if (raw.scale === 'DE' || raw.scale === 'D' || raw.scale === 'none') out.scale = raw.scale;
+    var cycle = vaultClampNumber(raw.cycle, 1, 10);
+    if (cycle !== undefined) out.cycle = Math.floor(cycle);
+    var ranges = {
+      firstCharge: [0, 100], efficiencyBonus: [0, 2], ultThreshold: [0, 100],
+      ultDurationMult: [0.2, 5], ultChargeEnd: [0, 100], ultCostCurrentPct: [0, 50],
+      assistBonus: [0, 2], assistBonusSelf: [0, 2], raceTimeDelta: [-3600, 3600]
+    };
+    var keys = Object.keys(ranges);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (!Object.prototype.hasOwnProperty.call(raw, k)) continue;
+      var v = vaultClampNumber(raw[k], ranges[k][0], ranges[k][1]);
+      if (v !== undefined) out[k] = v;
+    }
+    if (Array.isArray(raw.assistCarIds)) out.assistCarIds = vaultPositiveIntList(raw.assistCarIds, 200);
+    return out;
+  }
+
+  function vaultSanitizeChip(raw, includePublic) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    var id = vaultSanitizeText(raw.id, 32);
+    if (!/^[a-z0-9_-]{1,32}$/.test(id) || isUnsafeChipKey(id)) return null;
+    var name = vaultSanitizeLang(raw.name, 120);
+    if (!name) return null;
+    var category = (typeof raw.category === 'string' && VAULT_CHIP_CATEGORIES[raw.category]) ? raw.category : '';
+    if (!category) return null;
+    var out = { id: id, name: name, category: category };
+    if (raw.slotType === 'core' || raw.slotType === 'v') out.slotType = raw.slotType;
+    if (typeof raw.icon === 'string' && /^[a-z0-9_.-]+\.(png|webp)$/i.test(raw.icon)) out.icon = raw.icon;
+    else if (includePublic) out.icon = '';
+    var shape = vaultSanitizeText(raw.shape, 40);
+    if (shape) out.shape = shape;
+    if (includePublic) {
+      out.desc = vaultSanitizeLang(raw.desc, 4000) || { zh: '', en: '' };
+      var stats = [];
+      if (Array.isArray(raw.stats)) {
+        for (var i = 0; i < raw.stats.length && stats.length < 12; i++) {
+          var st = vaultSanitizeLang(raw.stats[i], 200);
+          if (st) stats.push(st);
+        }
+      }
+      out.stats = stats;
+      var al = vaultSanitizeLang(raw.allowLabel, 160);
+      if (al) out.allowLabel = al;
+      out.allowedCarIds = vaultPositiveIntList(raw.allowedCarIds, 200);
+      out.formula = vaultSanitizeFormula(raw.formula);
+    }
+    return out;
+  }
+
+  function normalizeVaultUpcoming(raw) {
+    var out = { cars: [], chips: [] };
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    if (Array.isArray(raw.cars)) {
+      var seenCars = {};
+      for (var i = 0; i < raw.cars.length && out.cars.length < 200; i++) {
+        var c = raw.cars[i];
+        if (!c || typeof c !== 'object' || Array.isArray(c)) continue;
+        var id = c.id;
+        if (typeof id !== 'number' || !Number.isFinite(id) || Math.floor(id) !== id || id <= 0) continue;
+        if (seenCars[id]) continue;
+        var name = vaultSanitizeText(c.name, 120);
+        var nameEn = vaultSanitizeText(c.name_en, 120);
+        if (!name && !nameEn) continue;
+        seenCars[id] = 1;
+        out.cars.push({ id: id, name: name || nameEn, name_en: nameEn || name, comingSoon: true });
+      }
+    }
+    if (Array.isArray(raw.chips)) {
+      var seenChips = {};
+      for (var j = 0; j < raw.chips.length && out.chips.length < 100; j++) {
+        var chip = vaultSanitizeChip(raw.chips[j], false);
+        if (!chip || seenChips[chip.id]) continue;
+        seenChips[chip.id] = 1;
+        var up = { id: chip.id, name: chip.name, category: chip.category };
+        up.slotType = chip.slotType || 'v';
+        if (chip.shape) up.shape = chip.shape;
+        if (chip.icon) up.icon = chip.icon;
+        out.chips.push(up);
+      }
+    }
+    return out;
+  }
+
+  function normalizeVaultPublic(raw) {
+    var out = { cars: [], chips: [] };
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    if (Array.isArray(raw.cars)) {
+      var seenCars = {};
+      for (var i = 0; i < raw.cars.length && out.cars.length < 200; i++) {
+        var car = vaultSanitizeCar(raw.cars[i]);
+        if (!car || seenCars[car.id]) continue;
+        seenCars[car.id] = 1;
+        out.cars.push(car);
+      }
+    }
+    if (Array.isArray(raw.chips)) {
+      var seenChips = {};
+      for (var j = 0; j < raw.chips.length && out.chips.length < 100; j++) {
+        var chip = vaultSanitizeChip(raw.chips[j], true);
+        if (!chip || seenChips[chip.id]) continue;
+        seenChips[chip.id] = 1;
+        out.chips.push(chip);
+      }
+    }
+    return out;
+  }
+
+  function hiddenIdsFromVisibility(carVis) {
+    var out = [];
+    if (!carVis || typeof carVis !== 'object') return out;
+    var keys = Object.keys(carVis);
+    for (var i = 0; i < keys.length; i++) {
+      if (carVis[keys[i]] === 'hidden') {
+        var n = parseInt(keys[i], 10);
+        if (n > 0) out.push(n);
+      }
+    }
+    return out;
+  }
+
   function readSiteMetaCache() {
     try {
       var raw = localStorage.getItem(STORAGE_KEYS.SITE_META_CACHE);
       if (!raw) return null;
       var obj = JSON.parse(raw);
       if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
-      if (!Array.isArray(obj.hidden_cars)) return null;
+      var sm = (obj.site_meta && typeof obj.site_meta === 'object' && !Array.isArray(obj.site_meta)) ? obj.site_meta : {};
+      var rawHidden = Array.isArray(obj.hidden_cars) ? obj.hidden_cars : sm.hidden_cars;
+      var rawCarVis = (obj.car_visibility && typeof obj.car_visibility === 'object' && !Array.isArray(obj.car_visibility)) ? obj.car_visibility : sm.car_visibility;
+      var rawChipVis = (obj.chip_visibility && typeof obj.chip_visibility === 'object' && !Array.isArray(obj.chip_visibility)) ? obj.chip_visibility : sm.chip_visibility;
+      var rawVaultUpcoming = obj.vault_upcoming !== undefined ? obj.vault_upcoming : sm.vault_upcoming;
+      var rawVaultPublic = obj.vault_public !== undefined ? obj.vault_public : sm.vault_public;
+      if (!Array.isArray(rawHidden) && !rawCarVis && !rawChipVis && rawVaultUpcoming === undefined && rawVaultPublic === undefined) return null;
+      var carVis = normalizeCarVisibilityMap(rawCarVis, rawHidden);
+      var hidden = hiddenIdsFromVisibility(carVis);
+      var chipVis = normalizeChipVisibilityMap(rawChipVis);
+      var vaultUpcoming = normalizeVaultUpcoming(rawVaultUpcoming);
+      var vaultPublic = normalizeVaultPublic(rawVaultPublic);
+      var configVersionRaw = Object.prototype.hasOwnProperty.call(obj, 'config_version') ? obj.config_version : sm.config_version;
+      var configVersion = normalizeConfigVersion(configVersionRaw);
       var ts = Number(obj.ts);
+      var validTs = isFinite(ts) && ts > 0 ? ts : 0;
+      var age = Date.now() - validTs;
+      var fresh = validTs > 0 && age >= 0 && age < SITE_META_CACHE_TTL_MS;
+      if (window.__ARC_CONFIG_VERSION && configVersion && window.__ARC_CONFIG_VERSION !== configVersion) fresh = false;
       return {
-        ts: isFinite(ts) && ts > 0 ? ts : 0,
-        hidden_cars: normalizeHiddenCarIds(obj.hidden_cars),
+        ts: validTs,
+        fresh: fresh,
+        has_vault_lists: rawVaultUpcoming !== undefined || rawVaultPublic !== undefined,
+        config_version: configVersion,
+        hidden_cars: hidden,
+        car_visibility: carVis,
+        chip_visibility: chipVis,
+        vault_upcoming: vaultUpcoming,
+        vault_public: vaultPublic,
+        announcement: (sm && sm.announcement && typeof sm.announcement === 'object') ? sm.announcement : ((obj.announcement && typeof obj.announcement === 'object') ? obj.announcement : null),
         raw: obj
       };
     } catch (e) {
@@ -1810,22 +2106,79 @@
     }
   }
 
-  function writeSiteMetaCache(hiddenIds, annNorm) {
+  function writeSiteMetaCache(vis, annNorm, configVersion) {
     try {
+      var carVis = normalizeCarVisibilityMap(vis && vis.car_visibility, vis && vis.hidden_cars);
+      var hiddenIds = hiddenIdsFromVisibility(carVis);
+      var chipVis = normalizeChipVisibilityMap(vis && vis.chip_visibility);
+      var vaultUpcoming = normalizeVaultUpcoming(vis && vis.vault_upcoming);
+      var vaultPublic = normalizeVaultPublic(vis && vis.vault_public);
+      var announcement = annNorm;
+      if (announcement === undefined) {
+        try {
+          var prev = JSON.parse(localStorage.getItem(STORAGE_KEYS.SITE_META_CACHE) || 'null');
+          if (prev && prev.site_meta && prev.site_meta.announcement) announcement = prev.site_meta.announcement;
+        } catch (_) {}
+      }
+      var version = normalizeConfigVersion(configVersion);
+      if (configVersion === undefined) {
+        try {
+          var prevVer = JSON.parse(localStorage.getItem(STORAGE_KEYS.SITE_META_CACHE) || 'null');
+          if (prevVer) version = normalizeConfigVersion(prevVer.config_version !== undefined ? prevVer.config_version : (prevVer.site_meta && prevVer.site_meta.config_version));
+        } catch (_) {}
+      }
       var cache = {
         ts: Date.now(),
-        hidden_cars: hiddenIds,
+        config_version: version,
+        hidden_cars: hiddenIds.slice(),
+        car_visibility: Object.assign({}, carVis),
+        chip_visibility: Object.assign({}, chipVis),
+        vault_upcoming: vaultUpcoming,
+        vault_public: vaultPublic,
         site_meta: {
-          hidden_cars: hiddenIds,
-          announcement: annNorm || null
+          config_version: version,
+          hidden_cars: hiddenIds.slice(),
+          car_visibility: Object.assign({}, carVis),
+          chip_visibility: Object.assign({}, chipVis),
+          vault_upcoming: vaultUpcoming,
+          vault_public: vaultPublic,
+          announcement: announcement || null
         }
       };
       localStorage.setItem(STORAGE_KEYS.SITE_META_CACHE, JSON.stringify(cache));
     } catch (e) {}
   }
 
-  function broadcastHiddenCars(rawIds) {
-    var ids = normalizeHiddenCarIds(rawIds);
+  function stripStaleVaultPublic(cached) {
+    return Object.assign({}, cached || {}, { vault_upcoming: { cars: [], chips: [] }, vault_public: { cars: [], chips: [] } });
+  }
+
+  function clearStaleVaultPublicInCache() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEYS.SITE_META_CACHE);
+      if (!raw) return;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return;
+      obj.vault_upcoming = { cars: [], chips: [] };
+      obj.vault_public = { cars: [], chips: [] };
+      if (obj.site_meta && typeof obj.site_meta === 'object' && !Array.isArray(obj.site_meta)) {
+        obj.site_meta.vault_upcoming = { cars: [], chips: [] };
+        obj.site_meta.vault_public = { cars: [], chips: [] };
+      }
+      localStorage.setItem(STORAGE_KEYS.SITE_META_CACHE, JSON.stringify(obj));
+    } catch (_) {}
+  }
+
+  function broadcastSiteVisibility(raw) {
+    var input = raw || {};
+    var carVis = normalizeCarVisibilityMap(input.car_visibility, input.hidden_cars);
+    var ids = hiddenIdsFromVisibility(carVis);
+    var chipVis = normalizeChipVisibilityMap(input.chip_visibility);
+    var hasVaultIn = Object.prototype.hasOwnProperty.call(input, 'vault_upcoming') || Object.prototype.hasOwnProperty.call(input, 'vault_public');
+    var vaultUpcoming = normalizeVaultUpcoming(hasVaultIn ? input.vault_upcoming : window.__ARC_VAULT_UPCOMING);
+    var vaultPublic = normalizeVaultPublic(hasVaultIn ? input.vault_public : window.__ARC_VAULT_PUBLIC);
+    var cfgVerRaw = Object.prototype.hasOwnProperty.call(input, 'config_version') ? input.config_version : window.__ARC_CONFIG_VERSION;
+    var cfgVer = normalizeConfigVersion(cfgVerRaw);
     state.hiddenCars = ids;
     try {
       if (typeof Set === 'function') window.__ARC_HIDDEN_CARS = new Set(ids);
@@ -1833,20 +2186,70 @@
     } catch (e) {
       window.__ARC_HIDDEN_CARS = ids.slice();
     }
+    window.__ARC_CAR_VISIBILITY = carVis;
+    window.__ARC_CHIP_VISIBILITY = chipVis;
+    window.__ARC_VAULT_UPCOMING = vaultUpcoming;
+    window.__ARC_VAULT_PUBLIC = vaultPublic;
+    if (cfgVer) window.__ARC_CONFIG_VERSION = cfgVer;
+    try {
+      window.dispatchEvent(new CustomEvent('arc:site-visibility', {
+        detail: {
+          hidden_cars: ids.slice(),
+          car_visibility: Object.assign({}, carVis),
+          chip_visibility: Object.assign({}, chipVis),
+          vault_upcoming: vaultUpcoming,
+          vault_public: vaultPublic,
+          config_version: cfgVer
+        }
+      }));
+    } catch (e) {}
     try {
       window.dispatchEvent(new CustomEvent('arc:hidden-cars', { detail: ids.slice() }));
     } catch (e) {}
-    return ids;
+    return { hidden_cars: ids, car_visibility: carVis, chip_visibility: chipVis, vault_upcoming: vaultUpcoming, vault_public: vaultPublic, config_version: cfgVer };
+  }
+
+  function broadcastHiddenCars(rawIds) {
+    var existCarVis = {};
+    if (window.__ARC_CAR_VISIBILITY && typeof window.__ARC_CAR_VISIBILITY === 'object') {
+      var keys = Object.keys(window.__ARC_CAR_VISIBILITY);
+      for (var i = 0; i < keys.length; i++) {
+        if (window.__ARC_CAR_VISIBILITY[keys[i]] === 'upcoming') existCarVis[keys[i]] = 'upcoming';
+      }
+    }
+    var existChipVis = (window.__ARC_CHIP_VISIBILITY && typeof window.__ARC_CHIP_VISIBILITY === 'object') ? Object.assign({}, window.__ARC_CHIP_VISIBILITY) : {};
+    var res = broadcastSiteVisibility({
+      hidden_cars: rawIds,
+      car_visibility: existCarVis,
+      chip_visibility: existChipVis,
+      vault_upcoming: window.__ARC_VAULT_UPCOMING,
+      vault_public: window.__ARC_VAULT_PUBLIC
+    });
+    return res.hidden_cars;
+  }
+
+  function getCarVisibilityLocal(id) {
+    var num = parseInt(id, 10);
+    if (!num || num <= 0) return 'public';
+    var map = window.__ARC_CAR_VISIBILITY;
+    if (map && typeof map === 'object') {
+      var v = map[String(num)];
+      if (v === 'upcoming' || v === 'hidden') return v;
+    }
+    var set = window.__ARC_HIDDEN_CARS;
+    if (set && typeof set.has === 'function' && set.has(num)) return 'hidden';
+    if (Array.isArray(set) && set.indexOf(num) >= 0) return 'hidden';
+    if (state.hiddenCars && state.hiddenCars.indexOf(num) >= 0) return 'hidden';
+    if (typeof window.__arcGetCarVisibility === 'function') {
+      var g = window.__arcGetCarVisibility(num);
+      if (g === 'upcoming' || g === 'hidden') return g;
+    }
+    return 'public';
   }
 
   function isCarIdInHiddenSet(id) {
-    var num = parseInt(id, 10);
-    if (!num || num <= 0) return false;
-    var set = window.__ARC_HIDDEN_CARS;
-    if (set && typeof set.has === 'function') return set.has(num);
-    if (Array.isArray(set)) return set.indexOf(num) >= 0;
-    if (state.hiddenCars && state.hiddenCars.indexOf(num) >= 0) return true;
-    return false;
+    var st = getCarVisibilityLocal(id);
+    return st === 'hidden' || st === 'upcoming';
   }
 
   var ANN_POS_EN = { '\u7ADE\u901F\u4F4D': 'Racing', '\u8F85\u52A9\u4F4D': 'Support', '\u5E72\u6270\u4F4D': 'Interference', '\u5929\u5E73\u4F4D': 'Balance' };
@@ -1991,10 +2394,19 @@
       state.proPlans = [];
       Utils.initFingerprintAsync();
 
-      // 先应用未损坏的站点元缓存（hidden_cars），供草稿恢复与下拉列表立即过滤；随后仍会请求最新配置
+      if (!window.__ARC_VAULT_UPCOMING || typeof window.__ARC_VAULT_UPCOMING !== 'object') window.__ARC_VAULT_UPCOMING = { cars: [], chips: [] };
+      if (!window.__ARC_VAULT_PUBLIC || typeof window.__ARC_VAULT_PUBLIC !== 'object') window.__ARC_VAULT_PUBLIC = { cars: [], chips: [] };
+      // 先应用未损坏的站点元缓存（车辆/芯片显隐），供草稿恢复与下拉列表立即过滤；过期缓存不得继续信任 vault_public
       var cachedMeta = readSiteMetaCache();
-      if (cachedMeta && cachedMeta.hidden_cars.length) {
-        broadcastHiddenCars(cachedMeta.hidden_cars);
+      if (cachedMeta) {
+        var cachedApply = cachedMeta;
+        if (!cachedMeta.fresh) {
+          clearStaleVaultPublicInCache();
+          cachedApply = stripStaleVaultPublic(cachedMeta);
+          broadcastSiteVisibility(cachedApply);
+        } else if (cachedApply.hidden_cars.length || Object.keys(cachedApply.car_visibility).length || Object.keys(cachedApply.chip_visibility).length || cachedApply.vault_upcoming.cars.length || cachedApply.vault_upcoming.chips.length || cachedApply.vault_public.cars.length || cachedApply.vault_public.chips.length) {
+          broadcastSiteVisibility(cachedApply);
+        }
       }
 
       // 渲染挂载容器与面板骨架
@@ -2324,6 +2736,13 @@
     onCarChanged: function (carOrId) {
       var prevCarId = state.currentCarId;
       var nextCarId = !carOrId ? null : (typeof carOrId === 'object' ? carOrId.id : carOrId);
+      if (nextCarId && nextCarId !== -1) {
+        var nextVis = (typeof window.__arcGetCarVisibility === 'function') ? window.__arcGetCarVisibility(nextCarId) : getCarVisibilityLocal(nextCarId);
+        if (nextVis === 'hidden' || nextVis === 'upcoming') {
+          carOrId = null;
+          nextCarId = null;
+        }
+      }
       if (nextCarId && prevCarId !== null && String(prevCarId) === String(nextCarId) && state.isFetchingRemote) {
         return;
       }
@@ -4831,6 +5250,16 @@
       var chkAnon = document.getElementById('cpChkAnon');
       if (!activeModal || !titleInput) return;
 
+      if (state.currentCarId && state.currentCarId !== -1) {
+        var saveCarState = (typeof window.__arcGetCarVisibility === 'function')
+          ? window.__arcGetCarVisibility(state.currentCarId)
+          : getCarVisibilityLocal(state.currentCarId);
+        if (saveCarState === 'hidden' || saveCarState === 'upcoming') {
+          CommunityPlans.toast(bi('当前车辆暂未公开展示，无法保存或提交方案', 'This vehicle is not publicly available for saving or submitting'));
+          return;
+        }
+      }
+
       var title = titleInput.value.trim();
       var notes = notesInput ? Utils.truncateChars(notesInput.value.trim(), 300) : '';
       var params = ParamsIO.capture();
@@ -5860,7 +6289,7 @@
       };
       var normalizeChipId = function (value) {
         var s = String(value || '').trim();
-        return /^[a-z0-9_-]{1,32}$/.test(s) ? s : '';
+        return (/^[a-z0-9_-]{1,32}$/.test(s) && !isUnsafeChipKey(s)) ? s : '';
       };
       var normalizeMinRead = function (value) {
         var n = parseInt(value, 10);
@@ -5940,11 +6369,25 @@
     },
 
     applyHiddenCarsFromMeta: function (rawHidden) {
+      if (rawHidden && typeof rawHidden === 'object' && !Array.isArray(rawHidden)) {
+        var res = broadcastSiteVisibility(rawHidden);
+        return res.hidden_cars;
+      }
       return broadcastHiddenCars(rawHidden);
+    },
+
+    applySiteVisibilityFromMeta: function (rawMeta) {
+      return broadcastSiteVisibility(rawMeta || {});
+    },
+
+    getCarVisibility: function (id) {
+      return getCarVisibilityLocal(id);
     },
 
     // 页面打开时独立拉取站点公告与开关配置
     fetchSiteConfig: function () {
+      var localCacheBeforeFetch = readSiteMetaCache();
+      var localVersion = localCacheBeforeFetch ? localCacheBeforeFetch.config_version : '';
       fetch('/api/plans?meta=site_config', {
         method: 'GET',
         cache: 'no-store',
@@ -5960,9 +6403,24 @@
           }
           var json = resObj.data;
           if (json && json.site_meta && typeof json.site_meta === 'object') {
-            var hiddenIds = CommunityPlans.applyHiddenCarsFromMeta(json.site_meta.hidden_cars);
-            json.site_meta.hidden_cars = hiddenIds;
-            writeSiteMetaCache(hiddenIds, CommunityPlans.normalizeAnnouncementMeta(json.site_meta.announcement));
+            window.__ARC_SITE_META_LOADED = true;
+            var serverVersion = pickServerConfigVersion(json);
+            var effectiveVersion = serverVersion || localVersion;
+            var vis = broadcastSiteVisibility({
+              hidden_cars: json.site_meta.hidden_cars,
+              car_visibility: json.site_meta.car_visibility,
+              chip_visibility: json.site_meta.chip_visibility,
+              vault_upcoming: json.site_meta.vault_upcoming,
+              vault_public: json.site_meta.vault_public,
+              config_version: effectiveVersion
+            });
+            json.site_meta.hidden_cars = vis.hidden_cars;
+            json.site_meta.car_visibility = vis.car_visibility;
+            json.site_meta.chip_visibility = vis.chip_visibility;
+            json.site_meta.vault_upcoming = vis.vault_upcoming;
+            json.site_meta.vault_public = vis.vault_public;
+            json.site_meta.config_version = effectiveVersion;
+            writeSiteMetaCache(vis, CommunityPlans.normalizeAnnouncementMeta(json.site_meta.announcement), effectiveVersion);
             state.siteMeta = Object.assign({}, state.siteMeta, json.site_meta);
             var saveModal = document.getElementById('cpSaveModal');
             var chkSync = document.getElementById('cpChkSyncCommunity');
@@ -5987,7 +6445,15 @@
         })
         .catch(function () {
           var cached = readSiteMetaCache();
-          if (cached && cached.hidden_cars.length) broadcastHiddenCars(cached.hidden_cars);
+          if (!cached) return;
+          if (cached.fresh) {
+            if (cached.hidden_cars.length || Object.keys(cached.car_visibility).length || Object.keys(cached.chip_visibility).length || cached.vault_upcoming.cars.length || cached.vault_upcoming.chips.length || cached.vault_public.cars.length || cached.vault_public.chips.length) {
+              broadcastSiteVisibility(cached);
+            }
+            return;
+          }
+          clearStaleVaultPublicInCache();
+          broadcastSiteVisibility(stripStaleVaultPublic(cached));
         });
     },
 

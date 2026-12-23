@@ -946,3 +946,52 @@
   4. `sw.js`：递增 `calc-shell-v192` → `calc-shell-v193`（含首行注释，`chip_chenyu.png` 已在 `PRECACHE`）。
 - 涉及文件：`csp-scripts/index-11.js`、`scripts/build-seo-pages.mjs`、`guide.html`、`cars/10078.html`、`README.md`、`.agents/skills/ace-racer-update/SKILL.md`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node --check csp-scripts/index-11.js`、`node --check sw.js` 通过；`node scripts/build-seo-pages.mjs --check` 零差异；`node scripts/verify-guide-formulas.mjs` 通过；`python scripts/test-ace-core.py` 与 `python scripts/test-identity-sync.py` 通过；`data/icon/chip_chenyu.png` 存在（26,909 bytes）且 B 站 CDN `https://i0.hdslb.com/bfs/openplatform/4727f0f737276ff6a1295f811446143e7d8718b4.png` 实测 `200 OK`；临时 Playwright 实测通过：复仇者（10078）可选可装备，装备前后 `E` 由 `1.0` → `1.1`（`chipEffBonus() = 0.10`），首发差值由 `17.160%` 降至 `12.076%`；雅典娜（12083）与隐匿猎手（10082）等非复仇者均不可装备且 `chipRestore('chenyu')` / `chipEquip('chenyu')` 被拦截；`?s=` 分享链接回灌成功恢复 `chenyu` 与 `E = 1.1`；`guide.html` 显示「11 颗已实装特殊芯片」「即将上线 2 颗芯片」，至美：沉鱼位于已实装特殊芯片区（标注「限复仇者」），即将上线区仅剩至美：闭月与烛龙之芯；临时测试脚本已按删除六步法清理。
+
+## 2026-12-23 三态显隐（public / upcoming / hidden）车辆与芯片全链路前台消费与详情页防闪（SW v194）
+
+- 改动：
+  1. 统一 `arc_site_meta_cache_v1` 状态模型：`hidden_cars` 数组、`car_visibility`（正整数 ID → `upcoming` / `hidden`，兼容合并旧 `hidden_cars`）、`chip_visibility`（小写 `[a-z0-9_-]{1,32}` → `upcoming` / `hidden`）、`site_meta` 内完整保留 `hidden_cars` / `car_visibility` / `chip_visibility` / `announcement`；全局维护 `window.__ARC_HIDDEN_CARS`（仅 hidden）、`window.__ARC_CAR_VISIBILITY`、`window.__ARC_CHIP_VISIBILITY`，变更时同步派发 `arc:site-visibility` 并保留 `arc:hidden-cars` 兼容；
+  2. `scroll-early.js`：对 `/cars/<id>.html` 在 body 绘制前同步读取站点元缓存，命中 `hidden` / `upcoming` 时立即添加 `html.arc-early-lock`、`data-arc-early-lock` 与极简锁屏样式（含深浅双主题背景色 `#0f1014` / `#f4f5f8`），不引入网络请求或异步阻塞；
+  3. `seo-pages.js` / `seo-pages.css`：兼容新旧缓存格式与芯片显隐写入并保留公告；详情页按 `hidden`（该车型暂未公开展示）与 `upcoming`（该车型即将上线，琥珀色图标与按钮）渲染锁屏遮罩，确认非公开时用 body 锁类隐藏其他子元素防闪，最新配置恢复 `public` 时立即移除极早期锁、样式与遮罩；目录页 `hidden` 隐藏卡片、`upcoming` 保留位置并脱敏为「即将上线」占位（移除参数胶囊、数值与链接，恢复 `public` 无损还原原始卡片）；
+  4. `csp-scripts/index-08.js`：新增 `getCarVisibility` 与 `window.__arcGetCarVisibility`；选车下拉跳过 `hidden`，`upcoming` 渲染为不可选的即将上线占位且不显示充能/时长等数值；筛选同步处理不可选与搜索占位；选中车辆转为非公开时立即清空并重绘；监听 `arc:site-visibility` 刷新；
+  5. `csp-scripts/index-11.js`：新增 `_getChipEffectiveState`，`comingSoon` 芯片 `zhulong` / `biyue` 强制维持 `upcoming`（仅允许 `hidden`），其余按 `chip_visibility` 生效；芯片网格全量与增量路径按可见芯片数重建并过滤 `hidden`、禁用 `upcoming`（即将上线 / 敬请期待）；已装备芯片变为非公开时自动卸下并重算；队友辅助车选择器统一排除非公开车辆；
+  6. `site-drawer.js` / `site-drawer.css`：兼容 `__ARC_CAR_VISIBILITY` 与 `arc:site-visibility`；抽屉列表跳过 `hidden`，`upcoming` 渲染为带「即将上线」徽章的禁用条目且不可跳转详情页；
+  7. `community-plans.js`：缓存读写完整保留车辆与芯片显隐及公告；拉取 `site_config` 后同步写入三套全局状态并派发双事件；草稿恢复、方案保存提交、公告车辆附件与车辆变更联动统一将 `hidden` / `upcoming` 视为不可选；
+  8. `sw.js`：递增 `calc-shell-v193` → `calc-shell-v194`（未预缓存 `cars/*.html`）。
+- 涉及文件：`scroll-early.js`、`seo-pages.js`、`seo-pages.css`、`csp-scripts/index-08.js`、`csp-scripts/index-11.js`、`site-drawer.js`、`site-drawer.css`、`community-plans.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：全部改动 JS 通过 `node --check`；`node scripts/build-seo-pages.mjs --check` 零差异；`python scripts/test-ace-core.py` 通过；临时 Playwright 实测通过（主站下拉 hidden 隐藏 / upcoming 脱敏不可选、芯片 `catnap` 隐藏与 `hunter` / `zhulong` / `biyue` 即将上线禁用、已装备芯片变非公开自动卸下、选车变非公开清空、抽屉脱敏条目、目录页 hidden/upcoming/恢复 public、详情页 hidden/upcoming 遮罩与恢复 public、阻断主脚本时 `scroll-early` 极早期锁定及浅色背景、旧 `hidden_cars` 缓存兼容与新旧缓存字段互通）；公开仓库防呆守卫 worktree 模式仅命中未跟踪 `video-community/` 内音频二进制既有误报，本次改动 JS/CSS 零敏感词条；临时测试脚本已按删除六步法清理。
+
+## 2026-12-23 保险库芯片/车辆声明式动态水合与零 eval 安全接入（SW v195）
+
+- 改动：
+  1. 统一 `arc_site_meta_cache_v1` 透传 `vault_upcoming` / `vault_public`（车辆与芯片字段白名单、数组与类型校验、图标路径校验，仅存纯数据不存函数），同步维护 `window.__ARC_VAULT_UPCOMING`、`window.__ARC_VAULT_PUBLIC`，并从 `arc:site-visibility` 事件详情透传；服务端 `site_config` 成功拉取后标记 `window.__ARC_SITE_META_LOADED`；保险库占位芯片在已加载后既不在预告也不在公开列表时按 hidden 彻底隐藏并自动卸下；缓存有最新状态时优先即时应用；
+  2. `csp-scripts/index-11.js`：保留 `STATIC_CHIP_REGISTRY` 中纯脱敏占位，新增零 `eval` / 零 `new Function` 的声明式 `_buildVaultChipDef` 与预告芯片构造器，动态合成 `CHIP_REGISTRY`；后端文本经 HTML 转义后再渲染、图标严格正则校验、`allowedCarIds` 仅保留正整数并生成 `canEquip`；声明式公式接入 `scale` / `cycle` / `firstCharge` / `efficiencyBonus` / `ultThreshold` / `ultDurationMult` / `ultChargeEnd` / `ultCostCurrentPct`（每轮按阈值比例扣除开大消耗，不受反制与充能效率影响）与 `assistBonus` / `assistBonusSelf` / `assistCarIds`（接入 `chipAssistBonus`、`getTeamDeviceTerms`、`assistFormulaLine` 与循环/团魂对账，补全 `_chipEnergyTags` 与循环解析盒直白文案）；可见性事件触发重组注册表、清空网格缓存、卸下非公开或失配芯片后重绘并重算；
+  3. `csp-scripts/index-08.js` / `v4.js` / `desk.js` / `site-drawer.js`：保险库预告新车以脱敏不可选占位展示在主站选车下拉与全站抽屉；保险库公开新车经字段白名单校验后按 `id` 去重并入运行时车辆列表（不改写静态 `CAR_DATABASE`），立即支持选车自动填充、计算、百科与抽屉查看；切回非公开时即时移除并清空已选状态；
+  4. `community-plans.js` 的 `OFFICIAL_CHIP_META` 兜底表移除提前写入的未公开芯片真实效果条目（改由通用脱敏名称与描述兜底），确保公开仓不残留限定效果数值或技能说明；
+  5. `sw.js`：递增 `calc-shell-v194` → `calc-shell-v195`。
+- 原因：配合后端私有内容保险库动态下发与三态切换，确保未公开数据零硬编码、零 HTML 注入与零动态代码执行风险。
+- 涉及文件：`community-plans.js`、`seo-pages.js`、`csp-scripts/index-08.js`、`csp-scripts/index-11.js`、`site-drawer.js`、`v4.js`、`desk.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：全部改动 JS 通过 `node --check`；`node scripts/build-seo-pages.mjs --check` 零差异；`python scripts/test-ace-core.py` 通过；临时 Playwright 实测通过（`hidden` 彻底消失并自动卸下已装备芯片、`upcoming` 芯片与车辆均为脱敏不可选占位并写入缓存、`public` 动态水合两枚芯片与两辆新车、描述/属性 HTML 转义无注入、闭月循环开大消耗与结束充能计算差值精确且解析盒/标签文案齐全、烛龙辅助能量加成本车与异车两档数值精确、团魂模式 `calculate()` 与 `_tmFirst()` / `_tmLoop()` 零对账告警、车辆切回非公开移除并清空已选、缓存/广播字段白名单与类型钳制）；公开仓库防呆守卫针对改动文件零命中（整工作区模式仍仅命中未跟踪音频目录既有误报）；临时测试脚本已按删除六步法清理。
+- git 状态：仅本地未提交（按要求未 commit / push）。
+
+## 2026-12-23 红队第 1 轮修复：保险库公开装备、闭月/烛龙公式口径、缓存 TTL 与保留字防护（SW v196）
+
+- 改动：
+  1. `csp-scripts/index-11.js`：`_buildVaultChipDef` 仅在 `allowedCarIds` 过滤后为非空正整数数组时才挂载 `canEquip`，无白名单芯片（如 `zhulong`）默认全车通用；`assistCarIds` 仅用于 `assistBonusSelf` / `assistBonus` 选择，不参与装备白名单；新增 `chipRaceTimeDelta()` 与芯片卡标签「完赛时间 −1 秒」、首发/循环解析盒属性提示（仅展示，不改核心充能）；闭月开大消耗统一按循环实际开大阈值 `targetLoop` 扣除，循环解析行明确显示「开大消耗 −13.500%（90% × 15%）」，首发解析盒标注「首发不扣除」；`chipId` 校验统一拒绝 `__proto__` / `constructor` / `prototype`，`_recomposeChipRegistry` 的 `pubById` / `upById`（以及 `seen` / `pubSet` / `upSet`）改用 `Object.create(null)`，过期缓存不在启动时信任旧 `vault_public`；
+  2. `community-plans.js` / `seo-pages.js`：`arc_site_meta_cache_v1` 读写增加 60 秒 TTL 与 `config_version` 校验与透传；`fetch('/api/plans?meta=site_config')` 失败且缓存已过期时清空本地与全局 `vault_public`；服务端返回新 `config_version` 时立即覆写缓存并广播 `arc:site-visibility`（事件详情附带 `config_version`）；芯片显隐/公告芯片 ID 校验统一拦截保留字键；
+  3. `guide.html` 模板与 `scripts/build-seo-pages.mjs`：即将上线占位卡补充 `data-chip-id`、计数 badge 与胶囊标记；`seo-pages.js` 监听并应用 `arc:site-visibility`，当占位芯片既不在 `vault_upcoming` 也不在 `vault_public` 时动态隐藏并更新计数，`upcoming` 保持现状；重新生成 `guide.html` / `sitemap.xml`；
+  4. `sw.js`：递增 `calc-shell-v195` → `calc-shell-v196`。
+- 涉及文件：`csp-scripts/index-11.js`、`community-plans.js`、`seo-pages.js`、`scripts/build-seo-pages.mjs`、`guide.html`、`sitemap.xml`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：全部改动 JS 通过 `node --check`；`node scripts/build-seo-pages.mjs --check` 零差异；`node scripts/verify-guide-formulas.mjs`、`python scripts/test-ace-core.py`、`python scripts/test-identity-sync.py` 均通过；临时 Playwright 实测通过（`zhulong` 公开后烛龙 `12006` 与普通车 `10072` 均可装备且辅助加成分别为 `+30%` / `+20%`、`raceTimeDelta` 标签与解析提示正常；`biyue` 仅 `10099` 可装备且 `10072` 锁定，加速装置 `80%` 首发 / `90%` 循环下消耗 `13.500` 与公式对账 `calculate()` / `_tmFirst()` / `_tmLoop()` 误差 `< 0.0005` 零告警，`counter=100` / `efficiency=0` 与多芯片叠加无 NaN；`guide.html` `hidden` 占位卡消失且计数 `1`、`upcoming` 保持 `2`；主站与 guide 过期缓存 + 请求失败均清空 `vault_public`，`config_version` 变化即时覆写缓存并广播；伪造 `__proto__` / `constructor` / `prototype` 键与芯片均被拦截）；临时脚本已按删除六步法清理。
+- git 状态：仅本地未提交（按要求未 commit / push）。
+
+## 2026-12-23 红队第 2 轮剩余修复：过期缓存双清 vault 列表与静态页首次 config_version 校验（SW v197）
+
+- 改动：
+  1. `community-plans.js` / `seo-pages.js`：`stripStaleVaultPublic` 与 `clearStaleVaultPublicInCache` 在缓存过期、离线且缓存已过期或 `config_version` 不匹配时同步清空 `vault_upcoming` 与 `vault_public`（含 `site_meta` 内副本），避免从 `upcoming` 切回 `hidden` 后旧占位继续展示；
+  2. `seo-pages.js`：`initHiddenCarsMeta()` 命中 60 秒新鲜缓存时先立即应用防闪，但每页仍以 `{ cache: 'no-store' }` 校验一次 `site_config`；返回 `config_version` 与本地一致则跳过冗余刷新，不同则立即覆写缓存并应用显隐（派发 `arc:site-visibility`）；
+  3. `csp-scripts/index-11.js`：`_chipCacheFresh` 增加 `config_version` 失配判定，`_chipCacheVaultLists` 读取 `upcomingChips` / `publicChips` 均受新鲜度约束，过期或版本不匹配视作空；
+  4. `sw.js`：递增 `calc-shell-v196` → `calc-shell-v197`。
+- 涉及文件：`community-plans.js`、`seo-pages.js`、`csp-scripts/index-11.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：全部改动 JS 通过 `node --check`；`node scripts/build-seo-pages.mjs --check` 零差异；`python scripts/test-ace-core.py` 通过；临时 Playwright 实测通过（静态页/主站过期缓存 + 接口失败时 localStorage 与全局及事件中的 `vault_upcoming` / `vault_public` 同时清空；静态页新鲜缓存仍携带 `cache: 'no-store'` 校验一次 `site_config`，版本变化覆写缓存并刷新隐藏车辆卡片与事件，版本一致不重复刷新；`_chipCacheVaultLists` 过期与版本失配均返回空、新鲜缓存正常返回两列表）；临时脚本已按删除六步法清理。
+- git 状态：仅本地未提交（按要求未 commit / push）。

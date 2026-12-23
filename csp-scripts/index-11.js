@@ -9,6 +9,17 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
 
        var isRestoringConfig = false;
 
+       function _arcCarVisibilityState(id) {
+           var fn = (typeof getCarVisibility === 'function') ? getCarVisibility : window.__arcGetCarVisibility;
+           if (typeof fn === 'function') return fn(id);
+           if (typeof isCarHidden === 'function' && isCarHidden(id)) return 'hidden';
+           return 'public';
+       }
+       function _arcCarUnavailable(id) {
+           var st = _arcCarVisibilityState(id);
+           return st === 'hidden' || st === 'upcoming';
+       }
+
        function toggleTheme() {
            _closeDropdown(document.getElementById('authorMenu'));
            var btn = document.getElementById('themeBtn');
@@ -902,13 +913,15 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             // Handle car parameter after config (if any)
             if (urlParams.has('car')) {
                 var carId = parseInt(urlParams.get('car'), 10);
-                if (carId > 0 && CAR_DATABASE) {
-                    var found = null;
-                    for (var ci = 0; ci < CAR_DATABASE.length; ci++) {
-                        if (CAR_DATABASE[ci].id === carId) { found = CAR_DATABASE[ci]; break; }
+                if (carId > 0) {
+                    var found = (typeof window.__arcCarById === 'function') ? window.__arcCarById(carId) : null;
+                    if (!found && typeof CAR_DATABASE !== 'undefined' && CAR_DATABASE) {
+                        for (var ci = 0; ci < CAR_DATABASE.length; ci++) {
+                            if (CAR_DATABASE[ci].id === carId) { found = CAR_DATABASE[ci]; break; }
+                        }
                     }
                      if (found) {
-                         if (typeof isCarHidden === 'function' && isCarHidden(found.id)) {
+                         if (_arcCarVisibilityState(found.id) !== 'public') {
                              if (typeof window.pickCar === 'function') window.pickCar(found.id);
                          } else {
                              _selectedCar = found;
@@ -1779,13 +1792,25 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                firstUltTotal += tdx.devFirst;
            } else if (tdx.teamOn) {
                stepTeamFirst = tdx.teamFirst.toFixed(3);
-               formulaFirstStr += assistFormulaLine(_("⑩ ", "10. "), _("队友辅助", "Ally Assist"), tdx.teamBase, tdx.teamCore, tdx.soul, defenseMult, efficiencyMult, tdx.teamFirstCount, tdx.teamFirst, tdx.teamFull);
+                formulaFirstStr += assistFormulaLine(_("⑩ ", "10. "), _("队友辅助", "Ally Assist"), tdx.teamBase, tdx.teamCore, tdx.soul, defenseMult, efficiencyMult, tdx.teamFirstCount, tdx.teamFirst, tdx.teamFull, tdx.assistBonus);
                firstUltTotal += tdx.teamFirst;
            }
 
            if (chipAggRes.first > 0) {
                formulaFirstStr += _("⑪ 特殊芯片首发充能：+", "11. Special Chip 1st Ult: +") + chipAggRes.first.toFixed(3) + "%<br>";
                firstUltTotal += chipAggRes.first;
+           }
+           var chipLoopCostPctFirst = (typeof chipLoopCostPct === 'function') ? chipLoopCostPct() : 0;
+           if (chipLoopCostPctFirst > 0) {
+               formulaFirstStr += _("⑫ 保险库芯片开大能量消耗：首发不扣除（首发凑满阈值后才开大，开大消耗仅计入后续循环）", "12. Vault Chip Ult Energy Cost: not deducted on the 1st ult (the ult only fires after the threshold is filled; the cost applies to subsequent loops)") + "<br>";
+           }
+           var raceTimeDeltaFirst = (typeof chipRaceTimeDelta === 'function') ? chipRaceTimeDelta() : 0;
+           var raceTimeHintText = '';
+           if (raceTimeDeltaFirst !== 0) {
+               var rtdSign = raceTimeDeltaFirst < 0 ? '−' : '+';
+               var rtdAbsText = _chipPct(Math.abs(raceTimeDeltaFirst));
+               raceTimeHintText = _("完赛时间属性提示：", "Finish-time attribute hint: ") + rtdSign + rtdAbsText + _(" 秒（仅作属性展示，不改变核心充能百分比）", " s (display only; core charge percentage unchanged)");
+               formulaFirstStr += "⑬ " + raceTimeHintText + "<br>";
            }
            firstUltTotal = Math.floor(firstUltTotal * 1000 + 0.000001) / 1000;
            // 对账：团魂反算用的是 _tmFirst()（同一套公式的纯函数版）。两边对不上说明有人只改了一边
@@ -1826,6 +1851,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                        : _("其他条件不变，30 个氮气以内都无法首发（反算最多只试到 30 个）。", "Other things equal, no first ult within 30 nitros (the solver only tries up to 30).")) + "</span>";
            }
 
+           var chipLoopCostVal = (typeof chipLoopCost === 'function') ? chipLoopCost(targetLoop) : 0;
            var loopFixedEmpowerBase = (queyiPerSecond * Math.floor(actualUltDuration + 0.000001) + fusuTotalBonus + huishouBonus + jiezouLoopCount * 4.0);
            var loopFixedEmpower = loopFixedEmpowerBase * defenseMult;
            var loopHuaxinOutput = (huaxinLoopCount * 7.0) * defenseMult * efficiencyMult;
@@ -1834,8 +1860,8 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            var loopExtraUltOutput = extraUltLoopVal * defenseMult * efficiencyMult;
            var loopPerSecOutput = Math.floor(actualUltDuration + 0.000001) * extraPerSecLoopVal * defenseMult * efficiencyMult;
            var loopCustomTrigOutput = customTrigVal * customTrigLoopCount * defenseMult * efficiencyMult;
-           
-           var loopGrandTotal = loopFixedEmpower + loopHuaxinOutput + loopNitroTotalOutput + loopExtraUltOutput + loopPerSecOutput + loopCustomTrigOutput + tdx.loop + (chipAggRes.loop || 0);
+
+           var loopGrandTotal = loopFixedEmpower + loopHuaxinOutput + loopNitroTotalOutput + loopExtraUltOutput + loopPerSecOutput + loopCustomTrigOutput + tdx.loop + (chipAggRes.loop || 0) - chipLoopCostVal;
 
            loopGrandTotal = Math.floor(loopGrandTotal * 1000 + 0.000001) / 1000;
 
@@ -1886,7 +1912,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
 
            var reqHuinengLoop = 0;
            if (nitrosPerUlt > 0 && efficiencyMult > 0 && defenseMult > 0 && currentBaseNitro > 0) {
-               var remainForLoopUlt = target - loopFixedEmpower - loopHuaxinOutput - loopExtraUltOutput - loopPerSecOutput - loopCustomTrigOutput - tdx.loop - (chipAggRes.loop || 0);
+                var remainForLoopUlt = target - loopFixedEmpower - loopHuaxinOutput - loopExtraUltOutput - loopPerSecOutput - loopCustomTrigOutput - tdx.loop - (chipAggRes.loop || 0) + chipLoopCostVal;
                var singleNeeded = remainForLoopUlt / nitrosPerUlt;
                var baseNeeded = singleNeeded / (defenseMult * efficiencyMult);
                reqHuinengLoop = (((baseNeeded - specBonus - extraNitroLoopVal) / currentBaseNitro) - 1) * 100;
@@ -1919,7 +1945,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                var stepLoop_CustomTrig = loopCustomTrigOutput.toFixed(3);
                formulaLoopStr += _("⑥ 自定义触发自充：[触发(", "6. Custom Trigger: [Trig(") + customTrigLoopCount + _("次 × ", " times × ") + customTrigVal + _("%)] × (1-反制％) × 充能效率(", "%)] * (1-Counter%) * Eff(") + (efficiencyMult*100).toFixed(0) + "%) = <b>" + stepLoop_CustomTrig + "</b><br>";
            }
-           var stepLoop_Dev = '', stepLoop_Team = '', stepLoop_Chip = '';
+            var stepLoop_Dev = '', stepLoop_Team = '', stepLoop_Chip = '', stepLoop_ChipCost = '';
            if (tdx.dev === 'loop') {
                stepLoop_Dev = tdx.devLoopLoop.toFixed(3);
                formulaLoopStr += _("⑦ 循环装置：[每次用氮 13% × <b>", "7. Loop Device: [13% per nitro × <b>") + nitrosPerUlt + _("</b>次]（固定值）= <b>", "</b>] (fixed) = <b>") + stepLoop_Dev + "</b><br>";
@@ -1928,16 +1954,33 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                formulaLoopStr += assistFormulaLine(_("⑦ ", "7. "), deviceName(tdx.dev), tdx.devBase, 1, tdx.soul, defenseMult, efficiencyMult, tdx.devLoopCount, tdx.devLoop);
            } else if (tdx.teamOn) {
                stepLoop_Team = tdx.teamLoop.toFixed(3);
-               formulaLoopStr += assistFormulaLine(_("⑦ ", "7. "), _("队友辅助", "Ally Assist"), tdx.teamBase, tdx.teamCore, tdx.soul, defenseMult, efficiencyMult, tdx.teamLoopCount, tdx.teamLoop, tdx.teamFull);
+                formulaLoopStr += assistFormulaLine(_("⑦ ", "7. "), _("队友辅助", "Ally Assist"), tdx.teamBase, tdx.teamCore, tdx.soul, defenseMult, efficiencyMult, tdx.teamLoopCount, tdx.teamLoop, tdx.teamFull, tdx.assistBonus);
            }
            if (chipAggRes.loop > 0) {
                stepLoop_Chip = chipAggRes.loop.toFixed(3);
                var hasCyclicPeak = (chipAggRes.items || []).some(function (it) { return it && it.def && it.def.cycle > 1 && it.ur > 0; });
                var loopChipHint = hasCyclicPeak ? _('（仅触发轮生效，如二大放完后充给三大）', ' (trigger rounds only, e.g. 2nd ult -> 3rd)') : '';
+               var ultEndParts = [];
+               (chipAggRes.items || []).forEach(function (it) {
+                   if (!it || !it.def || !(it.def.ultChargeEnd > 0)) return;
+                   var cePct = _chipPct(it.def.ultChargeEnd);
+                   var scZh = it.def.scale === 'none' ? '' : (it.def.scale === 'D' ? ' × (1−反制)' : ' × (1−反制) × 充能效率');
+                   var scEn = it.def.scale === 'none' ? '' : (it.def.scale === 'D' ? ' × (1-Counter)' : ' × (1-Counter) × Eff');
+                   ultEndParts.push(_('大招结束 +', 'On ult end +') + cePct + '%' + (currentLang === 'en' ? scEn : scZh));
+               });
+               if (ultEndParts.length) loopChipHint = _('（', ' (') + ultEndParts.join(_('；', '; ')) + _('）', ')');
                formulaLoopStr += _("⑧ 特殊芯片循环充能：+", "8. Special Chip Loop: +") + stepLoop_Chip + "%" + loopChipHint + "<br>";
            }
+           if (chipLoopCostVal > 0) {
+               stepLoop_ChipCost = chipLoopCostVal.toFixed(3);
+               var costPctTotal = (typeof chipLoopCostPct === 'function') ? chipLoopCostPct() : 0;
+               formulaLoopStr += _("⑧b 保险库芯片开大能量消耗：开大消耗 −", "8b. Vault Chip Ult Energy Cost: Ult cost −") + chipLoopCostVal.toFixed(3) + _("%（", "% (") + targetLoop + _("% × ", "% × ") + _chipPct(costPctTotal) + _("%）", "%)") + _("（按循环实际开大阈值 ", " (based on the loop ult threshold ") + targetLoop + _("% 扣除，不受反制与充能效率影响）", "%, unaffected by Counter or Eff)") + "<br>";
+           }
+           if (raceTimeHintText) {
+               formulaLoopStr += "⑫ " + raceTimeHintText + "<br>";
+           }
            formulaLoopStr += "-------------------------<<br>";
-           var loopSumExpr = stepLoop_Empower + " + " + stepLoop_Huaxin + " + " + stepLoop_Nitro + (extraUltLoopVal > 0 ? " + " + stepLoop_ExtraUlt : "") + (extraPerSecLoopVal > 0 ? " + " + stepLoop_ExtraPerSec : "") + (customTrigLoopCount > 0 ? " + " + stepLoop_CustomTrig : "") + (stepLoop_Dev ? " + " + stepLoop_Dev : "") + (stepLoop_Team ? " + " + stepLoop_Team : "") + (stepLoop_Chip ? " + " + stepLoop_Chip : "");
+           var loopSumExpr = stepLoop_Empower + " + " + stepLoop_Huaxin + " + " + stepLoop_Nitro + (extraUltLoopVal > 0 ? " + " + stepLoop_ExtraUlt : "") + (extraPerSecLoopVal > 0 ? " + " + stepLoop_ExtraPerSec : "") + (customTrigLoopCount > 0 ? " + " + stepLoop_CustomTrig : "") + (stepLoop_Dev ? " + " + stepLoop_Dev : "") + (stepLoop_Team ? " + " + stepLoop_Team : "") + (stepLoop_Chip ? " + " + stepLoop_Chip : "") + (stepLoop_ChipCost ? " − " + stepLoop_ChipCost : "");
            if (carryFirstOn) {
                formulaLoopStr += _("循环自身产出：", "Loop Self Output: ") + loopSumExpr + " = <b>" + loopGrandTotal.toFixed(3) + "%</b><br>";
                if (firstOverflowCarry > 0) {
@@ -2036,7 +2079,10 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
        function _mc(id) { var e = document.getElementById(id); return !!(e && e.checked); }
        function _f3(x) { return Math.floor(x * 1000 + 0.000001) / 1000; }
        function _d(x) { return String(+(+x).toFixed(4)); }   // 系数显示：0.8200000000000001 → 0.82
-       function _carById(id) { return window.__carById ? window.__carById(id) : null; }
+       function _carById(id) {
+           if (typeof window.__arcCarById === 'function') return window.__arcCarById(id);
+           return window.__carById ? window.__carById(id) : null;
+       }
        var _OK_ICO = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
        var _WARN_ICO2 = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4L12 3.5z"/><path d="M12 10v4.2M12 17v.01"/></svg>';
 
@@ -2974,7 +3020,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             { id: 'supreme', zh: '至尊芯片', en: 'Supreme Chips', subZh: '至尊 / 墨染 / 至美系列', subEn: 'Supreme / Ink / Peerless' },
             { id: 'overclock', zh: '超频芯片', en: 'Overclock Chips' }
         ];
-        var CHIP_REGISTRY = [
+        var STATIC_CHIP_REGISTRY = [
             {
                 id: 'acecore', category: 'core', slotType: 'core', icon: 'chip_wphx.png',
                 name: { zh: '王牌核心', en: 'Ace Core' },
@@ -3201,8 +3247,274 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                 }
             }
         ];
+        var CHIP_REGISTRY = STATIC_CHIP_REGISTRY.slice();
+        var _vaultChipFallback = null;
+        var _vaultChipPubIdSet = {};
+        var _vaultChipUpIdSet = {};
+
+        function _chipEsc(s) {
+            return String(s === undefined || s === null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        var UNSAFE_CHIP_KEYS = ['__proto__', 'constructor', 'prototype'];
+        function _chipIdSafe(id) {
+            return typeof id === 'string'
+                && /^[a-z0-9_-]{1,32}$/.test(id)
+                && UNSAFE_CHIP_KEYS.indexOf(id.toLowerCase()) === -1;
+        }
+        function _chipPlainText(raw, maxLen) {
+            if (typeof raw !== 'string') return '';
+            var s = raw.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+            if (maxLen > 0 && s.length > maxLen) s = s.slice(0, maxLen);
+            return s;
+        }
+        function _chipLang(raw, maxLen) {
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+            var zh = _chipPlainText(raw.zh, maxLen);
+            var en = _chipPlainText(raw.en, maxLen);
+            if (!zh && !en) return null;
+            return { zh: zh || en, en: en || zh };
+        }
+        function _chipNumClamp(raw, def, min, max) {
+            if (typeof raw !== 'number' || !Number.isFinite(raw)) return def;
+            var n = raw;
+            if (typeof min === 'number' && n < min) n = min;
+            if (typeof max === 'number' && n > max) n = max;
+            return n;
+        }
+        function _chipIntClamp(raw, def, min, max) {
+            if (typeof raw !== 'number' || !Number.isFinite(raw)) return def;
+            var n = Math.floor(raw);
+            if (n < min) n = min;
+            if (n > max) n = max;
+            return n;
+        }
+        function _chipCategoryAllowed(cat) {
+            for (var i = 0; i < CHIP_CATEGORIES.length; i++) if (CHIP_CATEGORIES[i].id === cat) return true;
+            return false;
+        }
+        function _chipIconSafe(raw) {
+            if (typeof raw !== 'string') return '';
+            var s = raw.trim();
+            if (s.length > 80) return '';
+            if (!/^[a-z0-9_.-]+\.(png|webp)$/i.test(s)) return '';
+            return s;
+        }
+        function _chipAllowedCarIds(raw) {
+            var out = [];
+            if (!Array.isArray(raw)) return out;
+            for (var i = 0; i < raw.length && out.length < 200; i++) {
+                var n = raw[i];
+                if (typeof n !== 'number' || !Number.isFinite(n) || Math.floor(n) !== n || n <= 0) continue;
+                if (out.indexOf(n) === -1) out.push(n);
+            }
+            return out;
+        }
+        function _chipCacheFresh(obj) {
+            var ts = Number(obj && obj.ts);
+            if (!isFinite(ts) || ts <= 0) return false;
+            var age = Date.now() - ts;
+            if (age < 0 || age >= 60000) return false;
+            var sm = (obj.site_meta && typeof obj.site_meta === 'object' && !Array.isArray(obj.site_meta)) ? obj.site_meta : {};
+            var cfgRaw = obj.config_version !== undefined ? obj.config_version : sm.config_version;
+            var cfg = (typeof cfgRaw === 'number' && isFinite(cfgRaw)) ? String(cfgRaw) : (typeof cfgRaw === 'string' ? cfgRaw.trim() : '');
+            if (window.__ARC_CONFIG_VERSION && cfg && String(window.__ARC_CONFIG_VERSION) !== cfg) return false;
+            return true;
+        }
+        function _chipCacheVaultLists() {
+            if (_vaultChipFallback) return _vaultChipFallback;
+            var res = { upcomingChips: [], publicChips: [] };
+            try {
+                var raw = localStorage.getItem('arc_site_meta_cache_v1');
+                if (raw) {
+                    var obj = JSON.parse(raw);
+                    if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+                        var fresh = _chipCacheFresh(obj);
+                        var sm = (obj.site_meta && typeof obj.site_meta === 'object' && !Array.isArray(obj.site_meta)) ? obj.site_meta : {};
+                        var vu = fresh ? (obj.vault_upcoming !== undefined ? obj.vault_upcoming : sm.vault_upcoming) : null;
+                        var vp = fresh ? (obj.vault_public !== undefined ? obj.vault_public : sm.vault_public) : null;
+                        if (vu && typeof vu === 'object' && Array.isArray(vu.chips)) res.upcomingChips = vu.chips.slice();
+                        if (vp && typeof vp === 'object' && Array.isArray(vp.chips)) res.publicChips = vp.chips.slice();
+                    }
+                }
+            } catch (e) {}
+            _vaultChipFallback = res;
+            return res;
+        }
+        function _getVaultChipRawLists() {
+            var up = window.__ARC_VAULT_UPCOMING;
+            var pub = window.__ARC_VAULT_PUBLIC;
+            if ((up && typeof up === 'object') || (pub && typeof pub === 'object')) {
+                return {
+                    upcomingChips: (up && typeof up === 'object' && Array.isArray(up.chips)) ? up.chips : [],
+                    publicChips: (pub && typeof pub === 'object' && Array.isArray(pub.chips)) ? pub.chips : []
+                };
+            }
+            return _chipCacheVaultLists();
+        }
+        function _buildVaultChipDef(raw) {
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+            var id = _chipPlainText(raw.id, 32);
+            if (!_chipIdSafe(id)) return null;
+            var name = _chipLang(raw.name, 120);
+            if (!name) return null;
+            var cat = (typeof raw.category === 'string' && _chipCategoryAllowed(raw.category)) ? raw.category : '';
+            if (!cat) return null;
+            var slotType = raw.slotType === 'core' ? 'core' : 'v';
+            var icon = _chipIconSafe(raw.icon);
+            var shape = _chipPlainText(raw.shape, 40);
+            var desc = _chipLang(raw.desc, 4000) || { zh: '', en: '' };
+            var stats = [];
+            if (Array.isArray(raw.stats)) {
+                for (var si = 0; si < raw.stats.length && stats.length < 12; si++) {
+                    var st = _chipLang(raw.stats[si], 200);
+                    if (st) stats.push(st);
+                }
+            }
+            var allowLabel = _chipLang(raw.allowLabel, 160);
+            var allowedSet = _chipAllowedCarIds(raw.allowedCarIds);
+            var def = {
+                id: id,
+                category: cat,
+                slotType: slotType,
+                icon: icon,
+                shape: shape,
+                name: name,
+                desc: desc,
+                _vaultSafe: true,
+                _vaultCandidate: true
+            };
+            if (stats.length) def.stats = stats;
+            if (allowLabel) def.allowLabel = allowLabel;
+            if (allowedSet.length > 0) {
+                def.allowedCarIds = allowedSet.slice();
+                def.canEquip = (function (set) {
+                    return function (car) {
+                        return !!(car && set.indexOf(Number(car.id)) >= 0);
+                    };
+                })(allowedSet);
+            }
+
+            var f = (raw.formula && typeof raw.formula === 'object' && !Array.isArray(raw.formula)) ? raw.formula : {};
+            var scale = (f.scale === 'DE' || f.scale === 'D' || f.scale === 'none') ? f.scale : 'DE';
+            var cycle = _chipIntClamp(f.cycle, 1, 1, 10);
+            var firstCharge = _chipNumClamp(f.firstCharge, 0, 0, 100);
+            var effBonus = _chipNumClamp(f.efficiencyBonus, 0, 0, 2);
+            var threshold = _chipNumClamp(f.ultThreshold, 0, 0, 100);
+            var durMult = _chipNumClamp(f.ultDurationMult, 1, 0.2, 5);
+            var chargeEnd = _chipNumClamp(f.ultChargeEnd, 0, 0, 100);
+            var costPct = _chipNumClamp(f.ultCostCurrentPct, 0, 0, 50);
+            var assistBonus = _chipNumClamp(f.assistBonus, 0, 0, 2);
+            var assistBonusSelf = _chipNumClamp(f.assistBonusSelf, 0, 0, 2);
+            var assistCarIds = _chipAllowedCarIds(f.assistCarIds);
+            var raceTimeDelta = _chipNumClamp(f.raceTimeDelta, 0, -3600, 3600);
+
+            def.scale = scale;
+            def.cycle = cycle;
+            if (firstCharge > 0) def.firstCharge = firstCharge;
+            if (effBonus > 0) def.efficiencyBonus = effBonus;
+            if (threshold > 0) def.ultThreshold = (function (v) { return function () { return v; }; })(threshold);
+            if (Math.abs(durMult - 1) > 1e-9) def.ultDurationMult = (function (v) { return function () { return v; }; })(durMult);
+            if (chargeEnd > 0) {
+                def.ultChargeEnd = chargeEnd;
+                def.ultCharge = (function (v) { return function () { return v; }; })(chargeEnd);
+            }
+            if (costPct > 0) def.ultCostCurrentPct = costPct;
+            if (assistBonus > 0 || assistBonusSelf > 0) {
+                def.assistBonus = assistBonus;
+                def.assistBonusSelf = assistBonusSelf;
+                def.assistCarIds = assistCarIds.slice();
+            }
+            if (raceTimeDelta !== 0) def.raceTimeDelta = raceTimeDelta;
+            def.formula = {
+                scale: scale,
+                cycle: cycle,
+                firstCharge: firstCharge,
+                efficiencyBonus: effBonus,
+                ultThreshold: threshold,
+                ultDurationMult: durMult,
+                ultChargeEnd: chargeEnd,
+                ultCostCurrentPct: costPct,
+                assistBonus: assistBonus,
+                assistBonusSelf: assistBonusSelf,
+                assistCarIds: assistCarIds.slice()
+            };
+            return def;
+        }
+        function _buildVaultUpcomingChipDef(raw) {
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+            var id = _chipPlainText(raw.id, 32);
+            if (!_chipIdSafe(id)) return null;
+            var name = _chipLang(raw.name, 120);
+            if (!name) return null;
+            var cat = (typeof raw.category === 'string' && _chipCategoryAllowed(raw.category)) ? raw.category : '';
+            if (!cat) return null;
+            var def = {
+                id: id,
+                category: cat,
+                slotType: raw.slotType === 'core' ? 'core' : 'v',
+                icon: _chipIconSafe(raw.icon),
+                shape: _chipPlainText(raw.shape, 40),
+                comingSoon: true,
+                _vaultSafe: true,
+                _vaultCandidate: true,
+                name: name,
+                desc: {
+                    zh: '该芯片即将上线，敬请期待。',
+                    en: 'This chip is coming soon. Stay tuned.'
+                }
+            };
+            return def;
+        }
+        function _recomposeChipRegistry() {
+            var lists = _getVaultChipRawLists();
+            var pubDefs = [], pubById = Object.create(null);
+            for (var i = 0; i < lists.publicChips.length && pubDefs.length < 100; i++) {
+                var def = _buildVaultChipDef(lists.publicChips[i]);
+                if (!def || pubById[def.id]) continue;
+                pubById[def.id] = def;
+                pubDefs.push(def);
+            }
+            var upDefs = [], upById = Object.create(null);
+            for (var j = 0; j < lists.upcomingChips.length && upDefs.length < 100; j++) {
+                var upDef = _buildVaultUpcomingChipDef(lists.upcomingChips[j]);
+                if (!upDef || upById[upDef.id] || pubById[upDef.id]) continue;
+                upById[upDef.id] = upDef;
+                upDefs.push(upDef);
+            }
+            var out = [], seen = Object.create(null);
+            for (var k = 0; k < STATIC_CHIP_REGISTRY.length; k++) {
+                var sd = STATIC_CHIP_REGISTRY[k];
+                if (!sd || !sd.id) continue;
+                var sid = String(sd.id).toLowerCase();
+                if (seen[sid]) continue;
+                seen[sid] = 1;
+                out.push(pubById[sid] || sd);
+            }
+            for (var p = 0; p < pubDefs.length; p++) {
+                var pd = pubDefs[p];
+                if (seen[pd.id]) continue;
+                seen[pd.id] = 1;
+                out.push(pd);
+            }
+            for (var u = 0; u < upDefs.length; u++) {
+                var ud = upDefs[u];
+                if (seen[ud.id]) continue;
+                seen[ud.id] = 1;
+                out.push(ud);
+            }
+            CHIP_REGISTRY = out;
+            var pubSet = Object.create(null), upSet = Object.create(null);
+            for (var a = 0; a < pubDefs.length; a++) pubSet[pubDefs[a].id] = 1;
+            for (var b = 0; b < upDefs.length; b++) upSet[upDefs[b].id] = 1;
+            _vaultChipPubIdSet = pubSet;
+            _vaultChipUpIdSet = upSet;
+        }
+        _recomposeChipRegistry();
 
         var _chipsOn = [];             // 已装备：[{ id, opts: { loopMode: 'avg' } }]
+        var _chipVisibilityFallback = null;
         var _chipPickerWant = false;
         var _chipNewId = '';
         var _CHIP_SVG = {
@@ -3217,6 +3529,69 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
         function _chipPct(x) { return String(+(+x).toFixed(2)); }
         function _chipAttr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
         function _chipDef(id) { for (var i = 0; i < CHIP_REGISTRY.length; i++) if (CHIP_REGISTRY[i].id === id) return CHIP_REGISTRY[i]; return null; }
+        function _normalizeChipVisMap(raw) {
+            var map = {};
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return map;
+            var keys = Object.keys(raw);
+            for (var i = 0; i < keys.length; i++) {
+                var key = String(keys[i]).trim().toLowerCase();
+                if (!_chipIdSafe(key)) continue;
+                var val = raw[keys[i]];
+                if (val === 'upcoming' || val === 'hidden') map[key] = val;
+            }
+            return map;
+        }
+        function _readChipVisibilityCacheFallback() {
+            if (_chipVisibilityFallback) return _chipVisibilityFallback;
+            var map = {};
+            try {
+                var raw = localStorage.getItem('arc_site_meta_cache_v1');
+                if (raw) {
+                    var obj = JSON.parse(raw);
+                    if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+                        var sm = (obj.site_meta && typeof obj.site_meta === 'object' && !Array.isArray(obj.site_meta)) ? obj.site_meta : {};
+                        var rawChipVis = (obj.chip_visibility && typeof obj.chip_visibility === 'object' && !Array.isArray(obj.chip_visibility)) ? obj.chip_visibility : sm.chip_visibility;
+                        map = _normalizeChipVisMap(rawChipVis);
+                    }
+                }
+            } catch (e) {}
+            _chipVisibilityFallback = map;
+            return map;
+        }
+        function _getChipEffectiveState(def) {
+            if (!def) return 'hidden';
+            var id = String(def.id || '').toLowerCase();
+            var map = window.__ARC_CHIP_VISIBILITY;
+            if (!map || typeof map !== 'object') map = _readChipVisibilityCacheFallback();
+            var mapSt = (map && typeof map[id] === 'string') ? map[id] : '';
+            if (mapSt === 'hidden') return 'hidden';
+            if (_vaultChipPubIdSet[id]) return 'public';
+            if (_vaultChipUpIdSet[id]) return 'upcoming';
+            if (window.__ARC_SITE_META_LOADED === true && (def.comingSoon === true || def._vaultCandidate === true)) return 'hidden';
+            if (mapSt === 'upcoming') return 'upcoming';
+            if (def.comingSoon === true) return 'upcoming';
+            return 'public';
+        }
+        function _chipVisibleDefs() {
+            var out = [];
+            for (var i = 0; i < CHIP_REGISTRY.length; i++) {
+                if (_getChipEffectiveState(CHIP_REGISTRY[i]) !== 'hidden') out.push(CHIP_REGISTRY[i]);
+            }
+            return out;
+        }
+        function _chipVisKey() {
+            var defs = _chipVisibleDefs(), parts = [];
+            for (var i = 0; i < defs.length; i++) parts.push(defs[i].id + ':' + _getChipEffectiveState(defs[i]));
+            return parts.join('|');
+        }
+        function _chipPruneNonPublic() {
+            var prevLen = _chipsOn.length;
+            _chipsOn = _chipsOn.filter(function (inst) {
+                var def = _chipDef(inst.id);
+                return !!def && _getChipEffectiveState(def) === 'public';
+            });
+            return _chipsOn.length !== prevLen;
+        }
         function _chipSlotType(def) { return def && def.slotType === 'core' ? 'core' : 'v'; }
         function _chipCount(type) { return _chipsOn.filter(function (inst) { return _chipSlotType(_chipDef(inst.id)) === type; }).length; }
         function _chipCapacity(type) { return type === 'core' ? 1 : CHIP_MAX; }
@@ -3228,12 +3603,12 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             return { n: n, mean: s / n, peak: p, sum: s };
         }
         function _chipCanEquip(def, car) {
-            if (!def || def.comingSoon) return false;
+            if (!def || _getChipEffectiveState(def) !== 'public') return false;
             if (typeof def.canEquip === 'function') return !!def.canEquip(car);
             return true;
         }
         function _chipTileSub(def) {
-            if (def && def.comingSoon) return _chipTxt({ zh: '敬请期待', en: 'Stay tuned' });
+            if (_getChipEffectiveState(def) === 'upcoming') return _chipTxt({ zh: '敬请期待', en: 'Stay tuned' });
             return _chipEnergyTags(def).concat(def.stats || []).map(_chipTxt).join(' · ');
         }
         function _chipPruneByCar(car) {
@@ -3253,6 +3628,52 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             _chipsOn.forEach(function (inst) {
                 var def = _chipDef(inst.id);
                 if (def && def.efficiencyBonus) sum += (+def.efficiencyBonus || 0);
+            });
+            return sum;
+        }
+        function chipLoopCostPct() {
+            var pct = 0;
+            _chipsOn.forEach(function (inst) {
+                var def = _chipDef(inst.id);
+                if (!def) return;
+                var p = +def.ultCostCurrentPct || 0;
+                if (isFinite(p) && p > 0) pct += p;
+            });
+            return pct;
+        }
+        function chipLoopCost(target) {
+            var t = Math.max(0, +target || 0);
+            if (!t) return 0;
+            return t * chipLoopCostPct() / 100;
+        }
+        function chipRaceTimeDelta() {
+            var sum = 0;
+            _chipsOn.forEach(function (inst) {
+                var def = _chipDef(inst.id);
+                if (!def) return;
+                var v = +def.raceTimeDelta || 0;
+                if (isFinite(v)) sum += v;
+            });
+            return sum;
+        }
+        function _chipEffectiveAssistBonus(def, car) {
+            if (!def) return 0;
+            var base = +def.assistBonus || 0;
+            var self = +def.assistBonusSelf || 0;
+            if (!(base > 0 || self > 0)) return 0;
+            var ids = Array.isArray(def.assistCarIds) ? def.assistCarIds : [];
+            var cid = car && car.id !== undefined ? Number(car.id) : NaN;
+            var inList = isFinite(cid) && ids.indexOf(cid) >= 0;
+            var v = inList ? self : base;
+            return isFinite(v) && v > 0 ? v : 0;
+        }
+        function chipAssistBonus(car) {
+            var sum = 0;
+            _chipsOn.forEach(function (inst) {
+                var def = _chipDef(inst.id);
+                if (!def) return;
+                var b = _chipEffectiveAssistBonus(def, car);
+                if (b > 0) sum += b;
             });
             return sum;
         }
@@ -3331,9 +3752,15 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
         /* ---------- 文案：能量标签与规则简注（都由数值自动生成，不用手写） ---------- */
         function _chipEnergyTags(def, inst) {
             var t = [], fc = +def.firstCharge || 0, lc = +def.loopCharge || 0;
+            var curCar = typeof _selectedCar !== 'undefined' ? _selectedCar : null;
             if (fc) t.push({ zh: '首发前 +' + _chipPct(fc) + '%', en: 'Before 1st ult +' + _chipPct(fc) + '%' });
             if (lc) t.push({ zh: '每轮循环 +' + _chipPct(lc) + '%', en: 'Per loop +' + _chipPct(lc) + '%' });
-            if (def.ultCharge) {
+            if (def.ultChargeEnd > 0) {
+                var ce = _chipPct(def.ultChargeEnd);
+                var scaleZh = def.scale === 'none' ? '' : (def.scale === 'D' ? ' × (1−反制)' : ' × (1−反制) × 充能效率');
+                var scaleEn = def.scale === 'none' ? '' : (def.scale === 'D' ? ' × (1-Counter)' : ' × (1-Counter) × Eff');
+                t.push({ zh: '大招结束 +' + ce + '%' + scaleZh, en: 'On ult end +' + ce + '%' + scaleEn });
+            } else if (def.ultCharge) {
                 var st = _chipLoopStats(def, inst && inst.opts);
                 if (st.sum > 0 || (inst && inst.opts)) {
                     t.push(st.n === 1 ? { zh: '每次大招 +' + _chipPct(st.sum) + '%', en: '+' + _chipPct(st.sum) + '% per ult' }
@@ -3341,7 +3768,6 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                 }
             }
             if (def.ultThreshold) {
-                var curCar = typeof _selectedCar !== 'undefined' ? _selectedCar : null;
                 var th = def.ultThreshold(curCar);
                 if (def.id === 'catnap') {
                     var isMmm = curCar && (curCar.id === 10058 || (curCar.name && curCar.name.indexOf('猫眠梦') !== -1));
@@ -3358,11 +3784,33 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                 var eb = _chipPct(def.efficiencyBonus * 100);
                 t.push({ zh: '充能效率 +' + eb + '%', en: 'Charge Eff +' + eb + '%' });
             }
-            if (def.ultDurationMult) {
-                var dm = +def.ultDurationMult(typeof _selectedCar !== 'undefined' ? _selectedCar : null) || 1;
-                if (dm > 1.0001) {
-                    t.push({ zh: '大招耗能 −40%（时长×' + dm.toFixed(2) + '）', en: 'Ult Cost −40% (Dur ×' + dm.toFixed(2) + ')' });
+            if (def.ultCostCurrentPct > 0) {
+                var cp = _chipPct(def.ultCostCurrentPct);
+                t.push({ zh: '开大消耗 −' + cp + '%', en: 'Ult cost −' + cp + '%' });
+            }
+            if ((+def.assistBonus || 0) > 0 || (+def.assistBonusSelf || 0) > 0) {
+                var ab = _chipEffectiveAssistBonus(def, curCar);
+                if (ab > 0) {
+                    var abp = _chipPct(ab * 100);
+                    t.push({ zh: '辅助能量加成 +' + abp + '%', en: 'Ally assist +' + abp + '%' });
                 }
+            }
+            if (def.ultDurationMult) {
+                var dm = +def.ultDurationMult(curCar) || 1;
+                if (Math.abs(dm - 1) > 0.0001) {
+                    if (dm > 1) {
+                        var cutP = _chipPct((1 - 1 / dm) * 100);
+                        t.push({ zh: '大招耗能 −' + cutP + '%（时长×' + dm.toFixed(2) + '）', en: 'Ult cost −' + cutP + '% (Dur ×' + dm.toFixed(2) + ')' });
+                    } else {
+                        t.push({ zh: '大招时长 ×' + dm.toFixed(2), en: 'Ult duration ×' + dm.toFixed(2) });
+                    }
+                }
+            }
+            var rtd = +def.raceTimeDelta || 0;
+            if (rtd !== 0 && isFinite(rtd)) {
+                var rtdAbs = _chipPct(Math.abs(rtd));
+                if (rtd < 0) t.push({ zh: '完赛时间 −' + rtdAbs + ' 秒', en: 'Finish time −' + rtdAbs + ' s' });
+                else t.push({ zh: '完赛时间 +' + rtdAbs + ' 秒', en: 'Finish time +' + rtdAbs + ' s' });
             }
             return t;
         }
@@ -3378,10 +3826,19 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
         }
 
         /* ---------- 渲染 ---------- */
+        function _chipNameHtml(def) {
+            var n = (def && def.name && typeof def.name === 'object') ? def.name : { zh: '', en: '' };
+            return '<span class="zh">' + _chipEsc(n.zh) + '</span><span class="lang-en">' + _chipEsc(n.en) + '</span>';
+        }
+        function _chipDescHtml(def) {
+            var d = (def && def.desc && typeof def.desc === 'object') ? def.desc : { zh: '', en: '' };
+            if (def && def._vaultSafe) return '<span class="zh">' + _chipEsc(d.zh) + '</span><span class="lang-en">' + _chipEsc(d.en) + '</span>';
+            return _c2(d.zh, d.en);
+        }
         function _chipIcoHtml(def) {
-            var ch = _chipTxt(def.name || def.id).charAt(0).toUpperCase();
-            var localSrc = def.icon ? (CHIP_ICON_DIR + def.icon) : '';
-            var src = def.icon ? ((typeof _ICONS !== 'undefined' && _ICONS[def.icon]) || localSrc) : '';
+            var ch = _chipEsc(_chipTxt(def.name || def.id).charAt(0).toUpperCase());
+            var localSrc = (def.icon && /^[a-z0-9_.-]+\.(png|webp)$/i.test(def.icon)) ? (CHIP_ICON_DIR + def.icon) : '';
+            var src = localSrc ? ((typeof _ICONS !== 'undefined' && _ICONS[def.icon]) || localSrc) : '';
             var fbAttr = (localSrc && localSrc !== src) ? (' data-local-src="' + _chipAttr(localSrc) + '"') : '';
             return '<span class="chip-ico' + (src ? '' : ' is-fb') + '" aria-hidden="true">'
                 + (src ? '<img src="' + _chipAttr(src) + '"' + fbAttr + ' alt="" decoding="async" draggable="false">' : '')
@@ -3409,8 +3866,8 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             if (!def) return '';
             return '<div class="chip-slot is-filled' + (_chipNewId === def.id ? ' is-new' : '') + '" data-chip="' + _chipAttr(def.id) + '">'
                 + _chipIcoHtml(def)
-                + '<div class="chip-body"><div class="chip-head"><span class="chip-name">' + _c2(def.name.zh, def.name.en) + '</span><span class="chip-tags">' + _chipTagsHtml(def, inst) + '</span></div>'
-                + '<div class="chip-desc">' + _c2(def.desc.zh, def.desc.en) + '</div></div>'
+                + '<div class="chip-body"><div class="chip-head"><span class="chip-name">' + _chipNameHtml(def) + '</span><span class="chip-tags">' + _chipTagsHtml(def, inst) + '</span></div>'
+                + '<div class="chip-desc">' + _chipDescHtml(def) + '</div></div>'
                 + '<div class="chip-acts">'
                 + (_chipSlotType(def) === 'v' ? '<button type="button" class="chip-act" data-act="swap" aria-expanded="' + _chipPickerWant + '">' + _CHIP_SVG.swap + '<span class="chip-sr zh">更换芯片</span><span class="chip-sr lang-en">Swap chip</span></button>' : '')
                 + '<button type="button" class="chip-act" data-act="remove" data-id="' + _chipAttr(def.id) + '">' + _CHIP_SVG.x + '<span class="chip-sr zh">卸下芯片</span><span class="chip-sr lang-en">Remove chip</span></button>'
@@ -3426,19 +3883,21 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             if (!grid) return;
             var curCar = typeof _selectedCar !== 'undefined' ? _selectedCar : null;
             var lang = typeof currentLang !== 'undefined' ? currentLang : 'zh';
+            var visibleDefs = _chipVisibleDefs();
+            var visKey = _chipVisKey();
             // 无搜索过滤且已构建过网格时：直接按 data-id 增量更新选中态、锁定态、禁用态和副标题，避免每次重建 DOM 和重新解码图片
-            if (!q && grid.__built && grid.__lang === lang && grid.__q === '') {
+            if (!q && grid.__built && grid.__lang === lang && grid.__q === '' && grid.__visKey === visKey) {
                 var tiles = grid.querySelectorAll('.chip-tile');
-                if (tiles.length === CHIP_REGISTRY.length) {
+                if (tiles.length === visibleDefs.length) {
                     var tileMap = {};
                     for (var ti = 0; ti < tiles.length; ti++) {
                         tileMap[tiles[ti].getAttribute('data-id')] = tiles[ti];
                     }
                     var matchedAll = true;
-                    for (var i = 0; i < CHIP_REGISTRY.length; i++) {
-                        var d = CHIP_REGISTRY[i], tile = tileMap[d.id];
+                    for (var i = 0; i < visibleDefs.length; i++) {
+                        var d = visibleDefs[i], tile = tileMap[d.id];
                         if (!tile) { matchedAll = false; break; }
-                        var soon = !!d.comingSoon;
+                        var soon = _getChipEffectiveState(d) === 'upcoming';
                         var on = !soon && _chipIndex(d.id) >= 0;
                         var locked = !soon && !_chipCanEquip(d, curCar);
                         var type = _chipSlotType(d);
@@ -3463,10 +3922,11 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             var total = 0;
             grid.innerHTML = CHIP_CATEGORIES.map(function (cat) {
                 var catKw = (cat.zh + ' ' + cat.en + ' ' + (cat.subZh || '') + ' ' + (cat.subEn || '')).toLowerCase();
-                var items = CHIP_REGISTRY.filter(function (d) {
+                var items = visibleDefs.filter(function (d) {
                     if (d.category !== cat.id) return false;
                     if (!q) return true;
-                    var hay = d.comingSoon
+                    var soon = _getChipEffectiveState(d) === 'upcoming';
+                    var hay = soon
                         ? (d.name.zh + ' ' + d.name.en + ' 即将上线 coming soon 敬请期待 ' + catKw).toLowerCase()
                         : (d.name.zh + ' ' + d.name.en + ' ' + d.desc.zh + ' ' + d.desc.en + ' ' + (d.allowLabel ? d.allowLabel.zh + ' ' + d.allowLabel.en : '') + ' ' + catKw).toLowerCase();
                     return hay.indexOf(q) >= 0;
@@ -3475,7 +3935,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                 total += items.length;
                 var subHead = cat.subZh ? '<span class="chip-cat-sub">' + _c2(cat.subZh, cat.subEn) + '</span>' : '';
                 var tilesHtml = items.map(function (d) {
-                    var soon = !!d.comingSoon;
+                    var soon = _getChipEffectiveState(d) === 'upcoming';
                     var on = !soon && _chipIndex(d.id) >= 0;
                     var locked = !soon && !_chipCanEquip(d, curCar);
                     var sub = _chipTileSub(d);
@@ -3487,7 +3947,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                         ? '<span class="chip-tile-lock is-soon">' + _c2('即将上线', 'Coming Soon') + '</span>'
                         : (d.allowLabel ? '<span class="chip-tile-lock">' + _chipAttr(_chipTxt(d.allowLabel)) + '</span>' : '');
                     return '<button type="button" class="chip-tile' + (on ? ' is-on' : '') + (locked ? ' is-locked' : '') + (soon ? ' is-coming-soon' : '') + '" data-act="pick" data-id="' + _chipAttr(d.id) + '" aria-pressed="' + on + '"' + (disabled ? ' disabled' : '') + '>'
-                        + _chipIcoHtml(d) + '<span class="chip-tile-main"><span class="chip-tile-head"><span class="chip-tile-name">' + _c2(d.name.zh, d.name.en) + '</span>' + lockBadge + '</span><span class="chip-tile-sub">' + _chipAttr(sub) + '</span></span>'
+                        + _chipIcoHtml(d) + '<span class="chip-tile-main"><span class="chip-tile-head"><span class="chip-tile-name">' + _chipNameHtml(d) + '</span>' + lockBadge + '</span><span class="chip-tile-sub">' + _chipAttr(sub) + '</span></span>'
                         + '<span class="chip-tile-check" aria-hidden="true"></span></button>';
                 }).join('');
                 return '<section class="chip-cat" data-cat="' + _chipAttr(cat.id) + '">'
@@ -3505,6 +3965,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             grid.__built = true;
             grid.__lang = lang;
             grid.__q = q;
+            grid.__visKey = visKey;
             _chipEl('chipEmpty').classList.toggle('is-gone', total > 0);
         }
         function _chipSyncOpenFlag() {
@@ -3520,6 +3981,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             var slots = _chipEl('chipSlots');
             if (!slots) return;
             _chipBindOnce();
+            _chipPruneNonPublic();
             var core = _chipsOn.filter(function (i) { return _chipSlotType(_chipDef(i.id)) === 'core'; });
             var vChips = _chipsOn.filter(function (i) { return _chipSlotType(_chipDef(i.id)) === 'v'; });
             var html = core.map(_chipSlotHtml).join('') + vChips.map(_chipSlotHtml).join('')
@@ -3532,7 +3994,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             var bd = _chipEl('chipsLimitBadge');
             if (bd) { var bh = _c2('核心 1 · V型 ' + CHIP_MAX, 'Core 1 · V ' + CHIP_MAX); if (bd.__html !== bh) { bd.innerHTML = bh; bd.__html = bh; } }
             var se = _chipEl('chipSearch');
-            if (se) { se.classList.toggle('is-gone', CHIP_REGISTRY.length <= 6); se.placeholder = currentLang === 'en' ? 'Search chips…' : '搜索芯片…'; }
+            if (se) { se.classList.toggle('is-gone', _chipVisibleDefs().length <= 6); se.placeholder = currentLang === 'en' ? 'Search chips…' : '搜索芯片…'; }
             var grid = _chipEl('chipGrid');
             if (_chipPickerWant || !grid || !grid.__built) _chipRenderGrid();
             _chipSyncOpenFlag();
@@ -3552,7 +4014,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
         }
         function chipEquip(id) {
             var def = _chipDef(id);
-            if (!def || def.comingSoon) return;
+            if (!def || _getChipEffectiveState(def) !== 'public') return;
             var type = _chipSlotType(def);
             var curCar = typeof _selectedCar !== 'undefined' ? _selectedCar : null;
             var at = _chipIndex(id);
@@ -3680,7 +4142,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             if (str && str !== '0') String(str).split('-').forEach(function (part) {
                 var dot = part.indexOf('.'), id = dot < 0 ? part : part.slice(0, dot);
                 var def = _chipDef(id);
-                if (!def || def.comingSoon || _chipIndex(id) >= 0) return;
+                if (!def || _getChipEffectiveState(def) !== 'public' || _chipIndex(id) >= 0) return;
                 var type = _chipSlotType(def);
                 // 分享链接先恢复芯片、后恢复车辆；暂存 V 芯片后再按实际车辆裁剪。
                 var limit = forceKeep && type === 'v' ? 7 : _chipCapacity(type);
@@ -3982,7 +4444,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            if (typeof CAR_DATABASE === 'undefined') return [];
            return (typeof sortCarsByAdded === 'function' ? sortCarsByAdded() : CAR_DATABASE.slice()).filter(function (c) {
                if (!c || !c.assist_charge) return false;
-               if (typeof isCarHidden === 'function' && isCarHidden(c.id)) return false;
+               if (_arcCarUnavailable(c.id)) return false;
                return true;
            });
        }
@@ -4000,7 +4462,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            var localSrc = 'data/icon/icon_mhyck_m.png';
            if (id > 0) {
                var carObj = _carById(id);
-               localSrc = (carObj && carObj.asset_dir) ? ('data/26-07-15_29734784_android/full/' + encodeURI(carObj.asset_dir + '/body/' + id + '_m.png')) : '';
+               localSrc = (carObj && carObj.asset_dir) ? ('data/26-07-15_29734784_android/full/' + encodeURI(carObj.asset_dir + '/body/' + id + '_m.png')) : (carObj && carObj.img ? String(carObj.img) : '');
            }
            var src = id > 0 ? ((typeof _CAR_IMG !== 'undefined' && _CAR_IMG[id]) || localSrc) : ((typeof _ICONS !== 'undefined' && _ICONS['icon_mhyck_m.png']) || localSrc);
            var fbAttr = (localSrc && localSrc !== src) ? (' data-local-src="' + _chipAttr(localSrc) + '"') : '';
@@ -4084,7 +4546,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            [].forEach.call(dd.querySelectorAll('.dropdown-option'), function (o) {
                var id = parseInt(o.getAttribute('data-id'), 10) || 0;
                if (!id) { o.style.display = ''; return; }                 // 「手动填写」一直在
-               if (typeof isCarHidden === 'function' && isCarHidden(id)) { o.style.display = 'none'; return; }
+               if (_arcCarUnavailable(id)) { o.style.display = 'none'; return; }
                var c = _carById(id), ok = !!c;
                if (ok && q) ok = c.name.toLowerCase().indexOf(q) >= 0 || (c.name_en && c.name_en.toLowerCase().indexOf(q) >= 0) || (c.search_text && c.search_text.indexOf(q) >= 0);
                if (ok && _mateQual) ok = c.quality === _mateQual;
@@ -4293,8 +4755,9 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            var single = (e.baseNitro * (1 + h / 100) + e.spec + e.exNL) * D * E;
            var tdx = e.tt(s);
            var chipA = chipAgg(D, E);
+           var loopCost = (typeof chipLoopCost === 'function') ? chipLoopCost(e.targetLoop) : 0;
            var t = ((e.queyi * sec + e.fusu + e.huishou + e.jzL * 4.0) * D) + ((e.hxL * 7.0) * D * E) + (e.npu * single)
-               + (e.exUL * D * E) + (sec * e.exPL * D * E) + (e.ctv * e.ctL * D * E) + tdx.loop + (chipA.loop || 0);
+               + (e.exUL * D * E) + (sec * e.exPL * D * E) + (e.ctv * e.ctL * D * E) + tdx.loop + (chipA.loop || 0) - loopCost;
            return Math.floor(t * 1000 + 0.000001) / 1000;
        }
        // 在 lo..hi 的 step 网格上找满足 ok 的最小值（ok 随取值单调：小的不满足、大的满足）；都不满足返回 null
@@ -4542,10 +5005,16 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
        }
        function getTeamDeviceTerms(D, E, firstN, loopN, soulOverride) {
            var mode = getCalcMode(), dev = mode === 'team' ? getDevice() : '';
-           var r = { mode: mode, dev: dev, soul: 0, soulMult: 1,
-                     devLoopFirst: 0, devLoopLoop: 0,
-                     devBase: 0, devHit: 0, devFirstCount: 0, devLoopCount: 0, devFirst: 0, devLoop: 0,
-                     teamOn: false, teamFull: false, teamBase: 0, teamCore: 1, teamHit: 0, teamFirstCount: 0, teamLoopCount: 0, teamFirst: 0, teamLoop: 0 };
+           var assistBonus = 0;
+           if (mode === 'team' && typeof chipAssistBonus === 'function') {
+               var curCar = typeof _selectedCar !== 'undefined' ? _selectedCar : null;
+               assistBonus = +chipAssistBonus(curCar) || 0;
+               if (!(assistBonus > 0)) assistBonus = 0;
+           }
+           var r = { mode: mode, dev: dev, soul: 0, soulMult: 1, assistBonus: assistBonus,
+                    devLoopFirst: 0, devLoopLoop: 0,
+                    devBase: 0, devHit: 0, devFirstCount: 0, devLoopCount: 0, devFirst: 0, devLoop: 0,
+                    teamOn: false, teamFull: false, teamBase: 0, teamCore: 1, teamHit: 0, teamFirstCount: 0, teamLoopCount: 0, teamFirst: 0, teamLoop: 0 };
            if (mode === 'team') {
                r.soul = soulOverride !== undefined ? soulOverride : Math.max(0, _mv('inputTuanhun'));
                r.soulMult = 1 + r.soul / 100;
@@ -4554,23 +5023,23 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                    r.devLoopLoop = DEVICE_LOOP_PER_NITRO * loopN;
                } else if (dev === 'acc') {
                     // 加速装置：不提供任何充能（只降首个大招阈值，由计算层处理），这里什么都不加
-                } else if (DEVICE_CHARGE[dev]) {
-                   r.devBase = DEVICE_CHARGE[dev];
-                   r.devHit = r.devBase * r.soulMult * D * E;
-                   r.devFirstCount = _mi('dev_sub_first');
-                   r.devLoopCount = _mi('dev_sub_loop');
-                   r.devFirst = r.devHit * r.devFirstCount;
-                   r.devLoop = r.devHit * r.devLoopCount;
+               } else if (DEVICE_CHARGE[dev]) {
+                  r.devBase = DEVICE_CHARGE[dev];
+                  r.devHit = r.devBase * r.soulMult * D * E;
+                  r.devFirstCount = _mi('dev_sub_first');
+                  r.devLoopCount = _mi('dev_sub_loop');
+                  r.devFirst = r.devHit * r.devFirstCount;
+                  r.devLoop = r.devHit * r.devLoopCount;
                } else {
-                   r.teamOn = true;
-                   r.teamFull = _mateKind === 'full';
-                   r.teamBase = Math.max(0, _mv('teamInBase'));
-                   r.teamCore = _mc('teamInCore') ? ASSIST_CORE_MULT : 1;
-                   r.teamHit = r.teamFull ? 100 : r.teamBase * r.teamCore * r.soulMult * D * E;   // 补满一管：不吃任何加成
-                   r.teamFirstCount = _mi('teamInFirst');
-                   r.teamLoopCount = _mi('teamInLoop');
-                   r.teamFirst = r.teamHit * r.teamFirstCount;
-                   r.teamLoop = r.teamHit * r.teamLoopCount;
+                  r.teamOn = true;
+                  r.teamFull = _mateKind === 'full';
+                  r.teamBase = Math.max(0, _mv('teamInBase'));
+                  r.teamCore = _mc('teamInCore') ? ASSIST_CORE_MULT : 1;
+                  r.teamHit = r.teamFull ? 100 : r.teamBase * r.teamCore * r.soulMult * (1 + r.assistBonus) * D * E;   // 补满一管：不吃任何加成
+                  r.teamFirstCount = _mi('teamInFirst');
+                  r.teamLoopCount = _mi('teamInLoop');
+                  r.teamFirst = r.teamHit * r.teamFirstCount;
+                  r.teamLoop = r.teamHit * r.teamLoopCount;
                }
            }
            r.first = r.devLoopFirst + r.devFirst + r.teamFirst;
@@ -4578,9 +5047,11 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            return r;
        }
        // 解析盒里的一行：「装置 / 队友辅助」单次 × 次数
-       function assistFormulaLine(no, label, base, core, soul, D, E, count, total, full) {
+       function assistFormulaLine(no, label, base, core, soul, D, E, count, total, full, assistBonus) {
            if (full) return no + label + _('：[补满一管 100%] × <b>', ': [full bar 100%] × <b>') + count + _('</b>次 = <b>', '</b> = <b>') + total.toFixed(3) + '</b><br>';
-           return no + label + _('：[', ': [') + base + '%' + (core > 1 ? _(' × 辅助核心', ' × Core ') + core : '') + _(' × (1+团魂', ' × (1+Soul ') + soul + '%)] × (1-' + _('反制', 'Counter') + _('％', '%') + ')(' + _d(D) + ') × ' + _('充能效率', 'Eff') + '(' + (E * 100).toFixed(0) + '%) × <b>' + count + _('</b>次 = <b>', '</b> = <b>') + total.toFixed(3) + '</b><br>';
+           var ab = +assistBonus || 0;
+           var abTxt = ab > 0 ? ' × (1 + ' + _chipPct(ab * 100) + '%)' : '';
+           return no + label + _('：[', ': [') + base + '%' + (core > 1 ? _(' × 辅助核心', ' × Core ') + core : '') + _(' × (1+团魂', ' × (1+Soul ') + soul + '%)' + abTxt + '] × (1-' + _('反制', 'Counter') + _('％', '%') + ')(' + _d(D) + ') × ' + _('充能效率', 'Eff') + '(' + (E * 100).toFixed(0) + '%) × <b>' + count + _('</b>次 = <b>', '</b> = <b>') + total.toFixed(3) + '</b><br>';
        }
        function bigPct(x) {
            if (!isFinite(x)) return '--';
@@ -4686,7 +5157,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                ft += _('② 首发前：× ', '2. Before 1st Ult: × ') + firstN + _('次 = <b>', ' = <b>') + _f3(firstSum).toFixed(3) + '</b><br>';
                ft += _('③ 每轮循环：× ', '3. Per loop: × ') + loopN + _('次 = <b>', ' = <b>') + _f3(loopSum).toFixed(3) + '</b>';
            } else {
-               ft += _('① 每次实收：[队友辅助(', '1. Per hit: [Ally assist(') + t.teamBase + '%)]' + (t.teamCore > 1 ? _(' × 辅助核心(', ' × Core(') + t.teamCore + ')' : '') + _(' × (1+团魂', ' × (1+Soul ') + t.soul + '%) × (1-' + _('反制', 'Counter') + _('％', '%') + ')(' + _d(D) + ') × ' + _('充能效率', 'Eff') + '(' + (E * 100).toFixed(0) + '%) = <b>' + _f3(t.teamHit).toFixed(3) + '</b><br>';
+               ft += _('① 每次实收：[队友辅助(', '1. Per hit: [Ally assist(') + t.teamBase + '%)]' + (t.teamCore > 1 ? _(' × 辅助核心(', ' × Core(') + t.teamCore + ')' : '') + _(' × (1+团魂', ' × (1+Soul ') + t.soul + '%)' + (t.assistBonus > 0 ? ' × (1 + ' + _chipPct(t.assistBonus * 100) + '%)' : '') + ' × (1-' + _('反制', 'Counter') + _('％', '%') + ')(' + _d(D) + ') × ' + _('充能效率', 'Eff') + '(' + (E * 100).toFixed(0) + '%) = <b>' + _f3(t.teamHit).toFixed(3) + '</b><br>';
                ft += _('② 首发前：× ', '2. Before 1st Ult: × ') + firstN + _('次 = <b>', ' = <b>') + _f3(firstSum).toFixed(3) + '</b><br>';
                ft += _('③ 每轮循环：× ', '3. Per loop: × ') + loopN + _('次 = <b>', ' = <b>') + _f3(loopSum).toFixed(3) + '</b>';
                if (!any) ft += '<br>' + _('（先选择队友辅助车，或手填单次辅助充能）', '(Pick the ally\'s support car, or type the value)');
@@ -4730,6 +5201,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            setCalcMode(getCalcMode(), true, true);
            updateDeviceUI(true);
 
+           _recomposeChipRegistry();
            renderChips(true);
            (window.requestIdleCallback || function (fn) { return setTimeout(fn, 220); })(window._prewarmChipIcons);
             var isLoadedFromLink = loadConfigFromUrl();
@@ -4784,10 +5256,29 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            }
            syncModeDesc(true);
            document.addEventListener('pv-lang', function () { populateMateList(); renderMateSource(); renderSupportSource(); placeModeThumb(true); syncModeDesc(true); });
-           window.addEventListener('arc:hidden-cars', function () {
+           function _handleSiteVisibilityForChips(ev) {
+               _chipVisibilityFallback = null;
+               _vaultChipFallback = null;
+               if (ev && ev.detail && typeof ev.detail === 'object') {
+                   if (Object.prototype.hasOwnProperty.call(ev.detail, 'vault_upcoming')) window.__ARC_VAULT_UPCOMING = ev.detail.vault_upcoming;
+                   if (Object.prototype.hasOwnProperty.call(ev.detail, 'vault_public')) window.__ARC_VAULT_PUBLIC = ev.detail.vault_public;
+               }
+               _recomposeChipRegistry();
+               var grid = _chipEl('chipGrid');
+               if (grid) { grid.__built = false; grid.__visKey = ''; }
+               if (_chipSwapTarget && _getChipEffectiveState(_chipDef(_chipSwapTarget)) !== 'public') _chipSwapTarget = null;
+               var chipChanged = _chipPruneNonPublic();
+               if (typeof _chipPruneByCar === 'function' && _chipPruneByCar(typeof _selectedCar !== 'undefined' ? _selectedCar : null)) chipChanged = true;
+               renderChips(true);
+               if (chipChanged) {
+                   if (typeof calculate === 'function') calculate();
+                   if (window.CommunityPlans && typeof window.CommunityPlans.scheduleDraftSave === 'function') window.CommunityPlans.scheduleDraftSave();
+               }
+           }
+           function _handleSiteVisibilityForMate() {
                populateMateList();
                var mid = mateId();
-               if (mid && typeof isCarHidden === 'function' && isCarHidden(mid)) {
+               if (mid && (_arcCarUnavailable(mid) || !_carById(mid))) {
                    document.getElementById('teamMateCar').value = '0';
                    ['teamInBase', 'teamInFirst', 'teamInLoop'].forEach(function (fid) {
                        var f = document.getElementById(fid);
@@ -4798,6 +5289,14 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                } else {
                    onMateCarChange(true);
                }
+           }
+           window.addEventListener('arc:site-visibility', function (ev) {
+               _handleSiteVisibilityForChips(ev);
+               _handleSiteVisibilityForMate();
+           });
+           window.addEventListener('arc:hidden-cars', function (ev) {
+               _handleSiteVisibilityForChips(ev);
+               _handleSiteVisibilityForMate();
            });
            
            handleNitroRadioChange(true);

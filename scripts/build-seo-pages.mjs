@@ -1527,7 +1527,7 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
     <div class="meta-row">
       <span class="pill is-acc">${ICONS.car} ${cars.length} 辆赛车</span>
       <span class="pill">${ICONS.chip} ${SPECIAL_CHIPS.length} 颗已实装特殊芯片</span>
-      ${UPCOMING_CHIPS.length ? `<span class="pill">即将上线 ${UPCOMING_CHIPS.length} 颗芯片</span>` : ''}
+      ${UPCOMING_CHIPS.length ? `<span class="pill" data-upcoming-chips-pill>即将上线 ${UPCOMING_CHIPS.length} 颗芯片</span>` : ''}
       <span class="pill">${ICONS.energy} ${talents.length} 项赋能</span>
     </div>
     <div class="cta-row">
@@ -1686,10 +1686,10 @@ ${breadcrumbHtml([{ name: '首页', href: 'index.html' }, { name: '使用指南�
   </div>
   ${UPCOMING_CHIPS.length ? `<div class="chip-soon-head">
     <h3>即将上线芯片</h3>
-    <span class="badge is-soon">即将上线 ${UPCOMING_CHIPS.length} 颗</span>
+    <span class="badge is-soon" data-upcoming-chips-count>即将上线 ${UPCOMING_CHIPS.length} 颗</span>
   </div>
-  <div class="chip-grid">
-    ${UPCOMING_CHIPS.map((chip) => `<article class="item-card is-coming-soon">
+  <div class="chip-grid" data-upcoming-chips-grid>
+    ${UPCOMING_CHIPS.map((chip) => `<article class="item-card is-coming-soon" data-chip-id="${esc(chip.id)}">
       <div class="item-media">
         ${iconImgHtml(chip.icon, { root: '', cls: 'item-icon-img', alt: `${chip.name} 芯片图标`, decorative: false })}
       </div>

@@ -2,34 +2,358 @@
 
     var _selectedCar = null;
     var _selectedCarId = null;
-    var _cachedHiddenFallback = null;
+    var _cachedVisibilityFallback = null;
+    var _arcVaultCarsFallback = null;
+    var _arcVaultCarsPublic = [];
+    var _arcVaultCarsUpcoming = [];
+    var _arcVaultPublicIdSet = {};
+    var _arcVaultUpcomingIdSet = {};
+    var _arcRuntimeCarCache = null;
+    var _arcRuntimeCarMapCache = null;
+    var _arcUpcomingCache = null;
 
-    function _readHiddenCarCacheFallback() {
+    var _ARC_CAR_POSITIONS = { '\u7ADE\u901F\u4F4D': 1, '\u8F85\u52A9\u4F4D': 1, '\u5E72\u6270\u4F4D': 1, '\u5929\u5E73\u4F4D': 1 };
+    var _ARC_CAR_SPECS = { '\u5C71\u8DEF': 1, '\u573A\u5730': 1, '\u57CE\u5E02': 1 };
+    var _ARC_CAR_QUALITIES = { '\u666E\u901A': 1, '\u7A00\u6709': 1, '\u53F2\u8BD7': 1, '\u4F20\u8BF4': 1 };
+
+    function _arcCarText(raw, maxLen) {
+        if (typeof raw !== 'string') return '';
+        var s = raw.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/[<>]/g, '').trim();
+        if (maxLen > 0 && s.length > maxLen) s = s.slice(0, maxLen);
+        return s;
+    }
+
+    function _arcCarNum(raw, min, max) {
+        if (typeof raw !== 'number' || !Number.isFinite(raw)) return null;
+        if (typeof min === 'number' && raw < min) return null;
+        if (typeof max === 'number' && raw > max) return null;
+        return raw;
+    }
+
+    function _arcCarLocalImg(raw) {
+        if (typeof raw !== 'string') return '';
+        var s = raw.trim();
+        if (s.indexOf('..') !== -1) return '';
+        if (!/^data\/(?:[a-z0-9_.-]+\/)*[a-z0-9_.-]+\.(png|webp)$/i.test(s)) return '';
+        return s;
+    }
+
+    function _arcSanitizeVaultUpcomingCar(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+        var idRaw = raw.id;
+        var id = (typeof idRaw === 'number' && Number.isFinite(idRaw) && Math.floor(idRaw) === idRaw && idRaw > 0) ? idRaw : 0;
+        if (!id) return null;
+        var name = _arcCarText(raw.name, 80);
+        var nameEn = _arcCarText(raw.name_en, 80);
+        if (!name && !nameEn) return null;
+        var out = {
+            id: id,
+            name: name || nameEn,
+            name_en: nameEn || name,
+            comingSoon: true
+        };
+        var img = _arcCarLocalImg(raw.img);
+        if (img) out.img = img;
+        return out;
+    }
+
+    function _arcSanitizeVaultPublicCar(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+        var idRaw = raw.id;
+        var id = (typeof idRaw === 'number' && Number.isFinite(idRaw) && Math.floor(idRaw) === idRaw && idRaw > 0) ? idRaw : 0;
+        if (!id) return null;
+        var name = _arcCarText(raw.name, 80);
+        var nameEn = _arcCarText(raw.name_en, 80);
+        if (!name && !nameEn) return null;
+        var chipSlots = (typeof raw.chip_slots === 'string' && /^[\u25CB\u25B3\u25C7\u25E3Vv\uFF36]{1,12}$/.test(raw.chip_slots)) ? raw.chip_slots : '';
+        var assetDir = '';
+        if (typeof raw.asset_dir === 'string' && raw.asset_dir.indexOf('..') === -1 && /^assets\/[A-Za-z0-9_\u4e00-\u9fff .-]{1,80}$/.test(raw.asset_dir)) assetDir = raw.asset_dir;
+        var assistKind = '';
+        if (raw.assist_kind === 'once' || raw.assist_kind === 'full' || raw.assist_kind === 'per_sec' || raw.assist_kind === 'per_nitro') assistKind = raw.assist_kind;
+        var extraPairs = [];
+        if (Array.isArray(raw.drift_extra_charge)) {
+            for (var ei = 0; ei < raw.drift_extra_charge.length && extraPairs.length < 20; ei++) {
+                var pair = raw.drift_extra_charge[ei];
+                if (!Array.isArray(pair) || pair.length !== 2) continue;
+                var p0 = _arcCarNum(pair[0], -100000, 100000);
+                var p1 = _arcCarNum(pair[1], -1000000, 1000000);
+                if (p0 !== null && p1 !== null) extraPairs.push([p0, p1]);
+            }
+        }
+        var nameZh = name || nameEn, nameEnSafe = nameEn || name;
+        var search = _arcCarText(raw.search_text, 240);
+        if (!search) search = (nameZh + ' ' + nameEnSafe + ' ' + id).toLowerCase();
+        var car = {
+            id: id,
+            name: nameZh,
+            name_en: nameEnSafe,
+            position: _ARC_CAR_POSITIONS[raw.position] ? raw.position : '',
+            specialization: _ARC_CAR_SPECS[raw.specialization] ? raw.specialization : '',
+            quality: _ARC_CAR_QUALITIES[raw.quality] ? raw.quality : '',
+            ace_charge: _arcCarNum(raw.ace_charge, 0, 1000000),
+            init_ratio: _arcCarNum(raw.init_ratio, -1000000, 1000000),
+            ult_duration: _arcCarNum(raw.ult_duration, 0, 1000),
+            ult_type: _arcCarText(raw.ult_type, 60),
+            cost_ratio: _arcCarNum(raw.cost_ratio, 0, 1000000),
+            has_sp: raw.has_sp === true,
+            chip_slots: chipSlots,
+            speed_limit: _arcCarNum(raw.speed_limit, 0, 10000),
+            speedup_ratio: _arcCarNum(raw.speedup_ratio, 0, 1000),
+            drift_coef: _arcCarNum(raw.drift_coef, 0, 1000000),
+            drift_min: _arcCarNum(raw.drift_min, 0, 1000000),
+            drift_max: _arcCarNum(raw.drift_max, 0, 1000000),
+            drift_extra_charge: extraPairs,
+            nitro_duration: _arcCarNum(raw.nitro_duration, 0, 1000),
+            ult_threshold: _arcCarNum(raw.ult_threshold, 0, 10000),
+            nitro_charge: _arcCarNum(raw.nitro_charge, 0, 1000000),
+            ult_charge_first: _arcCarNum(raw.ult_charge_first, 0, 1000000),
+            ult_charge_loop: _arcCarNum(raw.ult_charge_loop, 0, 1000000),
+            per_sec_charge: _arcCarNum(raw.per_sec_charge, 0, 1000000),
+            sp_charge: _arcCarNum(raw.sp_charge, 0, 1000000),
+            custom_charge: _arcCarNum(raw.custom_charge, 0, 1000000),
+            custom_charge_every: _arcCarNum(raw.custom_charge_every, 1, 1000000),
+            ult_chain: raw.ult_chain === true,
+            search_text: search,
+            asset_dir: assetDir || null,
+            added_at: _arcCarNum(raw.added_at, 0, 1e16),
+            release_at: _arcCarNum(raw.release_at, 0, 1e16)
+        };
+        var img = _arcCarLocalImg(raw.img);
+        if (img) car.img = img;
+        if (raw.assist_charge !== undefined && raw.assist_charge !== null) {
+            var assistCharge = _arcCarNum(raw.assist_charge, 0, 1000000);
+            if (assistCharge !== null) {
+                car.assist_charge = assistCharge;
+                car.assist_kind = assistKind || 'once';
+                var hits = _arcCarNum(raw.assist_hits, 1, 10000);
+                if (hits !== null) car.assist_hits = hits;
+                var note = _arcCarText(raw.assist_note, 400);
+                var noteEn = _arcCarText(raw.assist_note_en, 400);
+                if (note) car.assist_note = note;
+                if (noteEn) car.assist_note_en = noteEn;
+            }
+        }
+        return car;
+    }
+
+    function _arcReadVaultCarsCacheFallback() {
+        if (_arcVaultCarsFallback) return _arcVaultCarsFallback;
+        var res = { upcoming: [], public: [] };
         try {
             var raw = localStorage.getItem('arc_site_meta_cache_v1');
-            if (!raw) return [];
-            var obj = JSON.parse(raw);
-            if (!obj || !Array.isArray(obj.hidden_cars)) return [];
-            var out = [];
-            for (var i = 0; i < obj.hidden_cars.length; i++) {
-                var n = Number(obj.hidden_cars[i]);
-                if (isFinite(n) && Math.floor(n) === n && n > 0 && out.indexOf(n) === -1) out.push(n);
+            if (raw) {
+                var obj = JSON.parse(raw);
+                if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+                    var sm = (obj.site_meta && typeof obj.site_meta === 'object' && !Array.isArray(obj.site_meta)) ? obj.site_meta : {};
+                    var ts = Number(obj.ts);
+                    var age = Date.now() - ts;
+                    var fresh = isFinite(ts) && ts > 0 && age >= 0 && age < 60000;
+                    var cachedVer = String(obj.config_version || sm.config_version || '').trim();
+                    var liveVer = String(window.__ARC_CONFIG_VERSION || '').trim();
+                    if (fresh && (!liveVer || !cachedVer || cachedVer === liveVer)) {
+                        var vu = obj.vault_upcoming !== undefined ? obj.vault_upcoming : sm.vault_upcoming;
+                        var vp = obj.vault_public !== undefined ? obj.vault_public : sm.vault_public;
+                        if (vu && typeof vu === 'object' && Array.isArray(vu.cars)) res.upcoming = vu.cars.slice();
+                        if (vp && typeof vp === 'object' && Array.isArray(vp.cars)) res.public = vp.cars.slice();
+                    }
+                }
             }
-            return out;
-        } catch (e) {
-            return [];
+        } catch (e) {}
+        _arcVaultCarsFallback = res;
+        return res;
+    }
+
+    function _arcGetVaultCarRawLists() {
+        var up = window.__ARC_VAULT_UPCOMING;
+        var pub = window.__ARC_VAULT_PUBLIC;
+        if ((up && typeof up === 'object') || (pub && typeof pub === 'object')) {
+            return {
+                upcoming: (up && typeof up === 'object' && Array.isArray(up.cars)) ? up.cars : [],
+                public: (pub && typeof pub === 'object' && Array.isArray(pub.cars)) ? pub.cars : []
+            };
         }
+        return _arcReadVaultCarsCacheFallback();
+    }
+
+    function _arcRefreshVaultCarsFromGlobals() {
+        var raw = _arcGetVaultCarRawLists();
+        var pub = [], pubSeen = {}, pubSets = {};
+        var up = [], upSeen = {}, upSets = {};
+        for (var i = 0; i < raw.public.length; i++) {
+            var c = _arcSanitizeVaultPublicCar(raw.public[i]);
+            if (!c || pubSeen[c.id]) continue;
+            pubSeen[c.id] = 1;
+            pubSets[String(c.id)] = 1;
+            pub.push(c);
+        }
+        for (var j = 0; j < raw.upcoming.length; j++) {
+            var u = _arcSanitizeVaultUpcomingCar(raw.upcoming[j]);
+            if (!u || upSeen[u.id]) continue;
+            upSeen[u.id] = 1;
+            upSets[String(u.id)] = 1;
+            up.push(u);
+        }
+        _arcVaultCarsPublic = pub;
+        _arcVaultCarsUpcoming = up;
+        _arcVaultPublicIdSet = pubSets;
+        _arcVaultUpcomingIdSet = upSets;
+        _arcRuntimeCarCache = null;
+        _arcRuntimeCarMapCache = null;
+        _arcUpcomingCache = null;
+    }
+
+    function _arcAdoptEventVaultDetail(ev) {
+        if (!ev || !ev.detail || typeof ev.detail !== 'object') return;
+        if (Object.prototype.hasOwnProperty.call(ev.detail, 'vault_upcoming')) window.__ARC_VAULT_UPCOMING = ev.detail.vault_upcoming;
+        if (Object.prototype.hasOwnProperty.call(ev.detail, 'vault_public')) window.__ARC_VAULT_PUBLIC = ev.detail.vault_public;
+    }
+
+    function _arcRuntimeCars() {
+        if (_arcRuntimeCarCache) return _arcRuntimeCarCache;
+        var out = [], seen = {};
+        var db = (typeof CAR_DATABASE !== 'undefined' && Array.isArray(CAR_DATABASE)) ? CAR_DATABASE : [];
+        for (var i = 0; i < db.length; i++) {
+            var c = db[i];
+            if (!c) continue;
+            var id = parseInt(c.id, 10);
+            if (!(id > 0) || seen[id]) continue;
+            seen[id] = 1;
+            out.push(c);
+        }
+        for (var j = 0; j < _arcVaultCarsPublic.length; j++) {
+            var vc = _arcVaultCarsPublic[j];
+            if (!vc || !(vc.id > 0) || seen[vc.id]) continue;
+            seen[vc.id] = 1;
+            out.push(vc);
+        }
+        _arcRuntimeCarCache = out;
+        return out;
+    }
+
+    function _arcRuntimeCarMap() {
+        if (_arcRuntimeCarMapCache) return _arcRuntimeCarMapCache;
+        var map = {};
+        var list = _arcRuntimeCars();
+        for (var i = 0; i < list.length; i++) {
+            if (list[i] && list[i].id) map[list[i].id] = list[i];
+        }
+        _arcRuntimeCarMapCache = map;
+        return map;
+    }
+
+    function _arcAllUpcomingCars() {
+        if (_arcUpcomingCache) return _arcUpcomingCache;
+        var out = [], seen = {};
+        var runtimeMap = _arcRuntimeCarMap();
+        var staticUpcoming = (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) ? UPCOMING_CARS : [];
+        for (var i = 0; i < staticUpcoming.length; i++) {
+            var sc = staticUpcoming[i];
+            if (!sc) continue;
+            var sid = parseInt(sc.id, 10);
+            if (!(sid > 0) || seen[sid] || runtimeMap[sid]) continue;
+            seen[sid] = 1;
+            out.push(sc);
+        }
+        for (var j = 0; j < _arcVaultCarsUpcoming.length; j++) {
+            var vc = _arcVaultCarsUpcoming[j];
+            if (!vc || !(vc.id > 0) || seen[vc.id] || runtimeMap[vc.id]) continue;
+            seen[vc.id] = 1;
+            out.push(vc);
+        }
+        _arcUpcomingCache = out;
+        return out;
+    }
+
+    function _arcUpcomingCarById(id) {
+        var list = _arcAllUpcomingCars();
+        var num = parseInt(id, 10);
+        for (var i = 0; i < list.length; i++) if (list[i] && parseInt(list[i].id, 10) === num) return list[i];
+        return null;
+    }
+
+    function _arcFastCarById(id) {
+        var num = parseInt(id, 10);
+        if (!(num > 0)) return null;
+        var map = _arcRuntimeCarMap();
+        return map[num] || null;
+    }
+
+    function _normalizeCarVisList(raw) {
+        var out = [];
+        if (!Array.isArray(raw)) return out;
+        for (var i = 0; i < raw.length; i++) {
+            var n = Number(raw[i]);
+            if (isFinite(n) && Math.floor(n) === n && n > 0 && out.indexOf(n) === -1) out.push(n);
+        }
+        return out;
+    }
+
+    function _normalizeCarVisMap(rawVis, rawHidden) {
+        var map = {};
+        if (rawVis && typeof rawVis === 'object' && !Array.isArray(rawVis)) {
+            var keys = Object.keys(rawVis);
+            for (var i = 0; i < keys.length; i++) {
+                var key = String(keys[i]).trim();
+                if (!/^\d+$/.test(key)) continue;
+                var n = parseInt(key, 10);
+                if (!(n > 0)) continue;
+                var v = rawVis[keys[i]];
+                if (v === 'upcoming' || v === 'hidden') map[String(n)] = v;
+            }
+        }
+        var hidden = _normalizeCarVisList(rawHidden);
+        for (var j = 0; j < hidden.length; j++) {
+            var hk = String(hidden[j]);
+            if (!map[hk]) map[hk] = 'hidden';
+        }
+        return map;
+    }
+
+    function _readVisibilityCacheFallback() {
+        if (_cachedVisibilityFallback) return _cachedVisibilityFallback;
+        var map = {};
+        try {
+            var raw = localStorage.getItem('arc_site_meta_cache_v1');
+            if (raw) {
+                var obj = JSON.parse(raw);
+                if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+                    var sm = (obj.site_meta && typeof obj.site_meta === 'object' && !Array.isArray(obj.site_meta)) ? obj.site_meta : {};
+                    var rawHidden = Array.isArray(obj.hidden_cars) ? obj.hidden_cars : sm.hidden_cars;
+                    var rawVis = (obj.car_visibility && typeof obj.car_visibility === 'object' && !Array.isArray(obj.car_visibility)) ? obj.car_visibility : sm.car_visibility;
+                    map = _normalizeCarVisMap(rawVis, rawHidden);
+                }
+            }
+        } catch (e) {}
+        _cachedVisibilityFallback = map;
+        return map;
+    }
+
+    function getCarVisibility(id) {
+        var num = parseInt(id, 10);
+        if (!num || num <= 0) return 'public';
+        var map = window.__ARC_CAR_VISIBILITY;
+        var hasMap = !!(map && typeof map === 'object');
+        if (hasMap) {
+            var v = map[String(num)];
+            if (v === 'upcoming' || v === 'hidden') return v;
+        }
+        var set = window.__ARC_HIDDEN_CARS;
+        if (set && typeof set.has === 'function' && set.has(num)) return 'hidden';
+        if (Array.isArray(set) && set.indexOf(num) >= 0) return 'hidden';
+        if (_arcVaultPublicIdSet[String(num)]) return 'public';
+        if (_arcVaultUpcomingIdSet[String(num)]) return 'upcoming';
+        if (!hasMap) {
+            var cached = _readVisibilityCacheFallback();
+            var cv = cached[String(num)];
+            if (cv === 'upcoming' || cv === 'hidden') return cv;
+        }
+        return 'public';
     }
 
     function isCarHidden(id) {
-        var num = parseInt(id, 10);
-        if (!num || num <= 0) return false;
-        var set = window.__ARC_HIDDEN_CARS;
-        if (set && typeof set.has === 'function') return set.has(num);
-        if (Array.isArray(set)) return set.indexOf(num) >= 0;
-        if (_cachedHiddenFallback === null) _cachedHiddenFallback = _readHiddenCarCacheFallback();
-        return _cachedHiddenFallback.indexOf(num) >= 0;
+        return getCarVisibility(id) === 'hidden';
     }
+    window.__arcGetCarVisibility = getCarVisibility;
     window.__arcIsCarHidden = isCarHidden;
 
     function _notifyHiddenCarUnavailable() {
@@ -38,6 +362,19 @@
             : '\u8BE5\u8F66\u8F86\u6682\u672A\u516C\u5F00\u5C55\u793A';
         if (typeof window.showToast === 'function') window.showToast(msg);
         else if (window.CommunityPlans && typeof window.CommunityPlans.toast === 'function') window.CommunityPlans.toast(msg);
+    }
+
+    function _notifyUpcomingCarUnavailable() {
+        var msg = (typeof currentLang !== 'undefined' && currentLang === 'en')
+            ? 'This vehicle is coming soon and cannot be calculated yet'
+            : '\u8BE5\u8F66\u8F86\u5373\u5C06\u4E0A\u7EBF\uFF0C\u6682\u4E0D\u53EF\u6D4B\u7B97';
+        if (typeof window.showToast === 'function') window.showToast(msg);
+        else if (window.CommunityPlans && typeof window.CommunityPlans.toast === 'function') window.CommunityPlans.toast(msg);
+    }
+
+    function _notifyCarUnavailable(visibility) {
+        if (visibility === 'upcoming') _notifyUpcomingCarUnavailable();
+        else _notifyHiddenCarUnavailable();
     }
 
     function _n(car) {
@@ -188,7 +525,7 @@
     }
 
     function sortCarsByAdded() {
-        return CAR_DATABASE.slice().sort(function(a, b) {
+        return _arcRuntimeCars().slice().sort(function(a, b) {
             // 主键：游戏排期时间（新的在上）
             var ra = a.release_at || 0, rb = b.release_at || 0;
             if (ra !== rb) return rb - ra;
@@ -200,9 +537,7 @@
     }
     var _SEL_Q_MAP = {'普通':' sel-common','稀有':' sel-rare','史诗':' sel-epic','传说':' sel-legend'};
     function _fastCarById(id) {
-        if (window.__carById) return window.__carById(id);
-        for (var i = 0; i < CAR_DATABASE.length; i++) if (CAR_DATABASE[i].id === id) return CAR_DATABASE[i];
-        return null;
+        return _arcFastCarById(id);
     }
     function populateCarGrid() {
         var list = document.getElementById('carDropdown');
@@ -232,10 +567,10 @@
             + '<span style="font-size:11px;color:var(--text-muted);">' + _("手动填写", "Manual Input") + '</span>'
             + '</div>';
         // 即将上线车辆（脱敏占位，不可选中）
-        var upcoming = (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) ? UPCOMING_CARS : [];
+        var upcoming = _arcAllUpcomingCars();
         for (var ui = 0; ui < upcoming.length; ui++) {
             var uc = upcoming[ui];
-            if (isCarHidden(uc.id)) continue;
+            if (!uc || getCarVisibility(uc.id) === 'hidden') continue;
             html += '<div class=\"dropdown-option is-coming-soon\" data-upcoming-id=\"' + uc.id + '\" aria-disabled=\"true\">'
                 + '<span class=\"pv-opt-name\" style=\"flex:1;\">' + _n(uc) + '</span>'
                 + '<span class=\"pv-soon-badge\">' + _("即将上线", "Coming Soon") + '</span>'
@@ -244,7 +579,15 @@
         var sortedCars = sortCarsByAdded();
         for (var i = 0; i < sortedCars.length; i++) {
             var c = sortedCars[i];
-            if (isCarHidden(c.id)) continue;
+            var cVis = getCarVisibility(c.id);
+            if (cVis === 'hidden') continue;
+            if (cVis === 'upcoming') {
+                html += '<div class=\"dropdown-option is-coming-soon\" data-upcoming-id=\"' + c.id + '\" aria-disabled=\"true\">'
+                    + '<span class=\"pv-opt-name\" style=\"flex:1;\">' + _n(c) + '</span>'
+                    + '<span class=\"pv-soon-badge\">' + _("即将上线", "Coming Soon") + '</span>'
+                    + '</div>';
+                continue;
+            }
             var posIcon = getPosIcon(c.position);
             var specIcon = getSpecIcon(c.specialization);
             var icons = '';
@@ -298,8 +641,8 @@
             var isComingSoon = !isNaN(upcomingId) || items[i].classList.contains('is-coming-soon');
             if (isComingSoon) {
                 if (isCarHidden(upcomingId)) { items[i].style.display = 'none'; continue; }
-                var uc = null, uList = (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) ? UPCOMING_CARS : [];
-                for (var ui = 0; ui < uList.length; ui++) { if (uList[ui].id === upcomingId) { uc = uList[ui]; break; } }
+                var uc = _arcUpcomingCarById(upcomingId);
+                if (!uc && !isNaN(upcomingId)) uc = _fastCarById(upcomingId);
                 var ucPos = uc && uc.position ? String(uc.position) : '';
                 var ucSpec = uc && uc.specialization ? String(uc.specialization) : '';
                 // 团魂获能自动设置「!辅助位」排除筛选；未标注定位的占位车在此排除过滤下应保持展示
@@ -307,14 +650,14 @@
                 var showUpcomingSpec = !spec || (ucSpec === spec);
                 var showUpcoming = showUpcomingPos && showUpcomingSpec;
                 if (showUpcoming && q) {
-                    var uq = uc ? (uc.__q || (uc.__q = (uc.name + ' ' + (uc.name_en || '') + ' ' + (uc.search_text || '')).toLowerCase())) : items[i].textContent.toLowerCase();
+                    var uq = uc ? (uc.__q || (uc.__q = ((uc.name || '') + ' ' + (uc.name_en || '') + ' ' + (uc.search_text || '')).toLowerCase())) : items[i].textContent.toLowerCase();
                     showUpcoming = uq.indexOf(q) >= 0;
                 }
                 items[i].style.display = showUpcoming ? '' : 'none';
                 continue;
             }
             var id = parseInt(items[i].getAttribute('data-id'), 10);
-            if (id > 0 && isCarHidden(id)) { items[i].style.display = 'none'; continue; }
+            if (id > 0 && getCarVisibility(id) !== 'public') { items[i].style.display = 'none'; continue; }
             var matchName = !q;
             if (!matchName) {
                 if (id > 0) {
@@ -466,7 +809,7 @@
             }
         }
         var img = document.getElementById('carImage');
-        var localCarSrc = car.asset_dir ? ('data/26-07-15_29734784_android/full/' + encodeURI(car.asset_dir + '/body/' + car.id + '_m.png')) : '';
+        var localCarSrc = car.asset_dir ? ('data/26-07-15_29734784_android/full/' + encodeURI(car.asset_dir + '/body/' + car.id + '_m.png')) : (car.img ? String(car.img) : '');
         var cdnCarSrc = (typeof _CAR_IMG !== 'undefined' && _CAR_IMG[car.id]) ? _CAR_IMG[car.id] : '';
         var phSrc = (_ICONS && _ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png';
         img.dataset.carStage = cdnCarSrc ? 'cdn' : 'local';
@@ -704,10 +1047,10 @@
     }
 
     function pickCar(id) {
-        var uList = (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) ? UPCOMING_CARS : [];
-        for (var ui = 0; ui < uList.length; ui++) { if (uList[ui].id === id) return; }
-        if (id > 0 && isCarHidden(id)) {
-            _notifyHiddenCarUnavailable();
+        if (_arcUpcomingCarById(id)) return;
+        var pickVis = id > 0 ? getCarVisibility(id) : 'public';
+        if (pickVis === 'hidden' || pickVis === 'upcoming') {
+            _notifyCarUnavailable(pickVis);
             _clearSelectedCarToEmpty();
             _syncCarImageAlt(null);
             if (window.CommunityPlans && typeof window.CommunityPlans.notifyCarChanged === 'function') {
@@ -754,10 +1097,7 @@
             return;
         }
 
-        var car = null;
-        for (var i = 0; i < CAR_DATABASE.length; i++) {
-            if (CAR_DATABASE[i].id === id) { car = CAR_DATABASE[i]; break; }
-        }
+        var car = _arcFastCarById(id);
         if (!car) return;
         _selectedCar = car;
         _selectedCarId = car.id;
@@ -836,10 +1176,11 @@
     function populateFilters() {
         var posMenu = document.getElementById('filterPosMenu');
         var specMenu = document.getElementById('filterSpecMenu');
-        if (!posMenu || !specMenu || !CAR_DATABASE) return;
+        if (!posMenu || !specMenu || typeof CAR_DATABASE === 'undefined') return;
         var positions = {}, specs = {};
-        for (var i = 0; i < CAR_DATABASE.length; i++) {
-            var c = CAR_DATABASE[i];
+        var allCars = _arcRuntimeCars();
+        for (var i = 0; i < allCars.length; i++) {
+            var c = allCars[i];
             if (c.position) positions[c.position] = 1;
             if (c.specialization) specs[c.specialization] = 1;
         }
@@ -930,14 +1271,31 @@
         }
     });
 
-    window.addEventListener('arc:hidden-cars', function () {
-        _cachedHiddenFallback = null;
+    function _onSiteVisibilityChanged(ev) {
+        _cachedVisibilityFallback = null;
+        _arcVaultCarsFallback = null;
+        _arcAdoptEventVaultDetail(ev);
+        _arcRefreshVaultCarsFromGlobals();
         var dd = document.getElementById('carDropdown');
         if (dd) dd.__built = false;
+        if (typeof populateFilters === 'function') populateFilters();
         populateCarGrid();
-        if (_selectedCarId && _selectedCarId > 0 && isCarHidden(_selectedCarId)) {
-            pickCar(_selectedCarId);
+        if (_selectedCarId && _selectedCarId > 0) {
+            var vis = getCarVisibility(_selectedCarId);
+            var cur = _arcFastCarById(_selectedCarId);
+            if (vis !== 'public' || !cur) {
+                if (vis === 'hidden' || vis === 'upcoming') pickCar(_selectedCarId);
+                else if (typeof _clearSelectedCarToEmpty === 'function') _clearSelectedCarToEmpty();
+            } else if (_selectedCar !== cur) {
+                _selectedCar = cur;
+            }
         }
-    });
+    }
+    _arcRefreshVaultCarsFromGlobals();
+    window.__arcRuntimeCars = function () { return _arcRuntimeCars(); };
+    window.__arcUpcomingCars = function () { return _arcAllUpcomingCars(); };
+    window.__arcCarById = function (id) { return _arcFastCarById(id); };
+    window.addEventListener('arc:site-visibility', _onSiteVisibilityChanged);
+    window.addEventListener('arc:hidden-cars', _onSiteVisibilityChanged);
 
             
