@@ -936,3 +936,13 @@
   6. `sw.js`：递增 `calc-shell-v191` → `calc-shell-v192`（含首行注释）。
 - 涉及文件：`community-plans.js`、`v4.js`、`seo-pages.js`、`csp-scripts/index-11.js`、`csp-scripts/index-08.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：全部改动 JS 通过 `node --check`；`node scripts/build-seo-pages.mjs --check` 零差异；`node scripts/verify-guide-formulas.mjs` 通过；`python scripts/test-ace-core.py` 与 `python scripts/test-identity-sync.py` 均通过；临时 Playwright 复测通过：P1-1 锁态点击「去测算」不关闭弹窗、不调用 `pickCar`、不写 `dismissedVersion`，解锁后正常关闭并写 `readVersion`，`closeAnnouncementModal` 锁态返回 `false`、解锁返回 `true`；P1-2 `new_car` 公告指向隐藏车 `12083` 时车辆卡片与「去测算」按钮数量均为 0（`info` 等级同样为 0）；控制字符与 >400 `attach_image` 均被清洗为 `''`；隐藏队友车后三输入归零、选择框归 `0`、结果面板归 `--` 并重算变化；锁定态 `history.back()` 后弹窗仍开且 `history.state` 补回同 id 占位槽；公开仓库防呆守卫针对改动文件零违规（未跟踪 `video-community/` 目录为既有误报，本次未触碰）。
+
+## 2026-12-23 至美：沉鱼（chenyu）预告转正正式上线（SW v193）
+
+- 改动：
+  1. `csp-scripts/index-11.js`：`CHIP_REGISTRY` 中 `chenyu` 移除 `comingSoon: true`，按官方 26-12-22 规格转正为 `supreme` 分类 V 型芯片：`canEquip` 限复仇者（`car.id === 10078`）、`allowLabel` 为「限复仇者 / Avenger only」、`efficiencyBonus: 0.10` 接入原生充能效率计算，补充中英文说明与三条 `stats`；
+  2. `scripts/build-seo-pages.mjs`：`chenyu` 从 `UPCOMING_CHIPS` 移入 `SPECIAL_CHIPS`（紧跟 `xiuhua`，`cars: [10078]`、`limit: '限复仇者'`、正式描述），`UPCOMING_CHIPS` 仅保留 `biyue`、`zhulong` 2 个；重建 `guide.html`、`cars/10078.html`、`cars/index.html`、`sitemap.xml` 与 `data/drawer-cars.js`（已实装特殊芯片 11 颗、即将上线芯片 2 颗）；
+  3. `README.md` 与 `.agents/skills/ace-racer-update/SKILL.md`：同步「至美：沉鱼」由预告占位改为正式上线说明，占位示例更新为至美：闭月 / 烛龙之芯；
+  4. `sw.js`：递增 `calc-shell-v192` → `calc-shell-v193`（含首行注释，`chip_chenyu.png` 已在 `PRECACHE`）。
+- 涉及文件：`csp-scripts/index-11.js`、`scripts/build-seo-pages.mjs`、`guide.html`、`cars/10078.html`、`README.md`、`.agents/skills/ace-racer-update/SKILL.md`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：`node --check csp-scripts/index-11.js`、`node --check sw.js` 通过；`node scripts/build-seo-pages.mjs --check` 零差异；`node scripts/verify-guide-formulas.mjs` 通过；`python scripts/test-ace-core.py` 与 `python scripts/test-identity-sync.py` 通过；`data/icon/chip_chenyu.png` 存在（26,909 bytes）且 B 站 CDN `https://i0.hdslb.com/bfs/openplatform/4727f0f737276ff6a1295f811446143e7d8718b4.png` 实测 `200 OK`；临时 Playwright 实测通过：复仇者（10078）可选可装备，装备前后 `E` 由 `1.0` → `1.1`（`chipEffBonus() = 0.10`），首发差值由 `17.160%` 降至 `12.076%`；雅典娜（12083）与隐匿猎手（10082）等非复仇者均不可装备且 `chipRestore('chenyu')` / `chipEquip('chenyu')` 被拦截；`?s=` 分享链接回灌成功恢复 `chenyu` 与 `E = 1.1`；`guide.html` 显示「11 颗已实装特殊芯片」「即将上线 2 颗芯片」，至美：沉鱼位于已实装特殊芯片区（标注「限复仇者」），即将上线区仅剩至美：闭月与烛龙之芯；临时测试脚本已按删除六步法清理。

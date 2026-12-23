@@ -616,7 +616,7 @@ console.log(JSON.stringify(car, null, 2));
 ### 6.2 即将上线芯片（或其他扩展项）
 
 1. **展示图标**：仅提取芯片小图标放至 `data/icon/chip_<key>.png`（并执行 `upload-bili.mjs` 与 `update.mjs --cdn-only` 写入 `cdn-icons.js` 的 `_ICONS`；注意 `--cdn-only` 也会重跑 `build-seo-pages.mjs`；保留本地文件作兜底）。
-2. **注册表占位**：在 `csp-scripts/index-11.js` 的 `CHIP_REGISTRY` 对应分类下新增 `comingSoon: true` 条目（分类 id：`core` / `heroine` / `supreme` / `overclock`），仅保留 `id`、`category`、`icon`、`name` 与占位 `desc`（`该芯片即将上线，敬请期待。` / `This chip is coming soon. Stay tuned.`），不写 `allowLabel`、`canEquip`、`stats` 或任何能量/阈值字段；同时在 `scripts/build-seo-pages.mjs` 的 `UPCOMING_CHIPS` 登记同名条目，供 `guide.html`「即将上线芯片」脱敏占位区渲染（不写 limit/属性/数值）。现有占位示例：`id: 'zhulong'`（烛龙之芯）、`id: 'chenyu'`（至美：沉鱼）、`id: 'biyue'`（至美：闭月）。
+2. **注册表占位**：在 `csp-scripts/index-11.js` 的 `CHIP_REGISTRY` 对应分类下新增 `comingSoon: true` 条目（分类 id：`core` / `heroine` / `supreme` / `overclock`），仅保留 `id`、`category`、`icon`、`name` 与占位 `desc`（`该芯片即将上线，敬请期待。` / `This chip is coming soon. Stay tuned.`），不写 `allowLabel`、`canEquip`、`stats` 或任何能量/阈值字段；同时在 `scripts/build-seo-pages.mjs` 的 `UPCOMING_CHIPS` 登记同名条目，供 `guide.html`「即将上线芯片」脱敏占位区渲染（不写 limit/属性/数值）。现有占位示例：`id: 'biyue'`（至美：闭月）、`id: 'zhulong'`（烛龙之芯）。
 3. **禁用与拦截**：
    - 卡片带有 `.is-coming-soon` 与原生 `disabled`，头部标注 `.chip-tile-lock.is-soon`（`即将上线 / Coming Soon`），副标题仅显示 `敬请期待 / Stay tuned`。
    - `_chipCanEquip`、`chipEquip`、`chipRestore` 全链路拦截（含 `?chips=` 分享参数）。

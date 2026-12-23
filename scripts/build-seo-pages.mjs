@@ -1367,18 +1367,20 @@ const SPECIAL_CHIPS = [
     limit: '限隐匿猎手',
     cars: [10082],
     desc: '满级开局获得 25% 大招能量（受反制与充能效率影响），且大招能量达到 88% 即可使用；降低阈值不减少每次开大 100% 的能量消耗。'
-  }
-];
-
-const UPCOMING_CHIPS = [
+  },
   {
     id: 'chenyu',
     icon: 'chip_chenyu.png',
     category: '至尊芯片',
     name: '至美：沉鱼',
     en: 'Peerless: Sinking Fish',
-    desc: '该芯片即将上线，敬请期待。'
-  },
+    limit: '限复仇者',
+    cars: [10078],
+    desc: '满级充能效率 +10%（已计入充能效率 E）；每次使用大招时和成功反弹干扰效果时本局内极速 +3 km/h（上限叠加 5 次）并获得 2500 集气量。'
+  }
+];
+
+const UPCOMING_CHIPS = [
   {
     id: 'biyue',
     icon: 'chip_biyue.png',

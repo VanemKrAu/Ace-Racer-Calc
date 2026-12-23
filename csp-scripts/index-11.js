@@ -3175,12 +3175,21 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
             },
             {
                 id: 'chenyu', category: 'supreme', icon: 'chip_chenyu.png',
-                comingSoon: true,
                 name: { zh: '至美：沉鱼', en: 'Peerless: Sinking Fish' },
+                allowLabel: { zh: '限复仇者', en: 'Avenger only' },
+                canEquip: function (car) {
+                    return !!(car && car.id === 10078);
+                },
                 desc: {
-                    zh: '该芯片即将上线，敬请期待。',
-                    en: 'This chip is coming soon. Stay tuned.'
-                }
+                    zh: '满级充能效率 <strong>+10%</strong>（已计入充能效率 E）；每次使用大招时和成功反弹干扰效果时本局内极速 +3 km/h（上限叠加 5 次）并获得 2500 集气量。',
+                    en: 'Charge Efficiency <strong>+10%</strong> at Lv.10 (included in E). On each ult use or successful interference reflect, top speed +3 km/h (up to 5 stacks) and gain 2500 nitro charge.'
+                },
+                stats: [
+                    { zh: '专属：复仇者', en: 'Exclusive: Avenger' },
+                    { zh: '极速 +3 km/h × 5（上限 +15）', en: 'Top speed +3 km/h × 5' },
+                    { zh: '触发集气 +2500', en: '+2500 nitro on trigger' }
+                ],
+                efficiencyBonus: 0.10
             },
             {
                 id: 'biyue', category: 'supreme', icon: 'chip_biyue.png',
