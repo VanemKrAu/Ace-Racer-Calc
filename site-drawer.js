@@ -160,6 +160,15 @@
     return p.replace(/位$/, '') || '其他';
   }
 
+  function isHiddenCarId(id) {
+    var n = parseInt(id, 10);
+    if (!n || n <= 0) return false;
+    var set = window.__ARC_HIDDEN_CARS;
+    if (set && typeof set.has === 'function') return set.has(n);
+    if (Array.isArray(set)) return set.indexOf(n) >= 0;
+    return false;
+  }
+
   function qualityKey(q) {
     q = String(q || '').trim();
     if (!q) return '';
@@ -547,6 +556,7 @@
     els.carList.textContent = '';
     for (var i = 0; i < state.cars.length; i++) {
       var car = state.cars[i];
+      if (isHiddenCarId(car.id)) continue;
       var a = document.createElement('a');
       a.className = 'sd-car-item';
       a.href = joinRoot('cars/' + car.id + '.html');
@@ -685,9 +695,10 @@
       var items = els.carList.querySelectorAll('.sd-car-item');
       for (var i = 0; i < items.length; i++) {
         var item = items[i];
+        var hiddenByMeta = isHiddenCarId(item.getAttribute('data-id'));
         var hay = (item.getAttribute('data-search') || '').toLowerCase();
         var pos = item.getAttribute('data-pos') || '';
-        var match = (!q || hay.indexOf(q) >= 0) && (!cq || hay.indexOf(cq) >= 0);
+        var match = !hiddenByMeta && (!q || hay.indexOf(q) >= 0) && (!cq || hay.indexOf(cq) >= 0);
         if (match && state.posFilter !== 'all') match = pos === state.posFilter;
         item.classList.toggle('is-hidden', !match);
         if (match) matchedCars++;
@@ -1520,6 +1531,12 @@
         applyFilter();
       }
     };
+
+    window.addEventListener('arc:hidden-cars', function () {
+      if (!state.initialized || !state.cars.length) return;
+      renderCars();
+      applyFilter();
+    });
   }
 
   if (document.readyState === 'loading') {

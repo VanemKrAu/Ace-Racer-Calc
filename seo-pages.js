@@ -408,6 +408,214 @@
     activateFromHash();
   }
 
+  // 4.5 站点元配置车辆显隐（静态百科页轻量应用，缓存 60 秒内零网络请求）
+  var SITE_META_CACHE_KEY = 'arc_site_meta_cache_v1';
+  var SITE_META_CACHE_TTL_MS = 60000;
+  var directoryApplyFilter = null;
+  var directoryInitialized = false;
+
+  function normalizeHiddenCarIdList(raw) {
+    var out = [];
+    if (!Array.isArray(raw)) return out;
+    for (var i = 0; i < raw.length; i++) {
+      var n = Number(raw[i]);
+      if (!isFinite(n) || Math.floor(n) !== n || n <= 0) continue;
+      if (out.indexOf(n) === -1) out.push(n);
+    }
+    return out;
+  }
+
+  function isHiddenCarId(id) {
+    var n = parseInt(id, 10);
+    if (!n || n <= 0) return false;
+    var set = window.__ARC_HIDDEN_CARS;
+    if (set && typeof set.has === 'function') return set.has(n);
+    if (Array.isArray(set)) return set.indexOf(n) >= 0;
+    return false;
+  }
+
+  function resolveCardCarId(card) {
+    if (!card) return 0;
+    var attrId = parseInt(card.getAttribute('data-car-id'), 10);
+    if (attrId > 0) return attrId;
+    if (card.getAttribute('data-coming-soon') === '1') return 0;
+    var link = card.querySelector('.car-card-name a[href]');
+    if (link) {
+      var href = link.getAttribute('href') || '';
+      var m = href.match(/cars\/(\d+)\.html/i);
+      if (m) {
+        var id = parseInt(m[1], 10);
+        if (id > 0) {
+          card.setAttribute('data-car-id', String(id));
+          return id;
+        }
+      }
+    }
+    return 0;
+  }
+
+  function getDetailCarId() {
+    var path = '';
+    try { path = window.location.pathname || ''; } catch (_) {}
+    var m = path.match(/\/cars\/(\d+)\.html$/i);
+    if (m) return parseInt(m[1], 10);
+    if (document.getElementById('carDirectoryRoot')) return 0;
+    var detailEl = document.querySelector('.car-detail-hero[data-car-id], #seoCarHiddenOverlay[data-car-id]');
+    if (detailEl) {
+      var d = parseInt(detailEl.getAttribute('data-car-id'), 10);
+      if (d > 0) return d;
+    }
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (canon) {
+      var cm = (canon.getAttribute('href') || '').match(/\/cars\/(\d+)\.html/i);
+      if (cm) return parseInt(cm[1], 10);
+    }
+    return 0;
+  }
+
+  function ensureCarDetailHiddenOverlay(show, carId) {
+    var existing = document.getElementById('seoCarHiddenOverlay');
+    if (!show) {
+      if (existing) existing.remove();
+      if (document.body) document.body.classList.remove('seo-car-hidden-lock');
+      return;
+    }
+    if (existing) return;
+    if (!document.body) return;
+    var overlay = document.createElement('div');
+    overlay.id = 'seoCarHiddenOverlay';
+    overlay.className = 'seo-car-hidden-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'seoCarHiddenTitle');
+    if (carId > 0) overlay.setAttribute('data-car-id', String(carId));
+    var card = document.createElement('section');
+    card.className = 'seo-car-hidden-card';
+    var icon = document.createElement('span');
+    icon.className = 'seo-car-hidden-ico';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/><path d="M12 15v2"/></svg>';
+    var title = document.createElement('h1');
+    title.id = 'seoCarHiddenTitle';
+    title.className = 'seo-car-hidden-title';
+    title.textContent = '该车型暂未公开展示';
+    var desc = document.createElement('p');
+    desc.className = 'seo-car-hidden-desc';
+    desc.textContent = '该车型信息已暂时下线或尚未正式公开，请返回赛车目录查看其他赛车。';
+    var actions = document.createElement('div');
+    actions.className = 'seo-car-hidden-actions';
+    var back = document.createElement('a');
+    back.className = 'seo-car-hidden-btn is-primary';
+    back.href = '/cars/index.html';
+    back.textContent = '返回赛车目录';
+    var calc = document.createElement('a');
+    calc.className = 'seo-car-hidden-btn';
+    calc.href = '/';
+    calc.textContent = '前往计算器';
+    actions.appendChild(back);
+    actions.appendChild(calc);
+    card.appendChild(icon);
+    card.appendChild(title);
+    card.appendChild(desc);
+    card.appendChild(actions);
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+    document.body.classList.add('seo-car-hidden-lock');
+  }
+
+  function applyHiddenCarsToDom() {
+    var root = document.getElementById('carDirectoryRoot');
+    if (root) {
+      if (directoryInitialized && typeof directoryApplyFilter === 'function') {
+        directoryApplyFilter();
+      } else {
+        var cards = root.querySelectorAll('.car-card');
+        for (var i = 0; i < cards.length; i++) {
+          var cardId = resolveCardCarId(cards[i]);
+          if (cardId > 0 && isHiddenCarId(cardId)) {
+            cards[i].hidden = true;
+            cards[i].classList.add('is-meta-hidden');
+          }
+        }
+      }
+    }
+    var detailId = getDetailCarId();
+    if (detailId > 0) ensureCarDetailHiddenOverlay(isHiddenCarId(detailId), detailId);
+  }
+
+  function applyHiddenCarList(rawList) {
+    var list = normalizeHiddenCarIdList(rawList);
+    try {
+      if (typeof Set === 'function') window.__ARC_HIDDEN_CARS = new Set(list);
+      else window.__ARC_HIDDEN_CARS = list.slice();
+    } catch (_) {
+      window.__ARC_HIDDEN_CARS = list.slice();
+    }
+    applyHiddenCarsToDom();
+    try {
+      window.dispatchEvent(new CustomEvent('arc:hidden-cars', { detail: list.slice() }));
+    } catch (_) {}
+    return list;
+  }
+
+  function readSiteMetaCacheForHidden() {
+    try {
+      var raw = localStorage.getItem(SITE_META_CACHE_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+      if (!Array.isArray(obj.hidden_cars)) return null;
+      var ts = Number(obj.ts);
+      return {
+        ts: isFinite(ts) && ts > 0 ? ts : 0,
+        hidden_cars: normalizeHiddenCarIdList(obj.hidden_cars)
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeSiteMetaCacheForHidden(hiddenList, rawAnnouncement) {
+    var ids = normalizeHiddenCarIdList(hiddenList);
+    try {
+      var siteMeta = { hidden_cars: ids };
+      if (rawAnnouncement && typeof rawAnnouncement === 'object') {
+        siteMeta.announcement = rawAnnouncement;
+      }
+      localStorage.setItem(SITE_META_CACHE_KEY, JSON.stringify({
+        ts: Date.now(),
+        hidden_cars: ids,
+        site_meta: siteMeta
+      }));
+    } catch (_) {}
+    return ids;
+  }
+
+  function initHiddenCarsMeta() {
+    var cached = readSiteMetaCacheForHidden();
+    if (cached) {
+      var age = Date.now() - cached.ts;
+      if (cached.ts && age >= 0 && age < SITE_META_CACHE_TTL_MS) {
+        applyHiddenCarList(cached.hidden_cars);
+        return;
+      }
+      applyHiddenCarList(cached.hidden_cars);
+    }
+    if (typeof fetch !== 'function') return;
+    fetch('/api/plans?meta=site_config', { method: 'GET', credentials: 'same-origin' })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 0));
+        return res.json();
+      })
+      .then(function (json) {
+        var meta = json && json.site_meta;
+        if (!meta || typeof meta !== 'object') return;
+        var ids = writeSiteMetaCacheForHidden(meta.hidden_cars, meta.announcement);
+        applyHiddenCarList(ids);
+      })
+      .catch(function () {});
+  }
+
   // 5. 赛车目录页：即时多维筛选（无原生 <select>，全量静态 HTML 兜底保留给爬虫）
   function initDirectoryFilter() {
     var root = document.getElementById('carDirectoryRoot');
@@ -421,7 +629,7 @@
     var activeBadge = document.getElementById('dirActiveBadge');
     var cards = [].slice.call(root.querySelectorAll('.car-card'));
     var groups = [].slice.call(root.querySelectorAll('.car-group'));
-    var totalCount = cards.length;
+    cards.forEach(function (card) { resolveCardCarId(card); });
     var state = { q: '', pos: '', qual: '', spec: '', vslot: '' };
 
     function setFilterPanelOpen(open) {
@@ -478,9 +686,12 @@
     function applyFilter() {
       var q = state.q.trim().toLowerCase();
       var matched = 0;
+      var totalCount = 0;
       cards.forEach(function (card) {
-        var ok = true;
-        if (state.pos && card.getAttribute('data-pos') !== state.pos) ok = false;
+        var hiddenByMeta = isHiddenCarId(resolveCardCarId(card));
+        if (!hiddenByMeta) totalCount += 1;
+        var ok = !hiddenByMeta;
+        if (ok && state.pos && card.getAttribute('data-pos') !== state.pos) ok = false;
         if (ok && state.qual && card.getAttribute('data-quality') !== state.qual) ok = false;
         if (ok && state.spec && card.getAttribute('data-spec') !== state.spec) ok = false;
         if (ok && state.vslot === 'dual' && card.getAttribute('data-vcount') !== '2') ok = false;
@@ -489,6 +700,7 @@
           if (hay.indexOf(q) === -1) ok = false;
         }
         card.hidden = !ok;
+        card.classList.toggle('is-meta-hidden', hiddenByMeta);
         if (ok) matched += 1;
       });
 
@@ -580,6 +792,9 @@
     if (resetBtn) resetBtn.addEventListener('click', resetAll);
     var emptyResetBtn = document.getElementById('dirEmptyResetBtn');
     if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
+    directoryApplyFilter = applyFilter;
+    directoryInitialized = true;
+    applyFilter();
   }
 
   // 5.1 赛车目录卡片整卡点击跳转（纯 CSS 热区兜底）
@@ -1969,7 +2184,11 @@
     });
   }
 
+  initHiddenCarsMeta();
+
   document.addEventListener('DOMContentLoaded', function () {
+    var detailIdAfterInit = getDetailCarId();
+    if (detailIdAfterInit > 0) ensureCarDetailHiddenOverlay(isHiddenCarId(detailIdAfterInit), detailIdAfterInit);
     [].forEach.call(document.querySelectorAll('.story-share-img'), function (img) {
       if (img.complete && img.naturalWidth === 0) degradeStoryShareImage(img);
     });

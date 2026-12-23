@@ -913,3 +913,26 @@
 - 改动：移除 `data/bili-url-mapping.json` 中已无引用的 `data/icon/upcoming_12083.png` 键（正式车身映射 `full/雅典娜_12083/body/12083_m.png` 保留完好），按单文件暂存核对流程删除旧预告图 `data/icon/upcoming_12083.png`（206,970 字节）；运行 `node scripts/update.mjs --cdn-only` 重建 `cdn-icons.js`（`_ICONS` 已移除 `upcoming_12083.png`，`_CAR_IMG[12083]` 仍指向 `https://i0.hdslb.com/bfs/openplatform/c6046357929f7f39a88b29af7c67f6c76daa37d7.png`）；`sw.js` 递增 `calc-shell-v189` → `calc-shell-v190`。
 - 涉及文件：`data/bili-url-mapping.json`、`cdn-icons.js`、`data/icon/upcoming_12083.png`（删除）、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：全仓检索 `upcoming_12083` 除 `LOG.md` 外零残留；`node --check cdn-icons.js`、`node --check sw.js`、`node scripts/build-seo-pages.mjs --check` 零差异、`python scripts/test-ace-core.py` 均通过；`git status --short` 仅含目标改动与原有未跟踪目录。
+
+## 2026-12-23 车辆显隐过滤与多场景公告弹窗升级（SW v191）
+
+- 改动：
+  1. `vercel.json`：CSP 的 `img-src` 增加 `https:` 以支持公告外链图片展示；未放行 `http:`，未改动 `script-src` / `connect-src` / `frame-src`；
+  2. `community-plans.js` / `community-plans.css`：定义统一站点元缓存键 `arc_site_meta_cache_v1`（存 `{ ts, hidden_cars, site_meta }`，仅公开字段），将 `hidden_cars` 规范化为正整数去重数组并写入缓存，挂载 `window.__ARC_HIDDEN_CARS = new Set(...)` 并广播 `arc:hidden-cars`，拉取失败时使用未损坏缓存兜底；公告规范化支持 6 种场景类型（info / new_car / update / warning / urgent / success）、必读倒计时（0~60 秒整数钳位）、严格校验 `attach_image`（仅 https）、`attach_car_id`（正整数或 null）、`attach_chip_id`（安全白名单）与 `cta_url`（https/http 或安全单斜杠相对路径，相对路径同标签跳转）；弹窗与横幅按 6 类色系与专属线性 SVG 图标渲染，倒计时仅在页面可见时每秒递减、切后台暂停并在归零后记录 `readVersion = ann.version`，关闭时清理定时器与 `visibilitychange` 监听；新增图片（点击新窗口看原图、加载失败自动隐藏）、车辆（缩略图 + 名称 + 标签 + 查看详情 / 去测算）、芯片（图标 + 名称 + 简述）横排附件卡片；动态文案统一经 `Utils.escapeHtml` 转义，按钮与附件沿用 `var(--sans)` / `var(--round)`，深浅双主题保持 ≥ AA 对比度；
+  3. `csp-scripts/index-08.js` / `csp-scripts/index-11.js` / `site-drawer.js`：新增 `isCarHidden(id)`，计算器主选车下拉、队友辅助车列表、草稿恢复与 URL `?car=` 参数统一过滤隐藏车辆，命中隐藏车辆时提示「该车辆暂未公开展示」并安全回落空选状态（不白屏不报错），监听 `arc:hidden-cars` 动态重绘并检查当前选中车辆 / 队友车；全站侧边抽屉赛车目录渲染与搜索同步跳过隐藏车辆；
+  4. `seo-pages.js` / `seo-pages.css`：静态百科页启动读取 `arc_site_meta_cache_v1`，缓存有效（60 秒内）立即应用 `hidden_cars` 且零网络请求，过期或缺失时静默请求一次 `/api/plans?meta=site_config`、写回缓存并应用；`cars/index.html` 隐藏对应 `.car-card` 并同步刷新顶部可见车辆数量与空分组提示；`cars/<id>.html` 命中隐藏车辆时覆盖毛玻璃提示卡片「该车型暂未公开展示」（含返回赛车目录 `/cars/index.html` 与前往计算器 `/`），并锁定背景滚动；
+  5. `sw.js` 递增 `calc-shell-v190` → `calc-shell-v191`（未将 `cars/*.html` 或动态 API 加入 `PRECACHE`）。
+- 涉及文件：`vercel.json`、`community-plans.js`、`community-plans.css`、`csp-scripts/index-08.js`、`csp-scripts/index-11.js`、`site-drawer.js`、`seo-pages.js`、`seo-pages.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：全部改动 JS 通过 `node --check`；`vercel.json` JSON 与 CSP 范围校验通过；`node scripts/build-seo-pages.mjs --check` 零差异；`node scripts/verify-guide-formulas.mjs` 通过；`python scripts/test-ace-core.py` 与 `python scripts/test-identity-sync.py` 均通过；临时 Playwright 验证隐藏车辆（下拉 / 抽屉 / 草稿 / URL / 动态事件 / 队友列表）、公告六类型与必读倒计时（后台暂停、Esc 阻止、解锁写 `readVersion`、手动重开可关）、三类附件卡片（车辆 / 芯片 / 破图隐藏）、相对 CTA 同标签、危险字段拦截、静态页 60 秒缓存零请求与过期单次请求均通过；公开仓库防呆守卫 worktree 模式仅命中未跟踪 `video-community/` 内音频二进制误报（未触碰该目录）。
+
+## 2026-12-23 对抗性审查修复：公告必读绕过、隐藏车 `new_car` 例外与关键 P2 加固（SW v192）
+
+- 改动：
+  1. `community-plans.js`：P1-1 在 `[data-ann-pick-car]` 点击处理器最开头加 `if (!guardRead()) return;`，必读倒计时未解锁前阻止关闭弹窗、阻止 `pickCar`、阻止写入 `dismissedVersion`；P1-2 删除 `buildAnnCarAttachment` 中 `ann.level !== 'new_car'` 例外，`attach_car_id` 命中 `hidden_cars` 时一律返回 `''` 不渲染该车卡片；`closeAnnouncementModal` 未解锁时 toast 并显式 `return false`，正常关闭返回 `true`；`tick` 发现弹窗已不存在立即 `stopReadWatchers()` 防定时器泄漏；`sanitizeAttachImage` / `sanitizeCtaUrl` 拒绝控制字符 `/[\x00-\x1F\x7F]/`，`attach_image` 超长（>400 字符）直接返回 `''` 不截断；草稿恢复命中隐藏车后调用 `Draft.clear()` 清理残留草稿，避免每次刷新重复提示。
+  2. `v4.js`：`__pvModalBack` 的 `popstate` 处理器改为先读取栈顶 `close()` 返回值，严格返回 `false` 时不弹栈、用 `writeSlot(top.id, false)` 补回占位槽后返回，避免必读倒计时期间按一次返回键就消耗掉历史槽位导致下次直接退出页面。
+  3. `seo-pages.js`：`arc_site_meta_cache_v1` 的 TTL 判定改为 `age >= 0 && age < 60000`（防止未来时间戳永远命中缓存）。
+  4. `csp-scripts/index-11.js`：收到 `arc:hidden-cars` 且当前 `teamMateCar` 位于隐藏集合时清空 `teamInBase` / `teamInFirst` / `teamInLoop` 为 `0`，同步重置队友车选择并 `calculate()` 重算，防止旧数值以「手动填写」幽灵残留参与计算。
+  5. `csp-scripts/index-08.js`：`pickCar` 隐藏车回退分支补充 `_syncCarImageAlt(null)` 与 `CommunityPlans.notifyCarChanged(id)`（方法存在时），避免残留旧车 `alt` 或编辑方案态。
+  6. `sw.js`：递增 `calc-shell-v191` → `calc-shell-v192`（含首行注释）。
+- 涉及文件：`community-plans.js`、`v4.js`、`seo-pages.js`、`csp-scripts/index-11.js`、`csp-scripts/index-08.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：全部改动 JS 通过 `node --check`；`node scripts/build-seo-pages.mjs --check` 零差异；`node scripts/verify-guide-formulas.mjs` 通过；`python scripts/test-ace-core.py` 与 `python scripts/test-identity-sync.py` 均通过；临时 Playwright 复测通过：P1-1 锁态点击「去测算」不关闭弹窗、不调用 `pickCar`、不写 `dismissedVersion`，解锁后正常关闭并写 `readVersion`，`closeAnnouncementModal` 锁态返回 `false`、解锁返回 `true`；P1-2 `new_car` 公告指向隐藏车 `12083` 时车辆卡片与「去测算」按钮数量均为 0（`info` 等级同样为 0）；控制字符与 >400 `attach_image` 均被清洗为 `''`；隐藏队友车后三输入归零、选择框归 `0`、结果面板归 `--` 并重算变化；锁定态 `history.back()` 后弹窗仍开且 `history.state` 补回同 id 占位槽；公开仓库防呆守卫针对改动文件零违规（未跟踪 `video-community/` 目录为既有误报，本次未触碰）。

@@ -2,6 +2,43 @@
 
     var _selectedCar = null;
     var _selectedCarId = null;
+    var _cachedHiddenFallback = null;
+
+    function _readHiddenCarCacheFallback() {
+        try {
+            var raw = localStorage.getItem('arc_site_meta_cache_v1');
+            if (!raw) return [];
+            var obj = JSON.parse(raw);
+            if (!obj || !Array.isArray(obj.hidden_cars)) return [];
+            var out = [];
+            for (var i = 0; i < obj.hidden_cars.length; i++) {
+                var n = Number(obj.hidden_cars[i]);
+                if (isFinite(n) && Math.floor(n) === n && n > 0 && out.indexOf(n) === -1) out.push(n);
+            }
+            return out;
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function isCarHidden(id) {
+        var num = parseInt(id, 10);
+        if (!num || num <= 0) return false;
+        var set = window.__ARC_HIDDEN_CARS;
+        if (set && typeof set.has === 'function') return set.has(num);
+        if (Array.isArray(set)) return set.indexOf(num) >= 0;
+        if (_cachedHiddenFallback === null) _cachedHiddenFallback = _readHiddenCarCacheFallback();
+        return _cachedHiddenFallback.indexOf(num) >= 0;
+    }
+    window.__arcIsCarHidden = isCarHidden;
+
+    function _notifyHiddenCarUnavailable() {
+        var msg = (typeof currentLang !== 'undefined' && currentLang === 'en')
+            ? 'This vehicle is not publicly available yet'
+            : '\u8BE5\u8F66\u8F86\u6682\u672A\u516C\u5F00\u5C55\u793A';
+        if (typeof window.showToast === 'function') window.showToast(msg);
+        else if (window.CommunityPlans && typeof window.CommunityPlans.toast === 'function') window.CommunityPlans.toast(msg);
+    }
 
     function _n(car) {
         return currentLang === 'en' ? (car.name_en || car.name) : car.name;
@@ -198,6 +235,7 @@
         var upcoming = (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) ? UPCOMING_CARS : [];
         for (var ui = 0; ui < upcoming.length; ui++) {
             var uc = upcoming[ui];
+            if (isCarHidden(uc.id)) continue;
             html += '<div class=\"dropdown-option is-coming-soon\" data-upcoming-id=\"' + uc.id + '\" aria-disabled=\"true\">'
                 + '<span class=\"pv-opt-name\" style=\"flex:1;\">' + _n(uc) + '</span>'
                 + '<span class=\"pv-soon-badge\">' + _("即将上线", "Coming Soon") + '</span>'
@@ -206,6 +244,7 @@
         var sortedCars = sortCarsByAdded();
         for (var i = 0; i < sortedCars.length; i++) {
             var c = sortedCars[i];
+            if (isCarHidden(c.id)) continue;
             var posIcon = getPosIcon(c.position);
             var specIcon = getSpecIcon(c.specialization);
             var icons = '';
@@ -258,6 +297,7 @@
             var upcomingId = parseInt(items[i].getAttribute('data-upcoming-id'), 10);
             var isComingSoon = !isNaN(upcomingId) || items[i].classList.contains('is-coming-soon');
             if (isComingSoon) {
+                if (isCarHidden(upcomingId)) { items[i].style.display = 'none'; continue; }
                 var uc = null, uList = (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) ? UPCOMING_CARS : [];
                 for (var ui = 0; ui < uList.length; ui++) { if (uList[ui].id === upcomingId) { uc = uList[ui]; break; } }
                 var ucPos = uc && uc.position ? String(uc.position) : '';
@@ -274,6 +314,7 @@
                 continue;
             }
             var id = parseInt(items[i].getAttribute('data-id'), 10);
+            if (id > 0 && isCarHidden(id)) { items[i].style.display = 'none'; continue; }
             var matchName = !q;
             if (!matchName) {
                 if (id > 0) {
@@ -616,9 +657,64 @@
         }
     }
 
+    function _clearSelectedCarToEmpty() {
+        _selectedCar = null;
+        _selectedCarId = null;
+        _resetManualCarEdits();
+        CHIP_MAX = 1;
+        if (typeof _chipPruneByCar === 'function') _chipPruneByCar(null);
+        var phSrc = (_ICONS && _ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png';
+        var placeholder = document.getElementById('carPreviewPlaceholder');
+        if (placeholder) placeholder.style.display = '';
+        var nameEl = document.getElementById('carPreviewName');
+        if (nameEl) nameEl.style.display = 'none';
+        var infoEl = document.getElementById('carPreviewInfo');
+        if (infoEl) infoEl.style.display = 'none';
+        var chipsEl = document.getElementById('carPreviewChips');
+        if (chipsEl) chipsEl.style.display = 'none';
+        var autoEl = document.getElementById('carPreviewAutoMsg');
+        if (autoEl) autoEl.style.display = 'none';
+        var tagsEl = document.getElementById('carPreviewTags');
+        if (tagsEl) tagsEl.style.display = 'none';
+        var wrap = document.getElementById('carImgWrap');
+        if (wrap) wrap.style.position = '';
+        var oldBar = document.getElementById('carQualityBar');
+        if (oldBar) oldBar.remove();
+        var img = document.getElementById('carImage');
+        if (img) {
+            img.onerror = null;
+            img.src = phSrc;
+            img.alt = '';
+            img.style.display = '';
+            img.loading = 'eager';
+            img.decoding = 'async';
+        }
+        var selectInfo = document.getElementById('carSelectInfo');
+        if (selectInfo) selectInfo.style.display = 'none';
+        if (document.body && document.body.classList.contains('draft-boot')) {
+            document.body.classList.remove('draft-boot');
+        }
+        if (typeof renderChips === 'function') renderChips(true);
+        populateCarGrid();
+        if (typeof fillSupportFromCar === 'function') { fillSupportFromCar(null); calculate(); }
+        if (typeof window.__pvRefreshCollapse === 'function') window.__pvRefreshCollapse(false);
+        if (window.CommunityPlans && typeof window.CommunityPlans.onCarChanged === 'function') {
+            window.CommunityPlans.onCarChanged(null);
+        }
+    }
+
     function pickCar(id) {
         var uList = (typeof UPCOMING_CARS !== 'undefined' && Array.isArray(UPCOMING_CARS)) ? UPCOMING_CARS : [];
         for (var ui = 0; ui < uList.length; ui++) { if (uList[ui].id === id) return; }
+        if (id > 0 && isCarHidden(id)) {
+            _notifyHiddenCarUnavailable();
+            _clearSelectedCarToEmpty();
+            _syncCarImageAlt(null);
+            if (window.CommunityPlans && typeof window.CommunityPlans.notifyCarChanged === 'function') {
+                window.CommunityPlans.notifyCarChanged(id);
+            }
+            return;
+        }
         // 切换车辆时若处于「编辑已上传方案」状态，直接退出编辑
         if (window.CommunityPlans && typeof window.CommunityPlans.notifyCarChanged === 'function') {
             window.CommunityPlans.notifyCarChanged(id);
@@ -831,6 +927,16 @@
             for (var i = 0; i < menus.length; i++) {
                 _closeDropdown(menus[i]);
             }
+        }
+    });
+
+    window.addEventListener('arc:hidden-cars', function () {
+        _cachedHiddenFallback = null;
+        var dd = document.getElementById('carDropdown');
+        if (dd) dd.__built = false;
+        populateCarGrid();
+        if (_selectedCarId && _selectedCarId > 0 && isCarHidden(_selectedCarId)) {
+            pickCar(_selectedCarId);
         }
     });
 

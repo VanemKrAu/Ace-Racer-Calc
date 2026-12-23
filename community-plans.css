@@ -3745,3 +3745,408 @@ body.site-drawer-open .cp-editing-bar {
   }
 }
 
+/* ==========================================================================
+   多场景公告（6 种类型 / 必读倒计时 / 富媒体附件卡片）
+   ========================================================================== */
+.ds-c .cp-site-banner,
+.cp-ann-dialog {
+  --ann-accent: var(--acc);
+}
+
+.ds-c .cp-site-banner.is-info,
+.cp-ann-dialog.is-info,
+.cp-ann-level-pill.is-info { --ann-accent: #60a5fa; }
+.ds-c .cp-site-banner.is-new-car,
+.cp-ann-dialog.is-new-car,
+.cp-ann-level-pill.is-new-car { --ann-accent: #fbbf24; }
+.ds-c .cp-site-banner.is-update,
+.cp-ann-dialog.is-update,
+.cp-ann-level-pill.is-update { --ann-accent: #a78bfa; }
+.ds-c .cp-site-banner.is-warn,
+.cp-ann-dialog.is-warn,
+.cp-ann-level-pill.is-warn { --ann-accent: #f59e0b; }
+.ds-c .cp-site-banner.is-urgent,
+.cp-ann-dialog.is-urgent,
+.cp-ann-level-pill.is-urgent { --ann-accent: #fb7185; }
+.ds-c .cp-site-banner.is-success,
+.cp-ann-dialog.is-success,
+.cp-ann-level-pill.is-success { --ann-accent: #34d399; }
+
+.ds-c.light-mode .cp-site-banner.is-info,
+.ds-c.light-mode .cp-ann-dialog.is-info,
+.ds-c.light-mode .cp-ann-level-pill.is-info { --ann-accent: #1d4ed8; }
+.ds-c.light-mode .cp-site-banner.is-new-car,
+.ds-c.light-mode .cp-ann-dialog.is-new-car,
+.ds-c.light-mode .cp-ann-level-pill.is-new-car { --ann-accent: #b45309; }
+.ds-c.light-mode .cp-site-banner.is-update,
+.ds-c.light-mode .cp-ann-dialog.is-update,
+.ds-c.light-mode .cp-ann-level-pill.is-update { --ann-accent: #6d28d9; }
+.ds-c.light-mode .cp-site-banner.is-warn,
+.ds-c.light-mode .cp-ann-dialog.is-warn,
+.ds-c.light-mode .cp-ann-level-pill.is-warn { --ann-accent: #b45309; }
+.ds-c.light-mode .cp-site-banner.is-urgent,
+.ds-c.light-mode .cp-ann-dialog.is-urgent,
+.ds-c.light-mode .cp-ann-level-pill.is-urgent { --ann-accent: #be123c; }
+.ds-c.light-mode .cp-site-banner.is-success,
+.ds-c.light-mode .cp-ann-dialog.is-success,
+.ds-c.light-mode .cp-ann-level-pill.is-success { --ann-accent: #047857; }
+
+.ds-c .cp-site-banner {
+  background: color-mix(in oklab, var(--ann-accent) 12%, var(--surface));
+  border-color: color-mix(in oklab, var(--ann-accent) 40%, transparent);
+  font-family: var(--sans);
+}
+
+.ds-c .cp-site-banner.is-info,
+.ds-c .cp-site-banner.is-new-car,
+.ds-c .cp-site-banner.is-update,
+.ds-c .cp-site-banner.is-warn,
+.ds-c .cp-site-banner.is-urgent,
+.ds-c .cp-site-banner.is-success {
+  background: color-mix(in oklab, var(--ann-accent) 12%, var(--surface));
+  border-color: color-mix(in oklab, var(--ann-accent) 40%, transparent);
+}
+
+.ds-c .cp-site-banner .ico,
+.ds-c .cp-site-banner.is-info .ico,
+.ds-c .cp-site-banner.is-new-car .ico,
+.ds-c .cp-site-banner.is-update .ico,
+.ds-c .cp-site-banner.is-warn .ico,
+.ds-c .cp-site-banner.is-urgent .ico,
+.ds-c .cp-site-banner.is-success .ico {
+  color: var(--ann-accent);
+}
+
+.ds-c .cp-site-banner-more {
+  color: var(--ann-accent);
+  background: color-mix(in oklab, var(--ann-accent) 16%, transparent);
+}
+
+.ds-c .cp-site-banner.is-clickable:hover {
+  border-color: color-mix(in oklab, var(--ann-accent) 58%, transparent);
+}
+
+.ds-c.light-mode .cp-site-banner .ico,
+.ds-c.light-mode .cp-site-banner.is-info .ico,
+.ds-c.light-mode .cp-site-banner.is-new-car .ico,
+.ds-c.light-mode .cp-site-banner.is-update .ico,
+.ds-c.light-mode .cp-site-banner.is-warn .ico,
+.ds-c.light-mode .cp-site-banner.is-urgent .ico,
+.ds-c.light-mode .cp-site-banner.is-success .ico,
+.ds-c.light-mode .cp-site-banner-more {
+  color: var(--ann-accent);
+}
+
+.cp-ann-dialog {
+  border-color: color-mix(in oklab, var(--ann-accent) 42%, var(--surface-edge));
+  font-family: var(--sans);
+}
+
+.cp-ann-dialog.is-info,
+.cp-ann-dialog.is-new-car,
+.cp-ann-dialog.is-update,
+.cp-ann-dialog.is-warn,
+.cp-ann-dialog.is-urgent,
+.cp-ann-dialog.is-success {
+  border-color: color-mix(in oklab, var(--ann-accent) 42%, var(--surface-edge));
+}
+
+.cp-ann-dialog .cp-modal-title {
+  font-family: var(--round);
+}
+
+.cp-ann-dialog button,
+.cp-ann-dialog a,
+.cp-ann-dialog input {
+  font-family: var(--sans);
+}
+
+.cp-ann-dialog .cp-ann-level-pill {
+  background: color-mix(in oklab, var(--ann-accent) 16%, transparent);
+  color: var(--ann-accent);
+  border-color: color-mix(in oklab, var(--ann-accent) 38%, transparent);
+  font-family: var(--sans);
+}
+
+.cp-ann-dialog .cp-ann-level-pill .ico {
+  color: var(--ann-accent);
+}
+
+.ds-c.light-mode .cp-ann-dialog .cp-ann-level-pill {
+  background: color-mix(in oklab, var(--ann-accent) 12%, transparent);
+  color: var(--ann-accent);
+  border-color: color-mix(in oklab, var(--ann-accent) 36%, transparent);
+}
+
+.ds-c.light-mode .cp-ann-dialog .cp-ann-level-pill .ico {
+  color: var(--ann-accent);
+}
+
+.cp-ann-dialog .cp-modal-close:disabled,
+.cp-ann-dialog .cp-ann-ok-btn:disabled {
+  opacity: .72;
+  cursor: not-allowed;
+  filter: saturate(.8);
+}
+
+.cp-ann-dialog .cp-modal-close:disabled:hover,
+.cp-ann-dialog .cp-ann-ok-btn:disabled:hover {
+  background: var(--fill) !important;
+  border-color: var(--surface-edge) !important;
+}
+
+.cp-ann-ok-btn:not(:disabled) {
+  cursor: pointer;
+}
+
+.cp-ann-ok-label {
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-ann-read-progress {
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: var(--fill);
+  border: 1px solid var(--surface-edge);
+  overflow: hidden;
+}
+
+.cp-ann-read-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--ann-accent) 55%, transparent), var(--ann-accent));
+  transition: transform .85s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-ann-read-progress-fill { transition: none; }
+}
+
+.cp-ann-attach {
+  border-radius: var(--r-sm, 10px);
+  border: 1px solid var(--surface-edge);
+  background: var(--fill);
+  font-family: var(--sans);
+  overflow: hidden;
+}
+
+.cp-ann-attach-image {
+  display: block;
+  line-height: 0;
+  background: rgba(0, 0, 0, .18);
+  cursor: zoom-in;
+}
+
+.cp-ann-attach-image img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.ds-c.light-mode .cp-ann-attach-image {
+  background: rgba(15, 23, 42, .05);
+}
+
+.cp-ann-attach-car {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+.cp-ann-car-thumb {
+  flex: none;
+  width: 108px;
+  height: 68px;
+  border-radius: 10px;
+  border: 1px solid var(--surface-edge);
+  background: rgba(255, 255, 255, .04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ds-c.light-mode .cp-ann-car-thumb {
+  background: rgba(15, 23, 42, .04);
+}
+
+.cp-ann-car-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cp-ann-car-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cp-ann-car-name {
+  font-family: var(--round);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cp-ann-car-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cp-ann-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--fill);
+  border: 1px solid var(--surface-edge);
+  white-space: nowrap;
+}
+
+.cp-ann-tag.is-quality {
+  color: var(--ann-accent);
+  border-color: color-mix(in oklab, var(--ann-accent) 36%, transparent);
+  background: color-mix(in oklab, var(--ann-accent) 12%, transparent);
+}
+
+.cp-ann-car-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cp-ann-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-edge);
+  background: var(--fill);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, transform .14s ease;
+}
+
+.cp-ann-mini-btn:hover {
+  background: var(--fill-hover);
+  border-color: color-mix(in oklab, var(--ann-accent) 48%, transparent);
+}
+
+.cp-ann-mini-btn:active {
+  transform: scale(.97);
+}
+
+.cp-ann-mini-btn.is-primary {
+  color: var(--ann-accent);
+  background: color-mix(in oklab, var(--ann-accent) 15%, transparent);
+  border-color: color-mix(in oklab, var(--ann-accent) 42%, transparent);
+}
+
+.cp-ann-attach-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 12px;
+}
+
+.cp-ann-chip-ico {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--surface-edge);
+  background: rgba(255, 255, 255, .04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ds-c.light-mode .cp-ann-chip-ico {
+  background: rgba(15, 23, 42, .04);
+}
+
+.cp-ann-chip-ico img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cp-ann-chip-fallback {
+  font-family: var(--round);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ann-accent);
+}
+
+.cp-ann-chip-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cp-ann-chip-name {
+  font-family: var(--round);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.cp-ann-chip-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+@media (max-width: 480px) {
+  .cp-ann-attach-car {
+    gap: 10px;
+    padding: 9px 10px;
+  }
+
+  .cp-ann-car-thumb {
+    width: 88px;
+    height: 58px;
+  }
+}
+

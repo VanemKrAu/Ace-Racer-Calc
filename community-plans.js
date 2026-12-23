@@ -79,7 +79,8 @@
     SETTINGS: 'arc_user_settings_v1',
     AUTO_DRAFT: 'arc_auto_draft_enabled',
     ANNOUNCEMENT_STATE: 'arc_announcement_state_v1',
-    NOTIFICATIONS: 'arc_notifications_v1'
+    NOTIFICATIONS: 'arc_notifications_v1',
+    SITE_META_CACHE: 'arc_site_meta_cache_v1'
   };
 
   // Cloudflare Turnstile 公开 Site Key（仅用于前端渲染托管人机校验框，非密钥）
@@ -744,7 +745,13 @@
     checkCopy: '<svg class="ico cp-ico-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
     spinner: '<svg class="ico cp-spin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>',
     partner: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
-    aiSpark: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>'
+    aiSpark: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+    annInfo: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.01"/></svg>',
+    annNewCar: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5V10l2.2-4h9.6l2.2 4v6.5"/><path d="M3 16.5h18v2.5H3z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg>',
+    annUpdate: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/></svg>',
+    annWarning: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4L12 3.5z"/><path d="M12 10v4.2"/><path d="M12 17v.01"/></svg>',
+    annUrgent: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>',
+    annSuccess: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10.5 3 12 8 12 8s1.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>'
   };
 
   function cpMotionOK() {
@@ -787,8 +794,10 @@
       allow_voting: true,
       turnstile_required: true,
       announcement: null,
+      hidden_cars: [],
       notifications: []
     },
+    hiddenCars: [],
     _annSessionCounted: false,
     _annCheckedVersion: null,
     deviceFp: '',           // 稳定硬件设备指纹（32~64 位小写 hex）
@@ -1548,6 +1557,24 @@
       }
       var draft = Utils.getStorage(STORAGE_KEYS.DRAFT, null);
       if (draft && draft.car_id && draft.car_id !== -1 && draft.params) {
+        if (typeof window.__arcIsCarHidden === 'function' && window.__arcIsCarHidden(draft.car_id)) {
+          var prevHiddenRestoring = window.isRestoringConfig;
+          state._isRestoringDraft = true;
+          window.isRestoringConfig = true;
+          try {
+            if (typeof window.pickCar === 'function') window.pickCar(draft.car_id);
+          } finally {
+            window.isRestoringConfig = prevHiddenRestoring;
+            state._isRestoringDraft = false;
+          }
+          Draft.clear();
+          if (document.body) document.body.classList.remove('draft-boot');
+          var hiddenDraftImg = document.getElementById('carImage');
+          if (hiddenDraftImg && !hiddenDraftImg.getAttribute('src')) {
+            hiddenDraftImg.src = (window._ICONS && window._ICONS['icon_mhyck_m.png']) || 'data/icon/icon_mhyck_m.png';
+          }
+          return;
+        }
         var prevRestoring = window.isRestoringConfig;
         state._isRestoringDraft = true;
         window.isRestoringConfig = true;
@@ -1700,6 +1727,262 @@
     return list.length > 0 && list[list.length - 1].id === id;
   }
 
+  var ANN_LEVELS = ['info', 'new_car', 'update', 'warning', 'urgent', 'success'];
+
+  function normalizeAnnLevel(raw) {
+    return ANN_LEVELS.indexOf(raw) >= 0 ? raw : 'info';
+  }
+
+  function annLevelClass(level) {
+    var lv = normalizeAnnLevel(level);
+    if (lv === 'warning') return 'is-warn';
+    if (lv === 'new_car') return 'is-new-car';
+    if (lv === 'update') return 'is-update';
+    if (lv === 'urgent') return 'is-urgent';
+    if (lv === 'success') return 'is-success';
+    return 'is-info';
+  }
+
+  function annLevelIcon(level) {
+    var lv = normalizeAnnLevel(level);
+    if (lv === 'new_car') return Icons.annNewCar;
+    if (lv === 'update') return Icons.annUpdate;
+    if (lv === 'warning') return Icons.annWarning;
+    if (lv === 'urgent') return Icons.annUrgent;
+    if (lv === 'success') return Icons.annSuccess;
+    return Icons.annInfo;
+  }
+
+  function annLevelLabel(level) {
+    var lv = normalizeAnnLevel(level);
+    if (lv === 'new_car') return languageSpans('新车上线', 'New Vehicle');
+    if (lv === 'update') return languageSpans('版本更新', 'Version Update');
+    if (lv === 'warning') return languageSpans('重要提醒', 'Important Notice');
+    if (lv === 'urgent') return languageSpans('紧急公告', 'Urgent Alert');
+    if (lv === 'success') return languageSpans('活动福利', 'Event & Highlights');
+    return languageSpans('常规通知', 'Announcement');
+  }
+
+  function sanitizeAttachImage(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    if (/[\x00-\x1F\x7F]/.test(s)) return '';
+    if (s.length > 400) return '';
+    if (!/^https:\/\/[^\s"'<>`\\]+$/i.test(s)) return '';
+    return s;
+  }
+
+  function sanitizeCtaUrl(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    if (/[\x00-\x1F\x7F]/.test(s)) return '';
+    if (/^https?:\/\/[^\s"'<>`\\]+$/i.test(s)) return s;
+    if (/^\/(?!\/)[^\s"'<>`\\]*$/.test(s)) return s;
+    return '';
+  }
+
+  function normalizeHiddenCarIds(raw) {
+    var out = [];
+    if (!Array.isArray(raw)) return out;
+    for (var i = 0; i < raw.length; i++) {
+      var n = Number(raw[i]);
+      if (!isFinite(n) || Math.floor(n) !== n || n <= 0) continue;
+      if (out.indexOf(n) === -1) out.push(n);
+    }
+    return out;
+  }
+
+  function readSiteMetaCache() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEYS.SITE_META_CACHE);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+      if (!Array.isArray(obj.hidden_cars)) return null;
+      var ts = Number(obj.ts);
+      return {
+        ts: isFinite(ts) && ts > 0 ? ts : 0,
+        hidden_cars: normalizeHiddenCarIds(obj.hidden_cars),
+        raw: obj
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeSiteMetaCache(hiddenIds, annNorm) {
+    try {
+      var cache = {
+        ts: Date.now(),
+        hidden_cars: hiddenIds,
+        site_meta: {
+          hidden_cars: hiddenIds,
+          announcement: annNorm || null
+        }
+      };
+      localStorage.setItem(STORAGE_KEYS.SITE_META_CACHE, JSON.stringify(cache));
+    } catch (e) {}
+  }
+
+  function broadcastHiddenCars(rawIds) {
+    var ids = normalizeHiddenCarIds(rawIds);
+    state.hiddenCars = ids;
+    try {
+      if (typeof Set === 'function') window.__ARC_HIDDEN_CARS = new Set(ids);
+      else window.__ARC_HIDDEN_CARS = ids.slice();
+    } catch (e) {
+      window.__ARC_HIDDEN_CARS = ids.slice();
+    }
+    try {
+      window.dispatchEvent(new CustomEvent('arc:hidden-cars', { detail: ids.slice() }));
+    } catch (e) {}
+    return ids;
+  }
+
+  function isCarIdInHiddenSet(id) {
+    var num = parseInt(id, 10);
+    if (!num || num <= 0) return false;
+    var set = window.__ARC_HIDDEN_CARS;
+    if (set && typeof set.has === 'function') return set.has(num);
+    if (Array.isArray(set)) return set.indexOf(num) >= 0;
+    if (state.hiddenCars && state.hiddenCars.indexOf(num) >= 0) return true;
+    return false;
+  }
+
+  var ANN_POS_EN = { '\u7ADE\u901F\u4F4D': 'Racing', '\u8F85\u52A9\u4F4D': 'Support', '\u5E72\u6270\u4F4D': 'Interference', '\u5929\u5E73\u4F4D': 'Balance' };
+  var ANN_SPEC_EN = { '\u5C71\u8DEF': 'Mountain', '\u573A\u5730': 'Track', '\u57CE\u5E02': 'Urban' };
+  var ANN_QUAL_EN = { '\u666E\u901A': 'Common', '\u7A00\u6709': 'Rare', '\u53F2\u8BD7': 'Epic', '\u4F20\u8BF4': 'Legendary' };
+
+  function buildAnnCarAttachment(ann) {
+    if (!ann || ann.attach_type !== 'car' || !ann.attach_car_id) return '';
+    var db = (typeof CAR_DATABASE !== 'undefined' && Array.isArray(CAR_DATABASE))
+      ? CAR_DATABASE
+      : (Array.isArray(window.CAR_DATABASE) ? window.CAR_DATABASE : []);
+    var car = null;
+    for (var i = 0; i < db.length; i++) {
+      if (db[i] && String(db[i].id) === String(ann.attach_car_id)) { car = db[i]; break; }
+    }
+    if (!car) return '';
+    if (isCarIdInHiddenSet(car.id)) return '';
+    var id = parseInt(car.id, 10) || car.id;
+    var en = isEn();
+    var carName = en ? (car.name_en || car.name || '') : (car.name || car.name_en || '');
+    var posRaw = car.position || '';
+    var specRaw = car.specialization || '';
+    var qualRaw = car.quality || '';
+    var posLabel = en ? (ANN_POS_EN[posRaw] || posRaw) : posRaw;
+    var specLabel = en ? (ANN_SPEC_EN[specRaw] || specRaw) : specRaw;
+    var qualLabel = en ? (ANN_QUAL_EN[qualRaw] || qualRaw) : qualRaw;
+    var icons = (typeof _ICONS !== 'undefined' && _ICONS) ? _ICONS : (window._ICONS || {});
+    var carImgs = (typeof _CAR_IMG !== 'undefined' && _CAR_IMG) ? _CAR_IMG : (window._CAR_IMG || {});
+    var cdn = carImgs[id] ? String(carImgs[id]) : '';
+    var local = car.asset_dir ? ('data/26-07-15_29734784_android/full/' + encodeURI(car.asset_dir + '/body/' + id + '_m.png')) : '';
+    var ph = icons['icon_mhyck_m.png'] || 'data/icon/icon_mhyck_m.png';
+    var src = cdn || local || ph;
+    var fb = (local && local !== src) ? (' data-local-src="' + Utils.escapeHtml(local) + '"') : '';
+    var tags = [];
+    if (posRaw) tags.push('<span class="cp-ann-tag">' + Utils.escapeHtml(posLabel) + '</span>');
+    if (specRaw) tags.push('<span class="cp-ann-tag">' + Utils.escapeHtml(specLabel) + '</span>');
+    if (qualRaw) tags.push('<span class="cp-ann-tag is-quality">' + Utils.escapeHtml(qualLabel) + '</span>');
+    var detailsHref = '/cars/' + encodeURIComponent(String(id)) + '.html';
+    return [
+      '<div class="cp-ann-attach cp-ann-attach-car">',
+      '  <span class="cp-ann-car-thumb"><img class="cp-ann-car-img" src="' + Utils.escapeHtml(src) + '"' + fb + ' data-ph-src="' + Utils.escapeHtml(ph) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>',
+      '  <div class="cp-ann-car-main">',
+      '    <div class="cp-ann-car-name">' + Utils.escapeHtml(carName) + '</div>',
+      '    <div class="cp-ann-car-tags">' + tags.join('') + '</div>',
+      '    <div class="cp-ann-car-actions">',
+      '      <a class="cp-ann-mini-btn" href="' + Utils.escapeHtml(detailsHref) + '" target="_blank" rel="noopener noreferrer">' + languageSpans('查看详情', 'Details') + '</a>',
+      '      <button type="button" class="cp-ann-mini-btn is-primary" data-ann-pick-car="' + Utils.escapeHtml(String(id)) + '">' + languageSpans('去测算', 'Calculate') + '</button>',
+      '    </div>',
+      '  </div>',
+      '</div>'
+    ].join('');
+  }
+
+  function buildAnnChipAttachment(ann) {
+    if (!ann || ann.attach_type !== 'chip' || !ann.attach_chip_id) return '';
+    var chips = (typeof CHIP_REGISTRY !== 'undefined' && Array.isArray(CHIP_REGISTRY))
+      ? CHIP_REGISTRY
+      : (Array.isArray(window.CHIP_REGISTRY) ? window.CHIP_REGISTRY : []);
+    var def = null;
+    for (var i = 0; i < chips.length; i++) {
+      if (chips[i] && chips[i].id === ann.attach_chip_id) { def = chips[i]; break; }
+    }
+    if (!def) return '';
+    var en = isEn();
+    var nameObj = def.name && typeof def.name === 'object' ? def.name : {};
+    var descObj = def.desc && typeof def.desc === 'object' ? def.desc : {};
+    var name = en ? (nameObj.en || nameObj.zh || def.id) : (nameObj.zh || nameObj.en || def.id);
+    var descRaw = en ? (descObj.en || descObj.zh || '') : (descObj.zh || descObj.en || '');
+    var desc = String(descRaw).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    desc = Utils.truncateChars(desc, 180);
+    var icons = (typeof _ICONS !== 'undefined' && _ICONS) ? _ICONS : (window._ICONS || {});
+    var iconFile = def.icon ? String(def.icon) : '';
+    var local = iconFile ? ('data/icon/' + iconFile) : '';
+    var cdn = iconFile ? String(icons[iconFile] || '') : '';
+    var src = cdn || local;
+    var fb = (local && src !== local) ? (' data-local-src="' + Utils.escapeHtml(local) + '"') : '';
+    var initial = Utils.escapeHtml(String(name || '\u82AF').charAt(0).toUpperCase());
+    var icoHtml = src
+      ? ('<img src="' + Utils.escapeHtml(src) + '"' + fb + ' alt="" loading="lazy" decoding="async">')
+      : ('<span class="cp-ann-chip-fallback">' + initial + '</span>');
+    return [
+      '<div class="cp-ann-attach cp-ann-attach-chip">',
+      '  <span class="cp-ann-chip-ico">' + icoHtml + '</span>',
+      '  <div class="cp-ann-chip-main">',
+      '    <div class="cp-ann-chip-name">' + Utils.escapeHtml(name) + '</div>',
+      '    <div class="cp-ann-chip-desc">' + Utils.escapeHtml(desc) + '</div>',
+      '  </div>',
+      '</div>'
+    ].join('');
+  }
+
+  function buildAnnAttachment(ann) {
+    if (!ann || ann.attach_type === 'none') return '';
+    if (ann.attach_type === 'image') {
+      if (!ann.attach_image) return '';
+      return '<a class="cp-ann-attach cp-ann-attach-image" href="' + Utils.escapeHtml(ann.attach_image) + '" target="_blank" rel="noopener noreferrer">'
+        + '<img src="' + Utils.escapeHtml(ann.attach_image) + '" alt="" referrerpolicy="no-referrer" loading="lazy" decoding="async">'
+        + '</a>';
+    }
+    if (ann.attach_type === 'car') return buildAnnCarAttachment(ann);
+    if (ann.attach_type === 'chip') return buildAnnChipAttachment(ann);
+    return '';
+  }
+
+  function bindAnnAttachmentFallbacks(modal) {
+    if (!modal) return;
+    modal.querySelectorAll('.cp-ann-attach-image img').forEach(function (img) {
+      var hideImage = function () {
+        var box = img.closest ? img.closest('.cp-ann-attach-image') : null;
+        if (box) box.remove();
+        else if (img.parentNode) img.parentNode.removeChild(img);
+      };
+      img.addEventListener('error', hideImage, { once: true });
+      if (img.complete && img.naturalWidth === 0) hideImage();
+    });
+    modal.querySelectorAll('.cp-ann-car-img, .cp-ann-chip-ico img').forEach(function (img) {
+      img.addEventListener('error', function () {
+        if (img.dataset.cspFallbackApplied !== '1' && img.dataset.localSrc) {
+          img.dataset.cspFallbackApplied = '1';
+          img.src = img.dataset.localSrc;
+          return;
+        }
+        if (img.dataset.phSrc && img.src !== img.dataset.phSrc) {
+          img.src = img.dataset.phSrc;
+          return;
+        }
+        var box = img.closest ? img.closest('.cp-ann-chip-ico, .cp-ann-car-thumb') : null;
+        if (box && box.classList.contains('cp-ann-chip-ico')) {
+          box.innerHTML = '<span class="cp-ann-chip-fallback">\u82AF</span>';
+        } else if (img.parentNode) {
+          img.parentNode.removeChild(img);
+        }
+      });
+    });
+  }
+
   // 核心对外模块
   var CommunityPlans = {
     init: function () {
@@ -1707,6 +1990,12 @@
       state.votedMap = Utils.getStorage(STORAGE_KEYS.VOTES, {}) || {};
       state.proPlans = [];
       Utils.initFingerprintAsync();
+
+      // 先应用未损坏的站点元缓存（hidden_cars），供草稿恢复与下拉列表立即过滤；随后仍会请求最新配置
+      var cachedMeta = readSiteMetaCache();
+      if (cachedMeta && cachedMeta.hidden_cars.length) {
+        broadcastHiddenCars(cachedMeta.hidden_cars);
+      }
 
       // 渲染挂载容器与面板骨架
       CommunityPlans.renderContainer();
@@ -3060,7 +3349,7 @@
       var bannerHtml = '';
       var viewportHtml = [];
       var annNorm = CommunityPlans.normalizeAnnouncementMeta(state.siteMeta && state.siteMeta.announcement);
-      var annCls = annNorm.level === 'warning' ? 'is-warn' : (annNorm.level === 'success' ? 'is-success' : '');
+      var annCls = annLevelClass(annNorm.level);
       if (state.siteMeta && state.siteMeta.maintenance_mode) {
         var maintText = state.siteMeta.maintenance_message || bi('社区服务正在维护中，您仍可正常使用本地保存方案', 'Community service is under maintenance. Local saves are still available.');
         bannerHtml = '<div class="cp-site-banner is-warn">' + Icons.megaphone + '<span>' + Utils.escapeHtml(maintText) + '</span></div>';
@@ -3069,7 +3358,7 @@
         var previewText = bannerTitle + annNorm.text.replace(/\s+/g, ' ');
         bannerHtml =
           '<button type="button" class="cp-site-banner is-clickable ' + annCls + '"' + ' title="' + bi('点击展开完整公告详情', 'Read the full announcement') + '"' + '>' +
-            Icons.megaphone +
+            annLevelIcon(annNorm.level) +
             '<span class="cp-site-banner-text">' + Utils.escapeHtml(previewText) + '</span>' +
             '<span class="cp-site-banner-more">' + bi('查看详情', 'Details') + '</span>' +
           '</button>';
@@ -5562,8 +5851,22 @@
       }
     },
 
-    // 规范化站点公告元数据结构（兼容历史纯字符串与新版完整弹窗配置）
+    // 规范化站点公告元数据结构（兼容历史纯字符串与 6 种场景类型 / 必读倒计时 / 富媒体附件）
     normalizeAnnouncementMeta: function (raw) {
+      var normalizeCarId = function (value) {
+        if (value === null || value === undefined || value === '') return null;
+        var n = Number(value);
+        return (isFinite(n) && Math.floor(n) === n && n > 0) ? n : null;
+      };
+      var normalizeChipId = function (value) {
+        var s = String(value || '').trim();
+        return /^[a-z0-9_-]{1,32}$/.test(s) ? s : '';
+      };
+      var normalizeMinRead = function (value) {
+        var n = parseInt(value, 10);
+        if (!isFinite(n) || isNaN(n)) return 0;
+        return Math.min(Math.max(n, 0), 60);
+      };
       if (typeof raw === 'string') {
         var s = raw.trim();
         return {
@@ -5578,6 +5881,11 @@
           show_on_first: true,
           cooldown_hours: 24,
           allow_dismiss: true,
+          min_read_seconds: 0,
+          attach_type: 'none',
+          attach_image: '',
+          attach_car_id: null,
+          attach_chip_id: '',
           cta_text: '',
           cta_url: '',
           version: 1
@@ -5595,20 +5903,22 @@
           show_on_first: true,
           cooldown_hours: 24,
           allow_dismiss: true,
+          min_read_seconds: 0,
+          attach_type: 'none',
+          attach_image: '',
+          attach_car_id: null,
+          attach_chip_id: '',
           cta_text: '',
           cta_url: '',
           version: 1
         };
       }
-      var cleanUrl = String(raw.cta_url || '').trim();
-      if (cleanUrl && !/^https?:\/\/[^\s"'<>`]+$/i.test(cleanUrl)) {
-        cleanUrl = '';
-      }
       var text = String(raw.text || '').trim();
       var title = String(raw.title || '').trim();
+      var attachType = ['none', 'image', 'car', 'chip'].indexOf(raw.attach_type) >= 0 ? raw.attach_type : 'none';
       return {
         enabled: raw.enabled !== false && Boolean(text),
-        level: ['info', 'warning', 'success'].indexOf(raw.level) >= 0 ? raw.level : 'info',
+        level: normalizeAnnLevel(raw.level),
         title: title || bi('全站重要公告', 'Site Announcement'),
         titleIsDefault: !title,
         text: text,
@@ -5618,10 +5928,19 @@
         show_on_first: raw.show_on_first !== false,
         cooldown_hours: Math.min(Math.max(parseInt(raw.cooldown_hours, 10) || 24, 1), 720),
         allow_dismiss: raw.allow_dismiss !== false,
+        min_read_seconds: normalizeMinRead(raw.min_read_seconds),
+        attach_type: attachType,
+        attach_image: sanitizeAttachImage(raw.attach_image),
+        attach_car_id: normalizeCarId(raw.attach_car_id),
+        attach_chip_id: normalizeChipId(raw.attach_chip_id),
         cta_text: String(raw.cta_text || '').trim(),
-        cta_url: cleanUrl,
+        cta_url: sanitizeCtaUrl(raw.cta_url),
         version: Number(raw.version) || 1
       };
+    },
+
+    applyHiddenCarsFromMeta: function (rawHidden) {
+      return broadcastHiddenCars(rawHidden);
     },
 
     // 页面打开时独立拉取站点公告与开关配置
@@ -5641,6 +5960,9 @@
           }
           var json = resObj.data;
           if (json && json.site_meta && typeof json.site_meta === 'object') {
+            var hiddenIds = CommunityPlans.applyHiddenCarsFromMeta(json.site_meta.hidden_cars);
+            json.site_meta.hidden_cars = hiddenIds;
+            writeSiteMetaCache(hiddenIds, CommunityPlans.normalizeAnnouncementMeta(json.site_meta.announcement));
             state.siteMeta = Object.assign({}, state.siteMeta, json.site_meta);
             var saveModal = document.getElementById('cpSaveModal');
             var chkSync = document.getElementById('cpChkSyncCommunity');
@@ -5663,7 +5985,10 @@
             }
           }
         })
-        .catch(function () {});
+        .catch(function () {
+          var cached = readSiteMetaCache();
+          if (cached && cached.hidden_cars.length) broadcastHiddenCars(cached.hidden_cars);
+        });
     },
 
     // 根据后台配置的触发时机（每打开 N 次 / 首次 / 冷却小时 / 每次）判定是否自动弹出全站公告
@@ -5733,16 +6058,38 @@
       if (!ann.enabled || !ann.text) return;
       CommunityPlans.closeAnnouncementModal(true);
 
+      var fromAuto = !!(opts && opts.fromAuto);
       var stored = Utils.getStorage(STORAGE_KEYS.ANNOUNCEMENT_STATE, {}) || {};
       var isDismissed = ann.allow_dismiss && Number(stored.dismissedVersion) === ann.version;
-      var badgeLabel = ann.level === 'warning' ? languageSpans('重要提醒', 'Important Notice') : (ann.level === 'success' ? languageSpans('更新公告', 'Update Notes') : languageSpans('全站公告', 'Announcement'));
-      var levelCls = ann.level === 'warning' ? 'is-warn' : (ann.level === 'success' ? 'is-success' : 'is-info');
+      var levelCls = annLevelClass(ann.level);
+      var badgeLabel = annLevelLabel(ann.level);
+      var levelIcon = annLevelIcon(ann.level);
+      var alreadyRead = Number(stored.readVersion) === ann.version;
+      var needRead = ann.min_read_seconds > 0 && (fromAuto || !alreadyRead);
+      var totalRead = needRead ? ann.min_read_seconds : 0;
+      var readState = {
+        locked: needRead && totalRead > 0,
+        remain: totalRead,
+        total: totalRead,
+        version: ann.version
+      };
+      CommunityPlans._annReadState = readState;
+
+      var guardRead = function () {
+        if (!readState.locked) return true;
+        var left = Math.max(1, readState.remain);
+        CommunityPlans.toast(bi('请先阅读完公告，还需 ' + left + ' 秒', 'Please finish reading (' + left + 's left)'));
+        return false;
+      };
 
       var modal = document.createElement('div');
       modal.id = 'cpAnnouncementModal';
       modal.className = 'cp-modal-overlay is-open';
       modal.onclick = function (e) {
-        if (e.target === modal) CommunityPlans.closeAnnouncementModal();
+        if (e.target === modal) {
+          if (!guardRead()) return;
+          CommunityPlans.closeAnnouncementModal();
+        }
       };
       modal.addEventListener('wheel', function (e) {
         if (e.target === modal) e.preventDefault();
@@ -5755,56 +6102,192 @@
       CommunityPlans._annEscKeyHandler = function (e) {
         if ((e.key === 'Escape' || e.keyCode === 27) && isTopOverlay('cpAnnouncementModal')) {
           e.stopImmediatePropagation();
+          if (!guardRead()) return;
           CommunityPlans.closeAnnouncementModal();
         }
       };
       document.addEventListener('keydown', CommunityPlans._annEscKeyHandler);
 
-      var rawCtaUrl = ann.cta_url ? String(ann.cta_url).trim() : '';
-      var safeCtaUrl = (/^https?:\/\//i.test(rawCtaUrl) || /^\/(?!\/)/.test(rawCtaUrl)) ? rawCtaUrl : '';
+      var safeCtaUrl = sanitizeCtaUrl(ann.cta_url);
+      var ctaIsExternal = /^https?:\/\//i.test(safeCtaUrl);
       var ctaHtml = (ann.cta_text && safeCtaUrl)
-        ? '<a class="nav-btn cp-btn cp-ann-cta-btn" href="' + Utils.escapeHtml(safeCtaUrl) + '" target="_blank" rel="noopener noreferrer">' + Icons.link + '<span>' + Utils.escapeHtml(ann.cta_text) + '</span></a>'
+        ? '<a class="nav-btn cp-btn cp-ann-cta-btn" href="' + Utils.escapeHtml(safeCtaUrl) + '"' + (ctaIsExternal ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + Icons.link + '<span>' + Utils.escapeHtml(ann.cta_text) + '</span></a>'
         : '';
 
       var dismissHtml = ann.allow_dismiss
         ? '<label class="cp-ann-dismiss-label"><input type="checkbox" id="cpAnnDismissCheck"' + (isDismissed ? ' checked' : '') + '><span>' + languageSpans('本次公告不再自动弹出', 'Do not show this announcement automatically again') + '</span></label>'
         : '<span class="cp-ann-force-hint">' + languageSpans('重要通知 · 关闭后到达周期仍将提醒', 'Important notices may appear again at the next reminder') + '</span>';
 
+      var attachHtml = buildAnnAttachment(ann);
+      var contentHtml = '<div class="cp-ann-body-card">' + Utils.escapeHtml(ann.text) + '</div>' + attachHtml;
+      var lockedNow = readState.locked;
+      var closeDisabledAttr = lockedNow ? ' disabled aria-disabled="true"' : '';
+      var okDisabledAttr = needRead ? ' disabled aria-disabled="true"' : '';
+      var okTextHtml = needRead
+        ? languageSpans('请先阅读 ' + totalRead + ' 秒', 'Please read for ' + totalRead + 's')
+        : languageSpans('我知道了', 'Got It');
+      var progressHiddenAttr = needRead ? '' : ' hidden';
+
       modal.innerHTML = [
-        '<div class="card cp-modal-dialog cp-ann-dialog ' + levelCls + '" data-ann-version="' + Utils.escapeHtml(String(ann.version)) + '" data-allow-dismiss="' + (ann.allow_dismiss ? '1' : '0') + '">',
+        '<div class="card cp-modal-dialog cp-ann-dialog ' + levelCls + (lockedNow ? ' is-read-locked' : '') + '" data-ann-version="' + Utils.escapeHtml(String(ann.version)) + '" data-allow-dismiss="' + (ann.allow_dismiss ? '1' : '0') + '" data-read-locked="' + (lockedNow ? '1' : '0') + '">',
         '  <div class="cp-modal-head">',
         '    <div class="cp-ann-head-left">',
-        '      <span class="cp-ann-level-pill ' + levelCls + '">' + Icons.megaphone + '<span>' + badgeLabel + '</span></span>',
+        '      <span class="cp-ann-level-pill ' + levelCls + '">' + levelIcon + '<span>' + badgeLabel + '</span></span>',
         '      <h4 class="cp-modal-title">' + (ann.titleIsDefault ? languageSpans('全站重要公告', 'Site Announcement') : Utils.escapeHtml(ann.title)) + '</h4>',
         '    </div>',
-        '    <button type="button" class="nav-btn select-btn cp-modal-close"' + languageAttr('aria-label', '关闭公告', 'Close announcement') + '>',
+        '    <button type="button" class="nav-btn select-btn cp-modal-close"' + closeDisabledAttr + languageAttr('aria-label', '关闭公告', 'Close announcement') + '>',
         '      ' + Icons.close,
         '    </button>',
         '  </div>',
         '  <div class="cp-modal-body">',
-        '    <div class="cp-ann-body-card">' + Utils.escapeHtml(ann.text) + '</div>',
+        '    ' + contentHtml,
         '  </div>',
         '  <div class="cp-modal-footer cp-ann-footer">',
         '    <div class="cp-ann-footer-left">' + dismissHtml + '</div>',
         '    <div class="cp-ann-footer-actions">',
         '      ' + ctaHtml,
-        '      <button type="button" class="nav-btn cp-btn cp-btn-save">' + Icons.check + ' ' + languageSpans('我知道了', 'Got It') + '</button>',
+        '      <button type="button" class="nav-btn cp-btn cp-btn-save cp-ann-ok-btn"' + okDisabledAttr + '>' + Icons.check + ' <span class="cp-ann-ok-label">' + okTextHtml + '</span></button>',
         '    </div>',
+        '  </div>',
+        '  <div class="cp-ann-read-progress"' + progressHiddenAttr + ' role="progressbar" aria-valuemin="0" aria-valuemax="' + totalRead + '" aria-valuenow="0">',
+        '    <span class="cp-ann-read-progress-fill"></span>',
         '  </div>',
         '</div>'
       ].join('');
 
       document.body.appendChild(modal);
-      CommunityPlans._annModalBackId = window.__pvModalBack ? window.__pvModalBack.register(function () { CommunityPlans.closeAnnouncementModal(); }) : 0;
+      bindAnnAttachmentFallbacks(modal);
+      CommunityPlans._annModalBackId = window.__pvModalBack ? window.__pvModalBack.register(function () {
+        if (!guardRead()) return false;
+        return CommunityPlans.closeAnnouncementModal();
+      }) : 0;
+
       var aDlg = modal.querySelector('.cp-modal-dialog');
       if (aDlg) aDlg.addEventListener('click', function (e) { e.stopPropagation(); });
       var aClose = modal.querySelector('.cp-modal-close');
-      if (aClose) aClose.addEventListener('click', function () { CommunityPlans.closeAnnouncementModal(); });
-      var aOk = modal.querySelector('.cp-btn-save');
-      if (aOk) aOk.addEventListener('click', function () { CommunityPlans.closeAnnouncementModal(); });
+      if (aClose) aClose.addEventListener('click', function () {
+        if (!guardRead()) return;
+        CommunityPlans.closeAnnouncementModal();
+      });
+      var aOk = modal.querySelector('.cp-ann-ok-btn');
+      if (aOk) aOk.addEventListener('click', function () {
+        if (!guardRead()) return;
+        CommunityPlans.closeAnnouncementModal();
+      });
+      modal.querySelectorAll('[data-ann-pick-car]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!guardRead()) return;
+          var pid = parseInt(btn.getAttribute('data-ann-pick-car'), 10);
+          if (!pid) return;
+          CommunityPlans.closeAnnouncementModal();
+          if (typeof window.pickCar === 'function') window.pickCar(pid);
+        });
+      });
+
+      var progressEl = modal.querySelector('.cp-ann-read-progress');
+      var progressFillEl = modal.querySelector('.cp-ann-read-progress-fill');
+      var okLabelEl = modal.querySelector('.cp-ann-ok-label');
+
+      var updateReadUi = function () {
+        var locked = Boolean(needRead && readState.locked && readState.remain > 0);
+        if (aOk) {
+          aOk.disabled = locked;
+          aOk.setAttribute('aria-disabled', locked ? 'true' : 'false');
+        }
+        if (aClose) {
+          aClose.disabled = locked;
+          aClose.setAttribute('aria-disabled', locked ? 'true' : 'false');
+        }
+        if (aDlg) {
+          aDlg.classList.toggle('is-read-locked', locked);
+          aDlg.setAttribute('data-read-locked', locked ? '1' : '0');
+        }
+        if (okLabelEl) {
+          var zh = okLabelEl.querySelector('.zh');
+          var en = okLabelEl.querySelector('.lang-en');
+          if (locked) {
+            if (zh) zh.textContent = '请先阅读 ' + readState.remain + ' 秒';
+            if (en) en.textContent = 'Please read for ' + readState.remain + 's';
+          } else {
+            if (zh) zh.textContent = '我知道了';
+            if (en) en.textContent = 'Got It';
+          }
+        }
+        if (progressEl && progressFillEl) {
+          var total = readState.total || 0;
+          var done = total > 0 ? (total - readState.remain) / total : 1;
+          done = Math.min(1, Math.max(0, done));
+          progressFillEl.style.transform = 'scaleX(' + done + ')';
+          progressEl.setAttribute('aria-valuenow', String(Math.round(done * total)));
+        }
+      };
+
+      var stopReadWatchers = function () {
+        if (CommunityPlans._annReadTimer) {
+          clearInterval(CommunityPlans._annReadTimer);
+          CommunityPlans._annReadTimer = null;
+        }
+        if (CommunityPlans._annReadVisibilityHandler) {
+          document.removeEventListener('visibilitychange', CommunityPlans._annReadVisibilityHandler);
+          CommunityPlans._annReadVisibilityHandler = null;
+        }
+      };
+
+      var completeRead = function () {
+        if (readState.locked) {
+          readState.locked = false;
+          readState.remain = 0;
+          var st = Utils.getStorage(STORAGE_KEYS.ANNOUNCEMENT_STATE, null);
+          if (!st || typeof st !== 'object') {
+            st = { version: ann.version, visits: 0, lastShownAt: Date.now(), dismissedVersion: 0 };
+          }
+          st.readVersion = ann.version;
+          Utils.setStorage(STORAGE_KEYS.ANNOUNCEMENT_STATE, st);
+          updateReadUi();
+        }
+        stopReadWatchers();
+      };
+
+      if (needRead) {
+        updateReadUi();
+        var tick = function () {
+          if (!document.getElementById('cpAnnouncementModal')) {
+            stopReadWatchers();
+            return;
+          }
+          if (document.visibilityState !== 'visible') return;
+          if (!readState.locked || readState.remain <= 0) return;
+          readState.remain -= 1;
+          if (readState.remain <= 0) {
+            completeRead();
+          } else {
+            updateReadUi();
+          }
+        };
+        CommunityPlans._annReadTimer = setInterval(tick, 1000);
+        CommunityPlans._annReadVisibilityHandler = function () {
+          if (document.visibilityState === 'visible') updateReadUi();
+        };
+        document.addEventListener('visibilitychange', CommunityPlans._annReadVisibilityHandler);
+      }
     },
 
     closeAnnouncementModal: function (skipPersist) {
+      var readState = CommunityPlans._annReadState;
+      if (!skipPersist && readState && readState.locked && readState.remain > 0) {
+        var left = Math.max(1, readState.remain);
+        CommunityPlans.toast(bi('请先阅读完公告，还需 ' + left + ' 秒', 'Please finish reading (' + left + 's left)'));
+        return false;
+      }
+      if (CommunityPlans._annReadTimer) {
+        clearInterval(CommunityPlans._annReadTimer);
+        CommunityPlans._annReadTimer = null;
+      }
+      if (CommunityPlans._annReadVisibilityHandler) {
+        document.removeEventListener('visibilitychange', CommunityPlans._annReadVisibilityHandler);
+        CommunityPlans._annReadVisibilityHandler = null;
+      }
+      CommunityPlans._annReadState = null;
       if (CommunityPlans._annModalBackId && window.__pvModalBack) {
         var bid = CommunityPlans._annModalBackId;
         CommunityPlans._annModalBackId = 0;
@@ -5832,6 +6315,7 @@
         document.removeEventListener('keydown', CommunityPlans._annEscKeyHandler);
         CommunityPlans._annEscKeyHandler = null;
       }
+      return true;
     },
 
     // 一键套用并记录当前高亮状态与防抄袭指纹来源

@@ -70,8 +70,15 @@
         return;
       }
       if (stack.length > 0) {
-        var top = stack.pop();
-        try { top.close(); } catch (_) {}
+        var top = stack[stack.length - 1];
+        var closed = true;
+        try { closed = top.close() !== false; } catch (_) {}
+        if (!closed) {
+          // 弹窗拒绝关闭（如必读倒计时未结束）：保留栈顶并补回占位槽，避免一次返回就消耗槽位
+          writeSlot(top.id, false);
+          return;
+        }
+        stack.pop();
       }
       // 栈底弹窗先关闭时，等它的历史槽位重新到达栈顶再清理。
       unwind();

@@ -4607,3 +4607,173 @@ html.seo-js-ready .balance-stage[data-reveal] {
     transition-duration: .01ms !important;
   }
 }
+
+/* ==========================================================================
+   站点元配置车辆显隐：目录隐藏卡片与详情页暂未公开展示浮层
+   ========================================================================== */
+.car-card.is-meta-hidden {
+  display: none !important;
+}
+
+body.seo-car-hidden-lock {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+.seo-car-hidden-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) calc(18px + env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) calc(18px + env(safe-area-inset-left, 0px));
+  background: rgba(5, 6, 10, .62);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+.seo-car-hidden-card {
+  width: min(100%, 420px);
+  padding: 30px 26px 26px;
+  border-radius: var(--r-lg);
+  background: var(--surface-strong);
+  border: 1px solid var(--surface-rim);
+  box-shadow: 0 30px 90px -26px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 255, 255, .12);
+  -webkit-backdrop-filter: blur(28px) saturate(1.55);
+  backdrop-filter: blur(28px) saturate(1.55);
+  text-align: center;
+  color: var(--ink);
+  font-family: var(--sans);
+  animation: seoHiddenCardIn .26s var(--ease-out);
+}
+
+@keyframes seoHiddenCardIn {
+  from { opacity: 0; transform: translateY(10px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.seo-car-hidden-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  color: var(--acc-ink);
+  background: color-mix(in oklab, var(--acc) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--acc) 36%, var(--surface-edge));
+}
+
+.seo-car-hidden-ico .ico {
+  width: 26px;
+  height: 26px;
+}
+
+.seo-car-hidden-title {
+  margin: 0 0 10px;
+  font-family: var(--round);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.seo-car-hidden-desc {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.seo-car-hidden-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.seo-car-hidden-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--surface-rim);
+  background: rgba(255, 255, 255, .06);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .16s ease, border-color .16s ease, transform .14s ease;
+}
+
+.seo-car-hidden-btn:hover {
+  background: rgba(255, 255, 255, .12);
+  border-color: var(--acc);
+  transform: translateY(-1px);
+}
+
+.seo-car-hidden-btn:active {
+  transform: scale(.98);
+}
+
+.seo-car-hidden-btn.is-primary {
+  background: var(--acc);
+  border-color: transparent;
+  color: var(--on-acc);
+}
+
+html.light-mode .seo-car-hidden-overlay,
+body.light-mode .seo-car-hidden-overlay {
+  background: rgba(210, 216, 228, .56);
+}
+
+html.light-mode .seo-car-hidden-card,
+body.light-mode .seo-car-hidden-card {
+  background: rgba(255, 255, 255, .92);
+  border-color: rgba(17, 24, 39, .12);
+  box-shadow: 0 28px 80px -28px rgba(24, 32, 56, .32), inset 0 1px 0 rgba(255, 255, 255, .9);
+  color: #111114;
+}
+
+html.light-mode .seo-car-hidden-title,
+body.light-mode .seo-car-hidden-title {
+  color: #111114;
+}
+
+html.light-mode .seo-car-hidden-desc,
+body.light-mode .seo-car-hidden-desc {
+  color: #4b5563;
+}
+
+html.light-mode .seo-car-hidden-btn,
+body.light-mode .seo-car-hidden-btn {
+  background: rgba(17, 24, 39, .05);
+  border-color: rgba(17, 24, 39, .14);
+  color: #111114;
+}
+
+html.light-mode .seo-car-hidden-btn.is-primary,
+body.light-mode .seo-car-hidden-btn.is-primary {
+  background: var(--acc);
+  border-color: transparent;
+  color: var(--on-acc);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seo-car-hidden-card {
+    animation: none;
+  }
+
+  .seo-car-hidden-btn:hover {
+    transform: none;
+  }
+}

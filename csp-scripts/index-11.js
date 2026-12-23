@@ -908,27 +908,31 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
                         if (CAR_DATABASE[ci].id === carId) { found = CAR_DATABASE[ci]; break; }
                     }
                      if (found) {
-                         _selectedCar = found;
-                         _selectedCarId = found.id;
-                         if (urlParams.has('s') || urlParams.has('cfg')) {
-                             // Config exists: only update preview, don't overwrite values
-                             updateCarPreview(found);
-                             populateCarGrid();
-                             if (found.assist_charge && _mv('supBase') === found.assist_charge) _supKind = found.assist_kind || 'once';
-                             labelsForKind(_supKind, 'supBaseLabel', 'supCountLabel', false);
+                         if (typeof isCarHidden === 'function' && isCarHidden(found.id)) {
+                             if (typeof window.pickCar === 'function') window.pickCar(found.id);
                          } else {
-                            // No config: auto-fill everything
-                            var applyUrlCar = function() {
-                                if (typeof window.pickCar === 'function') window.pickCar(carId);
-                            };
-                            if (document.readyState === 'loading') {
-                                document.addEventListener('DOMContentLoaded', function() {
+                             _selectedCar = found;
+                             _selectedCarId = found.id;
+                             if (urlParams.has('s') || urlParams.has('cfg')) {
+                                 // Config exists: only update preview, don't overwrite values
+                                 updateCarPreview(found);
+                                 populateCarGrid();
+                                 if (found.assist_charge && _mv('supBase') === found.assist_charge) _supKind = found.assist_kind || 'once';
+                                 labelsForKind(_supKind, 'supBaseLabel', 'supCountLabel', false);
+                             } else {
+                                // No config: auto-fill everything
+                                var applyUrlCar = function() {
+                                    if (typeof window.pickCar === 'function') window.pickCar(carId);
+                                };
+                                if (document.readyState === 'loading') {
+                                    document.addEventListener('DOMContentLoaded', function() {
+                                        setTimeout(applyUrlCar, 0);
+                                    }, { once: true });
+                                } else {
                                     setTimeout(applyUrlCar, 0);
-                                }, { once: true });
-                            } else {
-                                setTimeout(applyUrlCar, 0);
+                                }
                             }
-                        }
+                         }
                     }
                 }
             } else if (typeof _chipPruneByCar === 'function' && _chipPruneByCar(_selectedCar)) {
@@ -3967,7 +3971,11 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
        function mateId() { var e = document.getElementById('teamMateCar'); return e ? (parseInt(e.value, 10) || 0) : 0; }
        function _mateCars() {
            if (typeof CAR_DATABASE === 'undefined') return [];
-           return (typeof sortCarsByAdded === 'function' ? sortCarsByAdded() : CAR_DATABASE.slice()).filter(function (c) { return c.assist_charge; });
+           return (typeof sortCarsByAdded === 'function' ? sortCarsByAdded() : CAR_DATABASE.slice()).filter(function (c) {
+               if (!c || !c.assist_charge) return false;
+               if (typeof isCarHidden === 'function' && isCarHidden(c.id)) return false;
+               return true;
+           });
        }
        function _assistTag(c) {
            return c.assist_kind === 'full' ? _('满管', 'full bar') : c.assist_kind === 'per_sec' ? c.assist_charge + _('%/秒', '%/s')
@@ -4067,6 +4075,7 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            [].forEach.call(dd.querySelectorAll('.dropdown-option'), function (o) {
                var id = parseInt(o.getAttribute('data-id'), 10) || 0;
                if (!id) { o.style.display = ''; return; }                 // 「手动填写」一直在
+               if (typeof isCarHidden === 'function' && isCarHidden(id)) { o.style.display = 'none'; return; }
                var c = _carById(id), ok = !!c;
                if (ok && q) ok = c.name.toLowerCase().indexOf(q) >= 0 || (c.name_en && c.name_en.toLowerCase().indexOf(q) >= 0) || (c.search_text && c.search_text.indexOf(q) >= 0);
                if (ok && _mateQual) ok = c.quality === _mateQual;
@@ -4766,6 +4775,21 @@ function __tok(n, d) { var v = getComputedStyle(document.body).getPropertyValue(
            }
            syncModeDesc(true);
            document.addEventListener('pv-lang', function () { populateMateList(); renderMateSource(); renderSupportSource(); placeModeThumb(true); syncModeDesc(true); });
+           window.addEventListener('arc:hidden-cars', function () {
+               populateMateList();
+               var mid = mateId();
+               if (mid && typeof isCarHidden === 'function' && isCarHidden(mid)) {
+                   document.getElementById('teamMateCar').value = '0';
+                   ['teamInBase', 'teamInFirst', 'teamInLoop'].forEach(function (fid) {
+                       var f = document.getElementById(fid);
+                       if (f) f.value = '0';
+                   });
+                   onMateCarChange(true);
+                   calculate();
+               } else {
+                   onMateCarChange(true);
+               }
+           });
            
            handleNitroRadioChange(true);
 
