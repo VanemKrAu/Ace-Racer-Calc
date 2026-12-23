@@ -907,3 +907,9 @@
   3. 重建 `car-database.js`（201 辆，旧 200 辆零差异，人工裁决 65 条无未裁决警告）；同步 `data/car-wiki.json` 至 201 辆（SP 20、分享图 167 → 168、大招视频 201、SP 视频 20、发布日期 200，旧 200 辆零差异）；重建 `guide.html`、`cars/index.html`、`cars/*.html`、`sitemap.xml` 与 `data/drawer-cars.js`（`cars/index.html` 即将上线车辆占位清空、`cars/12083.html` 正式页已生成并含官方分享图与大招演示视频）；`sw.js` 递增 `calc-shell-v188` → `calc-shell-v189`。
 - 涉及文件：`scripts/extract-cars.js`、`data/car-overrides.json`、`data/car-wiki.json`、`car-database.js`、`cdn-icons.js`、`data/bili-url-mapping.json`、`data/icon/skills/`（3 个新图标）、`data/26-07-15_29734784_android/full/vehicles/12083.json`、`data/26-07-15_29734784_android/full/assets/雅典娜_12083/`、`cars/12083.html`、`cars/*.html`、`cars/index.html`、`guide.html`、`sitemap.xml`、`data/drawer-cars.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：`node scripts/dump-car-skills.mjs 12083` 归属自检零矛盾；`node scripts/build-seo-pages.mjs --check` 零差异通过；`node scripts/verify-guide-formulas.mjs` 通过；`python scripts/test-ace-core.py` 通过；旧 200 辆车在 `car-database.js` 与 `car-wiki.json` 均实测 0 差异；官方分享图 `share_12083.webp` 实测 `200 OK`、B 站 CDN `_CAR_IMG[12083]` 实测 `200 OK`；`cars/12083.html` 首屏、大招与视频封面、故事卡与分享图 3 张 2x 截图原生验收通过；公开仓库防呆校验通过。
+
+## 2026-12-23 清理雅典娜旧预告图与旧 CDN 映射（SW v190）
+
+- 改动：移除 `data/bili-url-mapping.json` 中已无引用的 `data/icon/upcoming_12083.png` 键（正式车身映射 `full/雅典娜_12083/body/12083_m.png` 保留完好），按单文件暂存核对流程删除旧预告图 `data/icon/upcoming_12083.png`（206,970 字节）；运行 `node scripts/update.mjs --cdn-only` 重建 `cdn-icons.js`（`_ICONS` 已移除 `upcoming_12083.png`，`_CAR_IMG[12083]` 仍指向 `https://i0.hdslb.com/bfs/openplatform/c6046357929f7f39a88b29af7c67f6c76daa37d7.png`）；`sw.js` 递增 `calc-shell-v189` → `calc-shell-v190`。
+- 涉及文件：`data/bili-url-mapping.json`、`cdn-icons.js`、`data/icon/upcoming_12083.png`（删除）、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：全仓检索 `upcoming_12083` 除 `LOG.md` 外零残留；`node --check cdn-icons.js`、`node --check sw.js`、`node scripts/build-seo-pages.mjs --check` 零差异、`python scripts/test-ace-core.py` 均通过；`git status --short` 仅含目标改动与原有未跟踪目录。
