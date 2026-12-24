@@ -541,29 +541,11 @@ body[data-calc-mode="support"] #communityPlansContainer {
   line-height: 1.5;
 }
 
-.ds-c .cp-site-banner.is-warn {
-  background: color-mix(in oklab, var(--warn, #e5a14b) 14%, var(--surface));
-  border-color: color-mix(in oklab, var(--warn, #e5a14b) 42%, transparent);
-}
-
-.ds-c .cp-site-banner.is-success {
-  background: color-mix(in oklab, #10b981 12%, var(--surface));
-  border-color: color-mix(in oklab, #10b981 40%, transparent);
-}
-
 .ds-c .cp-site-banner .ico {
   width: 15px;
   height: 15px;
   color: var(--acc);
   flex-shrink: 0;
-}
-
-.ds-c .cp-site-banner.is-warn .ico {
-  color: var(--warn, #e5a14b);
-}
-
-.ds-c .cp-site-banner.is-success .ico {
-  color: #34d399;
 }
 
 .ds-c .cp-site-banner.is-clickable {
@@ -2449,14 +2431,6 @@ body.cp-modal-locked {
   border: 1px solid var(--surface-edge);
 }
 
-.cp-ann-dialog.is-warn {
-  border-color: color-mix(in oklab, var(--warn, #e5a14b) 45%, var(--surface-edge));
-}
-
-.cp-ann-dialog.is-success {
-  border-color: color-mix(in oklab, #10b981 45%, var(--surface-edge));
-}
-
 .cp-ann-head-left {
   display: flex;
   align-items: center;
@@ -2482,22 +2456,6 @@ body.cp-modal-locked {
 .cp-ann-level-pill .ico {
   width: 13px;
   height: 13px;
-}
-
-.cp-ann-level-pill.is-warn {
-  background: color-mix(in oklab, var(--warn, #e5a14b) 18%, transparent);
-  color: var(--warn, #e5a14b);
-  border-color: color-mix(in oklab, var(--warn, #e5a14b) 42%, transparent);
-}
-
-.cp-ann-level-pill.is-success {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border-color: rgba(16, 185, 129, 0.38);
-}
-
-.ds-c.light-mode .cp-ann-level-pill.is-success {
-  color: #047857;
 }
 
 .cp-ann-body-card {
@@ -3264,8 +3222,7 @@ body.site-drawer-open .cp-editing-bar {
 .ds-c.light-mode .cp-badge-mode-team:not(.is-disabled) { color: #7c3aed; }
 .ds-c.light-mode .cp-badge-approved,
 .ds-c.light-mode .cp-apply-btn.is-applied,
-.ds-c.light-mode .cp-apply-btn.is-applied .ico,
-.ds-c.light-mode .cp-site-banner.is-success .ico { color: #059669; }
+.ds-c.light-mode .cp-apply-btn.is-applied .ico { color: #059669; }
 .ds-c.light-mode .cp-badge-rejected,
 .ds-c.light-mode .cp-reject-banner-lbl,
 .ds-c.light-mode .cp-reject-banner-more,
@@ -3360,8 +3317,7 @@ body.site-drawer-open .cp-editing-bar {
   border-color: var(--sep);
 }
 .ds-c .pv-export .cp-badge-pro,
-.ds-c .pv-export .cp-badge-pending,
-.ds-c .pv-export .cp-site-banner.is-warn {
+.ds-c .pv-export .cp-badge-pending {
   background-color: var(--warn-soft);
   border-color: var(--warn);
 }
@@ -3371,8 +3327,7 @@ body.site-drawer-open .cp-editing-bar {
 .ds-c .pv-export .cp-author-partner-badge,
 .ds-c .pv-export .cp-badge-community,
 .ds-c .pv-export .cp-badge-mode-team,
-.ds-c .pv-export .cp-badge-cleaned,
-.ds-c .pv-export .cp-site-banner.is-success {
+.ds-c .pv-export .cp-badge-cleaned {
   background-color: var(--fill);
   border-color: var(--sep);
 }
@@ -3748,48 +3703,11 @@ body.site-drawer-open .cp-editing-bar {
 /* ==========================================================================
    多场景公告（6 种类型 / 必读倒计时 / 富媒体附件卡片）
    ========================================================================== */
+/* 公告强调色统一跟随站点主题色 --acc（车辆品质色），类型区分仅由图标与标签承担 */
 .ds-c .cp-site-banner,
 .cp-ann-dialog {
   --ann-accent: var(--acc);
 }
-
-.ds-c .cp-site-banner.is-info,
-.cp-ann-dialog.is-info,
-.cp-ann-level-pill.is-info { --ann-accent: #60a5fa; }
-.ds-c .cp-site-banner.is-new-car,
-.cp-ann-dialog.is-new-car,
-.cp-ann-level-pill.is-new-car { --ann-accent: #fbbf24; }
-.ds-c .cp-site-banner.is-update,
-.cp-ann-dialog.is-update,
-.cp-ann-level-pill.is-update { --ann-accent: #a78bfa; }
-.ds-c .cp-site-banner.is-warn,
-.cp-ann-dialog.is-warn,
-.cp-ann-level-pill.is-warn { --ann-accent: #f59e0b; }
-.ds-c .cp-site-banner.is-urgent,
-.cp-ann-dialog.is-urgent,
-.cp-ann-level-pill.is-urgent { --ann-accent: #fb7185; }
-.ds-c .cp-site-banner.is-success,
-.cp-ann-dialog.is-success,
-.cp-ann-level-pill.is-success { --ann-accent: #34d399; }
-
-.ds-c.light-mode .cp-site-banner.is-info,
-.ds-c.light-mode .cp-ann-dialog.is-info,
-.ds-c.light-mode .cp-ann-level-pill.is-info { --ann-accent: #1d4ed8; }
-.ds-c.light-mode .cp-site-banner.is-new-car,
-.ds-c.light-mode .cp-ann-dialog.is-new-car,
-.ds-c.light-mode .cp-ann-level-pill.is-new-car { --ann-accent: #b45309; }
-.ds-c.light-mode .cp-site-banner.is-update,
-.ds-c.light-mode .cp-ann-dialog.is-update,
-.ds-c.light-mode .cp-ann-level-pill.is-update { --ann-accent: #6d28d9; }
-.ds-c.light-mode .cp-site-banner.is-warn,
-.ds-c.light-mode .cp-ann-dialog.is-warn,
-.ds-c.light-mode .cp-ann-level-pill.is-warn { --ann-accent: #b45309; }
-.ds-c.light-mode .cp-site-banner.is-urgent,
-.ds-c.light-mode .cp-ann-dialog.is-urgent,
-.ds-c.light-mode .cp-ann-level-pill.is-urgent { --ann-accent: #be123c; }
-.ds-c.light-mode .cp-site-banner.is-success,
-.ds-c.light-mode .cp-ann-dialog.is-success,
-.ds-c.light-mode .cp-ann-level-pill.is-success { --ann-accent: #047857; }
 
 .ds-c .cp-site-banner {
   background: color-mix(in oklab, var(--ann-accent) 12%, var(--surface));

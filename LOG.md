@@ -1003,3 +1003,11 @@
   2. `sw.js`：`CACHE_NAME` 递增 `calc-shell-v198` → `calc-shell-v199`（并同步头部注释版本号）。
 - 涉及文件：`seo-pages.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright（Chrome 1440×900，本地静态服务注入 `arc_site_meta_cache_v1` 将 `12083` 设为 `upcoming`）实测：雅典娜卡片进入「即将上线」分组，默认 `opacity: 1`、无链接；hover 后卡片 `matrix(1,0,0,1,0,-3)`、车图 `matrix(1.08,0,0,1.08,-6,0)`、车图 `opacity: 1`、`saturate(1.18) contrast(1.05)`，与普通车卡 `12086` hover 实测值完全一致，零脚本报错，截图目视通过；`node --check sw.js`、`node scripts/build-seo-pages.mjs --check`、`node scripts/verify-guide-formulas.mjs`、`python scripts/test-ace-core.py`、`python scripts/test-identity-sync.py` 均通过。
+
+## 2026-12-24 公告弹窗与横幅强调色统一跟随站点主题色（SW v200）
+
+- 改动：
+  1. `community-plans.css`：移除公告 6 种类型（info / new_car / update / warn / urgent / success）的 `--ann-accent` 专属色覆盖（深浅双主题），并清理旧版 `.cp-ann-dialog` / `.cp-ann-level-pill` / `.cp-site-banner` 的 warn/success 硬编码色、浅色 `.cp-site-banner.is-success .ico` 与长截图导出回退规则，改为公告弹窗与横幅统一使用 `--ann-accent: var(--acc)`（跟随站点主题色 / 车辆品质色），公告类型区分仅由专属 SVG 图标与标签文案承担；
+  2. `sw.js`：`CACHE_NAME` 递增 `calc-shell-v199` → `calc-shell-v200`（并同步头部注释版本号）。
+- 涉及文件：`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright（Chrome 1440×900，本地静态服务选传说车 `12086` 激活金色 `--acc: #ffbf2e`）逐一打开 6 种公告类型实测：弹窗与徽章 `--ann-accent` 均等于 `--acc`，徽章前景色为 `rgb(255, 191, 46)`，「常规通知」不再出现蓝色边框/徽章，顶部公告横幅 `--ann-accent` 同步等于 `--acc`；截图目视通过、零脚本报错；`node --check sw.js`、`node scripts/build-seo-pages.mjs --check`、`node scripts/verify-guide-formulas.mjs`、`python scripts/test-ace-core.py`、`python scripts/test-identity-sync.py` 均通过。
