@@ -1011,3 +1011,11 @@
   2. `sw.js`：`CACHE_NAME` 递增 `calc-shell-v199` → `calc-shell-v200`（并同步头部注释版本号）。
 - 涉及文件：`community-plans.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright（Chrome 1440×900，本地静态服务选传说车 `12086` 激活金色 `--acc: #ffbf2e`）逐一打开 6 种公告类型实测：弹窗与徽章 `--ann-accent` 均等于 `--acc`，徽章前景色为 `rgb(255, 191, 46)`，「常规通知」不再出现蓝色边框/徽章，顶部公告横幅 `--ann-accent` 同步等于 `--acc`；截图目视通过、零脚本报错；`node --check sw.js`、`node scripts/build-seo-pages.mjs --check`、`node scripts/verify-guide-formulas.mjs`、`python scripts/test-ace-core.py`、`python scripts/test-identity-sync.py` 均通过。
+
+## 2026-12-24 修复目录页刷新时即将上线卡片延迟闪现（SW v201）
+
+- 改动：
+  1. `scroll-early.js`：目录页早期脚本不再只做全量 `display:none` 预隐藏——对 `hidden` 车辆继续预隐藏，对 `upcoming` 车辆改为在卡片节点解析完成时由 `MutationObserver` 立即生成顶部「即将上线」分组并完成脱敏占位替换与移入（沿用 `seo-pages.js` 的 `is-meta-upcoming` / `is-coming-soon`、`__metaOrigAttrs`、`__metaUpcomingHtml`、`__arcOrigParent` 等状态字段与占位文案，确保后续 `seo-pages.js` 接管、筛选与恢复 `public` 时无损衔接与还原）；早期隐藏选择器对 upcoming 增加 `:not(.is-meta-upcoming)`，脱敏完成即显示；卡片完整性校验以名称链接与主操作按钮文本解析完成作为条件，避免解析中途移动未闭合节点；
+  2. `sw.js`：`CACHE_NAME` 递增 `calc-shell-v200` → `calc-shell-v201`（并同步头部注释版本号）。
+- 涉及文件：`scroll-early.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 时间线（4× CPU 降速，缓存标 `12083` upcoming）：首屏 FCP 约 688ms，早期接管后「即将上线」卡片在约 359ms 即已可见（修复前需等 `seo-pages.js` 在约 1264ms 执行后才出现，晚于首屏近 0.5 秒）；功能回归通过：顶部「即将上线 1 辆」分组及 201 卡片总数、占位无链接且无品质属性、`seo-pages.js` 接管后无重复分组、缓存过期但服务端恢复 `public` 时卡片无损还原到原分组首个位置、`hidden` 与 `upcoming` 并存正常、零脚本报错，截图目视通过；`node --check scroll-early.js`、`node --check sw.js`、`node scripts/build-seo-pages.mjs --check`、`node scripts/verify-guide-formulas.mjs`、`python scripts/test-ace-core.py`、`python scripts/test-identity-sync.py`、`gitleaks` 均通过。
