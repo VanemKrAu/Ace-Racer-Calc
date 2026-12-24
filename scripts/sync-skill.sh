@@ -1,13 +1,11 @@
 #!/bin/sh
-# 把仓库里的 skill 同步到本机「已安装」的 skill 目录。
+# 把公开安全版仓库 skill 同步到纯公开环境的「已安装」skill 目录。
 #
-# 为什么需要这一步：这个 skill 有两份。
-#   · .agents/skills/ace-racer-update/  —— 跟着仓库走，进 git，多设备共享
-#   · /skills/ace-racer-update/         —— agent 实际加载的那份
-# 只改仓库那份，agent 读到的还是旧的。2026-10-06 就踩过一次：已装版停在 8 月 29 日，
-# 落后 268 行，10 月 5 日那轮工作流重写根本没被 agent 看到。
+# 注意：仓库内 .agents/skills/ace-racer-update/ 是公开安全版；工作区级副本可能额外包含
+# 私有流程细则（仅存在于工作区级目录）。本脚本检测到目标目录含仓库外的额外文件时会拒绝覆盖，
+# 避免公开安全版误覆盖工作区级完整副本；确认覆盖纯公开环境可设 ALLOW_PUBLIC_OVERWRITE=1。
 #
-# 用法：改完 SKILL.md 就跑一下
+# 用法：改完 SKILL.md 后，仅在纯公开环境同步
 #   sh scripts/sync-skill.sh
 #
 # 换设备时如果 /skills 不在这个位置，用环境变量指过去：
@@ -22,6 +20,18 @@ DST="${SKILLS_DIR:-/skills}/ace-racer-update"
 if [ ! -f "$SRC/SKILL.md" ]; then
     echo "✗ 找不到源文件：$SRC/SKILL.md" >&2
     exit 1
+fi
+
+if [ -d "$DST" ]; then
+    EXTRA="$(cd "$DST" && find . -type f -print | while IFS= read -r f; do
+        [ -f "$SRC/$f" ] || printf '%s\n' "${f#./}"
+    done)"
+    if [ -n "$EXTRA" ] && [ "${ALLOW_PUBLIC_OVERWRITE:-0}" != "1" ]; then
+        echo "✗ 目标目录包含仓库公开安全版之外的文件，可能为工作区级完整副本，拒绝覆盖：" >&2
+        printf '  %s\n' "$EXTRA" >&2
+        echo "  如确认要覆盖纯公开环境，请设置 ALLOW_PUBLIC_OVERWRITE=1 后重跑。" >&2
+        exit 1
+    fi
 fi
 
 mkdir -p "$DST"

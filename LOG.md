@@ -1019,3 +1019,13 @@
   2. `sw.js`：`CACHE_NAME` 递增 `calc-shell-v200` → `calc-shell-v201`（并同步头部注释版本号）。
 - 涉及文件：`scroll-early.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 时间线（4× CPU 降速，缓存标 `12083` upcoming）：首屏 FCP 约 688ms，早期接管后「即将上线」卡片在约 359ms 即已可见（修复前需等 `seo-pages.js` 在约 1264ms 执行后才出现，晚于首屏近 0.5 秒）；功能回归通过：顶部「即将上线 1 辆」分组及 201 卡片总数、占位无链接且无品质属性、`seo-pages.js` 接管后无重复分组、缓存过期但服务端恢复 `public` 时卡片无损还原到原分组首个位置、`hidden` 与 `upcoming` 并存正常、零脚本报错，截图目视通过；`node --check scroll-early.js`、`node --check sw.js`、`node scripts/build-seo-pages.mjs --check`、`node scripts/verify-guide-formulas.mjs`、`python scripts/test-ace-core.py`、`python scripts/test-identity-sync.py`、`gitleaks` 均通过。
+
+## 2026-12-24 重构并同步 ace-racer-update Skill 与过时文档索引
+
+- 改动：
+  1. 工作区级完整 Skill（`E:\WorkSpace\.agents\skills\ace-racer-update\`）：明确公开安全版与工作区完整版边界；将 `SKILL.md` 2 处与 `references/adjudication.md`、`extraction-and-formulas.md`、`vault-and-visibility.md` 共 5 处 `CACHE_NAME` 过时快照（`calc-shell-v195` / `v185`）改为以实际 `sw.js` 为准（编写时实测 `calc-shell-v201`）；`SKILL.md`、`references/media-and-seo.md`、`references/vault-and-visibility.md` §6.4.6 补充目录页 `arc-dir-early-vis` 预隐藏、`MutationObserver` 早期接管 `#metaUpcomingGroup`、`seo-pages.js` 无缝接管及恢复 `public` 无损还原；`INDEX.md` 同步说明。
+  2. 公开仓 `.agents/skills/ace-racer-update/`：重构为公开安全版渐进披露结构 —— 重写脱敏 `SKILL.md` 与 `INDEX.md`，新增 `references/adjudication.md`、`extraction-and-formulas.md`（剔除私有后端文件表）、`media-and-seo.md`、`upcoming-placeholders.md`（即将上线脱敏占位、三态显隐前端表现、目录/详情早期防闪与验收）；全部 `.md` 通过公开守卫敏感词扫描。
+  3. `scripts/sync-skill.sh`：检测目标目录含仓库外额外文件时拒绝覆盖（除非 `ALLOW_PUBLIC_OVERWRITE=1`），防止公开安全版误覆盖含私有细则的工作区级完整副本；两份 `references/extraction-and-formulas.md` 同步说明。
+  4. 过时文档同步：`AGENTS.md`（`CACHE_NAME` 改为读取实际值/实测 v201、补 `scroll-early.js` 目录早期接管说明、文档列表加入 `references/`）、`DOCS_INDEX.md`（日期与 Skill 结构、当前 201 辆 / 168 分享图 / 201 大招视频 / 20 SP）、`.agents/INDEX.md`、`.agents/skills/INDEX.md`、`README.md` 与 `llms.txt`（数量基线更新）。
+- 涉及文件：`.agents/INDEX.md`、`.agents/skills/INDEX.md`、`.agents/skills/ace-racer-update/INDEX.md`、`.agents/skills/ace-racer-update/SKILL.md`、`.agents/skills/ace-racer-update/references/*.md`、`AGENTS.md`、`DOCS_INDEX.md`、`README.md`、`llms.txt`、`scripts/sync-skill.sh`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：公开安全版 Skill 全部 Markdown 通过公开守卫敏感词正则扫描（CLEAN）；`sh -n scripts/sync-skill.sh` 通过；`scripts/sync-skill.sh` 对工作区级完整副本按预期拒绝覆盖且副本 SHA-256 未变；`node scripts/build-seo-pages.mjs --check` 零差异、`node scripts/verify-guide-formulas.mjs` 通过；`git diff --check` 通过；实测正式车 201、分享图 168、大招视频 201、SP 视频 20、`sw.js` 为 `calc-shell-v201`。

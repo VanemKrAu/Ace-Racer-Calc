@@ -92,7 +92,7 @@
 
 ### 1. 本地查看、PWA 缓存与静态缓存更新
 - 核心计算器与本地方案模块为无后端依赖的纯静态前端，使用本地任意静态 HTTP 服务（如 `npx serve .`）或现代浏览器打开 `index.html` 即可调试（在线社区库通过同源 `/api/plans`、`/api/vote` 重写到外部服务，本地离线时不启用；CSP 由 `vercel.json` 配置，`script-src` 不含 `'unsafe-inline'`）；
-- 每次修改涉及核心前端资产（`index.html`、`scroll-early.js`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js` 或 `sw.js` 预缓存清单）时，**必须先读取并递增 `sw.js` 当前实际的 `CACHE_NAME`**（当前为 `calc-shell-v185`），避免 PWA 客户端命中旧缓存；
+- 每次修改涉及核心前端资产（`index.html`、`scroll-early.js`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js` 或 `sw.js` 预缓存清单）时，**必须先读取并递增 `sw.js` 当前实际的 `CACHE_NAME`**（以实际 `sw.js` 为准，编写时实测为 `calc-shell-v201`），避免 PWA 客户端命中旧缓存；
 - **严禁把 200+ 个 `cars/*.html`（以及 `guide.html`、`cars/index.html`）塞进 `sw.js` 的 `PRECACHE`**：`sw.js` 只预缓存核心壳与首屏图标/数据；静态 SEO 页在访问后由运行时缓存按需回写，离线导航回退 `/index.html` / `OFFLINE_HTML`；
 - `vercel.json` 已配置 `/sw.js` 与 `/(robots\.txt|sitemap\.xml|llms\.txt)` 为 `no-cache, must-revalidate`，`/crawler.html` 与 `/v1`、`/v2` 为 `noindex, nofollow`。
 
@@ -135,11 +135,11 @@
 
 ### 5. 目录与模块速查
 - 入口与样式：`index.html`、`style.css`、`community-plans.css`、`site-drawer.css`、`seo-pages.css`；
-- 业务脚本：`csp-scripts/index-bindings.js` + `csp-scripts/index-01.js` ~ `index-14.js`、`scroll-early.js`（`<head>` 极早期滚动恢复控制：`scrollRestoration = manual`）、`v4.js`、`view.js`、`community-plans.js`、`profile.js`、`liquid-theme.js`、`desk.js`、`site-drawer.js`；
+- 业务脚本：`csp-scripts/index-bindings.js` + `csp-scripts/index-01.js` ~ `index-14.js`、`scroll-early.js`（`<head>` 极早期脚本：滚动恢复控制 `scrollRestoration = manual`、详情页非公开锁定、目录页非公开预隐藏与 upcoming 卡片 `MutationObserver` 早期接管）、`v4.js`、`view.js`、`community-plans.js`、`profile.js`、`liquid-theme.js`、`desk.js`、`site-drawer.js`；
 - 数据与映射：`car-database.js`（生成物，勿手改）、`cdn-icons.js`（生成物，勿手改）、`data/talents-data.js`、`data/car-overrides.json`、`data/car-wiki.json`（静态百科构建期数据，勿直接手改）、`data/wiki-tips.json`（技能 `#tips` 词条兜底释义，当前 13 条，构建期读取）、`data/wiki-tips-meta.json`（词条 5 色系视觉元数据 `{cat, icon}`，当前 27 条，缺失同名 meta 构建报错）、`data/drawer-cars.js`（生成物，勿手改）、`data/bili-url-mapping.json`、`data/icon/obtain/`（获取方式与品级标签图）、`data/icon/ui/`（静态页公共背景/装饰素材，含 `noise-170.webp` 噪点纹理、`rk-*.webp`、`hero-*-bg.jpg`）、`data/26-07-15_29734784_android/full/`；
 - 更新脚本：`scripts/update.mjs`、`scripts/extract-cars.js`、`scripts/dump-car-skills.mjs`、`scripts/upload-bili.mjs`、`scripts/cdn-code.mjs`、`scripts/build-seo-pages.mjs`、`scripts/verify-guide-formulas.mjs`、`scripts/sync-car-wiki.mjs`、`scripts/sync-skill.sh`；
 - 测试与构建：`scripts/test-ace-core.py`、`scripts/test-identity-sync.py`、`scripts/render-screenshots.py`、`package.json`（`build:seo`）、`sw.js`、`vercel.json`、`.github/workflows/public-safety-guard.yml`、`.vercelignore`、`.gitignore`；
-- 文档：`README.md`、`AGENTS.md`、`UI-SPEC.md`、`PRODUCT.md`、`DOCS_INDEX.md`、`LOG.md`、`LOG-INDEX.md`、`.agents/skills/ace-racer-update/SKILL.md`、`llms.txt`。
+- 文档：`README.md`、`AGENTS.md`、`UI-SPEC.md`、`PRODUCT.md`、`DOCS_INDEX.md`、`LOG.md`、`LOG-INDEX.md`、`.agents/skills/ace-racer-update/SKILL.md` 与 `references/`、`llms.txt`。
 
 ---
 
