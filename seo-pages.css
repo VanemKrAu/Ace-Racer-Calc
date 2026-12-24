@@ -4617,11 +4617,9 @@ html.seo-js-ready .balance-stage[data-reveal] {
 
 .car-card.is-meta-upcoming {
   cursor: default;
-  opacity: .78;
 }
 
 .car-card.is-meta-upcoming:hover {
-  transform: none;
   border-color: color-mix(in oklab, #fbbf24 36%, var(--surface-edge));
   box-shadow: inset 0 1px 0 var(--surface-rim), 0 18px 34px -22px color-mix(in oklab, #fbbf24 32%, #000);
 }

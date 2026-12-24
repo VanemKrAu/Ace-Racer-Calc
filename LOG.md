@@ -995,3 +995,11 @@
 - 涉及文件：`community-plans.js`、`seo-pages.js`、`csp-scripts/index-11.js`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：全部改动 JS 通过 `node --check`；`node scripts/build-seo-pages.mjs --check` 零差异；`python scripts/test-ace-core.py` 通过；临时 Playwright 实测通过（静态页/主站过期缓存 + 接口失败时 localStorage 与全局及事件中的 `vault_upcoming` / `vault_public` 同时清空；静态页新鲜缓存仍携带 `cache: 'no-store'` 校验一次 `site_config`，版本变化覆写缓存并刷新隐藏车辆卡片与事件，版本一致不重复刷新；`_chipCacheVaultLists` 过期与版本失配均返回空、新鲜缓存正常返回两列表）；临时脚本已按删除六步法清理。
 - git 状态：仅本地未提交（按要求未 commit / push）。
+
+## 2026-12-24 修复即将上线车辆目录卡片变暗并恢复与正式车一致的 hover 动效（SW v199）
+
+- 改动：
+  1. `seo-pages.css`：移除 `.car-card.is-meta-upcoming` 的整卡 `opacity: .78`，并删除 `.car-card.is-meta-upcoming:hover` 的 `transform: none`，使后台设为 `upcoming` 的车辆卡片默认亮度恢复 100%，悬停时与正式车共用 `.car-card:hover` 的 `translateY(-3px)` 上浮及 `.car-card-ghost-img` 的 `translateX(-6px) scale(1.08)`、`opacity: 1`、`saturate(1.18) contrast(1.05)` 放大提亮动效；保留「即将上线」琥珀徽章、不可点击与金色 hover 描边；
+  2. `sw.js`：`CACHE_NAME` 递增 `calc-shell-v198` → `calc-shell-v199`（并同步头部注释版本号）。
+- 涉及文件：`seo-pages.css`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright（Chrome 1440×900，本地静态服务注入 `arc_site_meta_cache_v1` 将 `12083` 设为 `upcoming`）实测：雅典娜卡片进入「即将上线」分组，默认 `opacity: 1`、无链接；hover 后卡片 `matrix(1,0,0,1,0,-3)`、车图 `matrix(1.08,0,0,1.08,-6,0)`、车图 `opacity: 1`、`saturate(1.18) contrast(1.05)`，与普通车卡 `12086` hover 实测值完全一致，零脚本报错，截图目视通过；`node --check sw.js`、`node scripts/build-seo-pages.mjs --check`、`node scripts/verify-guide-formulas.mjs`、`python scripts/test-ace-core.py`、`python scripts/test-identity-sync.py` 均通过。
