@@ -2039,6 +2039,15 @@ body[data-quality="common"] .seo-car-stage::after {
   color: var(--acc-ink);
 }
 
+.stat-note {
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
 .trait-empty-summary {
   margin-top: 12px;
   font-size: 12.5px;

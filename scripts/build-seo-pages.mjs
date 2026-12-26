@@ -687,10 +687,18 @@ function sec(value) {
 
 function carMetrics(car) {
   const ace = car.ace_charge;
-  const startCharge = ace ? fmt(Math.min(100, (ace + (car.init_ratio || 0)) / 100)) : null;
+  const startChargeNum = ace ? Math.min(100, (ace + (car.init_ratio || 0)) / 100) : null;
+  const startCharge = startChargeNum === null ? null : fmt(startChargeNum);
   const nitroCharge = ace ? fmt(ace / 100) : null;
+  const extraFirstRaw = Number(car.ult_charge_first);
+  const hasExtraFirst = car.ult_charge_first !== null && car.ult_charge_first !== undefined && Number.isFinite(extraFirstRaw) && extraFirstRaw > 0;
+  const startEnergyNum = startChargeNum === null ? null : startChargeNum + (hasExtraFirst ? extraFirstRaw : 0);
   return {
     startCharge: startCharge === null ? '—' : `${startCharge}%`,
+    startEnergy: startEnergyNum === null ? '—' : `${fmt(startEnergyNum)}%`,
+    startEnergyNote: startCharge !== null && hasExtraFirst
+      ? `起步充能 ${startCharge}% + 额外充能 ${fmt(extraFirstRaw)}%`
+      : '',
     nitroCharge: nitroCharge === null ? '—' : `${nitroCharge}%`
   };
 }
@@ -1101,9 +1109,9 @@ ${body.html}
 `.replace(/[ \t]+$/gm, '');
 }
 
-function statTile(label, value, { highlight = false } = {}) {
+function statTile(label, value, { highlight = false, note = '' } = {}) {
   const none = value === null || value === undefined || value === '' || value === '—';
-  return `<div class="stat${highlight ? ' is-highlight' : ''}"><div class="stat-k">${esc(label)}</div><div class="stat-v">${esc(none ? '—' : value)}</div></div>`;
+  return `<div class="stat${highlight ? ' is-highlight' : ''}"><div class="stat-k">${esc(label)}</div><div class="stat-v">${esc(none ? '—' : value)}</div>${note ? `<div class="stat-note">${esc(note)}</div>` : ''}</div>`;
 }
 
 function qualityClass(quality) {
@@ -2110,7 +2118,7 @@ ${buildSkillsSection(car, wiki, tagMap, globalTagMap)}
   <div class="card">
     <div class="stat-grid">
       ${statTile('大招阈值', pct(car.ult_threshold), { highlight: true })}
-      ${statTile('起步充能', m.startCharge)}
+      ${statTile('起步能量', m.startEnergy, { note: m.startEnergyNote })}
       ${statTile('单次氮气充能', m.nitroCharge)}
       ${statTile('氮气时长（1×6）', sec(car.nitro_duration))}
       ${statTile('大招时长', sec(car.ult_duration))}

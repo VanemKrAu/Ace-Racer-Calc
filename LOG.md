@@ -1029,3 +1029,12 @@
   4. 过时文档同步：`AGENTS.md`（`CACHE_NAME` 改为读取实际值/实测 v201、补 `scroll-early.js` 目录早期接管说明、文档列表加入 `references/`）、`DOCS_INDEX.md`（日期与 Skill 结构、当前 201 辆 / 168 分享图 / 201 大招视频 / 20 SP）、`.agents/INDEX.md`、`.agents/skills/INDEX.md`、`README.md` 与 `llms.txt`（数量基线更新）。
 - 涉及文件：`.agents/INDEX.md`、`.agents/skills/INDEX.md`、`.agents/skills/ace-racer-update/INDEX.md`、`.agents/skills/ace-racer-update/SKILL.md`、`.agents/skills/ace-racer-update/references/*.md`、`AGENTS.md`、`DOCS_INDEX.md`、`README.md`、`llms.txt`、`scripts/sync-skill.sh`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：公开安全版 Skill 全部 Markdown 通过公开守卫敏感词正则扫描（CLEAN）；`sh -n scripts/sync-skill.sh` 通过；`scripts/sync-skill.sh` 对工作区级完整副本按预期拒绝覆盖且副本 SHA-256 未变；`node scripts/build-seo-pages.mjs --check` 零差异、`node scripts/verify-guide-formulas.mjs` 通过；`git diff --check` 通过；实测正式车 201、分享图 168、大招视频 201、SP 视频 20、`sw.js` 为 `calc-shell-v201`。
+
+## 2026-12-26 车辆详情页核心充能卡片改显起步总能量（SW v202）
+
+- 改动：
+  1. `scripts/build-seo-pages.mjs`：`carMetrics()` 新增 `startEnergy` 与 `startEnergyNote` —— 起步能量 = `min(100, (ace_charge + init_ratio) / 100) + ult_charge_first`（无额外充能时即基础起步充能；有额外充能时小字拆分 `起步充能 X% + 额外充能 Y%`）；`statTile()` 支持可选 `note` 渲染 `.stat-note`；详情页 `#sec-charge` 第一行第二格由「起步充能」改为「起步能量」并展示总值与拆分小字（复仇者 10078：起步能量 52%，`起步充能 32% + 额外充能 20%`；光天使 12082：起步能量 126%，`起步充能 26% + 额外充能 100%`）；
+  2. `seo-pages.css`：新增 `.stat-note` 小字样式（11.5px / 行高 1.45 / `--ink-2` / 等宽数字 / 自动换行），网格内其余卡片自动等高；
+  3. 重新生成 `cars/*.html`（201 页）与 `sitemap.xml`（`dateModified` 与 `<lastmod>` 更新至 2026-12-26）；`sw.js` 递增 `calc-shell-v201` → `calc-shell-v202`。
+- 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`cars/*.html`（201）、`sitemap.xml`、`sw.js`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 桌面 1440×900 与手机 390×844 实测 10078 显示 `起步能量` / `52%` / `起步充能 32% + 额外充能 20%`，12082 显示 `126%` 与 `起步充能 26% + 额外充能 100%`，10000（无额外充能）仅显示 `起步能量` / `34%` 且无小字；同行 5 格等高、桌面与手机零横向溢出、零脚本报错，截图目视通过；`node --check scripts/build-seo-pages.mjs`、`node --check sw.js`、`node scripts/build-seo-pages.mjs --check`、`node scripts/verify-guide-formulas.mjs`、`python scripts/test-ace-core.py`、`python scripts/test-identity-sync.py`、`gitleaks` 均通过。
