@@ -14,6 +14,7 @@
 三部分来源各自独立，前端在 `pickCar()` 中分两步填入：
 1. `startCharge = (ace_charge + init_ratio) / 100` → 起步基础充能
 2. `valExtraUltFirst = ult_charge_first` → 起步额外充能 (额外模块)
+3. 页面展示口径（`scripts/build-seo-pages.mjs` 的 `carMetrics()` 与 `desk.js`）：详情页核心充能卡片、目录卡片、主站桌面「出厂数据」及 SEO 描述中的「起步能量」= `min(100, (ace_charge + init_ratio) / 100) + ult_charge_first`（无额外充能时即基础起步充能；有额外充能时详情页小字显示 `起步充能 X% + 额外充能 Y%`）。`ult_charge_first` 必须按第 2 节语义裁决正确填写，生成脚本会自动汇总，无需手改静态页。
 
 ### init_ratio 的提取规则
 
@@ -268,7 +269,7 @@ node scripts/build-seo-pages.mjs   # 或 npm run build:seo
 | `car-database.js` | 全部车辆数据（生成物，勿手改）；含 `CAR_DATABASE` 与末尾 `UPCOMING_CARS` |
 | `data/26-07-15_29734784_android/full/vehicles/` | 车辆 JSON 源文件（主数据源） |
 | `data/26-07-15_29734784_android/full/assets/` | 车辆图片源文件（站点只用 `body/*_m.png`） |
-| `sw.js` | Service Worker（编写时实测 `CACHE_NAME = 'calc-shell-v201'`，以实际 `sw.js` 为准），预缓存核心壳、首屏图标、`scroll-early.js` 与静态数据；不预缓存 `cars/*.html`、分享图与任何视频；每次修改前端核心壳资源后须读取实际值并顺延递增 |
+| `sw.js` | Service Worker（编写时实测 `CACHE_NAME = 'calc-shell-v204'`，以实际 `sw.js` 为准），预缓存核心壳、首屏图标、`scroll-early.js` 与静态数据；不预缓存 `cars/*.html`、分享图与任何视频；每次修改前端核心壳资源后须读取实际值并顺延递增 |
 | `vercel.json` | 重写 `/api/plans`、`/api/vote`、`/v1`、`/v2`；配置 CSP/安全头（CSP `img-src` 已放行 `https://h65.gdl.netease.com` 官方分享图，`media-src` 已放行 `https://vod.cc.163.com` 与 `https://ali-video-wpjs.cc.netease.com` 官方演示视频）与静态资源缓存策略（`scripts/` 与 `*.md` 由 `.vercelignore` 排除） |
 | `.github/workflows/public-safety-guard.yml` | 公开前端仓库安全守卫：拒绝非前端/凭据路径并执行 gitleaks 扫描 |
 | `package.json` | 依赖 `pinyin`；脚本 `build:seo` → `node scripts/build-seo-pages.mjs` |

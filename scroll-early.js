@@ -272,11 +272,30 @@
     if (!targetId || targetId <= 0) return;
 
     var visMap = readVisibilityMap();
+    var docEl = document.documentElement;
+    if (!docEl) return;
+
+    // 详情页跨车引用防闪：首屏绘制前预隐藏所有非公开车辆对应的同定位卡片与配合/克制小卡
+    var relIds = Object.keys(visMap);
+    if (relIds.length) {
+      var relSelectors = [];
+      for (var ri = 0; ri < relIds.length; ri++) {
+        var rid = relIds[ri];
+        relSelectors.push('.car-card[data-car-id="' + rid + '"]');
+        relSelectors.push('.restraint-car-card[data-car-id="' + rid + '"]');
+      }
+      docEl.classList.add('arc-detail-early-vis');
+      if (!document.getElementById('arcDetailEarlyVisStyle')) {
+        var relStyle = document.createElement('style');
+        relStyle.id = 'arcDetailEarlyVisStyle';
+        relStyle.textContent = relSelectors.join(',') + '{display:none !important;}';
+        (document.head || docEl).appendChild(relStyle);
+      }
+    }
+
     var earlyState = visMap[String(targetId)];
     if (earlyState !== 'hidden' && earlyState !== 'upcoming') return;
 
-    var docEl = document.documentElement;
-    if (!docEl) return;
     docEl.classList.add('arc-early-lock');
     docEl.setAttribute('data-arc-early-lock', earlyState);
 

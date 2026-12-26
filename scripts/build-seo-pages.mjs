@@ -439,11 +439,10 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
   const restraints = wiki.restraints || {};
   const matchIds = (Array.isArray(restraints.match) ? restraints.match : []).filter((id) => carById.has(id));
   const beIds = (Array.isArray(restraints.beRestraint) ? restraints.beRestraint : []).filter((id) => carById.has(id));
-  const linksHtml = (ids) => (ids.length
-    ? `<div class="restraint-car-grid">
+  const linksHtml = (ids) => `<div class="restraint-car-grid"${ids.length ? '' : ' hidden'}>
         ${ids.map((id) => {
       const target = carById.get(id);
-      return `<a class="restraint-car-card" href="${id}.html">
+      return `<a class="restraint-car-card" href="${id}.html" data-car-id="${esc(id)}">
           ${carRenderImgHtml(target, { root: '../', cls: 'restraint-car-img', eager: false, decorative: true })}
           <div class="restraint-car-info">
             <span class="restraint-car-name">${esc(target?.name || `车辆 ${id}`)}</span>
@@ -451,8 +450,8 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
           </div>
         </a>`;
     }).join('\n        ')}
-      </div>`
-    : '<span class="muted">暂无记录</span>');
+      </div>
+      <span class="muted restraint-empty" data-restraint-empty${ids.length ? ' hidden' : ''}>暂无记录</span>`;
   const chassisTiles = [
     kvTileHtml('基础极速', wiki.speedLimit !== null && wiki.speedLimit !== undefined ? esc(`${fmt(wiki.speedLimit)} km/h`) : '—'),
     kvTileHtml('初始耐久', wiki.maxDurability !== null && wiki.maxDurability !== undefined ? esc(fmt(wiki.maxDurability)) : '—'),
@@ -475,12 +474,12 @@ function buildSpecsSection(car, wiki, tagMap, carById) {
     <article class="card specs-restraint-card">
       <div class="card-title-row">${ICONS.shield}<h3>配合与被克制关系</h3></div>
       <div class="restraint-scroll-body">
-        <div class="restraint-block">
-          <div class="restraint-label">可相互配合（${matchIds.length} 辆）</div>
+        <div class="restraint-block" data-restraint-block="match">
+          <div class="restraint-label"><span>可相互配合</span>（<span data-restraint-count>${matchIds.length}</span> 辆）</div>
           ${linksHtml(matchIds)}
         </div>
-        <div class="restraint-block">
-          <div class="restraint-label">被克制车辆（${beIds.length} 辆）</div>
+        <div class="restraint-block" data-restraint-block="be-restraint">
+          <div class="restraint-label"><span>被克制车辆</span>（<span data-restraint-count>${beIds.length}</span> 辆）</div>
           ${linksHtml(beIds)}
         </div>
       </div>
@@ -1213,7 +1212,7 @@ function carCardHtml(car, { root = '../', wiki = null } = {}) {
       ${slotIconsHtml(car.chip_slots, { root, cls: 'slot-mini-img' })}
     </div>
     <div class="car-card-stats">
-      <div class="car-stat"><div class="car-stat-k">起步充能</div><div class="car-stat-v">${esc(m.startCharge)}</div></div>
+      <div class="car-stat"${m.startEnergyNote ? ` title="${esc(m.startEnergyNote)}"` : ''}><div class="car-stat-k">起步能量</div><div class="car-stat-v">${esc(m.startEnergy)}</div></div>
       <div class="car-stat"><div class="car-stat-k">单次氮气</div><div class="car-stat-v">${esc(m.nitroCharge)}</div></div>
       <div class="car-stat"><div class="car-stat-k">大招阈值</div><div class="car-stat-v">${esc(pct(car.ult_threshold))}</div></div>
       <div class="car-stat"><div class="car-stat-k">大招时长</div><div class="car-stat-v">${esc(sec(car.ult_duration))}</div></div>
@@ -1935,7 +1934,7 @@ ${breadcrumbHtml([{ name: '首页', href: '../index.html' }, { name: '赛车目�
 <section class="section" data-reveal>
   <div class="card">
     <div class="card-title-row">${ICONS.book}<h3>参数口径说明</h3></div>
-    <p>起步充能 = min(100, (ace_charge + init_ratio) / 100)，单次氮气充能 = ace_charge / 100，与计算器选车自动填充口径完全一致；大招阈值只决定能否释放，每次开大固定清空 100% 能量。所有正式车数据均读取自仓库正式车辆数据库 car-database.js，不含虚构数值；未上线预告车仅以脱敏占位展示，不含定位、品质、充能等未公开数值，也不生成独立详情页与站点地图条目。</p>
+    <p>起步充能 = min(100, (ace_charge + init_ratio) / 100)，单次氮气充能 = ace_charge / 100；页面展示的「起步能量」= 起步充能 + 起步额外充能（ult_charge_first，没有则为 0），与计算器选车自动填充口径完全一致（额外充能在详情页小字拆分显示）；大招阈值只决定能否释放，每次开大固定清空 100% 能量。所有正式车数据均读取自仓库正式车辆数据库 car-database.js，不含虚构数值；未上线预告车仅以脱敏占位展示，不含定位、品质、充能等未公开数值，也不生成独立详情页与站点地图条目。</p>
   </div>
 </section>
 `;
@@ -1974,7 +1973,7 @@ function buildCarPage(car, allCars, wikiData, carById, globalTagMap, carWiki = {
   }).join('\n      ');
   const m = carMetrics(car);
   const title = `${car.name} - 王牌竞速芯片计算与大招能量参数`;
-  const description = `王牌竞速${car.name}（${car.name_en || car.id}）芯片计算与大招能量参数：${car.quality}${car.position}，${car.specialization}专精，芯片槽 ${car.chip_slots || '—'}，大招阈值 ${pct(car.ult_threshold)}，起步充能 ${m.startCharge}，单次氮气充能 ${m.nitroCharge}，氮气时长 ${sec(car.nitro_duration)}，大招时长 ${sec(car.ult_duration)}。`;
+  const description = `王牌竞速${car.name}（${car.name_en || car.id}）芯片计算与大招能量参数：${car.quality}${car.position}，${car.specialization}专精，芯片槽 ${car.chip_slots || '—'}，大招阈值 ${pct(car.ult_threshold)}，起步能量 ${m.startEnergy}，单次氮气充能 ${m.nitroCharge}，氮气时长 ${sec(car.nitro_duration)}，大招时长 ${sec(car.ult_duration)}。`;
   const canonical = `${SITE}/cars/${car.id}.html`;
   const keywords = `王牌竞速${car.name},${car.name}芯片,${car.name}大招能量,${car.name}芯片槽,王牌竞速芯片计算器,${car.position},${car.quality},${car.specialization}`;
   const faqs = makeCarFaqs(car);
@@ -2151,7 +2150,7 @@ ${buildBalanceHistorySection(car, wiki)}
   </div>
 </section>
 
-${samePos.length ? `<section class="section" data-reveal>
+${samePos.length ? `<section class="section" data-same-pos-section data-reveal>
   <div class="section-head">
     <h2>同定位赛车（${esc(car.position)}）</h2>
   </div>

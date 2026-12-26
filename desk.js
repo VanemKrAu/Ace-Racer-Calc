@@ -11,8 +11,10 @@
   info.parentNode.insertBefore(box, info.nextSibling);
 
   function fmt(v) { return String(Math.round(v * 10) / 10); }
-  function tile(k, v, unit) {
-    return '<div class="pv-spec' + (v == null ? ' is-none' : '') + '"><div class="pv-spec-k">' + k + '</div>'
+  function tile(k, v, unit, tip) {
+    var cls = 'pv-spec' + (v == null ? ' is-none' : '');
+    var tipAttr = tip ? ' title="' + String(tip).replace(/"/g, '&quot;') + '"' : '';
+    return '<div class="' + cls + '"' + tipAttr + '><div class="pv-spec-k">' + k + '</div>'
       + '<div class="pv-spec-v">' + (v == null ? '—' : v + (unit ? '<small>' + unit + '</small>' : '')) + '</div></div>';
   }
   function render() {
@@ -30,11 +32,18 @@
       return;
     }
     var ace = car.ace_charge;
-    // 与选车时的自动填充同一套换算（见 pickCar）：单次氮气 = ace_charge / 100，起步 = (ace_charge + init_ratio) / 100，封顶 100
+    // 与选车时的自动填充同一套换算（见 pickCar）：单次氮气 = ace_charge / 100，基础起步充能 = min(100, (ace_charge + init_ratio) / 100)，起步能量 = 基础起步充能 + 起步额外充能
+    var startChargeNum = ace ? Math.min(100, (ace + (car.init_ratio || 0)) / 100) : null;
+    var extraFirstRaw = Number(car.ult_charge_first);
+    var hasExtraFirst = car.ult_charge_first !== null && car.ult_charge_first !== undefined && isFinite(extraFirstRaw) && extraFirstRaw > 0;
+    var startEnergyNum = startChargeNum === null ? null : startChargeNum + (hasExtraFirst ? extraFirstRaw : 0);
+    var startEnergyTip = (startChargeNum !== null && hasExtraFirst)
+      ? L('起步充能 ' + fmt(startChargeNum) + '% + 额外充能 ' + fmt(extraFirstRaw) + '%', 'Start charge ' + fmt(startChargeNum) + '% + bonus ' + fmt(extraFirstRaw) + '%')
+      : '';
     var html = '<div class="pv-specs-head">' + L('出厂数据', 'Stock stats') + '<span>' + L('选车时已自动填入下方参数', 'Auto-filled into the inputs below') + '</span></div>'
       + '<div class="pv-spec-grid">'
       + tile(L('大招阈值', 'Ult threshold'), car.ult_threshold ? fmt(car.ult_threshold) : null, '%')
-      + tile(L('起步充能', 'Start charge'), ace ? fmt(Math.min(100, (ace + (car.init_ratio || 0)) / 100)) : null, '%')
+      + tile(L('起步能量', 'Start energy'), startEnergyNum === null ? null : fmt(startEnergyNum), '%', startEnergyTip)
       + tile(L('单次氮气充能', 'Nitro charge'), ace ? fmt(ace / 100) : null, '%')
       + tile(L('氮气时长 1×6', 'Nitro 1×6'), car.nitro_duration ? fmt(car.nitro_duration) : null, 's')
       + tile(L('大招时长', 'Ult duration'), car.ult_duration ? fmt(car.ult_duration) : null, 's')

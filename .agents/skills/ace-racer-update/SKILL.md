@@ -111,7 +111,7 @@ git push origin main
 1. **`hidden`**：列表 / 注册表 / 详情页彻底不可见；详情页直接访问由 `scroll-early.js` 早期锁定 + `seo-pages.js` 遮罩；芯片静态占位在站点元数据加载后判定隐藏。
 2. **`upcoming`**：主站列表、抽屉与静态目录展示「即将上线」脱敏占位，物理不可选，不渲染属性 / 数值；不生成 `cars/<id>.html`、不进 `sitemap.xml`。目录页 `scroll-early.js` 在卡片解析完成时立即生成顶部 `#metaUpcomingGroup` 并脱敏移入（不等尾部 `seo-pages.js`），详见 `references/upcoming-placeholders.md`。
 3. **`public`**：前端按站点元数据（`vault_upcoming` / `vault_public` 等切片）动态水合或还原展示，**无需重新部署公开仓**；后台切换后下次 `/api/plans?meta=site_config` 或 60 秒缓存过期生效。
-4. **防闪与缓存**：`scroll-early.js` 在 `<head>` 同步读 `arc_site_meta_cache_v1`，详情页首屏锁定、目录页预隐藏并早期接管 upcoming 卡片；`seo-pages.js` 接管时不重复建组，缓存过期且服务端恢复 `public` 时无损还原原卡片。改前端核心壳后读取实际 `sw.js` 的 `CACHE_NAME` 并递增（编写时实测 `calc-shell-v201`）。
+4. **防闪与缓存**：`scroll-early.js` 在 `<head>` 同步读 `arc_site_meta_cache_v1`，详情页首屏锁定、目录页预隐藏并早期接管 upcoming 卡片；`seo-pages.js` 接管时不重复建组，缓存过期且服务端恢复 `public` 时无损还原原卡片。改前端核心壳后读取实际 `sw.js` 的 `CACHE_NAME` 并递增（编写时实测 `calc-shell-v204`）。
 
 ---
 
@@ -155,7 +155,7 @@ gitleaks detect --source . --verbose
 - [ ] 技能区大招/SP 演示视频封面可点击原地播放、互斥暂停、失败可重试；CSP `media-src` 放行 `https://vod.cc.163.com` 与 `https://ali-video-wpjs.cc.netease.com`；
 - [ ] 目录页即将上线卡片刷新即显示在顶部 `#metaUpcomingGroup`、无链接无属性、悬停与普通车卡一致；`hidden` 卡片不显示；恢复 `public` 时卡片无损回到原分组位置；
 - [ ] `node scripts/build-seo-pages.mjs --check` 零差异退出；`verify-guide-formulas.mjs` 与 `python scripts/test-ace-core.py` 通过；
-- [ ] 按影响面读取并递增 `sw.js` 的 `CACHE_NAME`（以实际 `sw.js` 为准，编写时实测 `calc-shell-v201`），不把视频、分享图或 `cars/*.html` 放入 `PRECACHE`；
+- [ ] 按影响面读取并递增 `sw.js` 的 `CACHE_NAME`（以实际 `sw.js` 为准，编写时实测 `calc-shell-v204`），不把视频、分享图或 `cars/*.html` 放入 `PRECACHE`；
 - [ ] 完成推送前 3 项核查，按 `git status` 显式暂存目标文件（不 `git add -A`）。
 
 ---

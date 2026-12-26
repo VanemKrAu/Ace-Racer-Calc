@@ -1176,6 +1176,50 @@
     if (pill) pill.textContent = '即将上线 ' + visible + ' 颗芯片';
   }
 
+  function releaseDetailEarlyVis() {
+    var docEl = document.documentElement;
+    if (docEl) docEl.classList.remove('arc-detail-early-vis');
+    var styleEl = document.getElementById('arcDetailEarlyVisStyle');
+    if (styleEl && styleEl.parentNode) styleEl.parentNode.removeChild(styleEl);
+  }
+
+  // 详情页跨车引用（同定位赛车卡片 + 配合/被克制小卡）：hidden / upcoming 一律隐藏并同步计数
+  function applyRelatedCarsVisibility() {
+    if (document.getElementById('carDirectoryRoot')) return;
+    var els = document.querySelectorAll('.car-card[data-car-id], .restraint-car-card[data-car-id]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var cid = parseInt(el.getAttribute('data-car-id'), 10);
+      if (!(cid > 0)) continue;
+      var vis = getCarVisibility(cid);
+      el.classList.toggle('is-meta-hidden', vis === 'hidden' || vis === 'upcoming');
+    }
+    var blocks = document.querySelectorAll('[data-restraint-block]');
+    for (var b = 0; b < blocks.length; b++) {
+      var block = blocks[b];
+      var links = block.querySelectorAll('.restraint-car-card');
+      var visible = 0;
+      for (var l = 0; l < links.length; l++) {
+        if (!links[l].classList.contains('is-meta-hidden')) visible++;
+      }
+      var countEl = block.querySelector('[data-restraint-count]');
+      if (countEl) countEl.textContent = String(visible);
+      var grid = block.querySelector('.restraint-car-grid');
+      if (grid) grid.hidden = visible === 0;
+      var empty = block.querySelector('[data-restraint-empty]');
+      if (empty) empty.hidden = visible > 0;
+    }
+    var sections = document.querySelectorAll('[data-same-pos-section]');
+    for (var s = 0; s < sections.length; s++) {
+      var cards = sections[s].querySelectorAll('.car-card');
+      var any = 0;
+      for (var c = 0; c < cards.length; c++) {
+        if (!cards[c].classList.contains('is-meta-hidden')) any++;
+      }
+      sections[s].hidden = any === 0;
+    }
+  }
+
   function applySiteVisibilityToDom() {
     var root = document.getElementById('carDirectoryRoot');
     if (root) {
@@ -1185,6 +1229,9 @@
         organizeDirectoryVisibility(root);
       }
       releaseDirEarlyVis();
+    } else {
+      applyRelatedCarsVisibility();
+      releaseDetailEarlyVis();
     }
     var detailId = getDetailCarId();
     if (detailId > 0) ensureCarDetailOverlay(getCarVisibility(detailId), detailId);
@@ -2992,7 +3039,11 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var detailIdAfterInit = getDetailCarId();
-    if (detailIdAfterInit > 0) ensureCarDetailOverlay(getCarVisibility(detailIdAfterInit), detailIdAfterInit);
+    if (detailIdAfterInit > 0) {
+      ensureCarDetailOverlay(getCarVisibility(detailIdAfterInit), detailIdAfterInit);
+      applyRelatedCarsVisibility();
+      releaseDetailEarlyVis();
+    }
     [].forEach.call(document.querySelectorAll('.story-share-img'), function (img) {
       if (img.complete && img.naturalWidth === 0) degradeStoryShareImage(img);
     });

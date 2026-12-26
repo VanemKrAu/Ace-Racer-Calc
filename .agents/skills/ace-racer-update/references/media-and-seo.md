@@ -53,7 +53,7 @@
 - 作用：按 `performance.getEntriesByType('navigation')` 判定 `navType` 并写入 `window.__arcNavType`；非 `back_forward` 导航将 `history.scrollRestoration = 'manual'`，避免浏览器原生恢复与站内恢复双触发。
 - 站内恢复由 `csp-scripts/index-bindings.js` 与 `seo-pages.js` 各自维护：5 分钟内短时刷新且 `savedScrollY > 12` 时，等页面高度稳定且 `document.readyState === 'complete'` 后调用 **一次** `window.scrollTo({ top, behavior: 'smooth' })`（原生合成器滚动；不再逐帧 rAF），用户 `wheel` / `touchmove` / `keydown` / `pointerdown` 立即中断；超过 5 分钟或常规打开则回顶。**不要改回每帧 `rAF + scrollTo`**。
 - 改动了 `scroll-early.js`、`index-bindings.js`、`seo-pages.js` 的滚动逻辑或静态页模板后，必须重跑 `node scripts/build-seo-pages.mjs` 生成静态页并递增 `sw.js` 的 `CACHE_NAME`。
-- **补充（非公开车辆防闪）**：`scroll-early.js` 还会同步读取 `arc_site_meta_cache_v1`：`/cars/<id>.html` 命中 `hidden` / `upcoming` 时在绘制前加 `html.arc-early-lock` 物理遮罩；`/cars/` 与 `/cars/index.html` 预隐藏非公开卡片，并在卡片解析完成时立即把 `upcoming` 卡片脱敏移入顶部 `#metaUpcomingGroup`（详见 `references/upcoming-placeholders.md` §6.4.6）。
+- **补充（非公开车辆防闪）**：`scroll-early.js` 还会同步读取 `arc_site_meta_cache_v1`：`/cars/<id>.html` 命中 `hidden` / `upcoming` 时在绘制前加 `html.arc-early-lock` 物理遮罩；`/cars/` 与 `/cars/index.html` 预隐藏非公开卡片，并在卡片解析完成时立即把 `upcoming` 卡片脱敏移入顶部 `#metaUpcomingGroup`；详情页的其他跨车引用（同定位赛车卡片与配合/被克制小卡）也按非公开 ID 在首屏预隐藏，由 `seo-pages.js` 应用显隐后释放（详见 `references/upcoming-placeholders.md` §6.4.6）。
 
 ### F. `scripts/render-screenshots.py` 使用（PWA 展示截图）
 

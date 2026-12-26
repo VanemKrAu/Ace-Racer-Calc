@@ -4620,7 +4620,11 @@ html.seo-js-ready .balance-stage[data-reveal] {
 /* ==========================================================================
    站点元配置车辆显隐：目录隐藏卡片与详情页暂未公开展示浮层
    ========================================================================== */
-.car-card.is-meta-hidden {
+.car-card.is-meta-hidden,
+.restraint-car-card.is-meta-hidden,
+.section[hidden],
+.restraint-car-grid[hidden],
+[data-restraint-empty][hidden] {
   display: none !important;
 }
 
