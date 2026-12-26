@@ -2041,7 +2041,7 @@ body[data-quality="common"] .seo-car-stage::after {
 
 .stat-note {
   margin-top: 4px;
-  font-size: 11.5px;
+  font-size: 11px;
   line-height: 1.45;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
@@ -4368,6 +4368,13 @@ html.seo-js-ready .balance-stage[data-reveal] {
   .hero { padding: 20px 18px; }
   .grid-3, .grid-2, .chip-grid, .talent-grid { grid-template-columns: 1fr; }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 核心充能 2 列布局：起步能量独占整行，其余四项两两成对，避免小字换行把相邻卡片拉出空白 */
+  .is-charge-grid .stat { order: 6; }
+  .is-charge-grid .stat-ult-threshold { order: 1; }
+  .is-charge-grid .stat-nitro-charge { order: 2; }
+  .is-charge-grid .stat-start-energy { order: 3; grid-column: 1 / -1; }
+  .is-charge-grid .stat-nitro-duration { order: 4; }
+  .is-charge-grid .stat-ult-duration { order: 5; }
   .guide-toc,
   .car-quick-nav { top: 60px; margin-top: 12px; }
   .seo-sticky-scroll { padding: 6px; }

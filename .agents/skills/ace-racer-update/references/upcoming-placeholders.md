@@ -33,7 +33,7 @@
 
 ## 3 · 缓存更新与上线转正
 
-- 每次改动前端核心资产（`index.html`、`scroll-early.js`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js`、预缓存清单等）需**读取实际 `sw.js` 的 `CACHE_NAME` 并递增**（编写时实测 `calc-shell-v204`）；新图标如属于离线首屏核心资源则加入 `PRECACHE`（`data/drawer-cars.js` 为静态页抽屉数据，当前已在 `PRECACHE` 中）。
+- 每次改动前端核心资产（`index.html`、`scroll-early.js`、`style.css`、`community-plans.*`、`seo-pages.*`、`site-drawer.*`、`csp-scripts/*`、`v4.js`、`view.js`、`liquid-theme.js`、`desk.js`、`profile.js`、预缓存清单等）需**读取实际 `sw.js` 的 `CACHE_NAME` 并递增**（编写时实测 `calc-shell-v205`）；新图标如属于离线首屏核心资源则加入 `PRECACHE`（`data/drawer-cars.js` 为静态页抽屉数据，当前已在 `PRECACHE` 中）。
 - **不要把 200+ 个 `cars/*.html`（以及 `guide.html`、`cars/index.html`）塞进 `sw.js` 的 `PRECACHE`**：它们不是核心计算器壳；静态 SEO 页在访问后按需运行时缓存即可。
 - 全站图片遵循「优先 B 站 CDN，CDN 失效自动回退仓库本地」两层防范。
 - 正式上线转正时：从 `UPCOMING_CARS`（在 `scripts/extract-cars.js` 中）、`CHIP_REGISTRY` 的 `comingSoon` 条目与 `scripts/build-seo-pages.mjs` 的 `UPCOMING_CHIPS` 移除，再按本 skill 第 1~5 节（见 `references/adjudication.md`）正式入库、完成人工裁决、重建 `car-database.js` 与静态 SEO 页，并一并提交生成的 `cars/*.html`、`cars/index.html`、`guide.html`、`sitemap.xml`。

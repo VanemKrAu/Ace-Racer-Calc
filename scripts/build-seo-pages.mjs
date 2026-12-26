@@ -1108,9 +1108,9 @@ ${body.html}
 `.replace(/[ \t]+$/gm, '');
 }
 
-function statTile(label, value, { highlight = false, note = '' } = {}) {
+function statTile(label, value, { highlight = false, note = '', className = '' } = {}) {
   const none = value === null || value === undefined || value === '' || value === '—';
-  return `<div class="stat${highlight ? ' is-highlight' : ''}"><div class="stat-k">${esc(label)}</div><div class="stat-v">${esc(none ? '—' : value)}</div>${note ? `<div class="stat-note">${esc(note)}</div>` : ''}</div>`;
+  return `<div class="stat${highlight ? ' is-highlight' : ''}${className ? ' ' + className : ''}"><div class="stat-k">${esc(label)}</div><div class="stat-v">${esc(none ? '—' : value)}</div>${note ? `<div class="stat-note">${esc(note)}</div>` : ''}</div>`;
 }
 
 function qualityClass(quality) {
@@ -2115,12 +2115,12 @@ ${buildSkillsSection(car, wiki, tagMap, globalTagMap)}
     <h2>核心充能与特殊机制</h2>
   </div>
   <div class="card">
-    <div class="stat-grid">
-      ${statTile('大招阈值', pct(car.ult_threshold), { highlight: true })}
-      ${statTile('起步能量', m.startEnergy, { note: m.startEnergyNote })}
-      ${statTile('单次氮气充能', m.nitroCharge)}
-      ${statTile('氮气时长（1×6）', sec(car.nitro_duration))}
-      ${statTile('大招时长', sec(car.ult_duration))}
+    <div class="stat-grid is-charge-grid">
+      ${statTile('大招阈值', pct(car.ult_threshold), { highlight: true, className: 'stat-ult-threshold' })}
+      ${statTile('起步能量', m.startEnergy, { note: m.startEnergyNote, className: 'stat-start-energy' })}
+      ${statTile('单次氮气充能', m.nitroCharge, { className: 'stat-nitro-charge' })}
+      ${statTile('氮气时长（1×6）', sec(car.nitro_duration), { className: 'stat-nitro-duration' })}
+      ${statTile('大招时长', sec(car.ult_duration), { className: 'stat-ult-duration' })}
     </div>
     <div class="note-box">开大固定清空 100% 能量，溢出结转下一大；大招时长按「基础时长 × 阈值 ÷ 100」折算。</div>
   </div>

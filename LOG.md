@@ -1048,3 +1048,12 @@
   4. `sw.js` 递增 `calc-shell-v202` → `calc-shell-v204`（合并本轮两次前端改动最终为 v204）。
 - 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.js`、`seo-pages.css`、`scroll-early.js`、`desk.js`、`sw.js`、`cars/index.html`、`cars/*.html`（201）、`sitemap.xml`、`.agents/skills/ace-racer-update/*`、`AGENTS.md`、`LOG.md`、`LOG-INDEX.md`。
 - 验证：Playwright 实测目录卡片（10078 `起步能量 52%` 且 `title` 拆分、12082 `126%`、10000 `34%` 无 title）、主站桌面 `desk.js`（10078/10000 一致）、详情页（10078 小字单行、SEO `description` 为「起步能量」）；模拟 `car_visibility['12083']='upcoming'` 遍历全部 54 个引用 `12083` 的详情页：同定位卡片与配合/克制小卡零可见泄露、计数与空态一致、无残留早期样式，恢复 `public` 后正常显示，阻断 `seo-pages.js` 时 `arcDetailEarlyVisStyle` 预隐藏生效；`node --check` 全部改动 JS、`node scripts/build-seo-pages.mjs --check` 零差异、`node scripts/verify-guide-formulas.mjs`、`python scripts/test-ace-core.py`、`python scripts/test-identity-sync.py`、`gitleaks` 均通过。
+
+## 2026-12-26 优化手机端核心充能网格排版消除空白拉伸（SW v205）
+
+- 改动：
+  1. `scripts/build-seo-pages.mjs`：`statTile()` 支持可选 `className`；核心充能网格加 `is-charge-grid` 并为 5 个指标补 `.stat-ult-threshold` / `.stat-start-energy` / `.stat-nitro-charge` / `.stat-nitro-duration` / `.stat-ult-duration` 类；重新生成 201 个 `cars/*.html`。
+  2. `seo-pages.css`：`.stat-note` 字号 11.5px → 11px；在 `@media (max-width: 760px)` 的 2 列断点下对 `.is-charge-grid` 重排：大招阈值 + 单次氮气充能（第 1 行）、起步能量整行满宽（第 2 行，`grid-column: 1 / -1`）、氮气时长 + 大招时长（第 3 行），消除小字换行导致相邻「大招阈值」卡片被 grid 拉伸出现的底部空白。
+  3. `sw.js` 递增 `calc-shell-v204` → `calc-shell-v205`；工作区级/公开仓 Skill 与 `AGENTS.md` 的 `CACHE_NAME` 参考同步 v205。
+- 涉及文件：`scripts/build-seo-pages.mjs`、`seo-pages.css`、`cars/*.html`（201）、`sw.js`、`.agents/skills/ace-racer-update/*`、`AGENTS.md`、`LOG.md`、`LOG-INDEX.md`。
+- 验证：Playwright 在 1440/1024/820/760/419/390/375/320 宽度实测 10078 详情页：760px 及以下「起步能量」整行满宽且小字单行、其余四项两两同一行且等高、大招阈值不再被拉伸（≤76px）、零横向溢出；1440/1024 保持桌面 5 列原顺序；419 与 1440 截图目视通过、零脚本报错；`node --check`、`build-seo-pages.mjs --check`、`verify-guide-formulas.mjs`、`test-ace-core.py`、`test-identity-sync.py`、gitleaks 均通过。

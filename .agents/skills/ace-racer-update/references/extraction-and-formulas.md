@@ -269,7 +269,7 @@ node scripts/build-seo-pages.mjs   # 或 npm run build:seo
 | `car-database.js` | 全部车辆数据（生成物，勿手改）；含 `CAR_DATABASE` 与末尾 `UPCOMING_CARS` |
 | `data/26-07-15_29734784_android/full/vehicles/` | 车辆 JSON 源文件（主数据源） |
 | `data/26-07-15_29734784_android/full/assets/` | 车辆图片源文件（站点只用 `body/*_m.png`） |
-| `sw.js` | Service Worker（编写时实测 `CACHE_NAME = 'calc-shell-v204'`，以实际 `sw.js` 为准），预缓存核心壳、首屏图标、`scroll-early.js` 与静态数据；不预缓存 `cars/*.html`、分享图与任何视频；每次修改前端核心壳资源后须读取实际值并顺延递增 |
+| `sw.js` | Service Worker（编写时实测 `CACHE_NAME = 'calc-shell-v205'`，以实际 `sw.js` 为准），预缓存核心壳、首屏图标、`scroll-early.js` 与静态数据；不预缓存 `cars/*.html`、分享图与任何视频；每次修改前端核心壳资源后须读取实际值并顺延递增 |
 | `vercel.json` | 重写 `/api/plans`、`/api/vote`、`/v1`、`/v2`；配置 CSP/安全头（CSP `img-src` 已放行 `https://h65.gdl.netease.com` 官方分享图，`media-src` 已放行 `https://vod.cc.163.com` 与 `https://ali-video-wpjs.cc.netease.com` 官方演示视频）与静态资源缓存策略（`scripts/` 与 `*.md` 由 `.vercelignore` 排除） |
 | `.github/workflows/public-safety-guard.yml` | 公开前端仓库安全守卫：拒绝非前端/凭据路径并执行 gitleaks 扫描 |
 | `package.json` | 依赖 `pinyin`；脚本 `build:seo` → `node scripts/build-seo-pages.mjs` |

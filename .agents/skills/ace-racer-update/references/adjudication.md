@@ -85,7 +85,7 @@
    - 若 `sync-car-wiki.mjs` 本次新增或更新了图标文件，完成后再补跑一次 `node scripts/upload-bili.mjs` 与 `node scripts/update.mjs --cdn-only`，确保新图写入 `cdn-icons.js`；
    - 车辆故事分享图同步：从车辆 JSON 读取 `item.media.shareImage.url`（优先）或 `item.media.shareImageAdvance.url`，仅接受 `https://h65.gdl.netease.com/` 官方图床直链（不需要转传自有图床），由 `node scripts/sync-car-wiki.mjs` 写入 `data/car-wiki.json` 的 `shareImage` 字段；查看日志 `[sync-car-wiki] share images: N cars` 确认新车已命中，如官方包暂无该车分享图则留空保持单栏全宽，不放占位图；完整图文与视频链路见 `references/media-and-seo.md`（原第 5.1 节）；
    - 技能演示视频同步：从车辆 JSON 读取 `item.media.skillVideo.ultimate.url` 与 `item.media.skillVideo.sp.url`，仅接受 `https://vod.cc.163.com/` 官方直链（非法域名告警并跳过；`thumbnail` 只是资源键不是 URL；播放重定向域 `ali-video-wpjs.cc.netease.com` 见 CSP），由 `node scripts/sync-car-wiki.mjs` 写入 `data/car-wiki.json` 的 `ult.video` / `sp.video` 字段；查看日志 `[sync-car-wiki] skill videos: ult=X cars, sp=Y cars` 确认新车已命中（无视频时大招为空字符串、无 SP 时 `sp` 保持 null，详情页不留空框）；详情页大招与 SP 技能卡片在存在视频时自动渲染封面触发式官方演示播放器（零首屏流量，无分享图时封面自动降级为车身展台图；完整说明见 `references/media-and-seo.md` 原第 5.1 节 C）；
-   - 按本次改动影响面读取实际 `sw.js` 的 `CACHE_NAME` 并递增（编写时实测为 `calc-shell-v204`；绝不把视频或 `cars/*.html` 加入 `PRECACHE`），并完成第 8 节（见 `SKILL.md` 0.3）Git 3 项核查。
+   - 按本次改动影响面读取实际 `sw.js` 的 `CACHE_NAME` 并递增（编写时实测为 `calc-shell-v205`；绝不把视频或 `cars/*.html` 加入 `PRECACHE`），并完成第 8 节（见 `SKILL.md` 0.3）Git 3 项核查。
 
 > 本节与第 1~6 节的 `single-*` 增量流程兼容；只提供单辆车的 `single-*` 目录时，仍直接走第 1 节。
 
